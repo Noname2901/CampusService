@@ -14,7 +14,11 @@
 | Contract type | Usually fixed scope and formal acceptance under a tender. |
 
 **Conclusion:** Predictive delivery is appropriate because requirements, milestones and acceptance procedures need to be controlled in advance.
+### Case A — Government document management system under tender
 
+**Selected model:** Predictive  
+**Decision rhythm:** Formal stage-gates and approvals at predefined milestones.  
+**Variable:** Time. Scope and quality are fixed by the tender requirements; schedule changes are handled through formal change control.
 ---
 
 ## Case B — New mobile startup product with an unverified hypothesis
@@ -31,7 +35,11 @@
 | Contract type | Scope is usually flexible and focused on product learning rather than fixed delivery. |
 
 **Conclusion:** Adaptive delivery is appropriate because the team needs short iterations, experiments and frequent user feedback.
+### Case B — New mobile startup product with an unverified hypothesis
 
+**Selected model:** Adaptive  
+**Decision rhythm:** Short iterations with frequent product reviews and user feedback.  
+**Variable:** Scope. Features and priorities can change after each experiment while iteration time remains fixed.
 ---
 
 ## Case C — Migration of a bank monolith to the cloud
@@ -48,3 +56,8 @@
 | Contract type | Major milestones can be fixed while technical implementation remains iterative. |
 
 **Conclusion:** Hybrid delivery is appropriate because governance and major migration milestones need predictability, while technical migration work benefits from iterative execution.
+### Case C — Migration of a bank monolith to the cloud
+
+**Selected model:** Hybrid  
+**Decision rhythm:** Formal migration milestones combined with iterative technical reviews inside each stage.  
+**Variable:** Scope. The migration can be divided into waves and the content of each wave can be adjusted while security and quality requirements remain fixed.
