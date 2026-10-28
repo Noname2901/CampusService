@@ -1,0 +1,17 @@
+sprint,item_id,title,start_date,done_date,cycle_time_days,time_ready_days,time_in_progress_days,time_review_days,final_status,source
+Sprint 1,CS-91,Өтініш деректер моделін дайындау,,,,,,,Backlog,GitHub Projects export
+Sprint 1,CS-92,Өтініш құру API әдісі,,,,,,,Backlog,GitHub Projects export
+Sprint 1,CS-93,Өтініш жіберу формасы,,,,,,,Backlog,GitHub Projects export
+Sprint 1,CS-94,Санат пен басымдықты таңдау,,,,,,,Backlog,GitHub Projects export
+Sprint 1,CS-95,Өтініш нөмірі мен мәртебесін көрсету,,,,,,,Backlog,GitHub Projects export
+Sprint 1,CS-96,Негізгі және теріс сценарий тесттері,,,,,,,Backlog,GitHub Projects export
+Sprint 1,CS-97,Пайдаланушы нұсқаулығы,,,,,,,Backlog,GitHub Projects export
+Sprint 1,CS-98,Спринт демонстрациясы,,,,,,,Backlog,GitHub Projects export
+Sprint 2,CS-99,Қызметкердің өтініштер тізімі,,,,,,,Backlog,GitHub Projects export
+Sprint 2,CS-100,Санат және мәртебе сүзгісі,,,,,,,Backlog,GitHub Projects export
+Sprint 2,CS-101,Мәртебені өзгерту API әдісі,,,,,,,Backlog,GitHub Projects export
+Sprint 2,CS-102,Қызметкер интерфейсіндегі мәртебе,,,,,,,Backlog,GitHub Projects export
+Sprint 2,CS-103,Мәртебе өзгерістерінің аудит журналы,,,,,,,Backlog,GitHub Projects export
+Sprint 2,CS-104,Студентке мәртебені көрсету,,,,,,,Backlog,GitHub Projects export
+Sprint 2,CS-105,RBAC және теріс сценарий тесттері,,,,,,,Backlog,GitHub Projects export
+Sprint 2,CS-106,Құжаттама және демонстрация,,,,,,,Backlog,GitHub Projects export
