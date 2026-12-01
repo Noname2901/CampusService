@@ -1,70 +1,68 @@
-# QuestPlanner
+# CampusService
 
-Gamified mobile application for goal planning, daily tasks, quests, XP rewards, rankings, and social interaction.
+«Нұр» университетіне (ойдан шығарылған оқу орны, 7 корпус) арналған техникалық өтінімдер веб-сервисі.
 
-## Project description
+Студент немесе оқытушы аудитория мен жабдықты тауып, ақау туралы өтінім береді. Әкімші өтінімге IT маманын тағайындайды, маман жауап береді, ал өтінім авторы шешімді растайды немесе өтінімді қайта ашады.
 
-QuestPlanner helps users turn everyday goals into engaging quests. Users create a plan, complete tasks, earn experience points (XP), progress through levels, and compare their achievements with other players.
+Толық сипаттама мен әзірлеу кезеңдері: [docs/product-plan.md](docs/product-plan.md).
 
-The product concept combines task planning with gamification and social features inspired by habit trackers and learning apps.
+## Жобаның күйі
 
-## Users
+### Репозиторийде расталғаны
 
-- **Player** — creates goals and daily tasks, completes quests, earns XP and coins.
-- **Friend** — follows progress, joins challenges and communicates with other users.
-- **Administrator** (planned) — moderates content and manages reported issues.
+- ЛЗ1–ЛЗ9 құжаттары мен артефакттары (төмендегі тізім).
+- 18 User Story (CS-01–CS-18) және 15 функционалдық емес талап.
+- GitHub Issue үлгілері (`.github/ISSUE_TEMPLATE`).
+- ЛЗ6 болжамының деректері, ноутбугы және нәтижелері.
 
-## MVP
+### Әзірге жоқ
 
-The mobile prototype focuses on:
+- Іске қосылатын қосымша: `src/` папкасы бос (тек `.gitkeep`).
+- Автоматты тесттер: `tests/` папкасы бос (тек `.gitkeep`).
+- CI және серверге орналастыру.
 
-- Home dashboard with goals, daily progress and upcoming quests;
-- goal planning and task completion;
-- XP, levels, coins and daily streaks;
-- quest challenges and mini-game elements;
-- personal profile and progress tracking;
-- leaderboard showing players' levels and XP.
+### Жоспарланғаны
 
-## Planned social and learning features
+1. **v0.1 — бірінші жұмыс шығарылымы:** Django, PostgreSQL, тіркеу, рөлдер және өтінімнің толық циклі.
+2. **Шығарылым критерийі:** тұрақты жалпыға ашық HTTPS сілтемесі, production-дағы PostgreSQL, әзірлеушінің ноутбугы өшірулі кезде өтінімнің толық циклі екі құрылғыдан өтеді ([product-plan.md, 7.1](docs/product-plan.md#71-шығарылым-критерийі-4-кезең)).
+3. **Кеңейтулер:**
+   - QR коды бар аудитория паспорты;
+   - email-еске салғышы бар жеке дедлайндар;
+   - барлық тіркелген студенттерге ашық ортақ чат (авторының аты мен тегі көрінеді) және профильдегі достыққа сұраулар;
+   - «Бағдар» — өтінім мәтіні бойынша санат ұсыну; ЛЗ-12 бойынша кілт сөздер ережелерімен салыстырып бағалау жоспарланған, замерлер әлі жүргізілмеген ([bagdar-lz12-plan.md](docs/ai/bagdar-lz12-plan.md)).
 
-- adding friends and exchanging messages;
-- inviting friends to a challenge;
-- social posts and discussions;
-- learning quests and exercises;
-- personalized recommendations and an AI assistant.
+**Тілдер (NFR-10):** әдепкі тіл — қазақ тілі. Алты негізгі экран — кіру, өтінім беру, кезек, өтінім карточкасы, хабарлама, есеп — басқару элементтері мен қате мәтіндерін қоса kk, ru, en тілдерінде болады.
 
-The features above are product goals; they are **not all verified as implemented**.
+Интерфейс адаптивті; кіру бетінде бөлшектерден тұратын интерактивті ми силуэті болады.
 
-## Technology stack
+## Құжаттар
 
-The original QuestPlanner prototype uses:
+| Тақырып | Файл |
+| --- | --- |
+| Өнім жоспары және кезеңдер | [docs/product-plan.md](docs/product-plan.md) |
+| «Бағдар» ЛЗ-12 бағалау жоспары | [docs/ai/bagdar-lz12-plan.md](docs/ai/bagdar-lz12-plan.md) |
+| Талаптарға шолу (ЛЗ4) | [docs/requirements/README.md](docs/requirements/README.md) |
+| Backlog және User Story | [docs/requirements/backlog.md](docs/requirements/backlog.md), [issues/](docs/requirements/issues/) |
+| Функционалдық емес талаптар | [docs/requirements/nfr.md](docs/requirements/nfr.md) |
+| Өтінім мәртебелері | [docs/requirements/workflow.md](docs/requirements/workflow.md) |
+| Жеткізу моделі (ADR-001) | [docs/adr/0001-model-postavki.md](docs/adr/0001-model-postavki.md) |
+| WBS, инкременттер, capacity (ЛЗ5) | [docs/plan/](docs/plan/) |
+| Throughput және Monte Carlo болжамы (ЛЗ6) | [README_LZ6.txt](README_LZ6.txt), [notebooks/](notebooks/), [results/](results/) |
+| Қауіпсіздік: STRIDE, RAID, сканерлеу (ЛЗ7) | [docs/security/](docs/security/) |
+| SoW, SLA/SLO, бюджет (ЛЗ8) | [docs/contracts/sow.md](docs/contracts/sow.md), [docs/sla/sla_slo.md](docs/sla/sla_slo.md), [docs/finmodel/](docs/finmodel/) |
+| Спринттер және ағын метрикалары (ЛЗ9) | [docs/sprints/](docs/sprints/) |
 
-- **Android:** Kotlin and Jetpack Compose;
-- **Backend:** FastAPI (Python);
-- **Database:** PostgreSQL;
-- **Infrastructure:** Docker, Nginx;
-- **Development:** Android Studio, VS Code, GitHub.
+## Жұмыс тәртібі
 
-## Project management (LZ8–LZ9)
+- Әр жұмыс `main`-нан бөлек тармақта жасалады және Pull Request арқылы тексеріледі.
+- `main`-ға біріктіруді жоба иесі орындайды.
+- Құпия кілттер мен парольдер репозиторийге енгізілмейді.
 
-The project is described through GitHub Issues, GitHub Projects, sprint planning, project budget, service objectives, and flow metrics.
+## Тарих туралы ескерту
 
-Workflow:
+ЛЗ8–ЛЗ9 кезінде басты бетте уақытша QuestPlanner жобасының сипаттамасы тұрды. Енді басты бет CampusService-ке қайтарылды. Бұрынғы README нұсқасы `backup-campusservice-before-questplanner-2026-11-04` тармағында және Git тарихында сақталған.
 
-Backlog → Ready → In Progress → Review / Testing → Done
+## Автор
 
-**LZ8:** Statement of Work (SoW), SLI/SLO/SLA, error budget, 12-month budget, unit economics and 3-year TCO.
-
-**LZ9:** two-sprint workflow, throughput, cycle time, p85, WIP, cumulative flow diagram (CFD) and retrospective.
-
-*Note: financial numbers and sprint metrics in the coursework may use labelled educational scenarios until actual project records are exported.*
-
-## Author
-
-Auezhanov Nurseiit  
-Group: AZh-47  
-Eurasian National University, 2026
-
----
-
-**Temporary coursework preview:** only this README has been rewritten for QuestPlanner. The repository name, original CampusService source code, issues and history remain unchanged. The original README is preserved on branch `backup-campusservice-before-questplanner-2026-11-04`.
+Ауезханов Нурсейит, АЖ-47
+Л.Н. Гумилев атындағы Еуразия ұлттық университеті, 2026
