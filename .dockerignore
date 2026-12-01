@@ -1,0 +1,15 @@
+.git
+.github
+.env
+.venv
+venv
+**/__pycache__
+**/*.pyc
+staticfiles
+data
+docs
+notebooks
+results
+slides
+*.md
+README_LZ6.txt

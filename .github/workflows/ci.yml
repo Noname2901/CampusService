@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Django тесттері (PostgreSQL)
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: campusservice
+          POSTGRES_USER: campusservice
+          POSTGRES_PASSWORD: ci-only-not-a-secret
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U campusservice -d campusservice"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DJANGO_SECRET_KEY: ci-only-not-a-secret
+      POSTGRES_DB: campusservice
+      POSTGRES_USER: campusservice
+      POSTGRES_PASSWORD: ci-only-not-a-secret
+      POSTGRES_HOST: localhost
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: gettext орнату
+        run: sudo apt-get update && sudo apt-get install -y gettext
+      - name: Тәуелділіктер
+        run: pip install -r requirements.txt
+      - name: Аударма файлдары .po-мен сәйкес
+        run: |
+          cd src && python ../manage.py compilemessages
+          git diff --exit-code -- locale
+      - name: Django тексеруі
+        run: python manage.py check
+      - name: Жаңа миграция қажет емес
+        run: python manage.py makemigrations --check --dry-run
+      - name: Статикалық файлдар
+        run: python manage.py collectstatic --noinput
+      - name: Тесттер
+        run: python manage.py test tests -v 2
+
+  compose:
+    name: Docker Compose және деректердің сақталуы
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Орта файлы
+        run: cp .env.example .env
+      - name: Образды жинау
+        run: docker compose build
+      - name: Іске қосу, миграциялар, қайта іске қосудан кейін деректер
+        run: ./scripts/check_persistence.sh
+      - name: Контейнердегі тесттер
+        run: docker compose exec -T web python manage.py test tests
+      - name: Журналдар
+        if: failure()
+        run: docker compose logs

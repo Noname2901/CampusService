@@ -1,0 +1,49 @@
+{% load i18n static %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CampusService · {% translate "Nur University" %}{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#main">{% translate "Skip to content" %}</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{% url 'home' %}">
+        <span class="brand-mark" aria-hidden="true">Н</span>
+        <span class="brand-text">
+          <strong>CampusService</strong>
+          <small>{% translate "Nur University" %}</small>
+        </span>
+      </a>
+
+      <form class="lang-switch" action="{% url 'set_language' %}" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <span class="visually-hidden" id="lang-label">{% translate "Interface language" %}</span>
+        <div class="lang-group" role="group" aria-labelledby="lang-label">
+          {% get_available_languages as available_languages %}
+          {% get_language_info_list for available_languages as languages %}
+          {% for language in languages %}
+            <button class="btn btn-lang" type="submit" name="language" value="{{ language.code }}"
+                    lang="{{ language.code }}" aria-label="{{ language.name_local }}"
+                    aria-pressed="{% if language.code == LANGUAGE_CODE %}true{% else %}false{% endif %}">{{ language.code|upper }}</button>
+          {% endfor %}
+        </div>
+      </form>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>{% translate "CampusService is a student project. Nur University is fictional." %}</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -27,6 +27,13 @@ CampusService — «Нұр» университетіне арналған те�
 | Жоба шекарасы (scope) | [docs/contracts/sow.md](docs/contracts/sow.md), 3-бөлім |
 | Қауіпсіздік тәуекелдері | [docs/security/threat_model_stride.md](docs/security/threat_model_stride.md) |
 
+## Код
+
+- Django жобасы: `manage.py` (түбірде), `src/config/` (баптаулар), `src/core/`, `src/templates/`, `src/locale/`.
+- Іске қосу және тексеру командалары: README, «Жергілікті іске қосу» бөлімі.
+- Тесттер: `docker compose exec web python manage.py test tests`.
+- Жаңа интерфейс мәтіні: `{% translate %}` / `gettext`, kk/ru/en `.po` толтырылып, `.mo` қайта компиляцияланады.
+
 ## Ережелер
 
 - `main`-нан бөлек тармақ ашып, Pull Request жасау; `main`-ға біріктіруді иесі өзі орындайды.
