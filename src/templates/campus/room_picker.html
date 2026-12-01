@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Classrooms" %} · CampusService{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h1>{% translate "Find a classroom" %}</h1>
+  <p class="lead">{% translate "Choose the building, then the floor, then the classroom." %}</p>
+</section>
+
+<form class="picker card" method="get" action="{% url 'room_picker' %}">
+  <div class="picker-step">
+    <label for="pick-building"><span class="step-no" aria-hidden="true">1</span>{% translate "Building" %}</label>
+    <select id="pick-building" name="building" data-autosubmit data-resets="floor room">
+      <option value="">{% translate "Choose a building" %}</option>
+      {% for b in buildings %}
+        <option value="{{ b.code }}" {% if building and b.pk == building.pk %}selected{% endif %}>{{ b.code }} — {{ b.name }} ({% blocktranslate count floors=b.floors_count %}{{ floors }} floor{% plural %}{{ floors }} floors{% endblocktranslate %})</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="picker-step">
+    <label for="pick-floor"><span class="step-no" aria-hidden="true">2</span>{% translate "Floor" %}</label>
+    <select id="pick-floor" name="floor" data-autosubmit data-resets="room" {% if not building %}disabled{% endif %}>
+      <option value="">{% if building %}{% translate "Choose a floor" %}{% else %}{% translate "Choose a building first" %}{% endif %}</option>
+      {% for f in floors %}
+        <option value="{{ f }}" {% if f == floor %}selected{% endif %}>{% blocktranslate with number=f %}Floor {{ number }}{% endblocktranslate %}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="picker-step">
+    <label for="pick-room"><span class="step-no" aria-hidden="true">3</span>{% translate "Classroom" %}</label>
+    <select id="pick-room" name="room" {% if floor is None %}disabled{% endif %}>
+      <option value="">{% if floor is not None %}{% translate "Choose a classroom" %}{% else %}{% translate "Choose a floor first" %}{% endif %}</option>
+      {% for r in rooms %}
+        <option value="{{ r.pk }}" {% if room and r.pk == room.pk %}selected{% endif %}>{{ r.code }} · {{ r.get_room_type_display }} · {% blocktranslate count seats=r.capacity %}{{ seats }} seat{% plural %}{{ seats }} seats{% endblocktranslate %}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="picker-actions">
+    {% if floor is not None %}
+      <button class="btn btn-primary" type="submit" name="open" value="1">{% translate "Open classroom" %}</button>
+    {% else %}
+      <button class="btn btn-primary js-hidden" type="submit">{% translate "Next" %}</button>
+    {% endif %}
+    {% if building %}<a class="btn btn-ghost" href="{% url 'room_picker' %}">{% translate "Start over" %}</a>{% endif %}
+  </div>
+</form>
+
+{% if rooms %}
+<section class="room-cards" aria-labelledby="rooms-title">
+  <h2 id="rooms-title">{% blocktranslate with code=building.code number=floor %}Building {{ code }}, floor {{ number }}{% endblocktranslate %}</h2>
+  <ul class="card-grid">
+    {% for r in rooms %}
+      <li>
+        <a class="card card-link" href="{% url 'room_detail' r.pk %}">
+          <h3>{{ r.code }}</h3>
+          <p>{{ r.get_room_type_display }} · {% blocktranslate count seats=r.capacity %}{{ seats }} seat{% plural %}{{ seats }} seats{% endblocktranslate %}</p>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

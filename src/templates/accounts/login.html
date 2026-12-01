@@ -1,0 +1,21 @@
+{% extends "accounts/auth_base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Log in" %} · CampusService{% endblock %}
+{% block auth_title %}{% translate "Log in to CampusService" %}{% endblock %}
+
+{% block auth_form %}
+<form class="auth-form" method="post" action="{% url 'login' %}" novalidate>
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {% if form.non_field_errors %}
+    <div class="form-error" role="alert">
+      {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+    </div>
+  {% endif %}
+  {% include "includes/field.html" with field=form.username %}
+  {% include "includes/field.html" with field=form.password %}
+  <button class="btn btn-primary btn-block" type="submit">{% translate "Log in" %}</button>
+</form>
+<p class="auth-switch">{% translate "No account yet?" %} <a href="{% url 'register' %}">{% translate "Register" %}</a></p>
+{% endblock %}

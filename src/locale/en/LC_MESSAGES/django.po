@@ -1,4 +1,4 @@
-# CampusService интерфейс мәтіндері.
+# CampusService интерфейс мәтіндері. scripts/translations.py арқылы толтырылады.
 #
 msgid ""
 msgstr ""
@@ -9,63 +9,468 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: templates/base.html:6 templates/base.html:18
-msgid "Nur University"
-msgstr "Nur University"
+msgid "Accounts and roles"
+msgstr "Accounts and roles"
 
-#: templates/base.html:10
-msgid "Skip to content"
-msgstr "Skip to content"
+msgid "This field is required."
+msgstr "This field is required."
 
-#: templates/base.html:25
-msgid "Interface language"
-msgstr "Interface language"
+msgid "The password must contain at least 8 characters."
+msgstr "The password must contain at least 8 characters."
 
-#: templates/base.html:45
-msgid "CampusService is a student project. Nur University is fictional."
-msgstr "CampusService is a student project. Nur University is fictional."
+msgid "This password is too common."
+msgstr "This password is too common."
 
-#: templates/core/home.html:6
+msgid "The password cannot consist of digits only."
+msgstr "The password cannot consist of digits only."
+
+msgid "The password is too similar to your name or email."
+msgstr "The password is too similar to your name or email."
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Enter a valid email address."
+msgstr "Enter a valid email address."
+
+msgid "Password"
+msgstr "Password"
+
+msgid "Incorrect email or password."
+msgstr "Incorrect email or password."
+
+msgid "First name"
+msgstr "First name"
+
+msgid "Last name"
+msgstr "Last name"
+
+msgid "At least 8 characters, not only digits."
+msgstr "At least 8 characters, not only digits."
+
+msgid "Repeat the password"
+msgstr "Repeat the password"
+
+msgid "An account with this email already exists."
+msgstr "An account with this email already exists."
+
+msgid "The passwords do not match."
+msgstr "The passwords do not match."
+
+msgid "This password is not allowed."
+msgstr "This password is not allowed."
+
+msgid "Role"
+msgstr "Role"
+
+msgid "Student"
+msgstr "Student"
+
+msgid "Teacher"
+msgstr "Teacher"
+
+msgid "IT specialist"
+msgstr "IT specialist"
+
+msgid "Administrator"
+msgstr "Administrator"
+
+msgid "profile"
+msgstr "profile"
+
+msgid "profiles"
+msgstr "profiles"
+
+msgid "Empty when the change was made from the server command line."
+msgstr "Empty when the change was made from the server command line."
+
+msgid "role change"
+msgstr "role change"
+
+msgid "role changes"
+msgstr "role changes"
+
+msgid "Registration complete. Your role is Student."
+msgstr "Registration complete. Your role is Student."
+
+msgid "Choose a role from the list."
+msgstr "Choose a role from the list."
+
+#, python-format
+msgid "Role of %(name)s changed to: %(role)s."
+msgstr "Role of %(name)s changed to: %(role)s."
+
+#| msgid "Nur University"
+msgid "Nur University directories"
+msgstr "Nur University directories"
+
+msgid "name (Kazakh)"
+msgstr "name (Kazakh)"
+
+msgid "name (Russian)"
+msgstr "name (Russian)"
+
+msgid "name (English)"
+msgstr "name (English)"
+
+msgid "code"
+msgstr "code"
+
+msgid "address"
+msgstr "address"
+
+msgid "number of floors"
+msgstr "number of floors"
+
+msgid "active"
+msgstr "active"
+
+msgid "building"
+msgstr "building"
+
+msgid "buildings"
+msgstr "buildings"
+
+msgid "Lecture hall"
+msgstr "Lecture hall"
+
+msgid "Seminar room"
+msgstr "Seminar room"
+
+msgid "Computer lab"
+msgstr "Computer lab"
+
+msgid "Laboratory"
+msgstr "Laboratory"
+
+msgid "floor"
+msgstr "floor"
+
+msgid "number"
+msgstr "number"
+
+msgid "type"
+msgstr "type"
+
+msgid "seats"
+msgstr "seats"
+
+msgid "room"
+msgstr "room"
+
+msgid "rooms"
+msgstr "rooms"
+
+#, python-format
+msgid "The building has only %(count)s floors."
+msgstr "The building has only %(count)s floors."
+
+msgid "label"
+msgstr "label"
+
+msgid "workstation"
+msgstr "workstation"
+
+msgid "workstations"
+msgstr "workstations"
+
+msgid "Computer"
+msgstr "Computer"
+
+msgid "Monitor"
+msgstr "Monitor"
+
+msgid "Projector"
+msgstr "Projector"
+
+msgid "Projection screen"
+msgstr "Projection screen"
+
+msgid "Interactive board"
+msgstr "Interactive board"
+
+msgid "Wi-Fi access point"
+msgstr "Wi-Fi access point"
+
+msgid "Speakers"
+msgstr "Speakers"
+
+msgid "Microphone"
+msgstr "Microphone"
+
+msgid "Printer"
+msgstr "Printer"
+
+msgid "Laboratory device"
+msgstr "Laboratory device"
+
+msgid "model"
+msgstr "model"
+
+msgid "inventory number"
+msgstr "inventory number"
+
+msgid "equipment"
+msgstr "equipment"
+
+msgid "The workstation belongs to another room."
+msgstr "The workstation belongs to another room."
+
+msgid "order"
+msgstr "order"
+
+msgid "issue category"
+msgstr "issue category"
+
+msgid "issue categories"
+msgstr "issue categories"
+
+msgid "Access denied"
+msgstr "Access denied"
+
+msgid "Your role does not allow opening this page."
+msgstr "Your role does not allow opening this page."
+
+msgid "Go to the home page"
+msgstr "Go to the home page"
+
 msgid "Nur University · 7 campus buildings"
 msgstr "Nur University · 7 campus buildings"
 
-#: templates/core/home.html:7
+msgid "Sign in or register"
+msgstr "Sign in or register"
+
+msgid "Log in"
+msgstr "Log in"
+
+msgid "Register"
+msgstr "Register"
+
+msgid "My cabinet"
+msgstr "My cabinet"
+
+#, python-format
+msgid "Hello, %(name)s!"
+msgstr "Hello, %(name)s!"
+
+#, python-format
+msgid "Your role: %(role)s."
+msgstr "Your role: %(role)s."
+
+msgid "Classrooms"
+msgstr "Classrooms"
+
+#| msgid "Find the building, the classroom and the equipment."
+msgid "Find a classroom by building and floor and see its equipment."
+msgstr "Find a classroom by building and floor and see its equipment."
+
+msgid "My requests"
+msgstr "My requests"
+
+#| msgid ""
+#| "The service is under development. Sign-in and requests will be added in "
+#| "the next stages."
+msgid "Sending requests will be added in the next stage."
+msgstr "Sending requests will be added in the next stage."
+
+msgid "My assigned requests"
+msgstr "My assigned requests"
+
+#| msgid ""
+#| "The service is under development. Sign-in and requests will be added in "
+#| "the next stages."
+msgid "The request queue will be added in the next stage."
+msgstr "The request queue will be added in the next stage."
+
+msgid "Users and roles"
+msgstr "Users and roles"
+
+msgid "Assign teacher, IT specialist and administrator roles."
+msgstr "Assign teacher, IT specialist and administrator roles."
+
+msgid "Directories"
+msgstr "Directories"
+
+msgid "Buildings, classrooms, equipment and issue categories."
+msgstr "Buildings, classrooms, equipment and issue categories."
+
+msgid "Log in to CampusService"
+msgstr "Log in to CampusService"
+
+msgid "No account yet?"
+msgstr "No account yet?"
+
+msgid "Create an account"
+msgstr "Create an account"
+
+msgid "New accounts get the Student role. Teacher, IT specialist and administrator roles are assigned by an administrator."
+msgstr "New accounts get the Student role. Teacher, IT specialist and administrator roles are assigned by an administrator."
+
+msgid "Already registered?"
+msgstr "Already registered?"
+
+msgid "Every new account is a student. Only an administrator can assign another role; each change is recorded in the audit log."
+msgstr "Every new account is a student. Only an administrator can assign another role; each change is recorded in the audit log."
+
+msgid "Search by name or email"
+msgstr "Search by name or email"
+
+msgid "Search"
+msgstr "Search"
+
+msgid "You cannot change your own role."
+msgstr "You cannot change your own role."
+
+#, python-format
+msgid "Role of %(name)s"
+msgstr "Role of %(name)s"
+
+msgid "Save"
+msgstr "Save"
+
+msgid "No users found."
+msgstr "No users found."
+
+msgid "Pages"
+msgstr "Pages"
+
+msgid "Previous"
+msgstr "Previous"
+
+msgid "Next"
+msgstr "Next"
+
+msgid "Nur University"
+msgstr "Nur University"
+
+msgid "Skip to content"
+msgstr "Skip to content"
+
+msgid "Main menu"
+msgstr "Main menu"
+
+msgid "Interface language"
+msgstr "Interface language"
+
+msgid "Log out"
+msgstr "Log out"
+
+msgid "CampusService is a student project. Nur University is fictional."
+msgstr "CampusService is a student project. Nur University is fictional."
+
+msgid "Breadcrumbs"
+msgstr "Breadcrumbs"
+
+#, python-format
+msgid "Floor %(number)s"
+msgstr "Floor %(number)s"
+
+#, python-format
+msgid "Classroom %(code)s"
+msgstr "Classroom %(code)s"
+
+msgid "Building"
+msgstr "Building"
+
+msgid "Floor"
+msgstr "Floor"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Seats"
+msgstr "Seats"
+
+msgid "Classroom equipment"
+msgstr "Classroom equipment"
+
+msgid "There are no computers in this classroom."
+msgstr "There are no computers in this classroom."
+
+msgid "No equipment is registered."
+msgstr "No equipment is registered."
+
+#, python-format
+msgid "%(total)s workstation"
+msgid_plural "%(total)s workstations"
+msgstr[0] "%(total)s workstation"
+msgstr[1] "%(total)s workstations"
+
+msgid "Find a classroom"
+msgstr "Find a classroom"
+
+msgid "Choose the building, then the floor, then the classroom."
+msgstr "Choose the building, then the floor, then the classroom."
+
+msgid "Choose a building"
+msgstr "Choose a building"
+
+#, python-format
+msgid "%(floors)s floor"
+msgid_plural "%(floors)s floors"
+msgstr[0] "%(floors)s floor"
+msgstr[1] "%(floors)s floors"
+
+msgid "Choose a floor"
+msgstr "Choose a floor"
+
+msgid "Choose a building first"
+msgstr "Choose a building first"
+
+msgid "Classroom"
+msgstr "Classroom"
+
+msgid "Choose a classroom"
+msgstr "Choose a classroom"
+
+msgid "Choose a floor first"
+msgstr "Choose a floor first"
+
+#, python-format
+msgid "%(seats)s seat"
+msgid_plural "%(seats)s seats"
+msgstr[0] "%(seats)s seat"
+msgstr[1] "%(seats)s seats"
+
+msgid "Open classroom"
+msgstr "Open classroom"
+
+msgid "Start over"
+msgstr "Start over"
+
+#, python-format
+msgid "Building %(code)s, floor %(number)s"
+msgstr "Building %(code)s, floor %(number)s"
+
 msgid "Technical issues in classrooms, reported in one place"
 msgstr "Technical issues in classrooms, reported in one place"
 
-#: templates/core/home.html:8
-msgid ""
-"CampusService helps students and teachers find a classroom and its "
-"equipment, send a request to the IT service and follow it until the problem "
-"is solved."
+msgid "CampusService helps students and teachers find a classroom and its equipment, send a request to the IT service and follow it until the problem is solved."
 msgstr "CampusService helps students and teachers find a classroom and its equipment, send a request to the IT service and follow it until the problem is solved."
 
-#: templates/core/home.html:9
-msgid ""
-"The service is under development. Sign-in and requests will be added in the "
-"next stages."
-msgstr "The service is under development. Sign-in and requests will be added in the next stages."
+#| msgid ""
+#| "The service is under development. Sign-in and requests will be added in "
+#| "the next stages."
+msgid "Registration and sign-in are available. Sending requests will be added in the next stage."
+msgstr "Registration and sign-in are available. Sending requests will be added in the next stage."
 
-#: templates/core/home.html:10 templates/core/home.html:14
+msgid "Go to my cabinet"
+msgstr "Go to my cabinet"
+
 msgid "How it will work"
 msgstr "How it will work"
 
-#: templates/core/home.html:16
 msgid "Find the building, the classroom and the equipment."
 msgstr "Find the building, the classroom and the equipment."
 
-#: templates/core/home.html:17
 msgid "Describe the problem and send a request."
 msgstr "Describe the problem and send a request."
 
-#: templates/core/home.html:18
 msgid "The administrator assigns an IT specialist."
 msgstr "The administrator assigns an IT specialist."
 
-#: templates/core/home.html:19
 msgid "The specialist replies and marks the request as solved."
 msgstr "The specialist replies and marks the request as solved."
 
-#: templates/core/home.html:20
 msgid "You confirm the solution or reopen the request."
 msgstr "You confirm the solution or reopen the request."

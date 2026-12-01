@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "My cabinet" %} · CampusService{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h1>{% blocktranslate with name=user.first_name|default:user.email %}Hello, {{ name }}!{% endblocktranslate %}</h1>
+  <p class="lead">{% blocktranslate with role=user_role_label %}Your role: {{ role }}.{% endblocktranslate %}</p>
+</section>
+
+<div class="card-grid">
+  <a class="card card-link" href="{% url 'room_picker' %}">
+    <h2>{% translate "Classrooms" %}</h2>
+    <p>{% translate "Find a classroom by building and floor and see its equipment." %}</p>
+  </a>
+
+  {% if user_role == "student" or user_role == "teacher" %}
+    <div class="card">
+      <h2>{% translate "My requests" %}</h2>
+      <p>{% translate "Sending requests will be added in the next stage." %}</p>
+    </div>
+  {% elif user_role == "it_specialist" %}
+    <div class="card">
+      <h2>{% translate "My assigned requests" %}</h2>
+      <p>{% translate "The request queue will be added in the next stage." %}</p>
+    </div>
+  {% elif user_role == "admin" %}
+    <a class="card card-link" href="{% url 'user_list' %}">
+      <h2>{% translate "Users and roles" %}</h2>
+      <p>{% translate "Assign teacher, IT specialist and administrator roles." %}</p>
+    </a>
+    <a class="card card-link" href="{% url 'admin:index' %}">
+      <h2>{% translate "Directories" %}</h2>
+      <p>{% translate "Buildings, classrooms, equipment and issue categories." %}</p>
+    </a>
+  {% endif %}
+</div>
+{% endblock %}

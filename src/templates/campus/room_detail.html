@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ room.code }} · CampusService{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs" aria-label="{% translate 'Breadcrumbs' %}">
+  <a href="{% url 'room_picker' %}">{% translate "Classrooms" %}</a>
+  <span aria-hidden="true">›</span>
+  <a href="{% url 'room_picker' %}?building={{ room.building.code }}">{{ room.building.code }} — {{ room.building.name }}</a>
+  <span aria-hidden="true">›</span>
+  <a href="{% url 'room_picker' %}?building={{ room.building.code }}&floor={{ room.floor }}">{% blocktranslate with number=room.floor %}Floor {{ number }}{% endblocktranslate %}</a>
+</nav>
+
+<section class="page-head">
+  <h1>{% blocktranslate with code=room.code %}Classroom {{ code }}{% endblocktranslate %}</h1>
+  <dl class="facts">
+    <div><dt>{% translate "Building" %}</dt><dd>{{ room.building.name }}, {{ room.building.address }}</dd></div>
+    <div><dt>{% translate "Floor" %}</dt><dd>{{ room.floor }}</dd></div>
+    <div><dt>{% translate "Type" %}</dt><dd>{{ room.get_room_type_display }}</dd></div>
+    <div><dt>{% translate "Seats" %}</dt><dd>{{ room.capacity }}</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="equipment-title">
+  <h2 id="equipment-title">{% translate "Classroom equipment" %}</h2>
+  {% if not has_computers %}<p class="notice">{% translate "There are no computers in this classroom." %}</p>{% endif %}
+  {% if room_equipment %}
+    <ul class="equipment-list">
+      {% for item in room_equipment %}
+        <li><span>{{ item.get_equipment_type_display }}</span> <code>{{ item.inventory_number }}</code></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>{% translate "No equipment is registered." %}</p>
+  {% endif %}
+</section>
+
+{% if workstations %}
+<section class="card" aria-labelledby="workstations-title">
+  <h2 id="workstations-title">{% blocktranslate count total=workstations|length %}{{ total }} workstation{% plural %}{{ total }} workstations{% endblocktranslate %}</h2>
+  <ul class="workstation-grid">
+    {% for ws in workstations %}
+      <li class="workstation">
+        <strong>{{ ws.label }}</strong>
+        {% for item in ws.equipment.all %}
+          {% if item.is_active %}<span>{{ item.get_equipment_type_display }} <code>{{ item.inventory_number }}</code></span>{% endif %}
+        {% endfor %}
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

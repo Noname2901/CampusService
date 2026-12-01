@@ -6,8 +6,16 @@
   <p class="eyebrow">{% translate "Nur University · 7 campus buildings" %}</p>
   <h1 id="hero-title">{% translate "Technical issues in classrooms, reported in one place" %}</h1>
   <p class="lead">{% translate "CampusService helps students and teachers find a classroom and its equipment, send a request to the IT service and follow it until the problem is solved." %}</p>
-  <p class="notice" role="status">{% translate "The service is under development. Sign-in and requests will be added in the next stages." %}</p>
-  <a class="btn btn-primary" href="#how">{% translate "How it will work" %}</a>
+  <p class="notice" role="status">{% translate "Registration and sign-in are available. Sending requests will be added in the next stage." %}</p>
+  <div class="hero-actions">
+    {% if user.is_authenticated %}
+      <a class="btn btn-primary" href="{% url 'dashboard' %}">{% translate "Go to my cabinet" %}</a>
+    {% else %}
+      <a class="btn btn-primary" href="{% url 'register' %}">{% translate "Register" %}</a>
+      <a class="btn btn-ghost" href="{% url 'login' %}">{% translate "Log in" %}</a>
+    {% endif %}
+    <a class="btn btn-ghost" href="#how">{% translate "How it will work" %}</a>
+  </div>
 </section>
 
 <section id="how" class="steps" aria-labelledby="how-title">
