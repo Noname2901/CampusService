@@ -2,11 +2,13 @@
 <html lang="{{ LANGUAGE_CODE }}">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{% block title %}CampusService · {% translate "Nur University" %}{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  <script src="{% static 'js/app.js' %}" defer></script>
+  {% block head %}{% endblock %}
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
   <a class="skip-link" href="#main">{% translate "Skip to content" %}</a>
 
   <header class="site-header">
@@ -19,26 +21,62 @@
         </span>
       </a>
 
-      <form class="lang-switch" action="{% url 'set_language' %}" method="post">
-        {% csrf_token %}
-        <input type="hidden" name="next" value="{{ request.get_full_path }}">
-        <span class="visually-hidden" id="lang-label">{% translate "Interface language" %}</span>
-        <div class="lang-group" role="group" aria-labelledby="lang-label">
-          {% get_available_languages as available_languages %}
-          {% get_language_info_list for available_languages as languages %}
-          {% for language in languages %}
-            <button class="btn btn-lang" type="submit" name="language" value="{{ language.code }}"
-                    lang="{{ language.code }}" aria-label="{{ language.name_local }}"
-                    aria-pressed="{% if language.code == LANGUAGE_CODE %}true{% else %}false{% endif %}">{{ language.code|upper }}</button>
-          {% endfor %}
-        </div>
-      </form>
+      {% block nav %}
+      {% if user.is_authenticated %}
+        <nav class="main-nav" aria-label="{% translate 'Main menu' %}">
+          <a href="{% url 'dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}>{% translate "My cabinet" %}</a>
+          <a href="{% url 'room_picker' %}" {% if request.resolver_match.url_name in 'room_picker room_detail' %}aria-current="page"{% endif %}>{% translate "Classrooms" %}</a>
+          {% if is_campus_admin %}
+            <a href="{% url 'user_list' %}" {% if request.resolver_match.url_name == 'user_list' %}aria-current="page"{% endif %}>{% translate "Users and roles" %}</a>
+            <a href="{% url 'admin:index' %}">{% translate "Directories" %}</a>
+          {% endif %}
+        </nav>
+      {% endif %}
+      {% endblock %}
+
+      <div class="header-tools">
+        <form class="lang-switch" action="{% url 'set_language' %}" method="post">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <span class="visually-hidden" id="lang-label">{% translate "Interface language" %}</span>
+          <div class="lang-group" role="group" aria-labelledby="lang-label">
+            {% get_available_languages as available_languages %}
+            {% get_language_info_list for available_languages as languages %}
+            {% for language in languages %}
+              <button class="btn btn-lang" type="submit" name="language" value="{{ language.code }}"
+                      lang="{{ language.code }}" aria-label="{{ language.name_local }}"
+                      aria-pressed="{% if language.code == LANGUAGE_CODE %}true{% else %}false{% endif %}">{{ language.code|upper }}</button>
+            {% endfor %}
+          </div>
+        </form>
+
+        {% block account %}
+        {% if user.is_authenticated %}
+          <div class="account">
+            <span class="account-name">{{ user.get_full_name|default:user.email }}</span>
+            <span class="role-badge role-{{ user_role }}">{{ user_role_label }}</span>
+            <form action="{% url 'logout' %}" method="post">
+              {% csrf_token %}
+              <button class="btn btn-ghost" type="submit">{% translate "Log out" %}</button>
+            </form>
+          </div>
+        {% else %}
+          <div class="account">
+            <a class="btn btn-ghost" href="{% url 'login' %}">{% translate "Log in" %}</a>
+            <a class="btn btn-primary" href="{% url 'register' %}">{% translate "Register" %}</a>
+          </div>
+        {% endif %}
+        {% endblock %}
+      </div>
     </div>
   </header>
 
+  {% block main %}
   <main id="main" class="container">
+    {% include "includes/messages.html" %}
     {% block content %}{% endblock %}
   </main>
+  {% endblock %}
 
   <footer class="site-footer">
     <div class="container">

@@ -1,0 +1,21 @@
+{% extends "accounts/auth_base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Register" %} · CampusService{% endblock %}
+{% block auth_title %}{% translate "Create an account" %}{% endblock %}
+
+{% block auth_form %}
+<p class="auth-note">{% translate "New accounts get the Student role. Teacher, IT specialist and administrator roles are assigned by an administrator." %}</p>
+<form class="auth-form" method="post" action="{% url 'register' %}" novalidate>
+  {% csrf_token %}
+  <div class="field-row">
+    {% include "includes/field.html" with field=form.first_name %}
+    {% include "includes/field.html" with field=form.last_name %}
+  </div>
+  {% include "includes/field.html" with field=form.email %}
+  {% include "includes/field.html" with field=form.password1 %}
+  {% include "includes/field.html" with field=form.password2 %}
+  <button class="btn btn-primary btn-block" type="submit">{% translate "Register" %}</button>
+</form>
+<p class="auth-switch">{% translate "Already registered?" %} <a href="{% url 'login' %}">{% translate "Log in" %}</a></p>
+{% endblock %}

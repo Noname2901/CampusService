@@ -1,4 +1,4 @@
-# CampusService интерфейс мәтіндері.
+# CampusService интерфейс мәтіндері. scripts/translations.py арқылы толтырылады.
 #
 msgid ""
 msgstr ""
@@ -9,63 +9,468 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n!=1);\n"
 
-#: templates/base.html:6 templates/base.html:18
-msgid "Nur University"
-msgstr "«Нұр» университеті"
+msgid "Accounts and roles"
+msgstr "Есептік жазбалар және рөлдер"
 
-#: templates/base.html:10
-msgid "Skip to content"
-msgstr "Негізгі мазмұнға өту"
+msgid "This field is required."
+msgstr "Бұл өрісті толтыру міндетті."
 
-#: templates/base.html:25
-msgid "Interface language"
-msgstr "Интерфейс тілі"
+msgid "The password must contain at least 8 characters."
+msgstr "Құпиясөзде кемінде 8 таңба болуы керек."
 
-#: templates/base.html:45
-msgid "CampusService is a student project. Nur University is fictional."
-msgstr "CampusService — оқу жобасы. «Нұр» университеті ойдан шығарылған."
+msgid "This password is too common."
+msgstr "Бұл құпиясөз тым кең таралған."
 
-#: templates/core/home.html:6
+msgid "The password cannot consist of digits only."
+msgstr "Құпиясөз тек цифрлардан тұра алмайды."
+
+msgid "The password is too similar to your name or email."
+msgstr "Құпиясөз атыңызға немесе email-ге тым ұқсас."
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Enter a valid email address."
+msgstr "Дұрыс email мекенжайын енгізіңіз."
+
+msgid "Password"
+msgstr "Құпиясөз"
+
+msgid "Incorrect email or password."
+msgstr "Email немесе құпиясөз қате."
+
+msgid "First name"
+msgstr "Аты"
+
+msgid "Last name"
+msgstr "Тегі"
+
+msgid "At least 8 characters, not only digits."
+msgstr "Кемінде 8 таңба, тек цифрлар емес."
+
+msgid "Repeat the password"
+msgstr "Құпиясөзді қайталаңыз"
+
+msgid "An account with this email already exists."
+msgstr "Бұл email-мен тіркелген есептік жазба бар."
+
+msgid "The passwords do not match."
+msgstr "Құпиясөздер сәйкес келмейді."
+
+msgid "This password is not allowed."
+msgstr "Бұл құпиясөзді қолдануға болмайды."
+
+msgid "Role"
+msgstr "Рөл"
+
+msgid "Student"
+msgstr "Студент"
+
+msgid "Teacher"
+msgstr "Оқытушы"
+
+msgid "IT specialist"
+msgstr "IT маманы"
+
+msgid "Administrator"
+msgstr "Әкімші"
+
+msgid "profile"
+msgstr "профиль"
+
+msgid "profiles"
+msgstr "профильдер"
+
+msgid "Empty when the change was made from the server command line."
+msgstr "Өзгеріс сервердің командалық жолынан жасалса, бос болады."
+
+msgid "role change"
+msgstr "рөл өзгерісі"
+
+msgid "role changes"
+msgstr "рөл өзгерістері"
+
+msgid "Registration complete. Your role is Student."
+msgstr "Тіркелу аяқталды. Сіздің рөліңіз — студент."
+
+msgid "Choose a role from the list."
+msgstr "Рөлді тізімнен таңдаңыз."
+
+#, python-format
+msgid "Role of %(name)s changed to: %(role)s."
+msgstr "%(name)s рөлі өзгертілді: %(role)s."
+
+#| msgid "Nur University"
+msgid "Nur University directories"
+msgstr "«Нұр» университетінің анықтамалықтары"
+
+msgid "name (Kazakh)"
+msgstr "атауы (қазақша)"
+
+msgid "name (Russian)"
+msgstr "атауы (орысша)"
+
+msgid "name (English)"
+msgstr "атауы (ағылшынша)"
+
+msgid "code"
+msgstr "коды"
+
+msgid "address"
+msgstr "мекенжайы"
+
+msgid "number of floors"
+msgstr "қабаттар саны"
+
+msgid "active"
+msgstr "белсенді"
+
+msgid "building"
+msgstr "корпус"
+
+msgid "buildings"
+msgstr "корпустар"
+
+msgid "Lecture hall"
+msgstr "Дәрісхана"
+
+msgid "Seminar room"
+msgstr "Семинар бөлмесі"
+
+msgid "Computer lab"
+msgstr "Компьютерлік сынып"
+
+msgid "Laboratory"
+msgstr "Зертхана"
+
+msgid "floor"
+msgstr "қабат"
+
+msgid "number"
+msgstr "нөмірі"
+
+msgid "type"
+msgstr "түрі"
+
+msgid "seats"
+msgstr "орын саны"
+
+msgid "room"
+msgstr "аудитория"
+
+msgid "rooms"
+msgstr "аудиториялар"
+
+#, python-format
+msgid "The building has only %(count)s floors."
+msgstr "Корпустағы қабаттар саны: %(count)s."
+
+msgid "label"
+msgstr "белгісі"
+
+msgid "workstation"
+msgstr "жұмыс орны"
+
+msgid "workstations"
+msgstr "жұмыс орындары"
+
+msgid "Computer"
+msgstr "Компьютер"
+
+msgid "Monitor"
+msgstr "Монитор"
+
+msgid "Projector"
+msgstr "Проектор"
+
+msgid "Projection screen"
+msgstr "Проекциялық экран"
+
+msgid "Interactive board"
+msgstr "Интерактивті тақта"
+
+msgid "Wi-Fi access point"
+msgstr "Wi-Fi кіру нүктесі"
+
+msgid "Speakers"
+msgstr "Колонкалар"
+
+msgid "Microphone"
+msgstr "Микрофон"
+
+msgid "Printer"
+msgstr "Принтер"
+
+msgid "Laboratory device"
+msgstr "Зертхана құралы"
+
+msgid "model"
+msgstr "моделі"
+
+msgid "inventory number"
+msgstr "инвентарлық нөмірі"
+
+msgid "equipment"
+msgstr "жабдық"
+
+msgid "The workstation belongs to another room."
+msgstr "Бұл жұмыс орны басқа аудиторияға тиесілі."
+
+msgid "order"
+msgstr "реті"
+
+msgid "issue category"
+msgstr "ақау санаты"
+
+msgid "issue categories"
+msgstr "ақау санаттары"
+
+msgid "Access denied"
+msgstr "Қолжетімділік жоқ"
+
+msgid "Your role does not allow opening this page."
+msgstr "Сіздің рөліңіз бұл бетті ашуға рұқсат бермейді."
+
+msgid "Go to the home page"
+msgstr "Басты бетке өту"
+
 msgid "Nur University · 7 campus buildings"
 msgstr "«Нұр» университеті · 7 корпус"
 
-#: templates/core/home.html:7
+msgid "Sign in or register"
+msgstr "Кіру немесе тіркелу"
+
+msgid "Log in"
+msgstr "Кіру"
+
+msgid "Register"
+msgstr "Тіркелу"
+
+msgid "My cabinet"
+msgstr "Жеке кабинет"
+
+#, python-format
+msgid "Hello, %(name)s!"
+msgstr "Сәлем, %(name)s!"
+
+#, python-format
+msgid "Your role: %(role)s."
+msgstr "Сіздің рөліңіз: %(role)s."
+
+msgid "Classrooms"
+msgstr "Аудиториялар"
+
+#| msgid "Find the building, the classroom and the equipment."
+msgid "Find a classroom by building and floor and see its equipment."
+msgstr "Корпус пен қабат бойынша аудиторияны тауып, оның жабдығын көріңіз."
+
+msgid "My requests"
+msgstr "Менің өтінімдерім"
+
+#| msgid ""
+#| "The service is under development. Sign-in and requests will be added in "
+#| "the next stages."
+msgid "Sending requests will be added in the next stage."
+msgstr "Өтінім беру келесі кезеңде қосылады."
+
+msgid "My assigned requests"
+msgstr "Маған тағайындалған өтінімдер"
+
+#| msgid ""
+#| "The service is under development. Sign-in and requests will be added in "
+#| "the next stages."
+msgid "The request queue will be added in the next stage."
+msgstr "Өтінімдер кезегі келесі кезеңде қосылады."
+
+msgid "Users and roles"
+msgstr "Пайдаланушылар және рөлдер"
+
+msgid "Assign teacher, IT specialist and administrator roles."
+msgstr "Оқытушы, IT маманы және әкімші рөлдерін тағайындау."
+
+msgid "Directories"
+msgstr "Анықтамалықтар"
+
+msgid "Buildings, classrooms, equipment and issue categories."
+msgstr "Корпустар, аудиториялар, жабдық және ақау санаттары."
+
+msgid "Log in to CampusService"
+msgstr "CampusService жүйесіне кіру"
+
+msgid "No account yet?"
+msgstr "Есептік жазбаңыз жоқ па?"
+
+msgid "Create an account"
+msgstr "Есептік жазба ашу"
+
+msgid "New accounts get the Student role. Teacher, IT specialist and administrator roles are assigned by an administrator."
+msgstr "Жаңа есептік жазбаға студент рөлі беріледі. Оқытушы, IT маманы және әкімші рөлдерін әкімші тағайындайды."
+
+msgid "Already registered?"
+msgstr "Тіркелгенсіз бе?"
+
+msgid "Every new account is a student. Only an administrator can assign another role; each change is recorded in the audit log."
+msgstr "Әр жаңа есептік жазба — студент. Басқа рөлді тек әкімші тағайындай алады; әр өзгеріс аудит журналына жазылады."
+
+msgid "Search by name or email"
+msgstr "Аты немесе email бойынша іздеу"
+
+msgid "Search"
+msgstr "Іздеу"
+
+msgid "You cannot change your own role."
+msgstr "Өз рөліңізді өзгерте алмайсыз."
+
+#, python-format
+msgid "Role of %(name)s"
+msgstr "%(name)s рөлі"
+
+msgid "Save"
+msgstr "Сақтау"
+
+msgid "No users found."
+msgstr "Пайдаланушылар табылмады."
+
+msgid "Pages"
+msgstr "Беттер"
+
+msgid "Previous"
+msgstr "Алдыңғы"
+
+msgid "Next"
+msgstr "Келесі"
+
+msgid "Nur University"
+msgstr "«Нұр» университеті"
+
+msgid "Skip to content"
+msgstr "Негізгі мазмұнға өту"
+
+msgid "Main menu"
+msgstr "Негізгі мәзір"
+
+msgid "Interface language"
+msgstr "Интерфейс тілі"
+
+msgid "Log out"
+msgstr "Шығу"
+
+msgid "CampusService is a student project. Nur University is fictional."
+msgstr "CampusService — оқу жобасы. «Нұр» университеті ойдан шығарылған."
+
+msgid "Breadcrumbs"
+msgstr "Навигация жолы"
+
+#, python-format
+msgid "Floor %(number)s"
+msgstr "%(number)s-қабат"
+
+#, python-format
+msgid "Classroom %(code)s"
+msgstr "%(code)s аудиториясы"
+
+msgid "Building"
+msgstr "Корпус"
+
+msgid "Floor"
+msgstr "Қабат"
+
+msgid "Type"
+msgstr "Түрі"
+
+msgid "Seats"
+msgstr "Орын саны"
+
+msgid "Classroom equipment"
+msgstr "Аудитория жабдығы"
+
+msgid "There are no computers in this classroom."
+msgstr "Бұл аудиторияда компьютер жоқ."
+
+msgid "No equipment is registered."
+msgstr "Тіркелген жабдық жоқ."
+
+#, python-format
+msgid "%(total)s workstation"
+msgid_plural "%(total)s workstations"
+msgstr[0] "%(total)s жұмыс орны"
+msgstr[1] "%(total)s жұмыс орны"
+
+msgid "Find a classroom"
+msgstr "Аудиторияны табу"
+
+msgid "Choose the building, then the floor, then the classroom."
+msgstr "Алдымен корпусты, содан кейін қабатты, соңында аудиторияны таңдаңыз."
+
+msgid "Choose a building"
+msgstr "Корпусты таңдаңыз"
+
+#, python-format
+msgid "%(floors)s floor"
+msgid_plural "%(floors)s floors"
+msgstr[0] "%(floors)s қабат"
+msgstr[1] "%(floors)s қабат"
+
+msgid "Choose a floor"
+msgstr "Қабатты таңдаңыз"
+
+msgid "Choose a building first"
+msgstr "Алдымен корпусты таңдаңыз"
+
+msgid "Classroom"
+msgstr "Аудитория"
+
+msgid "Choose a classroom"
+msgstr "Аудиторияны таңдаңыз"
+
+msgid "Choose a floor first"
+msgstr "Алдымен қабатты таңдаңыз"
+
+#, python-format
+msgid "%(seats)s seat"
+msgid_plural "%(seats)s seats"
+msgstr[0] "%(seats)s орын"
+msgstr[1] "%(seats)s орын"
+
+msgid "Open classroom"
+msgstr "Аудиторияны ашу"
+
+msgid "Start over"
+msgstr "Басынан бастау"
+
+#, python-format
+msgid "Building %(code)s, floor %(number)s"
+msgstr "%(code)s корпусы, %(number)s-қабат"
+
 msgid "Technical issues in classrooms, reported in one place"
 msgstr "Аудиториядағы техникалық ақаулар туралы өтінімдер — бір жерде"
 
-#: templates/core/home.html:8
-msgid ""
-"CampusService helps students and teachers find a classroom and its "
-"equipment, send a request to the IT service and follow it until the problem "
-"is solved."
+msgid "CampusService helps students and teachers find a classroom and its equipment, send a request to the IT service and follow it until the problem is solved."
 msgstr "CampusService студенттер мен оқытушыларға аудитория мен жабдықты табуға, IT қызметіне өтінім жіберуге және мәселе шешілгенше оны бақылауға көмектеседі."
 
-#: templates/core/home.html:9
-msgid ""
-"The service is under development. Sign-in and requests will be added in the "
-"next stages."
-msgstr "Сервис әзірленуде. Жүйеге кіру және өтінім беру келесі кезеңдерде қосылады."
+#| msgid ""
+#| "The service is under development. Sign-in and requests will be added in "
+#| "the next stages."
+msgid "Registration and sign-in are available. Sending requests will be added in the next stage."
+msgstr "Тіркелу және жүйеге кіру қолжетімді. Өтінім беру келесі кезеңде қосылады."
 
-#: templates/core/home.html:10 templates/core/home.html:14
+msgid "Go to my cabinet"
+msgstr "Жеке кабинетке өту"
+
 msgid "How it will work"
 msgstr "Қалай жұмыс істейтін болады"
 
-#: templates/core/home.html:16
 msgid "Find the building, the classroom and the equipment."
 msgstr "Корпусты, аудиторияны және жабдықты табасыз."
 
-#: templates/core/home.html:17
 msgid "Describe the problem and send a request."
 msgstr "Ақауды сипаттап, өтінім жібересіз."
 
-#: templates/core/home.html:18
 msgid "The administrator assigns an IT specialist."
 msgstr "Әкімші IT маманын тағайындайды."
 
-#: templates/core/home.html:19
 msgid "The specialist replies and marks the request as solved."
 msgstr "Маман жауап береді және өтінімді шешілді деп белгілейді."
 
-#: templates/core/home.html:20
 msgid "You confirm the solution or reopen the request."
 msgstr "Сіз шешімді растайсыз немесе өтінімді қайта ашасыз."

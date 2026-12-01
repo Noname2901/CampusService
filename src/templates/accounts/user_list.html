@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Users and roles" %} · CampusService{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h1>{% translate "Users and roles" %}</h1>
+  <p class="lead">{% translate "Every new account is a student. Only an administrator can assign another role; each change is recorded in the audit log." %}</p>
+</section>
+
+<form class="search-form" method="get" role="search">
+  <label class="visually-hidden" for="user-search">{% translate "Search by name or email" %}</label>
+  <input id="user-search" type="search" name="q" value="{{ query }}" placeholder="{% translate 'Search by name or email' %}">
+  <button class="btn btn-secondary" type="submit">{% translate "Search" %}</button>
+</form>
+
+{% if page.object_list %}
+<ul class="user-list">
+  {% for person in page.object_list %}
+    <li class="user-row">
+      <div class="user-info">
+        <strong>{{ person.get_full_name|default:person.email }}</strong>
+        <span class="muted">{{ person.email }}</span>
+      </div>
+      {% if person.pk == user.pk %}
+        <p class="muted user-self">{{ person.profile.get_role_display }} · {% translate "You cannot change your own role." %}</p>
+      {% else %}
+        <form class="role-form" method="post" action="{% url 'change_role' person.pk %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <label class="visually-hidden" for="role-{{ person.pk }}">{% blocktranslate with name=person.get_full_name|default:person.email %}Role of {{ name }}{% endblocktranslate %}</label>
+          <select id="role-{{ person.pk }}" name="role">
+            {% for value, label in roles %}
+              <option value="{{ value }}" {% if person.profile.role == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+          <button class="btn btn-secondary" type="submit">{% translate "Save" %}</button>
+        </form>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
+{% else %}
+  <p>{% translate "No users found." %}</p>
+{% endif %}
+
+{% if page.has_other_pages %}
+<nav class="pager" aria-label="{% translate 'Pages' %}">
+  {% if page.has_previous %}<a class="btn btn-ghost" href="?q={{ query|urlencode }}&page={{ page.previous_page_number }}">{% translate "Previous" %}</a>{% endif %}
+  <span>{{ page.number }} / {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a class="btn btn-ghost" href="?q={{ query|urlencode }}&page={{ page.next_page_number }}">{% translate "Next" %}</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

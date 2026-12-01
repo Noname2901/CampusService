@@ -1,4 +1,4 @@
-# CampusService интерфейс мәтіндері.
+# CampusService интерфейс мәтіндері. scripts/translations.py арқылы толтырылады.
 #
 msgid ""
 msgstr ""
@@ -9,63 +9,474 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
 
-#: templates/base.html:6 templates/base.html:18
-msgid "Nur University"
-msgstr "Университет «Нұр»"
+msgid "Accounts and roles"
+msgstr "Учётные записи и роли"
 
-#: templates/base.html:10
-msgid "Skip to content"
-msgstr "Перейти к содержанию"
+msgid "This field is required."
+msgstr "Это поле обязательно."
 
-#: templates/base.html:25
-msgid "Interface language"
-msgstr "Язык интерфейса"
+msgid "The password must contain at least 8 characters."
+msgstr "Пароль должен содержать не менее 8 символов."
 
-#: templates/base.html:45
-msgid "CampusService is a student project. Nur University is fictional."
-msgstr "CampusService — учебный проект. Университет «Нұр» вымышленный."
+msgid "This password is too common."
+msgstr "Этот пароль слишком распространён."
 
-#: templates/core/home.html:6
+msgid "The password cannot consist of digits only."
+msgstr "Пароль не может состоять только из цифр."
+
+msgid "The password is too similar to your name or email."
+msgstr "Пароль слишком похож на ваше имя или email."
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Enter a valid email address."
+msgstr "Введите корректный адрес email."
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "Incorrect email or password."
+msgstr "Неверный email или пароль."
+
+msgid "First name"
+msgstr "Имя"
+
+msgid "Last name"
+msgstr "Фамилия"
+
+msgid "At least 8 characters, not only digits."
+msgstr "Не менее 8 символов, не только цифры."
+
+msgid "Repeat the password"
+msgstr "Повторите пароль"
+
+msgid "An account with this email already exists."
+msgstr "Учётная запись с таким email уже существует."
+
+msgid "The passwords do not match."
+msgstr "Пароли не совпадают."
+
+msgid "This password is not allowed."
+msgstr "Этот пароль использовать нельзя."
+
+msgid "Role"
+msgstr "Роль"
+
+msgid "Student"
+msgstr "Студент"
+
+msgid "Teacher"
+msgstr "Преподаватель"
+
+msgid "IT specialist"
+msgstr "IT-специалист"
+
+msgid "Administrator"
+msgstr "Администратор"
+
+msgid "profile"
+msgstr "профиль"
+
+msgid "profiles"
+msgstr "профили"
+
+msgid "Empty when the change was made from the server command line."
+msgstr "Пусто, если изменение сделано из командной строки сервера."
+
+msgid "role change"
+msgstr "изменение роли"
+
+msgid "role changes"
+msgstr "изменения ролей"
+
+msgid "Registration complete. Your role is Student."
+msgstr "Регистрация завершена. Ваша роль — студент."
+
+msgid "Choose a role from the list."
+msgstr "Выберите роль из списка."
+
+#, python-format
+msgid "Role of %(name)s changed to: %(role)s."
+msgstr "Роль пользователя %(name)s изменена: %(role)s."
+
+#| msgid "Nur University"
+msgid "Nur University directories"
+msgstr "Справочники университета «Нұр»"
+
+msgid "name (Kazakh)"
+msgstr "название (на казахском)"
+
+msgid "name (Russian)"
+msgstr "название (на русском)"
+
+msgid "name (English)"
+msgstr "название (на английском)"
+
+msgid "code"
+msgstr "код"
+
+msgid "address"
+msgstr "адрес"
+
+msgid "number of floors"
+msgstr "количество этажей"
+
+msgid "active"
+msgstr "активно"
+
+msgid "building"
+msgstr "корпус"
+
+msgid "buildings"
+msgstr "корпуса"
+
+msgid "Lecture hall"
+msgstr "Лекционная аудитория"
+
+msgid "Seminar room"
+msgstr "Семинарская аудитория"
+
+msgid "Computer lab"
+msgstr "Компьютерный класс"
+
+msgid "Laboratory"
+msgstr "Лаборатория"
+
+msgid "floor"
+msgstr "этаж"
+
+msgid "number"
+msgstr "номер"
+
+msgid "type"
+msgstr "тип"
+
+msgid "seats"
+msgstr "количество мест"
+
+msgid "room"
+msgstr "аудитория"
+
+msgid "rooms"
+msgstr "аудитории"
+
+#, python-format
+msgid "The building has only %(count)s floors."
+msgstr "Количество этажей в корпусе: %(count)s."
+
+msgid "label"
+msgstr "обозначение"
+
+msgid "workstation"
+msgstr "рабочее место"
+
+msgid "workstations"
+msgstr "рабочие места"
+
+msgid "Computer"
+msgstr "Компьютер"
+
+msgid "Monitor"
+msgstr "Монитор"
+
+msgid "Projector"
+msgstr "Проектор"
+
+msgid "Projection screen"
+msgstr "Проекционный экран"
+
+msgid "Interactive board"
+msgstr "Интерактивная доска"
+
+msgid "Wi-Fi access point"
+msgstr "Точка доступа Wi-Fi"
+
+msgid "Speakers"
+msgstr "Колонки"
+
+msgid "Microphone"
+msgstr "Микрофон"
+
+msgid "Printer"
+msgstr "Принтер"
+
+msgid "Laboratory device"
+msgstr "Лабораторный прибор"
+
+msgid "model"
+msgstr "модель"
+
+msgid "inventory number"
+msgstr "инвентарный номер"
+
+msgid "equipment"
+msgstr "оборудование"
+
+msgid "The workstation belongs to another room."
+msgstr "Рабочее место относится к другой аудитории."
+
+msgid "order"
+msgstr "порядок"
+
+msgid "issue category"
+msgstr "категория неисправности"
+
+msgid "issue categories"
+msgstr "категории неисправностей"
+
+msgid "Access denied"
+msgstr "Доступ запрещён"
+
+msgid "Your role does not allow opening this page."
+msgstr "Ваша роль не позволяет открыть эту страницу."
+
+msgid "Go to the home page"
+msgstr "На главную страницу"
+
 msgid "Nur University · 7 campus buildings"
 msgstr "Университет «Нұр» · 7 корпусов"
 
-#: templates/core/home.html:7
+msgid "Sign in or register"
+msgstr "Вход или регистрация"
+
+msgid "Log in"
+msgstr "Войти"
+
+msgid "Register"
+msgstr "Регистрация"
+
+msgid "My cabinet"
+msgstr "Личный кабинет"
+
+#, python-format
+msgid "Hello, %(name)s!"
+msgstr "Здравствуйте, %(name)s!"
+
+#, python-format
+msgid "Your role: %(role)s."
+msgstr "Ваша роль: %(role)s."
+
+msgid "Classrooms"
+msgstr "Аудитории"
+
+#| msgid "Find the building, the classroom and the equipment."
+msgid "Find a classroom by building and floor and see its equipment."
+msgstr "Найдите аудиторию по корпусу и этажу и посмотрите её оборудование."
+
+msgid "My requests"
+msgstr "Мои заявки"
+
+#| msgid ""
+#| "The service is under development. Sign-in and requests will be added in "
+#| "the next stages."
+msgid "Sending requests will be added in the next stage."
+msgstr "Подача заявок появится на следующем этапе."
+
+msgid "My assigned requests"
+msgstr "Назначенные мне заявки"
+
+#| msgid ""
+#| "The service is under development. Sign-in and requests will be added in "
+#| "the next stages."
+msgid "The request queue will be added in the next stage."
+msgstr "Очередь заявок появится на следующем этапе."
+
+msgid "Users and roles"
+msgstr "Пользователи и роли"
+
+msgid "Assign teacher, IT specialist and administrator roles."
+msgstr "Назначение ролей преподавателя, IT-специалиста и администратора."
+
+msgid "Directories"
+msgstr "Справочники"
+
+msgid "Buildings, classrooms, equipment and issue categories."
+msgstr "Корпуса, аудитории, оборудование и категории неисправностей."
+
+msgid "Log in to CampusService"
+msgstr "Вход в CampusService"
+
+msgid "No account yet?"
+msgstr "Ещё нет учётной записи?"
+
+msgid "Create an account"
+msgstr "Создание учётной записи"
+
+msgid "New accounts get the Student role. Teacher, IT specialist and administrator roles are assigned by an administrator."
+msgstr "Новой учётной записи назначается роль студента. Роли преподавателя, IT-специалиста и администратора назначает администратор."
+
+msgid "Already registered?"
+msgstr "Уже зарегистрированы?"
+
+msgid "Every new account is a student. Only an administrator can assign another role; each change is recorded in the audit log."
+msgstr "Каждая новая учётная запись — студент. Другую роль может назначить только администратор; каждое изменение записывается в журнал аудита."
+
+msgid "Search by name or email"
+msgstr "Поиск по имени или email"
+
+msgid "Search"
+msgstr "Найти"
+
+msgid "You cannot change your own role."
+msgstr "Нельзя изменить собственную роль."
+
+#, python-format
+msgid "Role of %(name)s"
+msgstr "Роль: %(name)s"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "No users found."
+msgstr "Пользователи не найдены."
+
+msgid "Pages"
+msgstr "Страницы"
+
+msgid "Previous"
+msgstr "Назад"
+
+msgid "Next"
+msgstr "Далее"
+
+msgid "Nur University"
+msgstr "Университет «Нұр»"
+
+msgid "Skip to content"
+msgstr "Перейти к содержанию"
+
+msgid "Main menu"
+msgstr "Главное меню"
+
+msgid "Interface language"
+msgstr "Язык интерфейса"
+
+msgid "Log out"
+msgstr "Выйти"
+
+msgid "CampusService is a student project. Nur University is fictional."
+msgstr "CampusService — учебный проект. Университет «Нұр» вымышленный."
+
+msgid "Breadcrumbs"
+msgstr "Навигационная цепочка"
+
+#, python-format
+msgid "Floor %(number)s"
+msgstr "Этаж %(number)s"
+
+#, python-format
+msgid "Classroom %(code)s"
+msgstr "Аудитория %(code)s"
+
+msgid "Building"
+msgstr "Корпус"
+
+msgid "Floor"
+msgstr "Этаж"
+
+msgid "Type"
+msgstr "Тип"
+
+msgid "Seats"
+msgstr "Количество мест"
+
+msgid "Classroom equipment"
+msgstr "Оборудование аудитории"
+
+msgid "There are no computers in this classroom."
+msgstr "В этой аудитории нет компьютеров."
+
+msgid "No equipment is registered."
+msgstr "Оборудование не зарегистрировано."
+
+#, python-format
+msgid "%(total)s workstation"
+msgid_plural "%(total)s workstations"
+msgstr[0] "%(total)s рабочее место"
+msgstr[1] "%(total)s рабочих места"
+msgstr[2] "%(total)s рабочих мест"
+msgstr[3] "%(total)s рабочих места"
+
+msgid "Find a classroom"
+msgstr "Поиск аудитории"
+
+msgid "Choose the building, then the floor, then the classroom."
+msgstr "Выберите корпус, затем этаж, затем аудиторию."
+
+msgid "Choose a building"
+msgstr "Выберите корпус"
+
+#, python-format
+msgid "%(floors)s floor"
+msgid_plural "%(floors)s floors"
+msgstr[0] "%(floors)s этаж"
+msgstr[1] "%(floors)s этажа"
+msgstr[2] "%(floors)s этажей"
+msgstr[3] "%(floors)s этажа"
+
+msgid "Choose a floor"
+msgstr "Выберите этаж"
+
+msgid "Choose a building first"
+msgstr "Сначала выберите корпус"
+
+msgid "Classroom"
+msgstr "Аудитория"
+
+msgid "Choose a classroom"
+msgstr "Выберите аудиторию"
+
+msgid "Choose a floor first"
+msgstr "Сначала выберите этаж"
+
+#, python-format
+msgid "%(seats)s seat"
+msgid_plural "%(seats)s seats"
+msgstr[0] "%(seats)s место"
+msgstr[1] "%(seats)s места"
+msgstr[2] "%(seats)s мест"
+msgstr[3] "%(seats)s места"
+
+msgid "Open classroom"
+msgstr "Открыть аудиторию"
+
+msgid "Start over"
+msgstr "Начать заново"
+
+#, python-format
+msgid "Building %(code)s, floor %(number)s"
+msgstr "Корпус %(code)s, этаж %(number)s"
+
 msgid "Technical issues in classrooms, reported in one place"
 msgstr "Заявки о технических неполадках в аудиториях — в одном месте"
 
-#: templates/core/home.html:8
-msgid ""
-"CampusService helps students and teachers find a classroom and its "
-"equipment, send a request to the IT service and follow it until the problem "
-"is solved."
+msgid "CampusService helps students and teachers find a classroom and its equipment, send a request to the IT service and follow it until the problem is solved."
 msgstr "CampusService помогает студентам и преподавателям найти аудиторию и оборудование, отправить заявку в IT-службу и следить за ней до решения проблемы."
 
-#: templates/core/home.html:9
-msgid ""
-"The service is under development. Sign-in and requests will be added in the "
-"next stages."
-msgstr "Сервис в разработке. Вход и подача заявок появятся на следующих этапах."
+#| msgid ""
+#| "The service is under development. Sign-in and requests will be added in "
+#| "the next stages."
+msgid "Registration and sign-in are available. Sending requests will be added in the next stage."
+msgstr "Регистрация и вход уже доступны. Подача заявок появится на следующем этапе."
 
-#: templates/core/home.html:10 templates/core/home.html:14
+msgid "Go to my cabinet"
+msgstr "Перейти в личный кабинет"
+
 msgid "How it will work"
 msgstr "Как это будет работать"
 
-#: templates/core/home.html:16
 msgid "Find the building, the classroom and the equipment."
 msgstr "Вы находите корпус, аудиторию и оборудование."
 
-#: templates/core/home.html:17
 msgid "Describe the problem and send a request."
 msgstr "Описываете неполадку и отправляете заявку."
 
-#: templates/core/home.html:18
 msgid "The administrator assigns an IT specialist."
 msgstr "Администратор назначает IT-специалиста."
 
-#: templates/core/home.html:19
 msgid "The specialist replies and marks the request as solved."
 msgstr "Специалист отвечает и отмечает заявку как решённую."
 
-#: templates/core/home.html:20
 msgid "You confirm the solution or reopen the request."
 msgstr "Вы подтверждаете решение или повторно открываете заявку."

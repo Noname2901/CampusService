@@ -16,18 +16,23 @@ EN_HEADLINE = "Technical issues in classrooms, reported in one place"
 
 
 def read_po(lang):
-    """django.po файлынан (msgid, msgstr, fuzzy) жазбаларын оқиды."""
+    """django.po файлынан (msgid, [msgstr...], fuzzy) жазбаларын оқиды.
+
+    Көпше түрлері бар жазбаларда msgstr[0], msgstr[1] ... бірнеше мән болады.
+    """
     text = (LOCALE_DIR / lang / "LC_MESSAGES" / "django.po").read_text(encoding="utf-8")
     entries = []
     for block in text.split("\n\n"):
         fuzzy = "#, fuzzy" in block
-        match = re.search(r'^msgid ((?:".*"\n?)+)^msgstr ((?:".*"\n?)+)', block, re.M)
-        if not match:
+        parts = re.findall(r'^(msgid|msgid_plural|msgstr(?:\[\d+\])?) ((?:".*"\n?)+)', block, re.M)
+        if not parts:
             continue
-        msgid = "".join(re.findall(r'"(.*)"', match.group(1)))
-        msgstr = "".join(re.findall(r'"(.*)"', match.group(2)))
-        if msgid:  # тақырып жазбасын өткізіп жібереміз
-            entries.append((msgid, msgstr, fuzzy))
+        values = {key: "".join(re.findall(r'"(.*)"', raw)) for key, raw in parts}
+        msgid = values.get("msgid", "")
+        if not msgid:  # тақырып жазбасы
+            continue
+        strings = [value for key, value in values.items() if key.startswith("msgstr")]
+        entries.append((msgid, strings, fuzzy, "msgid_plural" in values))
     return entries
 
 
@@ -82,14 +87,18 @@ class TranslationCatalogTests(TestCase):
             with self.subTest(lang=lang):
                 entries = read_po(lang)
                 self.assertTrue(entries)
-                missing = [msgid for msgid, msgstr, fuzzy in entries if not msgstr or fuzzy]
+                missing = [
+                    msgid for msgid, strings, fuzzy, _ in entries if fuzzy or not strings or not all(strings)
+                ]
                 self.assertEqual(missing, [])
 
     def test_compiled_catalogs_are_loaded(self):
         for lang in ("kk", "ru"):
-            for msgid, msgstr, _ in read_po(lang):
+            for msgid, strings, _, plural in read_po(lang):
+                if plural:
+                    continue
                 with self.subTest(lang=lang, msgid=msgid), translation.override(lang):
-                    self.assertEqual(translation.gettext(msgid), msgstr)
+                    self.assertEqual(translation.gettext(msgid), strings[0])
 
 
 class InfrastructureTests(TestCase):
