@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+<section class="hero" aria-labelledby="hero-title">
+  <p class="eyebrow">{% translate "Nur University · 7 campus buildings" %}</p>
+  <h1 id="hero-title">{% translate "Technical issues in classrooms, reported in one place" %}</h1>
+  <p class="lead">{% translate "CampusService helps students and teachers find a classroom and its equipment, send a request to the IT service and follow it until the problem is solved." %}</p>
+  <p class="notice" role="status">{% translate "The service is under development. Sign-in and requests will be added in the next stages." %}</p>
+  <a class="btn btn-primary" href="#how">{% translate "How it will work" %}</a>
+</section>
+
+<section id="how" class="steps" aria-labelledby="how-title">
+  <h2 id="how-title">{% translate "How it will work" %}</h2>
+  <ol class="step-list">
+    <li>{% translate "Find the building, the classroom and the equipment." %}</li>
+    <li>{% translate "Describe the problem and send a request." %}</li>
+    <li>{% translate "The administrator assigns an IT specialist." %}</li>
+    <li>{% translate "The specialist replies and marks the request as solved." %}</li>
+    <li>{% translate "You confirm the solution or reopen the request." %}</li>
+  </ol>
+</section>
+{% endblock %}

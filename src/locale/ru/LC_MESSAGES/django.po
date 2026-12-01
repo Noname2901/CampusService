@@ -1,0 +1,71 @@
+# CampusService интерфейс мәтіндері.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: CampusService\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+#: templates/base.html:6 templates/base.html:18
+msgid "Nur University"
+msgstr "Университет «Нұр»"
+
+#: templates/base.html:10
+msgid "Skip to content"
+msgstr "Перейти к содержанию"
+
+#: templates/base.html:25
+msgid "Interface language"
+msgstr "Язык интерфейса"
+
+#: templates/base.html:45
+msgid "CampusService is a student project. Nur University is fictional."
+msgstr "CampusService — учебный проект. Университет «Нұр» вымышленный."
+
+#: templates/core/home.html:6
+msgid "Nur University · 7 campus buildings"
+msgstr "Университет «Нұр» · 7 корпусов"
+
+#: templates/core/home.html:7
+msgid "Technical issues in classrooms, reported in one place"
+msgstr "Заявки о технических неполадках в аудиториях — в одном месте"
+
+#: templates/core/home.html:8
+msgid ""
+"CampusService helps students and teachers find a classroom and its "
+"equipment, send a request to the IT service and follow it until the problem "
+"is solved."
+msgstr "CampusService помогает студентам и преподавателям найти аудиторию и оборудование, отправить заявку в IT-службу и следить за ней до решения проблемы."
+
+#: templates/core/home.html:9
+msgid ""
+"The service is under development. Sign-in and requests will be added in the "
+"next stages."
+msgstr "Сервис в разработке. Вход и подача заявок появятся на следующих этапах."
+
+#: templates/core/home.html:10 templates/core/home.html:14
+msgid "How it will work"
+msgstr "Как это будет работать"
+
+#: templates/core/home.html:16
+msgid "Find the building, the classroom and the equipment."
+msgstr "Вы находите корпус, аудиторию и оборудование."
+
+#: templates/core/home.html:17
+msgid "Describe the problem and send a request."
+msgstr "Описываете неполадку и отправляете заявку."
+
+#: templates/core/home.html:18
+msgid "The administrator assigns an IT specialist."
+msgstr "Администратор назначает IT-специалиста."
+
+#: templates/core/home.html:19
+msgid "The specialist replies and marks the request as solved."
+msgstr "Специалист отвечает и отмечает заявку как решённую."
+
+#: templates/core/home.html:20
+msgid "You confirm the solution or reopen the request."
+msgstr "Вы подтверждаете решение или повторно открываете заявку."
