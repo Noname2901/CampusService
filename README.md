@@ -37,9 +37,16 @@
   - әкімшінің базалық есебі: кезеңдегі өтінімдер саны, мәртебелер мен мамандар бойынша, орташа тағайындау уақыты — PostgreSQL агрегаттары;
   - алты негізгі экран (кіру, өтінім беру, кезек, карточка, хабарламалар, есеп) kk/ru/en.
 
+- **4-кезең — Render-ге шығаруға дайындық** ([ADR-0003](docs/adr/0003-render-hosting.md)):
+  - `render.yaml`: сайт, PostgreSQL 16 және күнделікті көшірме тапсырмасы, бір аймақ (Frankfurt);
+  - `/health/`, `preDeployCommand` арқылы миграциялар, HTTPS баптаулары (HTTPS-ке бағыттау, HSTS, қауіпсіз cookie);
+  - кіру әрекеттерін шектеу: 15 минутта бір email + IP-ден 5 қате → 15 минут бұғат (Django admin-де де);
+  - `backup_db` (pg_dump → Cloudflare R2, 30 күн) және `restore_check` (бөлек бос дерекқорға қалпына келтіру және тексеру); CI-да `scripts/restore_drill.sh`.
+
 ### Әзірге жоқ
 
-- Тұрақты серверге орналастыру және HTTPS (4-кезең).
+- Render-дегі ресурстар әлі жасалмаған: жалпыға ашық HTTPS сілтемесі жоқ (иесінің растауын күтеді).
+- Шығарылым критерийін (7.1) тексеру — Render-ге шыққаннан кейін.
 
 ### Жоспарланғаны
 
@@ -183,6 +190,53 @@ docker compose exec web python manage.py create_demo_users --password 'өз-құ
 4. «Аудиториялар»: C корпусы → 1-қабат → C-101 — 16 жұмыс орны бар компьютерлік сынып; A → 1-қабат → A-101 — компьютері жоқ дәрісхана.
 5. Кіру бетін телефоннан немесе браузердің мобильді режимінде ашыңыз; жүйеде «қозғалысты азайту» қосулы болса, ми силуэті қозғалмайды.
 
+### Көшірме және қалпына келтіру (жергілікті)
+
+Көшірме жасап, оны бөлек `campusservice_restore_check` дерекқорына қалпына келтіру және манифестпен салыстыру (жұмыс дерекқоры өзгермейді):
+
+```bash
+./scripts/restore_drill.sh
+```
+
+## Render-ге шығару
+
+Конфигурация — [`render.yaml`](render.yaml), шешім мен құны — [ADR-0003](docs/adr/0003-render-hosting.md). Айына ≈ $14.30: сайт $7, PostgreSQL $6 + 1 GB диск $0.30, көшірме тапсырмасы $1, R2 тегін шекте.
+
+**Дайындық (Cloudflare R2):**
+
+1. R2 Object Storage → **Create bucket** → `campusservice-backups`.
+2. Bucket → Settings → **Object lifecycle rules** → объектілерді 30 күннен кейін жою.
+3. **Manage API tokens** → екі кілт, тек осы bucket үшін:
+   - **Object Read & Write** — cron тапсырмасына;
+   - **Object Read only** — сайтқа (қалпына келтіру тексеруі).
+
+   S3 endpoint: `https://<ACCOUNT_ID>.r2.cloudflarestorage.com`.
+
+**Render Dashboard:**
+
+1. **New → Blueprint** → `Noname2901/CampusService`, тармақ `main` → Render `render.yaml`-ды оқып, 3 ресурсты көрсетеді.
+2. Сұралған `BACKUP_S3_*` мәндерін енгізіп, **Deploy Blueprint** → ақылы ресурстар жасалады.
+3. `campusservice` сервисінің беті → Events: build → pre-deploy (migrate) → **Live**. Мекенжай сол бетте (`https://campusservice….onrender.com`), тексеру: `/health/`.
+4. Сайтта тіркеліп, **Shell** бетінде бірінші әкімшіні тағайындау:
+
+   ```bash
+   python manage.py set_role сіздің@email admin
+   ```
+
+5. `campusservice-db-backup` → **Trigger Run** → Logs-та `{"backup": "ok", …}`, R2-де файлдар пайда болады.
+
+**Ай сайынғы қалпына келтіру тексеруі (Render):**
+
+1. **New → Postgres** → `campusservice-restore-check`: Frankfurt, `0.1c-256mb`, 1 GB.
+2. **Internal Database URL**-ді көшіру.
+3. `campusservice` → **Shell**:
+
+   ```bash
+   python manage.py restore_check --target-url "<Internal Database URL>"
+   ```
+
+4. Нәтиже `"restore_check": "ok"` болса, хаттамаға жазып, уақытша дерекқорды **Delete Database** арқылы жою.
+
 ### Аудармалар
 
 Мәтіндер `src/locale/{kk,ru,en}/LC_MESSAGES/django.po` файлдарында, аудармалар — `scripts/translations.py`. Компиляцияланған `.mo` файлдары репозиторийде сақталады, сондықтан образға gettext қажет емес. Мәтін қосылса немесе өзгерсе (gettext орнатылған болуы керек):
@@ -212,6 +266,7 @@ cd src && python ../manage.py compilemessages
 | Функционалдық емес талаптар | [docs/requirements/nfr.md](docs/requirements/nfr.md) |
 | Өтінім мәртебелері | [docs/requirements/workflow.md](docs/requirements/workflow.md) |
 | Жеткізу моделі (ADR-001) | [docs/adr/0001-model-postavki.md](docs/adr/0001-model-postavki.md) |
+| Хостинг, көшірмелер, құны (ADR-0003) | [docs/adr/0003-render-hosting.md](docs/adr/0003-render-hosting.md) |
 | WBS, инкременттер, capacity (ЛЗ5) | [docs/plan/](docs/plan/) |
 | Throughput және Monte Carlo болжамы (ЛЗ6) | [README_LZ6.txt](README_LZ6.txt), [notebooks/](notebooks/), [results/](results/) |
 | Қауіпсіздік: STRIDE, RAID, сканерлеу (ЛЗ7) | [docs/security/](docs/security/) |

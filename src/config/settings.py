@@ -5,6 +5,7 @@
 """
 import os
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
 from django.core.exceptions import ImproperlyConfigured
 
@@ -30,6 +31,12 @@ SECRET_KEY = env("DJANGO_SECRET_KEY", required=True)
 DEBUG = env_bool("DJANGO_DEBUG")
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
 CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
+
+# Render web service өзінің onrender.com атауын осы айнымалыда береді (docs/adr/0003).
+RENDER_EXTERNAL_HOSTNAME = env("RENDER_EXTERNAL_HOSTNAME", "")
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+    CSRF_TRUSTED_ORIGINS.append(f"https://{RENDER_EXTERNAL_HOSTNAME}")
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -76,14 +83,33 @@ TEMPLATES = [
     },
 ]
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.postgresql",
+def database_from_env():
+    """DATABASE_URL (Render) немесе POSTGRES_* (жергілікті Docker Compose, CI)."""
+    url = env("DATABASE_URL", "")
+    if url:
+        parts = urlparse(url)
+        if parts.scheme not in ("postgres", "postgresql"):
+            raise ImproperlyConfigured("DATABASE_URL must be a postgresql:// URL")
+        return {
+            "NAME": unquote(parts.path.lstrip("/")),
+            "USER": unquote(parts.username or ""),
+            "PASSWORD": unquote(parts.password or ""),
+            "HOST": parts.hostname or "",
+            "PORT": str(parts.port or 5432),
+        }
+    return {
         "NAME": env("POSTGRES_DB", "campusservice"),
         "USER": env("POSTGRES_USER", "campusservice"),
         "PASSWORD": env("POSTGRES_PASSWORD", required=True),
         "HOST": env("POSTGRES_HOST", "localhost"),
         "PORT": env("POSTGRES_PORT", "5432"),
+    }
+
+
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        **database_from_env(),
         "CONN_MAX_AGE": 60,
         "CONN_HEALTH_CHECKS": True,
     }
@@ -133,11 +159,42 @@ STORAGES = {
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# HTTPS 4-кезеңде қосылады; оған дейін cookie-лер HTTP арқылы да жұмыс істейді.
-SESSION_COOKIE_SECURE = env_bool("DJANGO_SECURE_COOKIES")
+# ---------- HTTPS (4-кезең, docs/adr/0003) ----------
+# DJANGO_HTTPS=1 — сайт HTTPS терминациясы бар прокси артында (Render).
+# Жергілікті Docker Compose HTTP арқылы жұмыс істейді, сондықтан әдепкі мән 0.
+HTTPS = env_bool("DJANGO_HTTPS")
+if HTTPS:
+    # Render прокси HTTPS-ті өзі аяқтап, сұрауды HTTP арқылы X-Forwarded-Proto тақырыбымен жібереді.
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SECURE_SSL_REDIRECT = True
+    # Render денсаулық тексеруі ішкі HTTP сұрауымен келеді; оны HTTPS-ке бағыттамаймыз.
+    SECURE_REDIRECT_EXEMPT = [r"^health/$"]
+    SECURE_HSTS_SECONDS = int(env("DJANGO_HSTS_SECONDS", "2592000"))  # 30 күн
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True  # campusservice.onrender.com-ның ішкі атаулары жоқ
+    SECURE_HSTS_PRELOAD = False
+    # HSTS preload тізіміне тек өз домені (apex) қосылады; ортақ onrender.com ішкі атауы үшін бұл мүмкін емес.
+    SILENCED_SYSTEM_CHECKS = ["security.W021"]
+
+SESSION_COOKIE_SECURE = HTTPS or env_bool("DJANGO_SECURE_COOKIES")
 CSRF_COOKIE_SECURE = SESSION_COOKIE_SECURE
 LANGUAGE_COOKIE_SECURE = SESSION_COOKIE_SECURE
 LANGUAGE_COOKIE_SAMESITE = "Lax"
+SESSION_COOKIE_HTTPONLY = True
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = "same-origin"
+X_FRAME_OPTIONS = "DENY"
+
+# ---------- Кіру әрекеттерін шектеу (accounts/throttle.py) ----------
+# Клиенттің IP мекенжайы алынатын тақырып. Прокси артында: X-Forwarded-For (бірінші мекенжай).
+# Бос болса, REMOTE_ADDR қолданылады. Мән Render-ге шыққаннан кейін журнал арқылы тексеріледі (ADR-0003).
+CLIENT_IP_HEADER = env("DJANGO_CLIENT_IP_HEADER", "")
+LOGIN_THROTTLE = {
+    "window_minutes": int(env("LOGIN_THROTTLE_WINDOW_MINUTES", "15")),
+    "lock_minutes": int(env("LOGIN_THROTTLE_LOCK_MINUTES", "15")),
+    # Бір email + бір IP; бір email (кез келген IP); бір IP (кез келген email).
+    "limits": {"account_ip": 5, "account": 10, "ip": 30},
+}
+AUTHENTICATION_BACKENDS = ["accounts.backends.ThrottledModelBackend"]
 
 LOGGING = {
     "version": 1,

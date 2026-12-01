@@ -25,6 +25,7 @@ CampusService — «Нұр» университетіне арналған те�
 | Өнімділік, қауіпсіздік, рөлдер, тілдер | [docs/requirements/nfr.md](docs/requirements/nfr.md), керекті NFR жолы |
 | Өтінім мәртебелерінің ауысуы | [docs/requirements/workflow.md](docs/requirements/workflow.md) |
 | Жоба шекарасы (scope) | [docs/contracts/sow.md](docs/contracts/sow.md), 3-бөлім |
+| Хостинг, көшірмелер, құны | [docs/adr/0003-render-hosting.md](docs/adr/0003-render-hosting.md), `render.yaml` |
 | Қауіпсіздік тәуекелдері | [docs/security/threat_model_stride.md](docs/security/threat_model_stride.md) |
 
 ## Код
@@ -33,7 +34,8 @@ CampusService — «Нұр» университетіне арналған те�
 - Рөл тек `accounts.services.set_role` арқылы өзгереді; беттерді `accounts.permissions.role_required` қорғайды.
 - Өтінім мәртебесі мен жауапты тек `tickets.services` арқылы өзгереді: рұқсат жоқ — `PermissionDenied` (403), ауысу мүмкін емес — `TransitionError` (422).
 - Іске қосу және тексеру командалары: README, «Жергілікті іске қосу» бөлімі.
-- Тесттер: `docker compose exec web python manage.py test tests`.
+- Тесттер: `docker compose exec web python manage.py test tests`. Қалпына келтіру жаттығуы: `./scripts/restore_drill.sh`.
+- Production баптаулары тек орта айнымалылары арқылы (`DJANGO_HTTPS`, `DATABASE_URL`, `DJANGO_CLIENT_IP_HEADER`); жаңа айнымалы `render.yaml` пен `.env.example`-ге де қосылады.
 - Жаңа интерфейс мәтіні: `{% translate %}` / `gettext`; аударманы `scripts/translations.py`-ға қосу, README «Аудармалар» бойынша `.po` және `.mo` жаңарту.
 
 ## Ережелер

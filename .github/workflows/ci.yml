@@ -36,8 +36,8 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - name: gettext орнату
-        run: sudo apt-get update && sudo apt-get install -y gettext
+      - name: gettext және PostgreSQL клиенті (pg_dump, pg_restore)
+        run: sudo apt-get update && sudo apt-get install -y gettext postgresql-client
       - name: Тәуелділіктер
         run: pip install -r requirements.txt
       - name: Аударма файлдары .po-мен сәйкес
@@ -64,6 +64,8 @@ jobs:
         run: docker compose build
       - name: Іске қосу, миграциялар, қайта іске қосудан кейін деректер
         run: ./scripts/check_persistence.sh
+      - name: Қалпына келтіру жаттығуы (көшірме → бөлек дерекқор → салыстыру)
+        run: ./scripts/restore_drill.sh
       - name: Контейнердегі тесттер
         run: docker compose exec -T web python manage.py test tests
       - name: Журналдар

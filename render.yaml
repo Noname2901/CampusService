@@ -1,0 +1,88 @@
+# CampusService — Render Blueprint (docs/adr/0003-render-hosting.md).
+# Бір аймақ (Frankfurt): сайт, күнделікті көшірме тапсырмасы және басқарылатын PostgreSQL.
+# Құпиялар репозиторийде жоқ: DJANGO_SECRET_KEY Render-де генерацияланады,
+# BACKUP_S3_* мәндерін Blueprint жасағанда Dashboard сұрайды (sync: false).
+
+services:
+  # Сайт: Django + gunicorn, Docker образы (Dockerfile).
+  - type: web
+    name: campusservice
+    runtime: docker
+    region: frankfurt
+    plan: 0.5c-512mb          # $7/ай, ұйықтамайды
+    branch: main
+    autoDeployTrigger: checksPass   # main-дағы CI өткенде ғана жаңа нұсқа шығады
+    healthCheckPath: /health/
+    preDeployCommand: python manage.py migrate --noinput
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: WEB_CONCURRENCY
+        value: "2"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_HTTPS         # onrender.com атауы ALLOWED_HOSTS-қа RENDER_EXTERNAL_HOSTNAME арқылы қосылады
+        value: "1"
+      - key: DJANGO_CLIENT_IP_HEADER
+        value: X-Forwarded-For
+      - key: DJANGO_MIGRATE_ON_START
+        value: "0"                # миграцияларды preDeployCommand орындайды
+      - key: DATABASE_URL
+        fromDatabase:
+          name: campusservice-db
+          property: connectionString
+      # Ай сайынғы қалпына келтіру тексеруі осы сервистің Shell бетінен іске қосылады (ADR-0003).
+      # Мұнда R2-нің ТЕК ОҚУҒА арналған кілті: сайт бұзылса да, көшірмелерді өзгерту не жою мүмкін емес.
+      - key: BACKUP_S3_PREFIX
+        value: campusservice/
+      - key: BACKUP_S3_ENDPOINT_URL
+        sync: false
+      - key: BACKUP_S3_BUCKET
+        sync: false
+      - key: BACKUP_S3_ACCESS_KEY_ID      # Object Read only
+        sync: false
+      - key: BACKUP_S3_SECRET_ACCESS_KEY  # Object Read only
+        sync: false
+
+  # Күнделікті логикалық көшірме: 02:30 Asia/Almaty (21:30 UTC) → Cloudflare R2, 30 күн сақтау.
+  - type: cron
+    name: campusservice-db-backup
+    runtime: docker
+    region: frankfurt
+    plan: 0.5c-512mb          # $0.00016/мин, айына кемінде $1
+    branch: main
+    schedule: "30 21 * * *"
+    dockerCommand: python manage.py backup_db
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_MIGRATE_ON_START
+        value: "0"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: campusservice-db
+          property: connectionString
+      - key: BACKUP_RETENTION_DAYS
+        value: "30"
+      - key: BACKUP_S3_PREFIX
+        value: campusservice/
+      - key: BACKUP_S3_ENDPOINT_URL   # https://<ACCOUNT_ID>.r2.cloudflarestorage.com
+        sync: false
+      - key: BACKUP_S3_BUCKET
+        sync: false
+      - key: BACKUP_S3_ACCESS_KEY_ID      # Object Read & Write
+        sync: false
+      - key: BACKUP_S3_SECRET_ACCESS_KEY  # Object Read & Write
+        sync: false
+
+databases:
+  - name: campusservice-db
+    region: frankfurt
+    plan: 0.1c-256mb          # $6/ай
+    diskSizeGB: 1             # $0.30/ай; көрсетілмесе әдепкі 15 GB ($4.50/ай)
+    postgresMajorVersion: "16"
+    databaseName: campusservice
+    user: campusservice
+    ipAllowList: []           # тек Render ішкі желісі; интернеттен қосылу жабық

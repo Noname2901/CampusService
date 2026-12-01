@@ -8,6 +8,9 @@
 <form class="auth-form" method="post" action="{% url 'login' %}" novalidate>
   {% csrf_token %}
   <input type="hidden" name="next" value="{{ next }}">
+  {% if throttle_message %}
+    <div class="form-error" role="alert"><p>{{ throttle_message }}</p></div>
+  {% endif %}
   {% if form.non_field_errors %}
     <div class="form-error" role="alert">
       {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}

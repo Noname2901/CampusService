@@ -90,6 +90,18 @@ msgstr "role change"
 msgid "role changes"
 msgstr "role changes"
 
+msgid "login throttle"
+msgstr "login throttle"
+
+msgid "login throttles"
+msgstr "login throttles"
+
+#, python-format
+msgid "Too many failed attempts. Try again in %(minutes)s minute."
+msgid_plural "Too many failed attempts. Try again in %(minutes)s minutes."
+msgstr[0] "Too many failed attempts. Try again in %(minutes)s minute."
+msgstr[1] "Too many failed attempts. Try again in %(minutes)s minutes."
+
 msgid "Registration complete. Your role is Student."
 msgstr "Registration complete. Your role is Student."
 
@@ -669,7 +681,6 @@ msgstr "Show report"
 msgid "Total requests"
 msgstr "Total requests"
 
-#| msgid "Send request"
 msgid "Closed requests"
 msgstr "Closed requests"
 

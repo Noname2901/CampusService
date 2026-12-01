@@ -1,3 +1,5 @@
+import math
+
 from django.contrib import messages
 from django.contrib.auth import get_user_model, login
 from django.contrib.auth import views as auth_views
@@ -7,8 +9,10 @@ from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.translation import gettext as _
+from django.utils.translation import ngettext
 from django.views.decorators.http import require_http_methods, require_POST
 
+from . import throttle
 from .forms import LoginForm, RegistrationForm, RoleForm
 from .models import Role
 from .permissions import role_required
@@ -22,6 +26,23 @@ class LoginView(auth_views.LoginView):
     authentication_form = LoginForm
     redirect_authenticated_user = True
 
+    def post(self, request, *args, **kwargs):
+        # Бұғат болса, құпиясөзді тексермей 429 қайтарамыз (accounts/throttle.py).
+        seconds = throttle.lock_seconds(request.POST.get("username"), throttle.client_ip(request))
+        if seconds:
+            form = self.get_form_class()(request, initial={"username": request.POST.get("username", "")})
+            minutes = max(1, math.ceil(seconds / 60))
+            context = self.get_context_data(form=form)
+            context["throttle_message"] = ngettext(
+                "Too many failed attempts. Try again in %(minutes)s minute.",
+                "Too many failed attempts. Try again in %(minutes)s minutes.",
+                minutes,
+            ) % {"minutes": minutes}
+            response = self.render_to_response(context, status=429)
+            response["Retry-After"] = str(seconds)
+            return response
+        return super().post(request, *args, **kwargs)
+
 
 @require_http_methods(["GET", "POST"])
 def register(request):
@@ -30,7 +51,7 @@ def register(request):
     form = RegistrationForm(request.POST if request.method == "POST" else None)
     if request.method == "POST" and form.is_valid():
         user = form.save()
-        login(request, user, backend="django.contrib.auth.backends.ModelBackend")
+        login(request, user, backend="accounts.backends.ThrottledModelBackend")
         messages.success(request, _("Registration complete. Your role is Student."))
         return redirect("dashboard")
     return render(request, "accounts/register.html", {"form": form})

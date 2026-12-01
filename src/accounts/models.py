@@ -57,3 +57,22 @@ class RoleChange(models.Model):
 
     def __str__(self):
         return f"{self.user.get_username()}: {self.old_role} → {self.new_role}"
+
+
+class LoginThrottle(models.Model):
+    """Кіру әрекеттерінің есептегіші (accounts/throttle.py).
+
+    key — қамту аймағы мен email/IP мәнінің SHA-256 хэші; ашық дерек сақталмайды.
+    """
+
+    key = models.CharField(max_length=64, unique=True)
+    scope = models.CharField(max_length=20)
+    failures = models.PositiveIntegerField(default=0)
+    window_started_at = models.DateTimeField()
+    locked_until = models.DateTimeField(null=True, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = _("login throttle")
+        verbose_name_plural = _("login throttles")
+        indexes = [models.Index(fields=["updated_at"])]
