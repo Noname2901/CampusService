@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Report a problem" %} · CampusService{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h1>{% translate "Report a problem" %}</h1>
+  <p class="lead">{% translate "Choose the place, the problem type and describe what happened. You will get a request number right away." %}</p>
+</section>
+
+<form class="card ticket-form" method="post" action="{% url 'ticket_create' %}" novalidate data-refresh-form>
+  {% csrf_token %}
+  {% if form.non_field_errors %}
+    <div class="form-error" role="alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
+  {% endif %}
+
+  <fieldset class="place">
+    <legend>{% translate "Where is the problem?" %}</legend>
+    <div class="place-grid">
+      <div class="field{% if form.building.errors %} field-invalid{% endif %}">
+        <label for="{{ form.building.id_for_label }}"><span class="step-no" aria-hidden="true">1</span>{{ form.building.label }}</label>
+        {{ form.building.as_widget }}
+        {% for error in form.building.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      </div>
+      <div class="field{% if form.floor.errors %} field-invalid{% endif %}">
+        <label for="{{ form.floor.id_for_label }}"><span class="step-no" aria-hidden="true">2</span>{{ form.floor.label }}</label>
+        {{ form.floor.as_widget }}
+        {% for error in form.floor.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      </div>
+      <div class="field{% if form.room.errors %} field-invalid{% endif %}">
+        <label for="{{ form.room.id_for_label }}"><span class="step-no" aria-hidden="true">3</span>{{ form.room.label }}</label>
+        {{ form.room.as_widget }}
+        {% for error in form.room.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      </div>
+      {% if form.has_workstations or form.workstation.errors %}
+      <div class="field{% if form.workstation.errors %} field-invalid{% endif %}">
+        <label for="{{ form.workstation.id_for_label }}"><span class="step-no" aria-hidden="true">4</span>{{ form.workstation.label }}</label>
+        {{ form.workstation.as_widget }}
+        {% for error in form.workstation.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    <button class="btn btn-secondary js-hidden" type="submit" name="refresh" value="1">{% translate "Update the lists" %}</button>
+  </fieldset>
+
+  {% include "includes/field.html" with field=form.category %}
+  {% include "includes/field.html" with field=form.description %}
+
+  <button class="btn btn-primary btn-block" type="submit">{% translate "Send request" %}</button>
+</form>
+{% endblock %}

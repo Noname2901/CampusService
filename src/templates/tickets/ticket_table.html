@@ -1,0 +1,28 @@
+{% load i18n %}<div class="table-wrap">
+<table class="ticket-table">
+  <thead>
+    <tr>
+      <th scope="col">{% translate "Number" %}</th>
+      <th scope="col">{% translate "Classroom" %}</th>
+      <th scope="col">{% translate "Problem type" %}</th>
+      <th scope="col">{% translate "Status" %}</th>
+      <th scope="col">{% translate "Assignee" %}</th>
+      {% if show_author %}<th scope="col">{% translate "Author" %}</th>{% endif %}
+      <th scope="col">{% translate "Created" %}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for t in tickets %}
+      <tr>
+        <td data-label="{% translate 'Number' %}"><a class="ticket-link" href="{% url 'ticket_detail' t.pk %}">{{ t.number }}</a></td>
+        <td data-label="{% translate 'Classroom' %}">{{ t.room.code }}{% if t.workstation %} / {{ t.workstation.label }}{% endif %}</td>
+        <td data-label="{% translate 'Problem type' %}">{{ t.category.name }}</td>
+        <td data-label="{% translate 'Status' %}">{% include "tickets/status_badge.html" with status=t.status label=t.get_status_display %}</td>
+        <td data-label="{% translate 'Assignee' %}">{% if t.assignee %}{{ t.assignee.get_full_name|default:t.assignee.email }}{% else %}<span class="muted">{% translate "Not assigned" %}</span>{% endif %}</td>
+        {% if show_author %}<td data-label="{% translate 'Author' %}">{{ t.author.get_full_name|default:t.author.email }}</td>{% endif %}
+        <td data-label="{% translate 'Created' %}"><time datetime="{{ t.created_at|date:'c' }}">{{ t.created_at|date:"d.m.Y H:i" }}</time></td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>

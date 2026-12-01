@@ -32,6 +32,14 @@
     var select = event.target;
     if (!select.matches("select[data-autosubmit]")) return;
     var form = select.form;
+    if (select.hasAttribute("data-refresh")) {
+      // POST форма: тізімдерді жаңарту, өтінім жасалмайды, енгізілген мәтін сақталады.
+      var flag = document.createElement("input");
+      flag.type = "hidden";
+      flag.name = "refresh";
+      flag.value = "1";
+      form.appendChild(flag);
+    }
     (select.dataset.resets || "").split(" ").forEach(function (name) {
       if (!name) return;
       var field = form.elements[name];

@@ -10,5 +10,6 @@ urlpatterns = [
     path("i18n/setlang/", set_language, name="set_language"),
     path("accounts/", include("accounts.urls")),
     path("rooms/", include("campus.urls")),
+    path("", include("tickets.urls")),
     path("admin/", admin.site.urls),
 ]

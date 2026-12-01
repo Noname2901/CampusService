@@ -10,22 +10,42 @@
 </section>
 
 <div class="card-grid">
+  <a class="card card-link" href="{% url 'notifications' %}">
+    <h2>{% translate "Notifications" %}{% if unread_notifications %} <span class="count-badge">{{ unread_notifications }}</span>{% endif %}</h2>
+    <p>{% translate "Registration and status changes of requests." %}</p>
+  </a>
   <a class="card card-link" href="{% url 'room_picker' %}">
     <h2>{% translate "Classrooms" %}</h2>
     <p>{% translate "Find a classroom by building and floor and see its equipment." %}</p>
   </a>
 
   {% if user_role == "student" or user_role == "teacher" %}
-    <div class="card">
+    <a class="card card-link" href="{% url 'ticket_create' %}">
+      <h2>{% translate "Report a problem" %}</h2>
+      <p>{% translate "Choose the classroom and describe what does not work." %}</p>
+    </a>
+    <a class="card card-link" href="{% url 'my_tickets' %}">
       <h2>{% translate "My requests" %}</h2>
-      <p>{% translate "Sending requests will be added in the next stage." %}</p>
-    </div>
+      <p>{% translate "Statuses, history and solutions of your requests." %}</p>
+    </a>
   {% elif user_role == "it_specialist" %}
-    <div class="card">
+    <a class="card card-link" href="{% url 'queue' %}?assignee={{ user.pk }}">
       <h2>{% translate "My assigned requests" %}</h2>
-      <p>{% translate "The request queue will be added in the next stage." %}</p>
-    </div>
+      <p>{% translate "Requests the administrator assigned to you." %}</p>
+    </a>
+    <a class="card card-link" href="{% url 'queue' %}">
+      <h2>{% translate "Request queue" %}</h2>
+      <p>{% translate "All requests with filters." %}</p>
+    </a>
   {% elif user_role == "admin" %}
+    <a class="card card-link" href="{% url 'queue' %}?status=new">
+      <h2>{% translate "Request queue" %}</h2>
+      <p>{% translate "Find new requests and assign IT specialists." %}</p>
+    </a>
+    <a class="card card-link" href="{% url 'report' %}">
+      <h2>{% translate "Report" %}</h2>
+      <p>{% translate "Requests by status and specialist for a period." %}</p>
+    </a>
     <a class="card card-link" href="{% url 'user_list' %}">
       <h2>{% translate "Users and roles" %}</h2>
       <p>{% translate "Assign teacher, IT specialist and administrator roles." %}</p>

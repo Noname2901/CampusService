@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Notifications" %} · CampusService{% endblock %}
+
+{% block content %}
+<section class="page-head page-head-row">
+  <h1>{% translate "Notifications" %}</h1>
+  {% if unread_notifications %}
+    <form method="post" action="{% url 'notifications_read' %}">
+      {% csrf_token %}
+      <button class="btn btn-secondary" type="submit">{% translate "Mark all as read" %}</button>
+    </form>
+  {% endif %}
+</section>
+
+{% if page.object_list %}
+<ul class="notification-list">
+  {% for n in page.object_list %}
+    <li class="notification{% if not n.is_read %} unread{% endif %}">
+      <a href="{% url 'ticket_detail' n.ticket.pk %}?n={{ n.pk }}">
+        <span class="notification-text">
+          {% with number=n.ticket.number status=n.get_status_display %}
+          {% if n.kind == "created" %}{% blocktranslate %}Request {{ number }} is registered. Status: {{ status }}.{% endblocktranslate %}
+          {% elif n.kind == "assigned_to_you" %}{% blocktranslate %}Request {{ number }} is assigned to you.{% endblocktranslate %}
+          {% elif n.kind == "reopened" %}{% blocktranslate %}Request {{ number }} is returned to work by the author.{% endblocktranslate %}
+          {% elif n.kind == "comment" %}{% blocktranslate %}New comment on request {{ number }}.{% endblocktranslate %}
+          {% else %}{% blocktranslate %}Request {{ number }}: new status — {{ status }}.{% endblocktranslate %}{% endif %}
+          {% endwith %}
+        </span>
+        <span class="muted notification-meta">
+          {% if not n.is_read %}<span class="new-dot">{% translate "Unread" %}</span> · {% endif %}{{ n.ticket.room.code }} · <time datetime="{{ n.created_at|date:'c' }}">{{ n.created_at|date:"d.m.Y H:i" }}</time>
+        </span>
+      </a>
+    </li>
+  {% endfor %}
+</ul>
+{% include "tickets/pager.html" %}
+{% else %}
+  <p class="empty">{% translate "No notifications yet." %}</p>
+{% endif %}
+{% endblock %}

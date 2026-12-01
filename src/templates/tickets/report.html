@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Report" %} · CampusService{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h1>{% translate "Basic report" %}</h1>
+  <p class="lead">{% translate "Requests registered in the selected period. All figures are calculated from the database." %}</p>
+</section>
+
+<form class="card filters" method="get" action="{% url 'report' %}" novalidate>
+  {% if form.non_field_errors %}
+    <div class="form-error" role="alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
+  {% endif %}
+  <div class="filter-grid filter-grid-2">
+    {% include "includes/field.html" with field=form.date_from %}
+    {% include "includes/field.html" with field=form.date_to %}
+  </div>
+  <button class="btn btn-primary" type="submit">{% translate "Show report" %}</button>
+</form>
+
+{% if report %}
+<div class="stat-grid">
+  <div class="stat"><span class="stat-label">{% translate "Total requests" %}</span><strong class="stat-value" data-metric="total">{{ report.total }}</strong></div>
+  <div class="stat"><span class="stat-label">{% translate "Closed requests" %}</span><strong class="stat-value" data-metric="closed">{{ report.closed }}</strong></div>
+  <div class="stat"><span class="stat-label">{% translate "Not assigned" %}</span><strong class="stat-value" data-metric="unassigned">{{ report.unassigned }}</strong></div>
+  <div class="stat">
+    <span class="stat-label">{% translate "Average time to assign" %}</span>
+    <strong class="stat-value" data-metric="avg-assign">{% if report.avg_assign_minutes is None %}{% translate "No data" %}{% else %}{% blocktranslate with minutes=report.avg_assign_minutes %}{{ minutes }} min{% endblocktranslate %}{% endif %}</strong>
+  </div>
+</div>
+<p class="muted small">{% translate "Average time to assign = assignment time minus registration time, only for requests with a specialist. It is calendar time, not active work time." %}</p>
+
+<div class="report-grid">
+  <section class="card" aria-labelledby="by-status-title">
+    <h2 id="by-status-title">{% translate "By status" %}</h2>
+    <table class="report-table">
+      <thead><tr><th scope="col">{% translate "Status" %}</th><th scope="col">{% translate "Requests" %}</th></tr></thead>
+      <tbody>
+        {% for value, label, count in report.by_status %}
+          <tr><td>{% include "tickets/status_badge.html" with status=value label=label %}</td><td data-status="{{ value }}">{{ count }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card" aria-labelledby="by-assignee-title">
+    <h2 id="by-assignee-title">{% translate "By specialist" %}</h2>
+    {% if report.by_assignee %}
+      <table class="report-table">
+        <thead><tr><th scope="col">{% translate "IT specialist" %}</th><th scope="col">{% translate "Total" %}</th><th scope="col">{% translate "Open" %}</th><th scope="col">{% translate "Closed requests" %}</th></tr></thead>
+        <tbody>
+          {% for row in report.by_assignee %}
+            <tr><td>{{ row.name }}</td><td>{{ row.total }}</td><td>{{ row.open }}</td><td>{{ row.closed }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">{% translate "No data" %}</p>
+    {% endif %}
+  </section>
+</div>
+{% endif %}
+{% endblock %}
