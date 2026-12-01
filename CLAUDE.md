@@ -5,7 +5,8 @@ CampusService — «Нұр» университетіне арналған те�
 ## Тіл
 
 - Пайдаланушымен орыс тілінде сөйлесу.
-- Жоба құжаттары мен интерфейс мәтіндері — қазақ тілінде.
+- Жоба құжаттары — қазақ тілінде.
+- Интерфейс: әдепкі тіл — қазақ тілі. Алты негізгі экран (кіру, өтінім беру, кезек, өтінім карточкасы, хабарлама, есеп) — kk, ru, en, басқару элементтері мен қате мәтіндерін қоса (NFR-10). Мәтіндер тек Django i18n арқылы.
 
 ## Қайда не оқу керек
 
@@ -15,8 +16,10 @@ CampusService — «Нұр» университетіне арналған те�
 | --- | --- |
 | Кезеңнің мазмұны мен қабылдау шарты | [docs/product-plan.md](docs/product-plan.md), 7-бөлім |
 | Негізгі сценарий және рөлдер | [docs/product-plan.md](docs/product-plan.md), 2–3-бөлімдер |
-| Кеңейтулер (QR, «Бағдар», дедлайндар, чат) | [docs/product-plan.md](docs/product-plan.md), 4-бөлім |
-| Интерфейс және анимациялар | [docs/product-plan.md](docs/product-plan.md), 5-бөлім |
+| Кеңейтулер (QR, «Бағдар», дедлайндар, ортақ чат және достар) | [docs/product-plan.md](docs/product-plan.md), 4-бөлім |
+| Шығарылым критерийі (HTTPS, PostgreSQL, екі құрылғы) | [docs/product-plan.md](docs/product-plan.md), 7.1-бөлім |
+| Тілдер және безендіру | [docs/product-plan.md](docs/product-plan.md), 5-бөлім |
+| «Бағдар» бағалауы (ЛЗ-12): eval, метрикалар, құн, ADR | [docs/ai/bagdar-lz12-plan.md](docs/ai/bagdar-lz12-plan.md) |
 | Нақты User Story және GWT критерийлері | [docs/requirements/issues/CS-xx.md](docs/requirements/issues/) |
 | Барлық тарихтар тізімі | [docs/requirements/backlog.md](docs/requirements/backlog.md) |
 | Өнімділік, қауіпсіздік, рөлдер, тілдер | [docs/requirements/nfr.md](docs/requirements/nfr.md), керекті NFR жолы |
