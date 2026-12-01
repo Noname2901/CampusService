@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ ticket.number }} · CampusService{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs" aria-label="{% translate 'Breadcrumbs' %}">
+  {% if is_author %}<a href="{% url 'my_tickets' %}">{% translate "My requests" %}</a>{% else %}<a href="{% url 'queue' %}">{% translate "Request queue" %}</a>{% endif %}
+  <span aria-hidden="true">›</span>
+  <span>{{ ticket.number }}</span>
+</nav>
+
+<section class="page-head ticket-head">
+  <h1>{% blocktranslate with number=ticket.number %}Request {{ number }}{% endblocktranslate %}</h1>
+  {% include "tickets/status_badge.html" with status=ticket.status label=ticket.get_status_display %}
+</section>
+
+<div class="ticket-layout">
+  <div class="ticket-main">
+    <section class="card" aria-labelledby="facts-title">
+      <h2 id="facts-title" class="visually-hidden">{% translate "Request details" %}</h2>
+      <dl class="facts">
+        <div><dt>{% translate "Classroom" %}</dt><dd><a href="{% url 'room_detail' ticket.room.pk %}">{{ ticket.room.code }}</a> · {{ ticket.room.building.name }}</dd></div>
+        <div><dt>{% translate "Workstation" %}</dt><dd>{{ ticket.workstation.label|default:"—" }}</dd></div>
+        <div><dt>{% translate "Problem type" %}</dt><dd>{{ ticket.category.name }}</dd></div>
+        <div><dt>{% translate "Author" %}</dt><dd>{{ ticket.author.get_full_name|default:ticket.author.email }}</dd></div>
+        <div><dt>{% translate "Assignee" %}</dt><dd>{% if ticket.assignee %}{{ ticket.assignee.get_full_name|default:ticket.assignee.email }}{% else %}{% translate "Not assigned" %}{% endif %}</dd></div>
+        <div><dt>{% translate "Created" %}</dt><dd><time datetime="{{ ticket.created_at|date:'c' }}">{{ ticket.created_at|date:"d.m.Y H:i" }}</time></dd></div>
+      </dl>
+      <h3>{% translate "Description" %}</h3>
+      <p class="pre">{{ ticket.description }}</p>
+      {% if ticket.resolution %}
+        <h3>{% translate "Solution" %}</h3>
+        <p class="pre">{{ ticket.resolution }}</p>
+      {% endif %}
+    </section>
+
+    {% if actions %}
+    <section class="card actions" aria-labelledby="actions-title">
+      <h2 id="actions-title">{% translate "Actions" %}</h2>
+
+      {% if "assign" in actions %}
+        <form method="post" action="{% url 'ticket_assign' ticket.pk %}" class="action-form">
+          {% csrf_token %}
+          <label for="id_specialist">{% translate "IT specialist" %}</label>
+          <div class="inline-form">
+            {{ assign_form.specialist }}
+            <button class="btn btn-primary" type="submit">{% if ticket.assignee %}{% translate "Reassign" %}{% else %}{% translate "Assign" %}{% endif %}</button>
+          </div>
+        </form>
+      {% endif %}
+
+      {% if "start" in actions %}
+        <form method="post" action="{% url 'ticket_start' ticket.pk %}" class="action-form">
+          {% csrf_token %}
+          <button class="btn btn-primary btn-block" type="submit">{% translate "Take into work" %}</button>
+        </form>
+      {% endif %}
+
+      {% if "solve" in actions %}
+        <form method="post" action="{% url 'ticket_solve' ticket.pk %}" class="action-form" novalidate>
+          {% csrf_token %}
+          <label for="solve-text">{% translate "What was done?" %}</label>
+          <textarea id="solve-text" name="text" rows="3" maxlength="2000" required>{{ solve_form.text.value|default:"" }}</textarea>
+          <button class="btn btn-primary" type="submit">{% translate "Mark as solved" %}</button>
+        </form>
+      {% endif %}
+
+      {% if "confirm" in actions %}
+        <div class="action-pair">
+          <form method="post" action="{% url 'ticket_confirm' ticket.pk %}" class="action-form">
+            {% csrf_token %}
+            <p>{% translate "Is the problem solved? Confirm to close the request." %}</p>
+            <button class="btn btn-primary" type="submit">{% translate "Confirm and close" %}</button>
+          </form>
+          <form method="post" action="{% url 'ticket_reopen' ticket.pk %}" class="action-form" novalidate>
+            {% csrf_token %}
+            <label for="reopen-text">{% translate "The problem remains — why?" %}</label>
+            <textarea id="reopen-text" name="text" rows="3" maxlength="2000" required>{{ reopen_form.text.value|default:"" }}</textarea>
+            <button class="btn btn-secondary" type="submit">{% translate "Return to work" %}</button>
+          </form>
+        </div>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <section class="card" aria-labelledby="comments-title">
+      <h2 id="comments-title">{% translate "Comments" %}</h2>
+      {% if comments %}
+        <ul class="comment-list">
+          {% for c in comments %}
+            <li>
+              <p class="comment-meta"><strong>{{ c.author.get_full_name|default:c.author.email }}</strong> · <time datetime="{{ c.created_at|date:'c' }}">{{ c.created_at|date:"d.m.Y H:i" }}</time></p>
+              <p class="pre">{{ c.text }}</p>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="muted">{% translate "No comments yet." %}</p>
+      {% endif %}
+      {% if "comment" in actions %}
+        <form method="post" action="{% url 'ticket_comment' ticket.pk %}" class="action-form" novalidate>
+          {% csrf_token %}
+          <label for="comment-text">{% translate "Add a comment" %}</label>
+          <textarea id="comment-text" name="text" rows="3" maxlength="2000" required>{{ comment_form.text.value|default:"" }}</textarea>
+          <button class="btn btn-secondary" type="submit">{% translate "Send comment" %}</button>
+        </form>
+      {% endif %}
+    </section>
+  </div>
+
+  <aside class="card history" aria-labelledby="history-title">
+    <h2 id="history-title">{% translate "History" %}</h2>
+    <ol class="timeline">
+      {% for h in history %}
+        <li>
+          <p class="timeline-title">
+            {% if h.kind == "created" %}{% translate "Request created" %}
+            {% elif h.kind == "assigned" %}{% blocktranslate with name=h.new_assignee.get_full_name|default:h.new_assignee.email %}Assigned to {{ name }}{% endblocktranslate %}
+            {% elif h.kind == "reopened" %}{% translate "Returned to work" %}
+            {% else %}{% translate "Status changed" %}{% endif %}
+          </p>
+          <p class="timeline-status">
+            {% if h.old_status %}{% include "tickets/status_badge.html" with status=h.old_status label=h.get_old_status_display %} → {% endif %}{% include "tickets/status_badge.html" with status=h.new_status label=h.get_new_status_display %}
+          </p>
+          {% if h.note %}<p class="pre timeline-note">{{ h.note }}</p>{% endif %}
+          <p class="muted timeline-meta">{{ h.actor.get_full_name|default:h.actor.email }} · <time datetime="{{ h.created_at|date:'c' }}">{{ h.created_at|date:"d.m.Y H:i:s" }}</time></p>
+        </li>
+      {% endfor %}
+    </ol>
+  </aside>
+</div>
+{% endblock %}

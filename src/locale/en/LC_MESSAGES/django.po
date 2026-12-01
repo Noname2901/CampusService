@@ -100,7 +100,6 @@ msgstr "Choose a role from the list."
 msgid "Role of %(name)s changed to: %(role)s."
 msgstr "Role of %(name)s changed to: %(role)s."
 
-#| msgid "Nur University"
 msgid "Nur University directories"
 msgstr "Nur University directories"
 
@@ -257,30 +256,50 @@ msgstr "Hello, %(name)s!"
 msgid "Your role: %(role)s."
 msgstr "Your role: %(role)s."
 
+msgid "Notifications"
+msgstr "Notifications"
+
+msgid "Registration and status changes of requests."
+msgstr "Registration and status changes of requests."
+
 msgid "Classrooms"
 msgstr "Classrooms"
 
-#| msgid "Find the building, the classroom and the equipment."
 msgid "Find a classroom by building and floor and see its equipment."
 msgstr "Find a classroom by building and floor and see its equipment."
+
+msgid "Report a problem"
+msgstr "Report a problem"
+
+msgid "Choose the classroom and describe what does not work."
+msgstr "Choose the classroom and describe what does not work."
 
 msgid "My requests"
 msgstr "My requests"
 
-#| msgid ""
-#| "The service is under development. Sign-in and requests will be added in "
-#| "the next stages."
-msgid "Sending requests will be added in the next stage."
-msgstr "Sending requests will be added in the next stage."
+msgid "Statuses, history and solutions of your requests."
+msgstr "Statuses, history and solutions of your requests."
 
 msgid "My assigned requests"
 msgstr "My assigned requests"
 
-#| msgid ""
-#| "The service is under development. Sign-in and requests will be added in "
-#| "the next stages."
-msgid "The request queue will be added in the next stage."
-msgstr "The request queue will be added in the next stage."
+msgid "Requests the administrator assigned to you."
+msgstr "Requests the administrator assigned to you."
+
+msgid "Request queue"
+msgstr "Request queue"
+
+msgid "All requests with filters."
+msgstr "All requests with filters."
+
+msgid "Find new requests and assign IT specialists."
+msgstr "Find new requests and assign IT specialists."
+
+msgid "Report"
+msgstr "Report"
+
+msgid "Requests by status and specialist for a period."
+msgstr "Requests by status and specialist for a period."
 
 msgid "Users and roles"
 msgstr "Users and roles"
@@ -349,6 +368,12 @@ msgstr "Skip to content"
 msgid "Main menu"
 msgstr "Main menu"
 
+#, python-format
+msgid "%(total)s unread"
+msgid_plural "%(total)s unread"
+msgstr[0] "%(total)s unread"
+msgstr[1] "%(total)s unread"
+
 msgid "Interface language"
 msgstr "Interface language"
 
@@ -380,6 +405,9 @@ msgstr "Type"
 
 msgid "Seats"
 msgstr "Seats"
+
+msgid "Report a problem in this classroom"
+msgstr "Report a problem in this classroom"
 
 msgid "Classroom equipment"
 msgstr "Classroom equipment"
@@ -448,9 +476,6 @@ msgstr "Technical issues in classrooms, reported in one place"
 msgid "CampusService helps students and teachers find a classroom and its equipment, send a request to the IT service and follow it until the problem is solved."
 msgstr "CampusService helps students and teachers find a classroom and its equipment, send a request to the IT service and follow it until the problem is solved."
 
-#| msgid ""
-#| "The service is under development. Sign-in and requests will be added in "
-#| "the next stages."
 msgid "Registration and sign-in are available. Sending requests will be added in the next stage."
 msgstr "Registration and sign-in are available. Sending requests will be added in the next stage."
 
@@ -474,3 +499,396 @@ msgstr "The specialist replies and marks the request as solved."
 
 msgid "You confirm the solution or reopen the request."
 msgstr "You confirm the solution or reopen the request."
+
+msgid "Choose the place, the problem type and describe what happened. You will get a request number right away."
+msgstr "Choose the place, the problem type and describe what happened. You will get a request number right away."
+
+msgid "Where is the problem?"
+msgstr "Where is the problem?"
+
+msgid "Update the lists"
+msgstr "Update the lists"
+
+msgid "Send request"
+msgstr "Send request"
+
+#, python-format
+msgid "Request %(number)s"
+msgstr "Request %(number)s"
+
+msgid "Request details"
+msgstr "Request details"
+
+msgid "Workstation"
+msgstr "Workstation"
+
+msgid "Problem type"
+msgstr "Problem type"
+
+msgid "Author"
+msgstr "Author"
+
+msgid "Assignee"
+msgstr "Assignee"
+
+msgid "Not assigned"
+msgstr "Not assigned"
+
+msgid "Created"
+msgstr "Created"
+
+msgid "Description"
+msgstr "Description"
+
+msgid "Solution"
+msgstr "Solution"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Reassign"
+msgstr "Reassign"
+
+msgid "Assign"
+msgstr "Assign"
+
+msgid "Take into work"
+msgstr "Take into work"
+
+msgid "What was done?"
+msgstr "What was done?"
+
+msgid "Mark as solved"
+msgstr "Mark as solved"
+
+msgid "Is the problem solved? Confirm to close the request."
+msgstr "Is the problem solved? Confirm to close the request."
+
+msgid "Confirm and close"
+msgstr "Confirm and close"
+
+msgid "The problem remains — why?"
+msgstr "The problem remains — why?"
+
+msgid "Return to work"
+msgstr "Return to work"
+
+msgid "Comments"
+msgstr "Comments"
+
+msgid "No comments yet."
+msgstr "No comments yet."
+
+msgid "Add a comment"
+msgstr "Add a comment"
+
+msgid "Send comment"
+msgstr "Send comment"
+
+msgid "History"
+msgstr "History"
+
+msgid "Request created"
+msgstr "Request created"
+
+#, python-format
+msgid "Assigned to %(name)s"
+msgstr "Assigned to %(name)s"
+
+msgid "Returned to work"
+msgstr "Returned to work"
+
+msgid "Status changed"
+msgstr "Status changed"
+
+msgid "You have not sent any requests yet."
+msgstr "You have not sent any requests yet."
+
+msgid "Mark all as read"
+msgstr "Mark all as read"
+
+#, python-format
+msgid "Request %(number)s is registered. Status: %(status)s."
+msgstr "Request %(number)s is registered. Status: %(status)s."
+
+#, python-format
+msgid "Request %(number)s is assigned to you."
+msgstr "Request %(number)s is assigned to you."
+
+#, python-format
+msgid "Request %(number)s is returned to work by the author."
+msgstr "Request %(number)s is returned to work by the author."
+
+#, python-format
+msgid "New comment on request %(number)s."
+msgstr "New comment on request %(number)s."
+
+#, python-format
+msgid "Request %(number)s: new status — %(status)s."
+msgstr "Request %(number)s: new status — %(status)s."
+
+msgid "Unread"
+msgstr "Unread"
+
+msgid "No notifications yet."
+msgstr "No notifications yet."
+
+msgid "The oldest new requests are shown first."
+msgstr "The oldest new requests are shown first."
+
+msgid "Filters"
+msgstr "Filters"
+
+msgid "Apply filters"
+msgstr "Apply filters"
+
+msgid "Clear filters"
+msgstr "Clear filters"
+
+#, python-format
+msgid "%(total)s request found"
+msgid_plural "%(total)s requests found"
+msgstr[0] "%(total)s request found"
+msgstr[1] "%(total)s requests found"
+
+msgid "No requests match the selected filters."
+msgstr "No requests match the selected filters."
+
+msgid "The queue is empty."
+msgstr "The queue is empty."
+
+msgid "Basic report"
+msgstr "Basic report"
+
+msgid "Requests registered in the selected period. All figures are calculated from the database."
+msgstr "Requests registered in the selected period. All figures are calculated from the database."
+
+msgid "Show report"
+msgstr "Show report"
+
+msgid "Total requests"
+msgstr "Total requests"
+
+#| msgid "Send request"
+msgid "Closed requests"
+msgstr "Closed requests"
+
+msgid "Average time to assign"
+msgstr "Average time to assign"
+
+msgid "No data"
+msgstr "No data"
+
+#, python-format
+msgid "%(minutes)s min"
+msgstr "%(minutes)s min"
+
+msgid "Average time to assign = assignment time minus registration time, only for requests with a specialist. It is calendar time, not active work time."
+msgstr "Average time to assign = assignment time minus registration time, only for requests with a specialist. It is calendar time, not active work time."
+
+msgid "By status"
+msgstr "By status"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Requests"
+msgstr "Requests"
+
+msgid "By specialist"
+msgstr "By specialist"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Open"
+msgstr "Open"
+
+msgid "Number"
+msgstr "Number"
+
+msgid "The text is too long."
+msgstr "The text is too long."
+
+msgid "Choose a classroom."
+msgstr "Choose a classroom."
+
+msgid "Not a specific workstation"
+msgstr "Not a specific workstation"
+
+msgid "Choose a workstation from the list."
+msgstr "Choose a workstation from the list."
+
+msgid "Choose a problem type"
+msgstr "Choose a problem type"
+
+msgid "What exactly does not work? Up to 2000 characters."
+msgstr "What exactly does not work? Up to 2000 characters."
+
+msgid "Describe the problem."
+msgstr "Describe the problem."
+
+msgid "The workstation does not belong to the chosen classroom."
+msgstr "The workstation does not belong to the chosen classroom."
+
+msgid "Request number"
+msgstr "Request number"
+
+msgid "All"
+msgstr "All"
+
+msgid "Choose a specialist"
+msgstr "Choose a specialist"
+
+msgid "Choose an active IT specialist."
+msgstr "Choose an active IT specialist."
+
+msgid "From"
+msgstr "From"
+
+msgid "Enter a valid date."
+msgstr "Enter a valid date."
+
+msgid "To"
+msgstr "To"
+
+msgid "The end date cannot be earlier than the start date."
+msgstr "The end date cannot be earlier than the start date."
+
+msgid "New"
+msgstr "New"
+
+msgid "Assigned"
+msgstr "Assigned"
+
+msgid "In progress"
+msgstr "In progress"
+
+msgid "Solved"
+msgstr "Solved"
+
+msgid "Closed"
+msgstr "Closed"
+
+msgid "author"
+msgstr "author"
+
+msgid "category"
+msgstr "category"
+
+msgid "description"
+msgstr "description"
+
+msgid "status"
+msgstr "status"
+
+msgid "assignee"
+msgstr "assignee"
+
+msgid "solution"
+msgstr "solution"
+
+msgid "created"
+msgstr "created"
+
+msgid "assigned"
+msgstr "assigned"
+
+msgid "work started"
+msgstr "work started"
+
+msgid "solved"
+msgstr "solved"
+
+msgid "closed"
+msgstr "closed"
+
+msgid "updated"
+msgstr "updated"
+
+msgid "request"
+msgstr "request"
+
+msgid "requests"
+msgstr "requests"
+
+msgid "Specialist assigned"
+msgstr "Specialist assigned"
+
+msgid "history entry"
+msgstr "history entry"
+
+msgid "history"
+msgstr "history"
+
+msgid "comment"
+msgstr "comment"
+
+msgid "comments"
+msgstr "comments"
+
+msgid "Request registered"
+msgstr "Request registered"
+
+msgid "Assigned to you"
+msgstr "Assigned to you"
+
+msgid "New comment"
+msgstr "New comment"
+
+msgid "notification"
+msgstr "notification"
+
+msgid "notifications"
+msgstr "notifications"
+
+msgid "Choose an active classroom and category."
+msgstr "Choose an active classroom and category."
+
+msgid "A specialist can be assigned only to a new or assigned request."
+msgstr "A specialist can be assigned only to a new or assigned request."
+
+msgid "This specialist is already assigned."
+msgstr "This specialist is already assigned."
+
+msgid "Only an assigned request can be taken into work."
+msgstr "Only an assigned request can be taken into work."
+
+msgid "Only a request in progress can be marked as solved."
+msgstr "Only a request in progress can be marked as solved."
+
+msgid "Describe the solution."
+msgstr "Describe the solution."
+
+msgid "Only a solved request can be confirmed and closed."
+msgstr "Only a solved request can be confirmed and closed."
+
+msgid "Only a solved request can be returned to work."
+msgstr "Only a solved request can be returned to work."
+
+msgid "Explain why the problem is not solved."
+msgstr "Explain why the problem is not solved."
+
+msgid "Comments cannot be added to a closed request."
+msgstr "Comments cannot be added to a closed request."
+
+msgid "The comment is empty."
+msgstr "The comment is empty."
+
+msgid "The specialist is assigned."
+msgstr "The specialist is assigned."
+
+msgid "The request is in progress."
+msgstr "The request is in progress."
+
+msgid "The request is marked as solved."
+msgstr "The request is marked as solved."
+
+msgid "Thank you! The request is closed."
+msgstr "Thank you! The request is closed."
+
+msgid "The request is returned to work."
+msgstr "The request is returned to work."
+
+msgid "The comment is added."
+msgstr "The comment is added."

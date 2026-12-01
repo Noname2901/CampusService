@@ -100,7 +100,6 @@ msgstr "Рөлді тізімнен таңдаңыз."
 msgid "Role of %(name)s changed to: %(role)s."
 msgstr "%(name)s рөлі өзгертілді: %(role)s."
 
-#| msgid "Nur University"
 msgid "Nur University directories"
 msgstr "«Нұр» университетінің анықтамалықтары"
 
@@ -257,30 +256,53 @@ msgstr "Сәлем, %(name)s!"
 msgid "Your role: %(role)s."
 msgstr "Сіздің рөліңіз: %(role)s."
 
+#| msgid "workstations"
+msgid "Notifications"
+msgstr "Хабарламалар"
+
+msgid "Registration and status changes of requests."
+msgstr "Өтінімдердің тіркелуі және мәртебесінің өзгеруі."
+
 msgid "Classrooms"
 msgstr "Аудиториялар"
 
-#| msgid "Find the building, the classroom and the equipment."
 msgid "Find a classroom by building and floor and see its equipment."
 msgstr "Корпус пен қабат бойынша аудиторияны тауып, оның жабдығын көріңіз."
+
+msgid "Report a problem"
+msgstr "Ақау туралы хабарлау"
+
+msgid "Choose the classroom and describe what does not work."
+msgstr "Аудиторияны таңдап, не істемейтінін сипаттаңыз."
 
 msgid "My requests"
 msgstr "Менің өтінімдерім"
 
-#| msgid ""
-#| "The service is under development. Sign-in and requests will be added in "
-#| "the next stages."
-msgid "Sending requests will be added in the next stage."
-msgstr "Өтінім беру келесі кезеңде қосылады."
+msgid "Statuses, history and solutions of your requests."
+msgstr "Өтінімдеріңіздің мәртебесі, тарихы және шешімдері."
 
 msgid "My assigned requests"
 msgstr "Маған тағайындалған өтінімдер"
 
-#| msgid ""
-#| "The service is under development. Sign-in and requests will be added in "
-#| "the next stages."
-msgid "The request queue will be added in the next stage."
-msgstr "Өтінімдер кезегі келесі кезеңде қосылады."
+#| msgid "The administrator assigns an IT specialist."
+msgid "Requests the administrator assigned to you."
+msgstr "Әкімші сізге тағайындаған өтінімдер."
+
+msgid "Request queue"
+msgstr "Өтінімдер кезегі"
+
+msgid "All requests with filters."
+msgstr "Сүзгілері бар барлық өтінімдер."
+
+#| msgid "The administrator assigns an IT specialist."
+msgid "Find new requests and assign IT specialists."
+msgstr "Жаңа өтінімдерді тауып, IT мамандарын тағайындаңыз."
+
+msgid "Report"
+msgstr "Есеп"
+
+msgid "Requests by status and specialist for a period."
+msgstr "Кезең бойынша мәртебелер мен мамандар бөлінісіндегі өтінімдер."
 
 msgid "Users and roles"
 msgstr "Пайдаланушылар және рөлдер"
@@ -349,6 +371,13 @@ msgstr "Негізгі мазмұнға өту"
 msgid "Main menu"
 msgstr "Негізгі мәзір"
 
+#| msgid "%(total)s workstation"
+#| msgid_plural "%(total)s workstations"
+msgid "%(total)s unread"
+msgid_plural "%(total)s unread"
+msgstr[0] "%(total)s оқылмаған"
+msgstr[1] "%(total)s оқылмаған"
+
 msgid "Interface language"
 msgstr "Интерфейс тілі"
 
@@ -380,6 +409,10 @@ msgstr "Түрі"
 
 msgid "Seats"
 msgstr "Орын саны"
+
+#| msgid "There are no computers in this classroom."
+msgid "Report a problem in this classroom"
+msgstr "Осы аудиториядағы ақау туралы хабарлау"
 
 msgid "Classroom equipment"
 msgstr "Аудитория жабдығы"
@@ -448,9 +481,6 @@ msgstr "Аудиториядағы техникалық ақаулар тура�
 msgid "CampusService helps students and teachers find a classroom and its equipment, send a request to the IT service and follow it until the problem is solved."
 msgstr "CampusService студенттер мен оқытушыларға аудитория мен жабдықты табуға, IT қызметіне өтінім жіберуге және мәселе шешілгенше оны бақылауға көмектеседі."
 
-#| msgid ""
-#| "The service is under development. Sign-in and requests will be added in "
-#| "the next stages."
 msgid "Registration and sign-in are available. Sending requests will be added in the next stage."
 msgstr "Тіркелу және жүйеге кіру қолжетімді. Өтінім беру келесі кезеңде қосылады."
 
@@ -474,3 +504,426 @@ msgstr "Маман жауап береді және өтінімді шешіл�
 
 msgid "You confirm the solution or reopen the request."
 msgstr "Сіз шешімді растайсыз немесе өтінімді қайта ашасыз."
+
+msgid "Choose the place, the problem type and describe what happened. You will get a request number right away."
+msgstr "Орынды, ақау түрін таңдап, не болғанын сипаттаңыз. Өтінім нөмірі бірден беріледі."
+
+msgid "Where is the problem?"
+msgstr "Ақау қай жерде?"
+
+msgid "Update the lists"
+msgstr "Тізімдерді жаңарту"
+
+#| msgid "My requests"
+msgid "Send request"
+msgstr "Өтінімді жіберу"
+
+#| msgid "Floor %(number)s"
+msgid "Request %(number)s"
+msgstr "%(number)s өтінімі"
+
+msgid "Request details"
+msgstr "Өтінім мәліметтері"
+
+#| msgid "workstation"
+msgid "Workstation"
+msgstr "Жұмыс орны"
+
+msgid "Problem type"
+msgstr "Ақау түрі"
+
+msgid "Author"
+msgstr "Автор"
+
+msgid "Assignee"
+msgstr "Жауапты"
+
+msgid "Not assigned"
+msgstr "Тағайындалмаған"
+
+msgid "Created"
+msgstr "Тіркелген уақыты"
+
+msgid "Description"
+msgstr "Сипаттама"
+
+msgid "Solution"
+msgstr "Шешім"
+
+msgid "Actions"
+msgstr "Әрекеттер"
+
+msgid "Reassign"
+msgstr "Қайта тағайындау"
+
+msgid "Assign"
+msgstr "Тағайындау"
+
+msgid "Take into work"
+msgstr "Жұмысқа алу"
+
+msgid "What was done?"
+msgstr "Не істелді?"
+
+msgid "Mark as solved"
+msgstr "Шешілді деп белгілеу"
+
+#| msgid "Describe the problem and send a request."
+msgid "Is the problem solved? Confirm to close the request."
+msgstr "Мәселе шешілді ме? Өтінімді жабу үшін растаңыз."
+
+msgid "Confirm and close"
+msgstr "Растау және жабу"
+
+msgid "The problem remains — why?"
+msgstr "Мәселе қалды ма — себебі неде?"
+
+msgid "Return to work"
+msgstr "Қайта жұмысқа қайтару"
+
+msgid "Comments"
+msgstr "Түсініктемелер"
+
+#| msgid "No account yet?"
+msgid "No comments yet."
+msgstr "Түсініктеме әлі жоқ."
+
+msgid "Add a comment"
+msgstr "Түсініктеме қосу"
+
+msgid "Send comment"
+msgstr "Түсініктемені жіберу"
+
+msgid "History"
+msgstr "Тарих"
+
+msgid "Request created"
+msgstr "Өтінім жасалды"
+
+#| msgid "Role of %(name)s"
+msgid "Assigned to %(name)s"
+msgstr "Тағайындалды: %(name)s"
+
+msgid "Returned to work"
+msgstr "Қайта жұмысқа қайтарылды"
+
+msgid "Status changed"
+msgstr "Мәртебе өзгерді"
+
+msgid "You have not sent any requests yet."
+msgstr "Сіз әлі өтінім жібермегенсіз."
+
+msgid "Mark all as read"
+msgstr "Барлығын оқылды деп белгілеу"
+
+#, python-format
+msgid "Request %(number)s is registered. Status: %(status)s."
+msgstr "Өтінім %(number)s тіркелді. Мәртебесі: %(status)s."
+
+#, python-format
+msgid "Request %(number)s is assigned to you."
+msgstr "Сізге %(number)s өтінімі тағайындалды."
+
+#, python-format
+msgid "Request %(number)s is returned to work by the author."
+msgstr "Өтінім %(number)s автордың шешімімен қайта жұмысқа қайтарылды."
+
+#, python-format
+msgid "New comment on request %(number)s."
+msgstr "%(number)s өтініміне жаңа түсініктеме."
+
+#, python-format
+msgid "Request %(number)s: new status — %(status)s."
+msgstr "Өтінім %(number)s: жаңа мәртебе — %(status)s."
+
+msgid "Unread"
+msgstr "Оқылмаған"
+
+msgid "No notifications yet."
+msgstr "Хабарлама әлі жоқ."
+
+msgid "The oldest new requests are shown first."
+msgstr "Алдымен ең ескі жаңа өтінімдер көрсетіледі."
+
+msgid "Filters"
+msgstr "Сүзгілер"
+
+msgid "Apply filters"
+msgstr "Сүзгілерді қолдану"
+
+msgid "Clear filters"
+msgstr "Сүзгілерді тазалау"
+
+#| msgid "%(total)s workstation"
+#| msgid_plural "%(total)s workstations"
+msgid "%(total)s request found"
+msgid_plural "%(total)s requests found"
+msgstr[0] "%(total)s өтінім табылды"
+msgstr[1] "%(total)s өтінім табылды"
+
+msgid "No requests match the selected filters."
+msgstr "Таңдалған сүзгілерге сәйкес өтінім жоқ."
+
+msgid "The queue is empty."
+msgstr "Кезек бос."
+
+msgid "Basic report"
+msgstr "Базалық есеп"
+
+msgid "Requests registered in the selected period. All figures are calculated from the database."
+msgstr "Таңдалған кезеңде тіркелген өтінімдер. Барлық көрсеткіштер дерекқордан есептеледі."
+
+msgid "Show report"
+msgstr "Есепті көрсету"
+
+#| msgid "My requests"
+msgid "Total requests"
+msgstr "Барлық өтінімдер"
+
+#| msgid "My requests"
+msgid "Closed requests"
+msgstr "Жабылған өтінімдер"
+
+msgid "Average time to assign"
+msgstr "Тағайындаудың орташа уақыты"
+
+msgid "No data"
+msgstr "Дерек жоқ"
+
+#, python-format
+msgid "%(minutes)s min"
+msgstr "%(minutes)s мин"
+
+msgid "Average time to assign = assignment time minus registration time, only for requests with a specialist. It is calendar time, not active work time."
+msgstr "Тағайындаудың орташа уақыты = тағайындалған уақыт минус тіркелген уақыт, тек маман тағайындалған өтінімдер бойынша. Бұл күнтізбелік уақыт, белсенді жұмыс уақыты емес."
+
+msgid "By status"
+msgstr "Мәртебелер бойынша"
+
+msgid "Status"
+msgstr "Мәртебе"
+
+#| msgid "My requests"
+msgid "Requests"
+msgstr "Өтінімдер"
+
+#| msgid "IT specialist"
+msgid "By specialist"
+msgstr "Мамандар бойынша"
+
+msgid "Total"
+msgstr "Барлығы"
+
+msgid "Open"
+msgstr "Ашық"
+
+#| msgid "number"
+msgid "Number"
+msgstr "Нөмірі"
+
+msgid "The text is too long."
+msgstr "Мәтін тым ұзын."
+
+#| msgid "Choose a classroom"
+msgid "Choose a classroom."
+msgstr "Аудиторияны таңдаңыз."
+
+#| msgid "%(total)s workstation"
+#| msgid_plural "%(total)s workstations"
+msgid "Not a specific workstation"
+msgstr "Нақты жұмыс орны емес"
+
+#| msgid "Choose a role from the list."
+msgid "Choose a workstation from the list."
+msgstr "Жұмыс орнын тізімнен таңдаңыз."
+
+#| msgid "Choose a role from the list."
+msgid "Choose a problem type"
+msgstr "Ақау түрін таңдаңыз"
+
+msgid "What exactly does not work? Up to 2000 characters."
+msgstr "Нақты не істемейді? 2000 таңбаға дейін."
+
+#| msgid "Describe the problem and send a request."
+msgid "Describe the problem."
+msgstr "Ақауды сипаттаңыз."
+
+#| msgid "The workstation belongs to another room."
+msgid "The workstation does not belong to the chosen classroom."
+msgstr "Бұл жұмыс орны таңдалған аудиторияға жатпайды."
+
+#| msgid "inventory number"
+msgid "Request number"
+msgstr "Өтінім нөмірі"
+
+msgid "All"
+msgstr "Барлығы"
+
+#| msgid "IT specialist"
+msgid "Choose a specialist"
+msgstr "Маманды таңдаңыз"
+
+#| msgid "The administrator assigns an IT specialist."
+msgid "Choose an active IT specialist."
+msgstr "Белсенді IT маманын таңдаңыз."
+
+msgid "From"
+msgstr "Басталуы"
+
+#| msgid "Enter a valid email address."
+msgid "Enter a valid date."
+msgstr "Дұрыс күнді енгізіңіз."
+
+msgid "To"
+msgstr "Аяқталуы"
+
+msgid "The end date cannot be earlier than the start date."
+msgstr "Аяқталу күні басталу күнінен бұрын болмауы керек."
+
+msgid "New"
+msgstr "Жаңа"
+
+msgid "Assigned"
+msgstr "Тағайындалды"
+
+msgid "In progress"
+msgstr "Жұмыста"
+
+msgid "Solved"
+msgstr "Шешілді"
+
+msgid "Closed"
+msgstr "Жабылды"
+
+msgid "author"
+msgstr "автор"
+
+#| msgid "issue category"
+msgid "category"
+msgstr "санат"
+
+msgid "description"
+msgstr "сипаттама"
+
+msgid "status"
+msgstr "мәртебе"
+
+msgid "assignee"
+msgstr "жауапты"
+
+msgid "solution"
+msgstr "шешім"
+
+msgid "created"
+msgstr "жасалған уақыты"
+
+msgid "assigned"
+msgstr "тағайындалған уақыты"
+
+#| msgid "workstation"
+msgid "work started"
+msgstr "жұмыс басталған уақыты"
+
+msgid "solved"
+msgstr "шешілген уақыты"
+
+msgid "closed"
+msgstr "жабылған уақыты"
+
+msgid "updated"
+msgstr "жаңартылған уақыты"
+
+#| msgid "My requests"
+msgid "request"
+msgstr "өтінім"
+
+#| msgid "My requests"
+msgid "requests"
+msgstr "өтінімдер"
+
+msgid "Specialist assigned"
+msgstr "Маман тағайындалды"
+
+msgid "history entry"
+msgstr "тарих жазбасы"
+
+msgid "history"
+msgstr "тарих"
+
+msgid "comment"
+msgstr "түсініктеме"
+
+msgid "comments"
+msgstr "түсініктемелер"
+
+#| msgid "No equipment is registered."
+msgid "Request registered"
+msgstr "Өтінім тіркелді"
+
+msgid "Assigned to you"
+msgstr "Сізге тағайындалды"
+
+msgid "New comment"
+msgstr "Жаңа түсініктеме"
+
+#| msgid "workstation"
+msgid "notification"
+msgstr "хабарлама"
+
+#| msgid "workstations"
+msgid "notifications"
+msgstr "хабарламалар"
+
+#| msgid "Choose a classroom"
+msgid "Choose an active classroom and category."
+msgstr "Белсенді аудитория мен санатты таңдаңыз."
+
+msgid "A specialist can be assigned only to a new or assigned request."
+msgstr "Маманды тек жаңа немесе тағайындалған өтінімге беруге болады."
+
+msgid "This specialist is already assigned."
+msgstr "Бұл маман тағайындалып қойған."
+
+msgid "Only an assigned request can be taken into work."
+msgstr "Жұмысқа тек тағайындалған өтінімді алуға болады."
+
+msgid "Only a request in progress can be marked as solved."
+msgstr "Шешілді деп тек жұмыстағы өтінімді белгілеуге болады."
+
+msgid "Describe the solution."
+msgstr "Шешімді сипаттаңыз."
+
+msgid "Only a solved request can be confirmed and closed."
+msgstr "Тек шешілген өтінімді растап, жабуға болады."
+
+msgid "Only a solved request can be returned to work."
+msgstr "Қайта жұмысқа тек шешілген өтінімді қайтаруға болады."
+
+msgid "Explain why the problem is not solved."
+msgstr "Мәселе неге шешілмегенін жазыңыз."
+
+msgid "Comments cannot be added to a closed request."
+msgstr "Жабылған өтінімге түсініктеме қосуға болмайды."
+
+msgid "The comment is empty."
+msgstr "Түсініктеме бос."
+
+#| msgid "IT specialist"
+msgid "The specialist is assigned."
+msgstr "Маман тағайындалды."
+
+msgid "The request is in progress."
+msgstr "Өтінім жұмысқа алынды."
+
+#| msgid "The specialist replies and marks the request as solved."
+msgid "The request is marked as solved."
+msgstr "Өтінім шешілді деп белгіленді."
+
+msgid "Thank you! The request is closed."
+msgstr "Рақмет! Өтінім жабылды."
+
+msgid "The request is returned to work."
+msgstr "Өтінім қайта жұмысқа қайтарылды."
+
+msgid "The comment is added."
+msgstr "Түсініктеме қосылды."

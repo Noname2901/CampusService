@@ -29,8 +29,9 @@ CampusService — «Нұр» университетіне арналған те�
 
 ## Код
 
-- Django жобасы: `manage.py` (түбірде), `src/config/` (баптаулар), `src/core/`, `src/accounts/` (рөлдер, аудит), `src/campus/` (анықтамалықтар), `src/templates/`, `src/locale/`.
+- Django жобасы: `manage.py` (түбірде), `src/config/` (баптаулар), `src/core/`, `src/accounts/` (рөлдер, аудит), `src/campus/` (анықтамалықтар), `src/tickets/` (өтінімдер, тарих, хабарламалар, есеп), `src/templates/`, `src/locale/`.
 - Рөл тек `accounts.services.set_role` арқылы өзгереді; беттерді `accounts.permissions.role_required` қорғайды.
+- Өтінім мәртебесі мен жауапты тек `tickets.services` арқылы өзгереді: рұқсат жоқ — `PermissionDenied` (403), ауысу мүмкін емес — `TransitionError` (422).
 - Іске қосу және тексеру командалары: README, «Жергілікті іске қосу» бөлімі.
 - Тесттер: `docker compose exec web python manage.py test tests`.
 - Жаңа интерфейс мәтіні: `{% translate %}` / `gettext`; аударманы `scripts/translations.py`-ға қосу, README «Аудармалар» бойынша `.po` және `.mo` жаңарту.

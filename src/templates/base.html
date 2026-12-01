@@ -24,12 +24,22 @@
       {% block nav %}
       {% if user.is_authenticated %}
         <nav class="main-nav" aria-label="{% translate 'Main menu' %}">
-          <a href="{% url 'dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}>{% translate "My cabinet" %}</a>
-          <a href="{% url 'room_picker' %}" {% if request.resolver_match.url_name in 'room_picker room_detail' %}aria-current="page"{% endif %}>{% translate "Classrooms" %}</a>
+          {% with name=request.resolver_match.url_name %}
+          <a href="{% url 'dashboard' %}" {% if name == 'dashboard' %}aria-current="page"{% endif %}>{% translate "My cabinet" %}</a>
+          {% if user_role == "student" or user_role == "teacher" %}
+            <a href="{% url 'ticket_create' %}" {% if name == 'ticket_create' %}aria-current="page"{% endif %}>{% translate "Report a problem" %}</a>
+            <a href="{% url 'my_tickets' %}" {% if name == 'my_tickets' %}aria-current="page"{% endif %}>{% translate "My requests" %}</a>
+          {% else %}
+            <a href="{% url 'queue' %}" {% if name == 'queue' %}aria-current="page"{% endif %}>{% translate "Request queue" %}</a>
+          {% endif %}
+          <a href="{% url 'room_picker' %}" {% if name == 'room_picker' or name == 'room_detail' %}aria-current="page"{% endif %}>{% translate "Classrooms" %}</a>
+          <a href="{% url 'notifications' %}" {% if name == 'notifications' %}aria-current="page"{% endif %}>{% translate "Notifications" %}{% if unread_notifications %} <span class="count-badge" aria-label="{% blocktranslate count total=unread_notifications %}{{ total }} unread{% plural %}{{ total }} unread{% endblocktranslate %}">{{ unread_notifications }}</span>{% endif %}</a>
           {% if is_campus_admin %}
-            <a href="{% url 'user_list' %}" {% if request.resolver_match.url_name == 'user_list' %}aria-current="page"{% endif %}>{% translate "Users and roles" %}</a>
+            <a href="{% url 'report' %}" {% if name == 'report' %}aria-current="page"{% endif %}>{% translate "Report" %}</a>
+            <a href="{% url 'user_list' %}" {% if name == 'user_list' %}aria-current="page"{% endif %}>{% translate "Users and roles" %}</a>
             <a href="{% url 'admin:index' %}">{% translate "Directories" %}</a>
           {% endif %}
+          {% endwith %}
         </nav>
       {% endif %}
       {% endblock %}

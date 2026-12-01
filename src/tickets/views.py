@@ -1,0 +1,246 @@
+from datetime import timedelta
+
+from django.contrib import messages
+from django.contrib.auth import get_user_model
+from django.core.exceptions import PermissionDenied
+from django.core.paginator import Paginator
+from django.db.models import Case, IntegerField, Value, When
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
+from django.utils.translation import gettext as _
+from django.views.decorators.http import require_http_methods, require_POST
+
+from accounts.models import Role
+from accounts.permissions import role_required
+from campus.models import Room
+
+from . import services
+from .forms import AssignForm, QueueFilterForm, ReportForm, TextForm, TicketForm
+from .models import Status, Ticket
+from .reports import build_report
+from .services import TransitionError
+
+User = get_user_model()
+
+
+# ---------- Өтінім беру (CS-04) ----------
+
+
+@role_required(Role.STUDENT, Role.TEACHER)
+@require_http_methods(["GET", "POST"])
+def create(request):
+    if request.method == "POST":
+        form = TicketForm(request.POST)
+        if request.POST.get("refresh"):
+            # Корпус/қабат/аудитория өзгерді: тізімдерді жаңартып, мәтінді сақтаймыз.
+            form = TicketForm(initial=request.POST.dict())
+        elif form.is_valid():
+            data = form.cleaned_data
+            try:
+                ticket = services.create_ticket(
+                    request.user, data["room"], data["category"], data["description"], data["workstation"]
+                )
+            except TransitionError as error:
+                form.add_error(None, error.message)
+            else:
+                messages.success(
+                    request,
+                    _("Request %(number)s is registered. Status: %(status)s.")
+                    % {"number": ticket.number, "status": ticket.get_status_display()},
+                )
+                return redirect("ticket_detail", pk=ticket.pk)
+    else:
+        initial = {}
+        room = Room.objects.active().filter(pk=request.GET.get("room") or 0).select_related("building").first()
+        if room:
+            initial = {"building": room.building.code, "floor": room.floor, "room": room.pk}
+        elif request.GET.get("building"):
+            initial = {"building": request.GET["building"]}
+        form = TicketForm(initial=initial)
+    return render(request, "tickets/create.html", {"form": form})
+
+
+# ---------- Тізімдер ----------
+
+
+@role_required(Role.STUDENT, Role.TEACHER)
+def my_tickets(request):
+    tickets = services.visible_tickets(request.user).filter(author=request.user).order_by("-created_at")
+    page = Paginator(tickets, 25).get_page(request.GET.get("page"))
+    return render(request, "tickets/my_list.html", {"page": page})
+
+
+@role_required(Role.IT_SPECIALIST, Role.ADMIN)
+def queue(request):
+    """Ортақ кезек (CS-05, CS-07). Әдепкі рет: ең ескі «Жаңа» өтінімдер алдымен."""
+    form = QueueFilterForm(request.GET or None)
+    tickets = services.visible_tickets(request.user)
+    if form.is_bound:
+        tickets = form.filter(tickets)
+    tickets = tickets.annotate(
+        is_new=Case(When(status=Status.NEW, then=Value(0)), default=Value(1), output_field=IntegerField())
+    ).order_by("is_new", "created_at")
+    page = Paginator(tickets, 25).get_page(request.GET.get("page"))
+    query = request.GET.copy()
+    query.pop("page", None)
+    return render(
+        request,
+        "tickets/queue.html",
+        {"form": form, "page": page, "query": query.urlencode(), "is_filtered": form.is_bound and form.is_filtered},
+    )
+
+
+# ---------- Карточка және әрекеттер ----------
+
+
+def _get_visible(request, pk):
+    ticket = get_object_or_404(
+        Ticket.objects.select_related("room__building", "workstation", "category", "assignee", "author"), pk=pk
+    )
+    if not services.can_view(request.user, ticket):
+        # CS-11: бөтен өтінім мазмұны көрсетілмейді.
+        raise PermissionDenied
+    return ticket
+
+
+def _render_detail(request, ticket, status=200, **forms):
+    actions = services.allowed_actions(request.user, ticket)
+    context = {
+        "ticket": ticket,
+        "actions": actions,
+        "history": ticket.history.select_related("actor", "old_assignee", "new_assignee"),
+        "comments": ticket.comments.select_related("author"),
+        "assign_form": forms.get("assign_form") or AssignForm(initial={"specialist": ticket.assignee_id}),
+        "solve_form": forms.get("solve_form") or TextForm(),
+        "reopen_form": forms.get("reopen_form") or TextForm(),
+        "comment_form": forms.get("comment_form") or TextForm(),
+        "is_author": services.is_author(request.user, ticket),
+    }
+    return render(request, "tickets/detail.html", context, status=status)
+
+
+@role_required()
+def detail(request, pk):
+    ticket = _get_visible(request, pk)
+    notification = request.GET.get("n")
+    if notification and notification.isdigit():
+        request.user.notifications.filter(pk=int(notification), ticket=ticket).update(is_read=True)
+    return _render_detail(request, ticket)
+
+
+def _action(request, pk, perform, form_name=None, success_message=None):
+    """Ортақ өңдеуші. Деректерді сервис тексереді:
+    рұқсат жоқ — 403, ауысу мүмкін емес не мәтін жарамсыз — 422 (карточкада қатемен).
+    """
+    ticket = _get_visible(request, pk)
+    try:
+        perform(ticket)
+    except TransitionError as error:
+        messages.error(request, error.message)
+        ticket.refresh_from_db()
+        forms = {}
+        if form_name == "assign_form":
+            forms[form_name] = AssignForm(request.POST)
+        elif form_name:
+            forms[form_name] = TextForm(request.POST)
+        return _render_detail(request, ticket, status=422, **forms)
+    if success_message:
+        messages.success(request, success_message)
+    return redirect("ticket_detail", pk=ticket.pk)
+
+
+def _text(request):
+    return request.POST.get("text", "")
+
+
+@require_POST
+@role_required(Role.ADMIN)
+def assign(request, pk):
+    specialist_id = request.POST.get("specialist", "")
+    specialist = User.objects.filter(pk=int(specialist_id)).first() if specialist_id.isdigit() else None
+    return _action(
+        request,
+        pk,
+        lambda t: services.assign(t, specialist, request.user),
+        "assign_form",
+        _("The specialist is assigned."),
+    )
+
+
+@require_POST
+@role_required()
+def start(request, pk):
+    return _action(request, pk, lambda t: services.start(t, request.user), None, _("The request is in progress."))
+
+
+@require_POST
+@role_required()
+def solve(request, pk):
+    return _action(
+        request,
+        pk,
+        lambda t: services.solve(t, request.user, _text(request)),
+        "solve_form",
+        _("The request is marked as solved."),
+    )
+
+
+@require_POST
+@role_required()
+def confirm(request, pk):
+    return _action(request, pk, lambda t: services.confirm(t, request.user), None, _("Thank you! The request is closed."))
+
+
+@require_POST
+@role_required()
+def reopen(request, pk):
+    return _action(
+        request,
+        pk,
+        lambda t: services.reopen(t, request.user, _text(request)),
+        "reopen_form",
+        _("The request is returned to work."),
+    )
+
+
+@require_POST
+@role_required()
+def comment(request, pk):
+    return _action(
+        request,
+        pk,
+        lambda t: services.add_comment(t, request.user, _text(request)),
+        "comment_form",
+        _("The comment is added."),
+    )
+
+
+# ---------- Хабарламалар (CS-12) ----------
+
+
+@role_required()
+def notifications(request):
+    items = request.user.notifications.select_related("ticket", "ticket__room__building")
+    page = Paginator(items, 30).get_page(request.GET.get("page"))
+    return render(request, "tickets/notifications.html", {"page": page})
+
+
+@require_POST
+@role_required()
+def notifications_read(request):
+    request.user.notifications.filter(is_read=False).update(is_read=True)
+    return redirect("notifications")
+
+
+# ---------- Есеп (CS-14) ----------
+
+
+@role_required(Role.ADMIN)
+def report(request):
+    today = timezone.localdate()
+    if "date_from" in request.GET or "date_to" in request.GET:
+        form = ReportForm(request.GET)
+    else:
+        form = ReportForm({"date_from": (today - timedelta(days=29)).isoformat(), "date_to": today.isoformat()})
+    data = build_report(form.cleaned_data["date_from"], form.cleaned_data["date_to"]) if form.is_valid() else None
+    return render(request, "tickets/report.html", {"form": form, "report": data})
