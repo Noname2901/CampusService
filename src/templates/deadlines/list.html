@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "My deadlines" %} · CampusService{% endblock %}
+
+{% block content %}
+<header class="page-header reveal">
+  <div>
+    <h1>{% translate "My deadlines" %}</h1>
+    <p class="page-sub">{% translate "Only you can see your deadlines. Times are shown in Asia/Almaty." %}</p>
+  </div>
+  <a class="btn btn-primary" href="{% url 'deadline_create' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>{% translate "Add a deadline" %}</a>
+</header>
+
+<section class="panel reveal" style="--i:1" aria-labelledby="upcoming-title">
+  <header class="panel-head"><h2 id="upcoming-title">{% translate "Upcoming" %}</h2></header>
+  {% if upcoming %}
+    <ul class="deadline-list">{% for d in upcoming %}{% include "deadlines/item.html" %}{% endfor %}</ul>
+  {% else %}
+    <div class="empty-state">
+      <svg class="icon icon-lg" aria-hidden="true"><use href="#i-clock"></use></svg>
+      <p>{% translate "No upcoming deadlines." %}</p>
+      <a class="btn btn-secondary" href="{% url 'deadline_create' %}">{% translate "Add a deadline" %}</a>
+    </div>
+  {% endif %}
+</section>
+
+{% if past %}
+<section class="panel reveal" style="--i:2" aria-labelledby="past-title">
+  <header class="panel-head"><h2 id="past-title">{% translate "Past" %}</h2></header>
+  <ul class="deadline-list deadline-list-past">{% for d in past %}{% include "deadlines/item.html" %}{% endfor %}</ul>
+</section>
+{% endif %}
+{% endblock %}

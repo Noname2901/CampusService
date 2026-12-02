@@ -1,0 +1,1 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate with title=deadline.title|default:p.title %}[CampusService] Reminder: {{ title }}{% endblocktranslate %}{% endautoescape %}

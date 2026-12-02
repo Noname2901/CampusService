@@ -9,6 +9,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
 
+#| msgid "Users and roles"
 msgid "Accounts and roles"
 msgstr "Учётные записи и роли"
 
@@ -72,12 +73,15 @@ msgstr "Преподаватель"
 msgid "IT specialist"
 msgstr "IT-специалист"
 
+#| msgid "Administration"
 msgid "Administrator"
 msgstr "Администратор"
 
+#| msgid "Profile"
 msgid "profile"
 msgstr "профиль"
 
+#| msgid "Profile"
 msgid "profiles"
 msgstr "профили"
 
@@ -107,6 +111,7 @@ msgstr[3] "Слишком много неудачных попыток. Повт
 msgid "Registration complete. Your role is Student."
 msgstr "Регистрация завершена. Ваша роль — студент."
 
+#| msgid "Choose a floor first"
 msgid "Choose a role from the list."
 msgstr "Выберите роль из списка."
 
@@ -114,6 +119,7 @@ msgstr "Выберите роль из списка."
 msgid "Role of %(name)s changed to: %(role)s."
 msgstr "Роль пользователя %(name)s изменена: %(role)s."
 
+#| msgid "Nur University"
 msgid "Nur University directories"
 msgstr "Справочники университета «Нұр»"
 
@@ -138,9 +144,11 @@ msgstr "количество этажей"
 msgid "active"
 msgstr "активно"
 
+#| msgid "Building"
 msgid "building"
 msgstr "корпус"
 
+#| msgid "Building"
 msgid "buildings"
 msgstr "корпуса"
 
@@ -156,6 +164,7 @@ msgstr "Компьютерный класс"
 msgid "Laboratory"
 msgstr "Лаборатория"
 
+#| msgid "Floor"
 msgid "floor"
 msgstr "этаж"
 
@@ -165,12 +174,15 @@ msgstr "номер"
 msgid "type"
 msgstr "тип"
 
+#| msgid "Seats"
 msgid "seats"
 msgstr "количество мест"
 
+#| msgid "Classroom"
 msgid "room"
 msgstr "аудитория"
 
+#| msgid "Classrooms"
 msgid "rooms"
 msgstr "аудитории"
 
@@ -181,9 +193,11 @@ msgstr "Количество этажей в корпусе: %(count)s."
 msgid "label"
 msgstr "обозначение"
 
+#| msgid "Workstation"
 msgid "workstation"
 msgstr "рабочее место"
 
+#| msgid "Workstation"
 msgid "workstations"
 msgstr "рабочие места"
 
@@ -193,6 +207,7 @@ msgstr "Компьютер"
 msgid "Monitor"
 msgstr "Монитор"
 
+#| msgid "Directories"
 msgid "Projector"
 msgstr "Проектор"
 
@@ -211,6 +226,7 @@ msgstr "Колонки"
 msgid "Microphone"
 msgstr "Микрофон"
 
+#| msgid "Print"
 msgid "Printer"
 msgstr "Принтер"
 
@@ -220,9 +236,11 @@ msgstr "Лабораторный прибор"
 msgid "model"
 msgstr "модель"
 
+#| msgid "Inventory numbers"
 msgid "inventory number"
 msgstr "инвентарный номер"
 
+#| msgid "Classroom equipment"
 msgid "equipment"
 msgstr "оборудование"
 
@@ -235,12 +253,126 @@ msgstr "порядок"
 msgid "issue category"
 msgstr "категория неисправности"
 
+#| msgid "Directories"
 msgid "issue categories"
 msgstr "категории неисправностей"
 
 #| msgid "Report a problem in this classroom"
 msgid "Scan to report a problem in this classroom"
 msgstr "Отсканируйте, чтобы сообщить о проблеме в этой аудитории"
+
+msgid "Personal deadlines"
+msgstr "Личные дедлайны"
+
+msgid "Due date and time"
+msgstr "Срок (дата и время)"
+
+msgid "Time zone: Asia/Almaty (UTC+5)."
+msgstr "Часовой пояс: Asia/Almaty (UTC+5)."
+
+msgid "Enter a valid date and time."
+msgstr "Введите корректные дату и время."
+
+msgid "Email reminder"
+msgstr "Напоминание на email"
+
+msgid "No reminder"
+msgstr "Без напоминания"
+
+msgid "Title"
+msgstr "Название"
+
+msgid "The text is too long."
+msgstr "Текст слишком длинный."
+
+msgid "Choose a time in the future."
+msgstr "Выберите время в будущем."
+
+msgid "The reminder time has already passed. Choose a shorter interval or no reminder."
+msgstr "Время напоминания уже прошло. Выберите интервал короче или без напоминания."
+
+msgid "At the due time"
+msgstr "В момент срока"
+
+msgid "15 minutes before"
+msgstr "За 15 минут"
+
+msgid "1 hour before"
+msgstr "За 1 час"
+
+msgid "3 hours before"
+msgstr "За 3 часа"
+
+msgid "1 day before"
+msgstr "За 1 день"
+
+msgid "2 days before"
+msgstr "За 2 дня"
+
+msgid "title"
+msgstr "название"
+
+msgid "due"
+msgstr "срок"
+
+msgid "reminder"
+msgstr "напоминание"
+
+msgid "deadline"
+msgstr "дедлайн"
+
+msgid "deadlines"
+msgstr "дедлайны"
+
+msgid "The deadline is saved."
+msgstr "Дедлайн сохранён."
+
+#| msgid "The queue is empty."
+msgid "The deadline is updated."
+msgstr "Дедлайн обновлён."
+
+msgid "The deadline is deleted. Its reminder will not be sent."
+msgstr "Дедлайн удалён. Напоминание по нему не будет отправлено."
+
+msgid "Email delivery"
+msgstr "Отправка email"
+
+msgid "New request for the IT duty service"
+msgstr "Новая заявка для дежурной IT-службы"
+
+#| msgid "Every request has a specialist."
+msgid "Request assigned to a specialist"
+msgstr "Заявка назначена специалисту"
+
+msgid "Deadline reminder"
+msgstr "Напоминание о дедлайне"
+
+msgid "Pending"
+msgstr "В очереди"
+
+msgid "Sending"
+msgstr "Отправляется"
+
+msgid "Sent"
+msgstr "Отправлено"
+
+msgid "Failed"
+msgstr "Не отправлено"
+
+msgid "Cancelled"
+msgstr "Отменено"
+
+msgid "outgoing email"
+msgstr "исходящее письмо"
+
+msgid "outgoing emails"
+msgstr "исходящие письма"
+
+msgid "delivery attempt"
+msgstr "попытка отправки"
+
+msgid "delivery attempts"
+msgstr "попытки отправки"
 
 msgid "Access denied"
 msgstr "Доступ запрещён"
@@ -448,7 +580,6 @@ msgstr "Перейти к содержанию"
 msgid "Classroom %(code)s"
 msgstr "Аудитория %(code)s"
 
-#| msgid "Classrooms"
 msgid "Classroom passport"
 msgstr "Паспорт аудитории"
 
@@ -456,7 +587,6 @@ msgstr "Паспорт аудитории"
 msgid "Floor %(number)s"
 msgstr "Этаж %(number)s"
 
-#| msgid "Report a problem in this classroom"
 msgid "Requests for this classroom"
 msgstr "Заявки по этой аудитории"
 
@@ -469,7 +599,6 @@ msgstr "Этаж"
 msgid "Seats"
 msgstr "Количество мест"
 
-#| msgid "Send request"
 msgid "Open requests"
 msgstr "Открытые заявки"
 
@@ -491,15 +620,12 @@ msgstr "На этой общедоступной странице показан
 msgid "Print the QR sign"
 msgstr "Распечатать табличку с QR"
 
-#| msgid "inventory number"
 msgid "Inventory numbers"
 msgstr "Инвентарные номера"
 
-#| msgid "Reassign"
 msgid "QR sign"
 msgstr "Табличка с QR"
 
-#| msgid "Printer"
 msgid "Print"
 msgstr "Печать"
 
@@ -606,6 +732,61 @@ msgstr "Специалист отвечает и отмечает заявку �
 msgid "You confirm the solution or reopen the request."
 msgstr "Вы подтверждаете решение или повторно открываете заявку."
 
+msgid "Delete the deadline"
+msgstr "Удаление дедлайна"
+
+#, python-format
+msgid "Delete «%(title)s» (%(time)s)? Its reminder will not be sent."
+msgstr "Удалить «%(title)s» (%(time)s)? Напоминание по нему не будет отправлено."
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Add a deadline"
+msgstr "Добавить дедлайн"
+
+msgid "Edit the deadline"
+msgstr "Изменение дедлайна"
+
+msgid "My deadlines"
+msgstr "Мои дедлайны"
+
+#, python-format
+msgid "The reminder is sent to %(email)s. If you move or delete the deadline, the old reminder is cancelled."
+msgstr "Напоминание придёт на %(email)s. Если перенести или удалить дедлайн, старое напоминание отменяется."
+
+#, python-format
+msgid "Reminder sent (%(time)s)"
+msgstr "Напоминание отправлено (%(time)s)"
+
+msgid "Reminder could not be sent"
+msgstr "Напоминание не удалось отправить"
+
+msgid "Reminder cancelled"
+msgstr "Напоминание отменено"
+
+#, python-format
+msgid "Email reminder at %(time)s"
+msgstr "Напоминание на email: %(time)s"
+
+msgid "Edit"
+msgstr "Изменить"
+
+msgid "Only you can see your deadlines. Times are shown in Asia/Almaty."
+msgstr "Ваши дедлайны видите только вы. Время указано по Asia/Almaty."
+
+msgid "Upcoming"
+msgstr "Предстоящие"
+
+msgid "No upcoming deadlines."
+msgstr "Предстоящих дедлайнов нет."
+
+msgid "Past"
+msgstr "Прошедшие"
+
 msgid "Main menu"
 msgstr "Главное меню"
 
@@ -641,6 +822,46 @@ msgstr "Выйти"
 msgid "Interface language"
 msgstr "Язык интерфейса"
 
+#, python-format
+msgid "Reminder about your deadline «%(title)s»."
+msgstr "Напоминание о вашем дедлайне «%(title)s»."
+
+msgid "Due"
+msgstr "Срок"
+
+#, python-format
+msgid "[CampusService] Reminder: %(title)s"
+msgstr "[CampusService] Напоминание: %(title)s"
+
+#| msgid "Request %(number)s is assigned to you."
+msgid "Request %(number)s in classroom %(room)s is assigned to you."
+msgstr "Вам назначена заявка %(number)s в аудитории %(room)s."
+
+msgid "Problem type"
+msgstr "Тип неисправности"
+
+#| msgid "Open the request queue"
+msgid "Open the request"
+msgstr "Открыть заявку"
+
+msgid "The link opens after signing in; CampusService access rules apply."
+msgstr "Ссылка откроется после входа; действуют правила доступа CampusService."
+
+#| msgid "Request %(number)s is assigned to you."
+msgid "[CampusService] Request %(number)s is assigned to you — %(room)s"
+msgstr "[CampusService] Вам назначена заявка %(number)s — %(room)s"
+
+#, python-format
+msgid "A new request %(number)s was sent for classroom %(room)s."
+msgstr "Поступила новая заявка %(number)s по аудитории %(room)s."
+
+msgid "Description"
+msgstr "Описание"
+
+#, python-format
+msgid "[CampusService] New request %(number)s — %(room)s"
+msgstr "[CampusService] Новая заявка %(number)s — %(room)s"
+
 msgid "Choose the place, the problem type and describe what happened. You will get a request number right away."
 msgstr "Выберите место и тип неисправности и опишите, что случилось. Номер заявки вы получите сразу."
 
@@ -667,9 +888,6 @@ msgstr "Сведения о заявке"
 msgid "Workstation"
 msgstr "Рабочее место"
 
-msgid "Problem type"
-msgstr "Тип неисправности"
-
 msgid "Author"
 msgstr "Автор"
 
@@ -678,9 +896,6 @@ msgstr "Ответственный"
 
 msgid "Created"
 msgstr "Создана"
-
-msgid "Description"
-msgstr "Описание"
 
 msgid "Solution"
 msgstr "Решение"
@@ -850,36 +1065,41 @@ msgstr "Заявка"
 msgid "Waiting"
 msgstr "Ожидает"
 
-msgid "The text is too long."
-msgstr "Текст слишком длинный."
-
+#| msgid "Choose a classroom"
 msgid "Choose a classroom."
 msgstr "Выберите аудиторию."
 
+#| msgid "%(total)s workstation"
+#| msgid_plural "%(total)s workstations"
 msgid "Not a specific workstation"
 msgstr "Не конкретное рабочее место"
 
 msgid "Choose a workstation from the list."
 msgstr "Выберите рабочее место из списка."
 
+#| msgid "Problem type"
 msgid "Choose a problem type"
 msgstr "Выберите тип неисправности"
 
 msgid "What exactly does not work? Up to 2000 characters."
 msgstr "Что именно не работает? До 2000 символов."
 
+#| msgid "Where is the problem?"
 msgid "Describe the problem."
 msgstr "Опишите неисправность."
 
 msgid "The workstation does not belong to the chosen classroom."
 msgstr "Рабочее место не относится к выбранной аудитории."
 
+#| msgid "Request %(number)s"
 msgid "Request number"
 msgstr "Номер заявки"
 
+#| msgid "IT specialist"
 msgid "Choose a specialist"
 msgstr "Выберите специалиста"
 
+#| msgid "The administrator assigns an IT specialist."
 msgid "Choose an active IT specialist."
 msgstr "Выберите активного IT-специалиста."
 
@@ -898,42 +1118,52 @@ msgstr "Дата окончания не может быть раньше дат
 msgid "New"
 msgstr "Новая"
 
+#| msgid "Assignee"
 msgid "Assigned"
 msgstr "Назначена"
 
 msgid "Solved"
 msgstr "Решена"
 
+#| msgid "Close menu"
 msgid "Closed"
 msgstr "Закрыта"
 
+#| msgid "Author"
 msgid "author"
 msgstr "автор"
 
 msgid "category"
 msgstr "категория"
 
+#| msgid "Description"
 msgid "description"
 msgstr "описание"
 
+#| msgid "Status"
 msgid "status"
 msgstr "статус"
 
+#| msgid "Assignee"
 msgid "assignee"
 msgstr "ответственный"
 
+#| msgid "Solution"
 msgid "solution"
 msgstr "решение"
 
+#| msgid "Created"
 msgid "created"
 msgstr "создана"
 
+#| msgid "Not assigned"
 msgid "assigned"
 msgstr "назначена"
 
 msgid "work started"
 msgstr "начало работы"
 
+#| msgid "Mark as solved"
 msgid "solved"
 msgstr "решена"
 
@@ -943,42 +1173,55 @@ msgstr "закрыта"
 msgid "updated"
 msgstr "обновлена"
 
+#| msgid "Request"
 msgid "request"
 msgstr "заявка"
 
+#| msgid "Requests"
 msgid "requests"
 msgstr "заявки"
 
+#| msgid "Not assigned"
 msgid "Specialist assigned"
 msgstr "Назначен специалист"
 
+#| msgid "History"
 msgid "history entry"
 msgstr "запись истории"
 
+#| msgid "History"
 msgid "history"
 msgstr "история"
 
+#| msgid "Comments"
 msgid "comment"
 msgstr "комментарий"
 
+#| msgid "Comments"
 msgid "comments"
 msgstr "комментарии"
 
+#| msgid "Request created"
 msgid "Request registered"
 msgstr "Заявка зарегистрирована"
 
+#| msgid "Assigned to me"
 msgid "Assigned to you"
 msgstr "Назначена вам"
 
+#| msgid "Send comment"
 msgid "New comment"
 msgstr "Новый комментарий"
 
+#| msgid "Notifications"
 msgid "notification"
 msgstr "уведомление"
 
+#| msgid "Notifications"
 msgid "notifications"
 msgstr "уведомления"
 
+#| msgid "Choose a classroom"
 msgid "Choose an active classroom and category."
 msgstr "Выберите активную аудиторию и категорию."
 
@@ -994,6 +1237,7 @@ msgstr "В работу можно взять только назначенну�
 msgid "Only a request in progress can be marked as solved."
 msgstr "Решённой можно отметить только заявку в работе."
 
+#| msgid "Check the solution"
 msgid "Describe the solution."
 msgstr "Опишите решение."
 
@@ -1009,10 +1253,11 @@ msgstr "Напишите, почему проблема не решена."
 msgid "Comments cannot be added to a closed request."
 msgstr "К закрытой заявке нельзя добавить комментарий."
 
+#| msgid "The queue is empty."
 msgid "The comment is empty."
 msgstr "Комментарий пустой."
 
-#, python-format
+#| msgid "%(minutes)s min"
 msgid "%(n)s min"
 msgstr "%(n)s мин"
 
@@ -1024,20 +1269,24 @@ msgstr "%(n)s ч"
 msgid "%(n)s d"
 msgstr "%(n)s дн."
 
+#| msgid "IT specialist"
 msgid "The specialist is assigned."
 msgstr "Специалист назначен."
 
 msgid "The request is in progress."
 msgstr "Заявка взята в работу."
 
+#| msgid "The specialist replies and marks the request as solved."
 msgid "The request is marked as solved."
 msgstr "Заявка отмечена как решённая."
 
 msgid "Thank you! The request is closed."
 msgstr "Спасибо! Заявка закрыта."
 
+#| msgid "No open requests are assigned to you."
 msgid "The request is returned to work."
 msgstr "Заявка возвращена в работу."
 
+#| msgid "No comments yet."
 msgid "The comment is added."
 msgstr "Комментарий добавлен."

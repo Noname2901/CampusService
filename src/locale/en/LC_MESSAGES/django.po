@@ -9,6 +9,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#| msgid "Users and roles"
 msgid "Accounts and roles"
 msgstr "Accounts and roles"
 
@@ -72,12 +73,15 @@ msgstr "Teacher"
 msgid "IT specialist"
 msgstr "IT specialist"
 
+#| msgid "Administration"
 msgid "Administrator"
 msgstr "Administrator"
 
+#| msgid "Profile"
 msgid "profile"
 msgstr "profile"
 
+#| msgid "Profile"
 msgid "profiles"
 msgstr "profiles"
 
@@ -105,6 +109,7 @@ msgstr[1] "Too many failed attempts. Try again in %(minutes)s minutes."
 msgid "Registration complete. Your role is Student."
 msgstr "Registration complete. Your role is Student."
 
+#| msgid "Choose a floor first"
 msgid "Choose a role from the list."
 msgstr "Choose a role from the list."
 
@@ -112,6 +117,7 @@ msgstr "Choose a role from the list."
 msgid "Role of %(name)s changed to: %(role)s."
 msgstr "Role of %(name)s changed to: %(role)s."
 
+#| msgid "Nur University"
 msgid "Nur University directories"
 msgstr "Nur University directories"
 
@@ -136,9 +142,11 @@ msgstr "number of floors"
 msgid "active"
 msgstr "active"
 
+#| msgid "Building"
 msgid "building"
 msgstr "building"
 
+#| msgid "Building"
 msgid "buildings"
 msgstr "buildings"
 
@@ -154,6 +162,7 @@ msgstr "Computer lab"
 msgid "Laboratory"
 msgstr "Laboratory"
 
+#| msgid "Floor"
 msgid "floor"
 msgstr "floor"
 
@@ -163,12 +172,15 @@ msgstr "number"
 msgid "type"
 msgstr "type"
 
+#| msgid "Seats"
 msgid "seats"
 msgstr "seats"
 
+#| msgid "Classroom"
 msgid "room"
 msgstr "room"
 
+#| msgid "Classrooms"
 msgid "rooms"
 msgstr "rooms"
 
@@ -179,9 +191,11 @@ msgstr "The building has only %(count)s floors."
 msgid "label"
 msgstr "label"
 
+#| msgid "Workstation"
 msgid "workstation"
 msgstr "workstation"
 
+#| msgid "Workstation"
 msgid "workstations"
 msgstr "workstations"
 
@@ -191,6 +205,7 @@ msgstr "Computer"
 msgid "Monitor"
 msgstr "Monitor"
 
+#| msgid "Directories"
 msgid "Projector"
 msgstr "Projector"
 
@@ -209,6 +224,7 @@ msgstr "Speakers"
 msgid "Microphone"
 msgstr "Microphone"
 
+#| msgid "Print"
 msgid "Printer"
 msgstr "Printer"
 
@@ -218,9 +234,11 @@ msgstr "Laboratory device"
 msgid "model"
 msgstr "model"
 
+#| msgid "Inventory numbers"
 msgid "inventory number"
 msgstr "inventory number"
 
+#| msgid "Classroom equipment"
 msgid "equipment"
 msgstr "equipment"
 
@@ -233,12 +251,126 @@ msgstr "order"
 msgid "issue category"
 msgstr "issue category"
 
+#| msgid "Directories"
 msgid "issue categories"
 msgstr "issue categories"
 
 #| msgid "Report a problem in this classroom"
 msgid "Scan to report a problem in this classroom"
 msgstr "Scan to report a problem in this classroom"
+
+msgid "Personal deadlines"
+msgstr "Personal deadlines"
+
+msgid "Due date and time"
+msgstr "Due date and time"
+
+msgid "Time zone: Asia/Almaty (UTC+5)."
+msgstr "Time zone: Asia/Almaty (UTC+5)."
+
+msgid "Enter a valid date and time."
+msgstr "Enter a valid date and time."
+
+msgid "Email reminder"
+msgstr "Email reminder"
+
+msgid "No reminder"
+msgstr "No reminder"
+
+msgid "Title"
+msgstr "Title"
+
+msgid "The text is too long."
+msgstr "The text is too long."
+
+msgid "Choose a time in the future."
+msgstr "Choose a time in the future."
+
+msgid "The reminder time has already passed. Choose a shorter interval or no reminder."
+msgstr "The reminder time has already passed. Choose a shorter interval or no reminder."
+
+msgid "At the due time"
+msgstr "At the due time"
+
+msgid "15 minutes before"
+msgstr "15 minutes before"
+
+msgid "1 hour before"
+msgstr "1 hour before"
+
+msgid "3 hours before"
+msgstr "3 hours before"
+
+msgid "1 day before"
+msgstr "1 day before"
+
+msgid "2 days before"
+msgstr "2 days before"
+
+msgid "title"
+msgstr "title"
+
+msgid "due"
+msgstr "due"
+
+msgid "reminder"
+msgstr "reminder"
+
+msgid "deadline"
+msgstr "deadline"
+
+msgid "deadlines"
+msgstr "deadlines"
+
+msgid "The deadline is saved."
+msgstr "The deadline is saved."
+
+#| msgid "The queue is empty."
+msgid "The deadline is updated."
+msgstr "The deadline is updated."
+
+msgid "The deadline is deleted. Its reminder will not be sent."
+msgstr "The deadline is deleted. Its reminder will not be sent."
+
+msgid "Email delivery"
+msgstr "Email delivery"
+
+msgid "New request for the IT duty service"
+msgstr "New request for the IT duty service"
+
+#| msgid "Every request has a specialist."
+msgid "Request assigned to a specialist"
+msgstr "Request assigned to a specialist"
+
+msgid "Deadline reminder"
+msgstr "Deadline reminder"
+
+msgid "Pending"
+msgstr "Pending"
+
+msgid "Sending"
+msgstr "Sending"
+
+msgid "Sent"
+msgstr "Sent"
+
+msgid "Failed"
+msgstr "Failed"
+
+msgid "Cancelled"
+msgstr "Cancelled"
+
+msgid "outgoing email"
+msgstr "outgoing email"
+
+msgid "outgoing emails"
+msgstr "outgoing emails"
+
+msgid "delivery attempt"
+msgstr "delivery attempt"
+
+msgid "delivery attempts"
+msgstr "delivery attempts"
 
 msgid "Access denied"
 msgstr "Access denied"
@@ -442,7 +574,6 @@ msgstr "Skip to content"
 msgid "Classroom %(code)s"
 msgstr "Classroom %(code)s"
 
-#| msgid "Classrooms"
 msgid "Classroom passport"
 msgstr "Classroom passport"
 
@@ -450,7 +581,6 @@ msgstr "Classroom passport"
 msgid "Floor %(number)s"
 msgstr "Floor %(number)s"
 
-#| msgid "Report a problem in this classroom"
 msgid "Requests for this classroom"
 msgstr "Requests for this classroom"
 
@@ -463,7 +593,6 @@ msgstr "Floor"
 msgid "Seats"
 msgstr "Seats"
 
-#| msgid "Send request"
 msgid "Open requests"
 msgstr "Open requests"
 
@@ -485,15 +614,12 @@ msgstr "This public page shows only information about the classroom and the tota
 msgid "Print the QR sign"
 msgstr "Print the QR sign"
 
-#| msgid "inventory number"
 msgid "Inventory numbers"
 msgstr "Inventory numbers"
 
-#| msgid "Reassign"
 msgid "QR sign"
 msgstr "QR sign"
 
-#| msgid "Printer"
 msgid "Print"
 msgstr "Print"
 
@@ -594,6 +720,61 @@ msgstr "The specialist replies and marks the request as solved."
 msgid "You confirm the solution or reopen the request."
 msgstr "You confirm the solution or reopen the request."
 
+msgid "Delete the deadline"
+msgstr "Delete the deadline"
+
+#, python-format
+msgid "Delete «%(title)s» (%(time)s)? Its reminder will not be sent."
+msgstr "Delete «%(title)s» (%(time)s)? Its reminder will not be sent."
+
+msgid "Delete"
+msgstr "Delete"
+
+msgid "Cancel"
+msgstr "Cancel"
+
+msgid "Add a deadline"
+msgstr "Add a deadline"
+
+msgid "Edit the deadline"
+msgstr "Edit the deadline"
+
+msgid "My deadlines"
+msgstr "My deadlines"
+
+#, python-format
+msgid "The reminder is sent to %(email)s. If you move or delete the deadline, the old reminder is cancelled."
+msgstr "The reminder is sent to %(email)s. If you move or delete the deadline, the old reminder is cancelled."
+
+#, python-format
+msgid "Reminder sent (%(time)s)"
+msgstr "Reminder sent (%(time)s)"
+
+msgid "Reminder could not be sent"
+msgstr "Reminder could not be sent"
+
+msgid "Reminder cancelled"
+msgstr "Reminder cancelled"
+
+#, python-format
+msgid "Email reminder at %(time)s"
+msgstr "Email reminder at %(time)s"
+
+msgid "Edit"
+msgstr "Edit"
+
+msgid "Only you can see your deadlines. Times are shown in Asia/Almaty."
+msgstr "Only you can see your deadlines. Times are shown in Asia/Almaty."
+
+msgid "Upcoming"
+msgstr "Upcoming"
+
+msgid "No upcoming deadlines."
+msgstr "No upcoming deadlines."
+
+msgid "Past"
+msgstr "Past"
+
 msgid "Main menu"
 msgstr "Main menu"
 
@@ -627,6 +808,46 @@ msgstr "Log out"
 msgid "Interface language"
 msgstr "Interface language"
 
+#, python-format
+msgid "Reminder about your deadline «%(title)s»."
+msgstr "Reminder about your deadline «%(title)s»."
+
+msgid "Due"
+msgstr "Due"
+
+#, python-format
+msgid "[CampusService] Reminder: %(title)s"
+msgstr "[CampusService] Reminder: %(title)s"
+
+#| msgid "Request %(number)s is assigned to you."
+msgid "Request %(number)s in classroom %(room)s is assigned to you."
+msgstr "Request %(number)s in classroom %(room)s is assigned to you."
+
+msgid "Problem type"
+msgstr "Problem type"
+
+#| msgid "Open the request queue"
+msgid "Open the request"
+msgstr "Open the request"
+
+msgid "The link opens after signing in; CampusService access rules apply."
+msgstr "The link opens after signing in; CampusService access rules apply."
+
+#| msgid "Request %(number)s is assigned to you."
+msgid "[CampusService] Request %(number)s is assigned to you — %(room)s"
+msgstr "[CampusService] Request %(number)s is assigned to you — %(room)s"
+
+#, python-format
+msgid "A new request %(number)s was sent for classroom %(room)s."
+msgstr "A new request %(number)s was sent for classroom %(room)s."
+
+msgid "Description"
+msgstr "Description"
+
+#, python-format
+msgid "[CampusService] New request %(number)s — %(room)s"
+msgstr "[CampusService] New request %(number)s — %(room)s"
+
 msgid "Choose the place, the problem type and describe what happened. You will get a request number right away."
 msgstr "Choose the place, the problem type and describe what happened. You will get a request number right away."
 
@@ -653,9 +874,6 @@ msgstr "Request details"
 msgid "Workstation"
 msgstr "Workstation"
 
-msgid "Problem type"
-msgstr "Problem type"
-
 msgid "Author"
 msgstr "Author"
 
@@ -664,9 +882,6 @@ msgstr "Assignee"
 
 msgid "Created"
 msgstr "Created"
-
-msgid "Description"
-msgstr "Description"
 
 msgid "Solution"
 msgstr "Solution"
@@ -834,36 +1049,41 @@ msgstr "Request"
 msgid "Waiting"
 msgstr "Waiting"
 
-msgid "The text is too long."
-msgstr "The text is too long."
-
+#| msgid "Choose a classroom"
 msgid "Choose a classroom."
 msgstr "Choose a classroom."
 
+#| msgid "%(total)s workstation"
+#| msgid_plural "%(total)s workstations"
 msgid "Not a specific workstation"
 msgstr "Not a specific workstation"
 
 msgid "Choose a workstation from the list."
 msgstr "Choose a workstation from the list."
 
+#| msgid "Problem type"
 msgid "Choose a problem type"
 msgstr "Choose a problem type"
 
 msgid "What exactly does not work? Up to 2000 characters."
 msgstr "What exactly does not work? Up to 2000 characters."
 
+#| msgid "Where is the problem?"
 msgid "Describe the problem."
 msgstr "Describe the problem."
 
 msgid "The workstation does not belong to the chosen classroom."
 msgstr "The workstation does not belong to the chosen classroom."
 
+#| msgid "Request %(number)s"
 msgid "Request number"
 msgstr "Request number"
 
+#| msgid "IT specialist"
 msgid "Choose a specialist"
 msgstr "Choose a specialist"
 
+#| msgid "The administrator assigns an IT specialist."
 msgid "Choose an active IT specialist."
 msgstr "Choose an active IT specialist."
 
@@ -882,42 +1102,52 @@ msgstr "The end date cannot be earlier than the start date."
 msgid "New"
 msgstr "New"
 
+#| msgid "Assignee"
 msgid "Assigned"
 msgstr "Assigned"
 
 msgid "Solved"
 msgstr "Solved"
 
+#| msgid "Close menu"
 msgid "Closed"
 msgstr "Closed"
 
+#| msgid "Author"
 msgid "author"
 msgstr "author"
 
 msgid "category"
 msgstr "category"
 
+#| msgid "Description"
 msgid "description"
 msgstr "description"
 
+#| msgid "Status"
 msgid "status"
 msgstr "status"
 
+#| msgid "Assignee"
 msgid "assignee"
 msgstr "assignee"
 
+#| msgid "Solution"
 msgid "solution"
 msgstr "solution"
 
+#| msgid "Created"
 msgid "created"
 msgstr "created"
 
+#| msgid "Not assigned"
 msgid "assigned"
 msgstr "assigned"
 
 msgid "work started"
 msgstr "work started"
 
+#| msgid "Mark as solved"
 msgid "solved"
 msgstr "solved"
 
@@ -927,42 +1157,55 @@ msgstr "closed"
 msgid "updated"
 msgstr "updated"
 
+#| msgid "Request"
 msgid "request"
 msgstr "request"
 
+#| msgid "Requests"
 msgid "requests"
 msgstr "requests"
 
+#| msgid "Not assigned"
 msgid "Specialist assigned"
 msgstr "Specialist assigned"
 
+#| msgid "History"
 msgid "history entry"
 msgstr "history entry"
 
+#| msgid "History"
 msgid "history"
 msgstr "history"
 
+#| msgid "Comments"
 msgid "comment"
 msgstr "comment"
 
+#| msgid "Comments"
 msgid "comments"
 msgstr "comments"
 
+#| msgid "Request created"
 msgid "Request registered"
 msgstr "Request registered"
 
+#| msgid "Assigned to me"
 msgid "Assigned to you"
 msgstr "Assigned to you"
 
+#| msgid "Send comment"
 msgid "New comment"
 msgstr "New comment"
 
+#| msgid "Notifications"
 msgid "notification"
 msgstr "notification"
 
+#| msgid "Notifications"
 msgid "notifications"
 msgstr "notifications"
 
+#| msgid "Choose a classroom"
 msgid "Choose an active classroom and category."
 msgstr "Choose an active classroom and category."
 
@@ -978,6 +1221,7 @@ msgstr "Only an assigned request can be taken into work."
 msgid "Only a request in progress can be marked as solved."
 msgstr "Only a request in progress can be marked as solved."
 
+#| msgid "Check the solution"
 msgid "Describe the solution."
 msgstr "Describe the solution."
 
@@ -993,10 +1237,11 @@ msgstr "Explain why the problem is not solved."
 msgid "Comments cannot be added to a closed request."
 msgstr "Comments cannot be added to a closed request."
 
+#| msgid "The queue is empty."
 msgid "The comment is empty."
 msgstr "The comment is empty."
 
-#, python-format
+#| msgid "%(minutes)s min"
 msgid "%(n)s min"
 msgstr "%(n)s min"
 
@@ -1008,20 +1253,24 @@ msgstr "%(n)s h"
 msgid "%(n)s d"
 msgstr "%(n)s d"
 
+#| msgid "IT specialist"
 msgid "The specialist is assigned."
 msgstr "The specialist is assigned."
 
 msgid "The request is in progress."
 msgstr "The request is in progress."
 
+#| msgid "The specialist replies and marks the request as solved."
 msgid "The request is marked as solved."
 msgstr "The request is marked as solved."
 
 msgid "Thank you! The request is closed."
 msgstr "Thank you! The request is closed."
 
+#| msgid "No open requests are assigned to you."
 msgid "The request is returned to work."
 msgstr "The request is returned to work."
 
+#| msgid "No comments yet."
 msgid "The comment is added."
 msgstr "The comment is added."

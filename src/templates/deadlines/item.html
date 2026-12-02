@@ -1,0 +1,22 @@
+{% load i18n %}<li class="deadline-item">
+  <div class="deadline-main">
+    <p class="deadline-title">{{ d.title }}</p>
+    <p class="deadline-meta">
+      <span class="meta-age"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg><time datetime="{{ d.due_at|date:'c' }}">{{ d.due_at|date:"d.m.Y H:i" }}</time></span>
+      {% if d.remind_at %}
+        <span class="reminder reminder-{{ d.reminder_state }}"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-bell"></use></svg>
+          {% if d.reminder_state == "sent" %}{% blocktranslate with time=d.remind_at|date:"d.m.Y H:i" %}Reminder sent ({{ time }}){% endblocktranslate %}
+          {% elif d.reminder_state == "failed" %}{% translate "Reminder could not be sent" %}
+          {% elif d.reminder_state == "cancelled" %}{% translate "Reminder cancelled" %}
+          {% else %}{% blocktranslate with time=d.remind_at|date:"d.m.Y H:i" %}Email reminder at {{ time }}{% endblocktranslate %}{% endif %}
+        </span>
+      {% else %}
+        <span class="muted">{% translate "No reminder" %}</span>
+      {% endif %}
+    </p>
+  </div>
+  <div class="deadline-actions">
+    <a class="btn btn-ghost btn-sm" href="{% url 'deadline_edit' d.pk %}">{% translate "Edit" %}</a>
+    <a class="btn btn-ghost btn-sm" href="{% url 'deadline_delete' d.pk %}">{% translate "Delete" %}</a>
+  </div>
+</li>

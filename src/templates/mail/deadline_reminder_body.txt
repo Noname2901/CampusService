@@ -1,0 +1,4 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate with title=deadline.title|default:p.title %}Reminder about your deadline «{{ title }}».{% endblocktranslate %}
+{% if deadline %}{% translate "Due" %}: {{ deadline.due_at|date:"d.m.Y H:i" }} (Asia/Almaty)
+{% endif %}
+{% translate "My deadlines" %}: {{ p.url }}{% endautoescape %}

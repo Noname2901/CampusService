@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Delete the deadline" %} · CampusService{% endblock %}
+
+{% block content %}
+<header class="page-header"><div><h1>{% translate "Delete the deadline" %}</h1></div></header>
+<form class="card" method="post">
+  {% csrf_token %}
+  <p>{% blocktranslate with title=deadline.title time=deadline.due_at|date:"d.m.Y H:i" %}Delete «{{ title }}» ({{ time }})? Its reminder will not be sent.{% endblocktranslate %}</p>
+  <div class="picker-actions">
+    <button class="btn btn-primary" type="submit">{% translate "Delete" %}</button>
+    <a class="btn btn-ghost" href="{% url 'deadline_list' %}">{% translate "Cancel" %}</a>
+  </div>
+</form>
+{% endblock %}

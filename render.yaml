@@ -37,6 +37,28 @@ services:
         fromDatabase:
           name: campusservice-db
           property: connectionString
+      # Email (6-кезең, docs/adr/0004): хаттар outbox кестесінен сайт процесінің ішіндегі
+      # фондық ағынмен жіберіледі — бөлек ақылы worker не cron қажет емес.
+      # SMTP: 587 (STARTTLS) не 465 (SSL); 25-порт Render-де жабық.
+      # EMAIL_HOST бос болса, хаттар кезекте күтеді және ештеңе жоғалмайды.
+      - key: OUTBOX_WORKER
+        value: "1"
+      - key: DJANGO_EMAIL_BACKEND
+        value: django.core.mail.backends.smtp.EmailBackend
+      - key: EMAIL_PORT
+        value: "587"
+      - key: EMAIL_USE_TLS
+        value: "1"
+      - key: EMAIL_HOST                # мысалы, smtp-relay.brevo.com не smtp.gmail.com
+        sync: false
+      - key: EMAIL_HOST_USER
+        sync: false
+      - key: EMAIL_HOST_PASSWORD       # SMTP кілті / қолданба құпиясөзі — тек Render Dashboard-та
+        sync: false
+      - key: DEFAULT_FROM_EMAIL        # мысалы, CampusService <noreply@example.com>
+        sync: false
+      - key: IT_DUTY_EMAIL             # дежурный IT-қызметтің ортақ мекенжайы
+        sync: false
       # Ай сайынғы қалпына келтіру тексеруі осы сервистің Shell бетінен іске қосылады (ADR-0003).
       # Мұнда R2-нің ТЕК ОҚУҒА арналған кілті: сайт бұзылса да, көшірмелерді өзгерту не жою мүмкін емес.
       - key: BACKUP_S3_PREFIX

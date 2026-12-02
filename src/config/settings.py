@@ -53,6 +53,8 @@ INSTALLED_APPS = [
     "accounts",
     "campus",
     "tickets",
+    "mailer",
+    "deadlines",
 ]
 
 MIDDLEWARE = [
@@ -200,9 +202,29 @@ LOGIN_THROTTLE = {
 }
 AUTHENTICATION_BACKENDS = ["accounts.backends.ThrottledModelBackend"]
 
+# ---------- Email (6-кезең, docs/adr/0004) ----------
+# Барлық мәндер орта айнымалыларынан; құпиясөз репозиторийге де, журналға да түспейді (NFR-06).
+EMAIL_BACKEND = env("DJANGO_EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
+EMAIL_HOST = env("EMAIL_HOST", "")
+EMAIL_PORT = int(env("EMAIL_PORT", "587"))
+EMAIL_HOST_USER = env("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_TLS = env_bool("EMAIL_USE_TLS", "1")
+EMAIL_USE_SSL = env_bool("EMAIL_USE_SSL", "0")
+EMAIL_TIMEOUT = int(env("EMAIL_TIMEOUT", "15"))
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "CampusService <no-reply@localhost>")
+# Жаңа өтінімдер туралы хат баратын IT кезекші қызметінің ортақ мекенжайы. Бос болса, хат жасалмайды.
+IT_DUTY_EMAIL = env("IT_DUTY_EMAIL", "")
+# Outbox өңдеушісі gunicorn ішінде (gunicorn.conf.py → mailer/worker.py).
+OUTBOX_WORKER = env_bool("OUTBOX_WORKER", "0")
+OUTBOX_POLL_SECONDS = int(env("OUTBOX_POLL_SECONDS", "30"))
+# Хаттағы сілтемелер үшін: PUBLIC_BASE_URL бос болғанда (жергілікті орта).
+LOCAL_BASE_URL = env("DJANGO_LOCAL_BASE_URL", "http://localhost:8000")
+
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
     "handlers": {"console": {"class": "logging.StreamHandler"}},
     "root": {"handlers": ["console"], "level": env("DJANGO_LOG_LEVEL", "INFO")},
+    "loggers": {"mailer": {"level": "INFO"}},
 }
