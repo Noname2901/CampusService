@@ -81,6 +81,36 @@ msgstr "Сурет файлын таңдаңыз."
 msgid "JPEG, PNG or WebP, up to 5 MB, from 64 to 4096 px on each side. The image is cropped to a square."
 msgstr "JPEG, PNG не WebP, 5 МБ-қа дейін, әр жағы 64–4096 px. Сурет шаршыға қиылады."
 
+msgid "Reason (optional)"
+msgstr "Себебі (міндетті емес)"
+
+msgid "Reason for closing"
+msgstr "Жабу себебі"
+
+msgid "Write the reason for closing the account."
+msgstr "Аккаунтты жабу себебін жазыңыз."
+
+msgid "I understand that closing cannot be undone: the person loses access, the email and the nickname are released."
+msgstr "Жабуды қайтаруға болмайтынын түсінемін: адам кіре алмайды, email мен никнейм босатылады."
+
+msgid "Confirm that you want to close the account."
+msgstr "Аккаунтты жабуды растаңыз."
+
+msgid "This IT specialist still has open requests. Reassign them to another active specialist first."
+msgstr "Бұл IT маманында әлі жабылмаған өтінімдер бар. Алдымен оларды басқа белсенді маманға тағайындаңыз."
+
+msgid "Only an active account can be blocked."
+msgstr "Тек белсенді аккаунтты бұғаттауға болады."
+
+msgid "Only a blocked account can be unblocked."
+msgstr "Тек бұғатталған аккаунтты бұғаттан шығаруға болады."
+
+msgid "The account is already closed."
+msgstr "Аккаунт бұрыннан жабық."
+
+msgid "Reassigned by the administrator before blocking or closing the previous specialist's account."
+msgstr "Алдыңғы маманның аккаунты бұғатталар не жабылар алдында әкімші қайта тағайындады."
+
 msgid "Student"
 msgstr "Студент"
 
@@ -92,6 +122,18 @@ msgstr "IT маманы"
 
 msgid "Administrator"
 msgstr "Әкімші"
+
+msgid "Active"
+msgstr "Белсенді"
+
+msgid "Blocked"
+msgstr "Бұғатталған"
+
+msgid "Closed"
+msgstr "Жабылды"
+
+msgid "account status"
+msgstr "аккаунт күйі"
 
 msgid "nickname"
 msgstr "никнейм"
@@ -119,6 +161,15 @@ msgstr "кіру әрекеттерін шектеу"
 
 msgid "login throttles"
 msgstr "кіру әрекеттерін шектеу"
+
+msgid "Unblocked"
+msgstr "Бұғаттан шығарылды"
+
+msgid "account action"
+msgstr "аккаунт әрекеті"
+
+msgid "account actions"
+msgstr "аккаунт әрекеттері"
 
 msgid "The nickname must be 3 to 32 characters long."
 msgstr "Никнейм 3–32 таңбадан тұруы керек."
@@ -154,8 +205,25 @@ msgstr[1] "Сәтсіз әрекеттер тым көп. %(minutes)s минут
 msgid "Registration complete. Your role is Student."
 msgstr "Тіркелу аяқталды. Сіздің рөліңіз — студент."
 
+msgid "The account is blocked. Active sessions are ended."
+msgstr "Аккаунт бұғатталды. Белсенді сессиялар аяқталды."
+
+msgid "The account is unblocked."
+msgstr "Аккаунт бұғаттан шығарылды."
+
+msgid "The account is closed. Its requests and audit are kept."
+msgstr "Аккаунт жабылды. Оның өтінімдері мен аудиті сақталды."
+
+msgid "%(n)s request is reassigned."
+msgid_plural "%(n)s requests are reassigned."
+msgstr[0] "%(n)s өтінім қайта тағайындалды"
+msgstr[1] "%(n)s өтінім қайта тағайындалды"
+
 msgid "Choose a role from the list."
 msgstr "Рөлді тізімнен таңдаңыз."
+
+msgid "The role of a closed account cannot be changed."
+msgstr "Жабылған аккаунттың рөлін өзгертуге болмайды."
 
 #, python-format
 msgid "Role of %(name)s changed to: %(role)s."
@@ -277,6 +345,7 @@ msgstr "Кірістірілген кеңес."
 msgid "Write your question."
 msgstr "Сұрағыңызды жазыңыз."
 
+#, python-format
 msgid "The question is too long: at most %(n)s characters."
 msgstr "Сұрақ тым ұзын: ең көбі %(n)s таңба."
 
@@ -418,9 +487,6 @@ msgstr "Хабарлама жазыңыз…"
 
 msgid "Write a message."
 msgstr "Хабарлама жазыңыз."
-
-msgid "Reason (optional)"
-msgstr "Себебі (міндетті емес)"
 
 msgid "chat message"
 msgstr "чат хабарламасы"
@@ -794,14 +860,105 @@ msgstr "Жаңа есептік жазбаға студент рөлі бері�
 msgid "Already registered?"
 msgstr "Тіркелгенсіз бе?"
 
-msgid "Every new account is a student. Only an administrator can assign another role; each change is recorded in the audit log."
-msgstr "Әр жаңа есептік жазба — студент. Басқа рөлді тек әкімші тағайындай алады; әр өзгеріс аудит журналына жазылады."
+msgid "Breadcrumbs"
+msgstr "Навигация жолы"
+
+msgid "You cannot block, unblock or close your own account."
+msgstr "Өз аккаунтыңызды бұғаттауға, бұғаттан шығаруға не жабуға болмайды."
+
+msgid "Administrator accounts are protected: they cannot be blocked, unblocked or closed here."
+msgstr "Әкімші аккаунттары қорғалған: оларды мұнда бұғаттауға, бұғаттан шығаруға не жабуға болмайды."
+
+msgid "Open requests of this specialist"
+msgstr "Бұл маманның жабылмаған өтінімдері"
+
+msgid "Before blocking, closing or changing the role, reassign these requests to another active IT specialist. Their statuses do not change."
+msgstr "Бұғаттау, жабу не рөлді өзгерту алдында бұл өтінімдерді басқа белсенді IT маманына тағайындаңыз. Олардың мәртебесі өзгермейді."
+
+msgid "New specialist for %(number)s"
+msgstr "%(number)s үшін жаңа маман"
+
+msgid "Choose a specialist"
+msgstr "Маманды таңдаңыз"
+
+msgid "Reassign"
+msgstr "Қайта тағайындау"
+
+msgid "Reassign all to"
+msgstr "Барлығын тағайындау:"
+
+msgid "Reassign all"
+msgstr "Барлығын қайта тағайындау"
+
+msgid "There is no other active IT specialist. Assign the IT specialist role to someone first."
+msgstr "Басқа белсенді IT маманы жоқ. Алдымен біреуге IT маманы рөлін беріңіз."
+
+msgid "Save"
+msgstr "Сақтау"
+
+msgid "Access"
+msgstr "Қолжетімділік"
+
+msgid "Blocking stops access at once and ends all active sessions. The account can be unblocked later."
+msgstr "Бұғаттау кіруді бірден тоқтатып, барлық белсенді сессияларды аяқтайды. Кейін бұғаттан шығаруға болады."
+
+msgid "Block the account"
+msgstr "Аккаунтты бұғаттау"
+
+msgid "The account is blocked: the person cannot sign in."
+msgstr "Аккаунт бұғатталған: адам жүйеге кіре алмайды."
+
+msgid "Unblock the account"
+msgstr "Аккаунтты бұғаттан шығару"
+
+msgid "The account is closed. Its requests, messages and audit are kept."
+msgstr "Аккаунт жабық. Оның өтінімдері, хабарламалары мен аудиті сақталған."
+
+msgid "Close the account"
+msgstr "Аккаунтты жабу"
+
+msgid "Closing cannot be undone. The person loses access, the email and the nickname are released, the avatar is deleted. Requests, history, chat messages and the audit log are kept. Registering again with the same email creates a new student account without access to this history."
+msgstr "Жабуды қайтаруға болмайды. Адам кіре алмайды, email мен никнейм босатылады, аватар жойылады. Өтінімдер, тарих, чат хабарламалары мен аудит сақталады. Сол email-мен қайта тіркелу осы тарихқа қолжетімсіз жаңа студент аккаунтын жасайды."
+
+msgid "Audit log"
+msgstr "Аудит журналы"
+
+#, python-format
+msgid "by %(actor)s"
+msgstr "орындаған: %(actor)s"
+
+msgid "Reason"
+msgstr "Себебі"
+
+msgid "Email at closing"
+msgstr "Жабылған кездегі email"
+
+msgid "No actions yet."
+msgstr "Әзірге әрекет жоқ."
+
+msgid "Every new account is a student. Only an administrator can assign another role, block, unblock or close an account; each action is recorded in the audit log."
+msgstr "Әр жаңа аккаунт — студент. Басқа рөлді беру, аккаунтты бұғаттау, бұғаттан шығару не жабу — тек әкімшіде; әр әрекет аудитке жазылады."
 
 msgid "Search by name or email"
 msgstr "Аты немесе email бойынша іздеу"
 
+msgid "Name or email…"
+msgstr "Аты-жөні не email…"
+
+msgid "All roles"
+msgstr "Барлық рөлдер"
+
+msgid "Account status"
+msgstr "Аккаунт күйі"
+
+msgid "All statuses"
+msgstr "Барлық күйлер"
+
 msgid "Search"
 msgstr "Іздеу"
+
+msgid "Reset filters"
+msgstr "Сүзгілерді тазалау"
 
 msgid "You cannot change your own role."
 msgstr "Өз рөліңізді өзгерте алмайсыз."
@@ -810,8 +967,11 @@ msgstr "Өз рөліңізді өзгерте алмайсыз."
 msgid "Role of %(name)s"
 msgstr "%(name)s рөлі"
 
-msgid "Save"
-msgstr "Сақтау"
+msgid "Manage"
+msgstr "Басқару"
+
+msgid "Audit"
+msgstr "Аудит"
 
 msgid "No users found."
 msgstr "Пайдаланушылар табылмады."
@@ -886,9 +1046,6 @@ msgstr "Басып шығару"
 
 msgid "QR code to the classroom passport"
 msgstr "Аудитория паспортына апаратын QR код"
-
-msgid "Breadcrumbs"
-msgstr "Навигация жолы"
 
 msgid "Type"
 msgstr "Түрі"
@@ -1339,9 +1496,6 @@ msgstr "Шешім"
 msgid "Actions"
 msgstr "Әрекеттер"
 
-msgid "Reassign"
-msgstr "Қайта тағайындау"
-
 msgid "Assign"
 msgstr "Тағайындау"
 
@@ -1523,9 +1677,6 @@ msgstr "Бұл жұмыс орны таңдалған аудиторияға ж�
 msgid "Request number"
 msgstr "Өтінім нөмірі"
 
-msgid "Choose a specialist"
-msgstr "Маманды таңдаңыз"
-
 msgid "Choose an active IT specialist."
 msgstr "Белсенді IT маманын таңдаңыз."
 
@@ -1549,9 +1700,6 @@ msgstr "Тағайындалды"
 
 msgid "Solved"
 msgstr "Шешілді"
-
-msgid "Closed"
-msgstr "Жабылды"
 
 msgid "author"
 msgstr "автор"
@@ -1633,6 +1781,9 @@ msgstr "Маманды тек жаңа немесе тағайындалған �
 
 msgid "This specialist is already assigned."
 msgstr "Бұл маман тағайындалып қойған."
+
+msgid "Only an open request with a specialist can be reassigned."
+msgstr "Тек маманы бар жабылмаған өтінімді қайта тағайындауға болады."
 
 msgid "Only an assigned request can be taken into work."
 msgstr "Жұмысқа тек тағайындалған өтінімді алуға болады."

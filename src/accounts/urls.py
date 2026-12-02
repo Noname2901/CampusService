@@ -13,5 +13,10 @@ urlpatterns = [
     path("profile/avatar/delete/", views.avatar_delete, name="avatar_delete"),
     path("avatars/<int:user_id>/", views.avatar, name="avatar"),
     path("users/", views.user_list, name="user_list"),
+    path("users/<int:user_id>/", views.user_detail, name="user_detail"),
     path("users/<int:user_id>/role/", views.change_role, name="change_role"),
+    path("users/<int:user_id>/block/", views.account_block, name="account_block"),
+    path("users/<int:user_id>/unblock/", views.account_unblock, name="account_unblock"),
+    path("users/<int:user_id>/close/", views.account_close, name="account_close"),
+    path("users/<int:user_id>/reassign/", views.account_reassign, name="account_reassign"),
 ]

@@ -185,3 +185,28 @@ class AvatarForm(forms.Form):
         help_text=_("JPEG, PNG or WebP, up to 5 MB, from 64 to 4096 px on each side. The image is cropped to a square."),
         widget=forms.ClearableFileInput(attrs={"accept": "image/jpeg,image/png,image/webp"}),
     )
+
+
+class BlockAccountForm(forms.Form):
+    reason = forms.CharField(
+        label=_("Reason (optional)"), required=False, max_length=500,
+        widget=forms.Textarea(attrs={"rows": 2, "autocomplete": "off"}),
+    )
+
+
+class CloseAccountForm(forms.Form):
+    reason = forms.CharField(
+        label=_("Reason for closing"), max_length=500,
+        error_messages={"required": _("Write the reason for closing the account.")},
+        widget=forms.Textarea(attrs={"rows": 3, "autocomplete": "off"}),
+    )
+    confirm = forms.BooleanField(
+        label=_("I understand that closing cannot be undone: the person loses access, the email and the nickname are released."),
+        error_messages={"required": _("Confirm that you want to close the account.")},
+    )
+
+    def clean_reason(self):
+        reason = self.cleaned_data["reason"].strip()
+        if not reason:
+            raise ValidationError(_("Write the reason for closing the account."))
+        return reason

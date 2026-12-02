@@ -81,6 +81,36 @@ msgstr "Выберите файл изображения."
 msgid "JPEG, PNG or WebP, up to 5 MB, from 64 to 4096 px on each side. The image is cropped to a square."
 msgstr "JPEG, PNG или WebP, до 5 МБ, каждая сторона от 64 до 4096 px. Изображение обрезается до квадрата."
 
+msgid "Reason (optional)"
+msgstr "Причина (необязательно)"
+
+msgid "Reason for closing"
+msgstr "Причина закрытия"
+
+msgid "Write the reason for closing the account."
+msgstr "Укажите причину закрытия аккаунта."
+
+msgid "I understand that closing cannot be undone: the person loses access, the email and the nickname are released."
+msgstr "Я понимаю, что закрытие необратимо: человек теряет доступ, email и никнейм освобождаются."
+
+msgid "Confirm that you want to close the account."
+msgstr "Подтвердите закрытие аккаунта."
+
+msgid "This IT specialist still has open requests. Reassign them to another active specialist first."
+msgstr "У этого IT-специалиста есть незакрытые заявки. Сначала переназначьте их другому активному специалисту."
+
+msgid "Only an active account can be blocked."
+msgstr "Заблокировать можно только активный аккаунт."
+
+msgid "Only a blocked account can be unblocked."
+msgstr "Разблокировать можно только заблокированный аккаунт."
+
+msgid "The account is already closed."
+msgstr "Аккаунт уже закрыт."
+
+msgid "Reassigned by the administrator before blocking or closing the previous specialist's account."
+msgstr "Переназначено администратором перед блокировкой или закрытием аккаунта прежнего специалиста."
+
 msgid "Student"
 msgstr "Студент"
 
@@ -92,6 +122,18 @@ msgstr "IT-специалист"
 
 msgid "Administrator"
 msgstr "Администратор"
+
+msgid "Active"
+msgstr "Активен"
+
+msgid "Blocked"
+msgstr "Заблокирован"
+
+msgid "Closed"
+msgstr "Закрыта"
+
+msgid "account status"
+msgstr "состояние аккаунта"
 
 msgid "nickname"
 msgstr "никнейм"
@@ -119,6 +161,15 @@ msgstr "ограничение попыток входа"
 
 msgid "login throttles"
 msgstr "ограничения попыток входа"
+
+msgid "Unblocked"
+msgstr "Разблокирован"
+
+msgid "account action"
+msgstr "действие с аккаунтом"
+
+msgid "account actions"
+msgstr "действия с аккаунтами"
 
 msgid "The nickname must be 3 to 32 characters long."
 msgstr "Никнейм должен содержать от 3 до 32 символов."
@@ -156,8 +207,27 @@ msgstr[3] "Слишком много неудачных попыток. Повт
 msgid "Registration complete. Your role is Student."
 msgstr "Регистрация завершена. Ваша роль — студент."
 
+msgid "The account is blocked. Active sessions are ended."
+msgstr "Аккаунт заблокирован. Активные сессии завершены."
+
+msgid "The account is unblocked."
+msgstr "Аккаунт разблокирован."
+
+msgid "The account is closed. Its requests and audit are kept."
+msgstr "Аккаунт закрыт. Его заявки и аудит сохранены."
+
+msgid "%(n)s request is reassigned."
+msgid_plural "%(n)s requests are reassigned."
+msgstr[0] "%(n)s заявка переназначена"
+msgstr[1] "%(n)s заявки переназначены"
+msgstr[2] "%(n)s заявок переназначено"
+msgstr[3] "%(n)s заявки переназначено"
+
 msgid "Choose a role from the list."
 msgstr "Выберите роль из списка."
+
+msgid "The role of a closed account cannot be changed."
+msgstr "Роль закрытого аккаунта изменить нельзя."
 
 #, python-format
 msgid "Role of %(name)s changed to: %(role)s."
@@ -279,6 +349,7 @@ msgstr "Встроенная подсказка."
 msgid "Write your question."
 msgstr "Напишите ваш вопрос."
 
+#, python-format
 msgid "The question is too long: at most %(n)s characters."
 msgstr "Вопрос слишком длинный: не более %(n)s символов."
 
@@ -420,9 +491,6 @@ msgstr "Напишите сообщение…"
 
 msgid "Write a message."
 msgstr "Напишите сообщение."
-
-msgid "Reason (optional)"
-msgstr "Причина (необязательно)"
 
 msgid "chat message"
 msgstr "сообщение чата"
@@ -800,14 +868,105 @@ msgstr "Новой учётной записи назначается роль �
 msgid "Already registered?"
 msgstr "Уже зарегистрированы?"
 
-msgid "Every new account is a student. Only an administrator can assign another role; each change is recorded in the audit log."
-msgstr "Каждая новая учётная запись — студент. Другую роль может назначить только администратор; каждое изменение записывается в журнал аудита."
+msgid "Breadcrumbs"
+msgstr "Навигационная цепочка"
+
+msgid "You cannot block, unblock or close your own account."
+msgstr "Нельзя блокировать, разблокировать или закрывать собственный аккаунт."
+
+msgid "Administrator accounts are protected: they cannot be blocked, unblocked or closed here."
+msgstr "Аккаунты администраторов защищены: здесь их нельзя блокировать, разблокировать или закрывать."
+
+msgid "Open requests of this specialist"
+msgstr "Незакрытые заявки этого специалиста"
+
+msgid "Before blocking, closing or changing the role, reassign these requests to another active IT specialist. Their statuses do not change."
+msgstr "Перед блокировкой, закрытием или сменой роли переназначьте эти заявки другому активному IT-специалисту. Их статусы не изменятся."
+
+msgid "New specialist for %(number)s"
+msgstr "Новый специалист для %(number)s"
+
+msgid "Choose a specialist"
+msgstr "Выберите специалиста"
+
+msgid "Reassign"
+msgstr "Переназначить"
+
+msgid "Reassign all to"
+msgstr "Переназначить все на"
+
+msgid "Reassign all"
+msgstr "Переназначить все"
+
+msgid "There is no other active IT specialist. Assign the IT specialist role to someone first."
+msgstr "Другого активного IT-специалиста нет. Сначала назначьте кому-нибудь роль IT-специалиста."
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Access"
+msgstr "Доступ"
+
+msgid "Blocking stops access at once and ends all active sessions. The account can be unblocked later."
+msgstr "Блокировка сразу прекращает доступ и завершает все активные сессии. Позже аккаунт можно разблокировать."
+
+msgid "Block the account"
+msgstr "Заблокировать аккаунт"
+
+msgid "The account is blocked: the person cannot sign in."
+msgstr "Аккаунт заблокирован: человек не может войти."
+
+msgid "Unblock the account"
+msgstr "Разблокировать аккаунт"
+
+msgid "The account is closed. Its requests, messages and audit are kept."
+msgstr "Аккаунт закрыт. Его заявки, сообщения и аудит сохранены."
+
+msgid "Close the account"
+msgstr "Закрыть аккаунт"
+
+msgid "Closing cannot be undone. The person loses access, the email and the nickname are released, the avatar is deleted. Requests, history, chat messages and the audit log are kept. Registering again with the same email creates a new student account without access to this history."
+msgstr "Закрытие необратимо. Человек теряет доступ, email и никнейм освобождаются, аватар удаляется. Заявки, история, сообщения чата и аудит сохраняются. Повторная регистрация с тем же email создаёт новый аккаунт студента без доступа к этой истории."
+
+msgid "Audit log"
+msgstr "Журнал аудита"
+
+#, python-format
+msgid "by %(actor)s"
+msgstr "выполнил: %(actor)s"
+
+msgid "Reason"
+msgstr "Причина"
+
+msgid "Email at closing"
+msgstr "Email на момент закрытия"
+
+msgid "No actions yet."
+msgstr "Действий пока нет."
+
+msgid "Every new account is a student. Only an administrator can assign another role, block, unblock or close an account; each action is recorded in the audit log."
+msgstr "Каждый новый аккаунт — студент. Назначать другую роль, блокировать, разблокировать или закрывать аккаунт может только администратор; каждое действие записывается в аудит."
 
 msgid "Search by name or email"
 msgstr "Поиск по имени или email"
 
+msgid "Name or email…"
+msgstr "Имя или email…"
+
+msgid "All roles"
+msgstr "Все роли"
+
+msgid "Account status"
+msgstr "Состояние аккаунта"
+
+msgid "All statuses"
+msgstr "Все состояния"
+
 msgid "Search"
 msgstr "Найти"
+
+msgid "Reset filters"
+msgstr "Сбросить фильтры"
 
 msgid "You cannot change your own role."
 msgstr "Нельзя изменить собственную роль."
@@ -816,8 +975,11 @@ msgstr "Нельзя изменить собственную роль."
 msgid "Role of %(name)s"
 msgstr "Роль: %(name)s"
 
-msgid "Save"
-msgstr "Сохранить"
+msgid "Manage"
+msgstr "Управление"
+
+msgid "Audit"
+msgstr "Аудит"
 
 msgid "No users found."
 msgstr "Пользователи не найдены."
@@ -892,9 +1054,6 @@ msgstr "Печать"
 
 msgid "QR code to the classroom passport"
 msgstr "QR-код на паспорт аудитории"
-
-msgid "Breadcrumbs"
-msgstr "Навигационная цепочка"
 
 msgid "Type"
 msgstr "Тип"
@@ -1353,9 +1512,6 @@ msgstr "Решение"
 msgid "Actions"
 msgstr "Действия"
 
-msgid "Reassign"
-msgstr "Переназначить"
-
 msgid "Assign"
 msgstr "Назначить"
 
@@ -1539,9 +1695,6 @@ msgstr "Рабочее место не относится к выбранной 
 msgid "Request number"
 msgstr "Номер заявки"
 
-msgid "Choose a specialist"
-msgstr "Выберите специалиста"
-
 msgid "Choose an active IT specialist."
 msgstr "Выберите активного IT-специалиста."
 
@@ -1565,9 +1718,6 @@ msgstr "Назначена"
 
 msgid "Solved"
 msgstr "Решена"
-
-msgid "Closed"
-msgstr "Закрыта"
 
 msgid "author"
 msgstr "автор"
@@ -1649,6 +1799,9 @@ msgstr "Специалиста можно назначить только на �
 
 msgid "This specialist is already assigned."
 msgstr "Этот специалист уже назначен."
+
+msgid "Only an open request with a specialist can be reassigned."
+msgstr "Переназначить можно только незакрытую заявку со специалистом."
 
 msgid "Only an assigned request can be taken into work."
 msgstr "В работу можно взять только назначенную заявку."

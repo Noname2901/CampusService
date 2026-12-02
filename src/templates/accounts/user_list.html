@@ -6,13 +6,34 @@
 {% block content %}
 <section class="page-head">
   <h1>{% translate "Users and roles" %}</h1>
-  <p class="lead">{% translate "Every new account is a student. Only an administrator can assign another role; each change is recorded in the audit log." %}</p>
+  <p class="lead">{% translate "Every new account is a student. Only an administrator can assign another role, block, unblock or close an account; each action is recorded in the audit log." %}</p>
 </section>
 
-<form class="search-form" method="get" role="search">
-  <label class="visually-hidden" for="user-search">{% translate "Search by name or email" %}</label>
-  <input id="user-search" type="search" name="q" value="{{ query }}" placeholder="{% translate 'Search by name or email' %}">
-  <button class="btn btn-secondary" type="submit">{% translate "Search" %}</button>
+<form class="card user-filters" method="get" role="search">
+  <div class="user-filters-row">
+    <div class="field">
+      <label for="user-search">{% translate "Search by name or email" %}</label>
+      <input id="user-search" type="search" name="q" value="{{ query }}" placeholder="{% translate 'Name or email…' %}" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="field">
+      <label for="role-filter">{% translate "Role" %}</label>
+      <select id="role-filter" name="role">
+        <option value="">{% translate "All roles" %}</option>
+        {% for value, label in roles %}<option value="{{ value }}" {% if role_filter == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="status-filter">{% translate "Account status" %}</label>
+      <select id="status-filter" name="status">
+        <option value="">{% translate "All statuses" %}</option>
+        {% for value, label in statuses %}<option value="{{ value }}" {% if status_filter == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </div>
+  </div>
+  <div class="picker-actions">
+    <button class="btn btn-primary" type="submit">{% translate "Search" %}</button>
+    {% if query or role_filter or status_filter %}<a class="btn btn-ghost" href="{% url 'user_list' %}">{% translate "Reset filters" %}</a>{% endif %}
+  </div>
 </form>
 
 {% if page.object_list %}
@@ -20,12 +41,16 @@
   {% for person in page.object_list %}
     <li class="user-row">
       <div class="user-info">
-        <strong>{{ person.get_full_name|default:person.email }}</strong>
+        <a class="user-name" href="{% url 'user_detail' person.pk %}"><strong>{{ person.get_full_name|default:person.email }}</strong></a>
         <span class="muted">{{ person.email }}</span>
+        <span class="user-badges">
+          <span class="role-badge role-{{ person.profile.role }}">{{ person.profile.get_role_display }}</span>
+          <span class="status-badge status-{{ person.profile.status }}">{{ person.profile.get_status_display }}</span>
+        </span>
       </div>
       {% if person.pk == user.pk %}
-        <p class="muted user-self">{{ person.profile.get_role_display }} · {% translate "You cannot change your own role." %}</p>
-      {% else %}
+        <p class="muted user-self">{% translate "You cannot change your own role." %}</p>
+      {% elif person.profile.status != "closed" %}
         <form class="role-form" method="post" action="{% url 'change_role' person.pk %}">
           {% csrf_token %}
           <input type="hidden" name="next" value="{{ request.get_full_path }}">
@@ -36,7 +61,10 @@
             {% endfor %}
           </select>
           <button class="btn btn-secondary" type="submit">{% translate "Save" %}</button>
+          <a class="btn btn-ghost" href="{% url 'user_detail' person.pk %}">{% translate "Manage" %}</a>
         </form>
+      {% else %}
+        <a class="btn btn-ghost" href="{% url 'user_detail' person.pk %}">{% translate "Audit" %}</a>
       {% endif %}
     </li>
   {% endfor %}
@@ -47,9 +75,9 @@
 
 {% if page.has_other_pages %}
 <nav class="pager" aria-label="{% translate 'Pages' %}">
-  {% if page.has_previous %}<a class="btn btn-ghost" href="?q={{ query|urlencode }}&page={{ page.previous_page_number }}">{% translate "Previous" %}</a>{% endif %}
+  {% if page.has_previous %}<a class="btn btn-ghost" href="?{{ filter_query }}&page={{ page.previous_page_number }}">{% translate "Previous" %}</a>{% endif %}
   <span>{{ page.number }} / {{ page.paginator.num_pages }}</span>
-  {% if page.has_next %}<a class="btn btn-ghost" href="?q={{ query|urlencode }}&page={{ page.next_page_number }}">{% translate "Next" %}</a>{% endif %}
+  {% if page.has_next %}<a class="btn btn-ghost" href="?{{ filter_query }}&page={{ page.next_page_number }}">{% translate "Next" %}</a>{% endif %}
 </nav>
 {% endif %}
 {% endblock %}

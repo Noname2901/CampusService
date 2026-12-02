@@ -2869,3 +2869,149 @@ a.chat-author {
   border-color: rgba(255, 255, 255, 0.25);
   background: rgba(255, 255, 255, 0.06);
 }
+
+/* ---------- Пайдаланушылар және рөлдер: сүзгілер, аккаунт күйі, басқару ---------- */
+.user-filters {
+  margin-bottom: 20px;
+}
+
+.user-filters-row {
+  display: grid;
+  gap: 0 12px;
+}
+
+@media (min-width: 768px) {
+  .user-filters-row {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.user-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 0;
+}
+
+.user-name {
+  color: var(--text);
+}
+
+.status-active { background: #e3f6ea; color: #136036; border-color: #a9dfbd; }
+.status-blocked { background: #fff1db; color: #7a4a00; border-color: #f0c37a; }
+
+@media (prefers-color-scheme: dark) {
+  .status-active { background: #123222; color: #9fe3b8; border-color: #23573a; }
+  .status-blocked { background: #3a2a0e; color: #ffd08a; border-color: #6b4c17; }
+}
+
+.user-manage {
+  display: grid;
+  gap: 20px;
+  max-width: 860px;
+}
+
+.user-action-form {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.user-action-form .field {
+  width: 100%;
+}
+
+.panel-danger {
+  border-color: var(--danger);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+  border-color: var(--danger);
+}
+
+.btn-danger:hover {
+  filter: brightness(0.92);
+}
+
+.btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.checkbox-field label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.checkbox-field input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  flex: none;
+}
+
+.assign-list,
+.audit-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assign-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.assign-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.assign-form select {
+  min-height: 38px;
+  max-width: 100%;
+}
+
+.assign-all {
+  margin: 14px 0 0;
+}
+
+.audit-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9375rem;
+}
+
+.audit-list li:last-child {
+  border-bottom: 0;
+}
+
+/* Пайдаланушы беті: панель ішіндегі мазмұн тақырыппен бірдей шегініспен. */
+.user-manage .panel {
+  padding-bottom: 18px;
+}
+
+.user-manage .panel + .panel {
+  margin-top: 0;
+}
+
+.user-manage .panel > :not(.panel-head) {
+  margin-left: 18px;
+  margin-right: 18px;
+}
+
+.user-manage .panel > .assign-list {
+  margin-left: 18px;
+  margin-right: 18px;
+}

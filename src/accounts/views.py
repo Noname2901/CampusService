@@ -72,7 +72,11 @@ def dashboard(request):
 
 @role_required(Role.ADMIN)
 def user_list(request):
+    from .models import AccountStatus
+
     query = request.GET.get("q", "").strip()
+    role = request.GET.get("role", "")
+    status = request.GET.get("status", "")
     users = User.objects.select_related("profile").order_by("last_name", "first_name", "id")
     if query:
         users = users.filter(
@@ -80,23 +84,152 @@ def user_list(request):
             | Q(last_name__icontains=query)
             | Q(email__icontains=query)
         )
+    if role in Role.values:
+        users = users.filter(profile__role=role)
+    if status in AccountStatus.values:
+        users = users.filter(profile__status=status)
     page = Paginator(users, 50).get_page(request.GET.get("page"))
+    params = request.GET.copy()
+    params.pop("page", None)
     return render(
         request,
         "accounts/user_list.html",
-        {"page": page, "query": query, "roles": Role.choices},
+        {
+            "page": page, "query": query, "roles": Role.choices, "statuses": AccountStatus.choices,
+            "role_filter": role, "status_filter": status, "filter_query": params.urlencode(),
+        },
     )
+
+
+@role_required(Role.ADMIN)
+def user_detail(request, user_id, close_form=None, block_form=None, status=200):
+    from tickets.services import active_specialists
+
+    from . import lifecycle
+    from .forms import BlockAccountForm, CloseAccountForm
+    from .models import AccountAction, RoleChange
+
+    target = get_object_or_404(User.objects.select_related("profile"), pk=user_id)
+    manageable = lifecycle.can_manage(request.user, target)
+    assignments = list(lifecycle.open_assignments(target)) if get_role(target) == Role.IT_SPECIALIST else []
+    return render(
+        request,
+        "accounts/user_detail.html",
+        {
+            "target": target,
+            "target_role": get_role(target),
+            "manageable": manageable,
+            "roles": Role.choices,
+            "assignments": assignments,
+            "specialists": active_specialists().exclude(pk=target.pk),
+            "block_form": block_form or BlockAccountForm(),
+            "close_form": close_form or CloseAccountForm(),
+            "account_actions": AccountAction.objects.filter(user=target).select_related("actor")[:50],
+            "role_changes": RoleChange.objects.filter(user=target).select_related("changed_by")[:50],
+        },
+        status=status,
+    )
+
+
+def _manage(request, user_id, action, success):
+    """Ортақ: құқықты тексеру (403), әрекет, хабарлама, пайдаланушы бетіне оралу."""
+    from . import lifecycle
+
+    target = get_object_or_404(User, pk=user_id)
+    lifecycle.check_manageable(request.user, target)
+    try:
+        action(target)
+    except lifecycle.AccountActionError as error:
+        messages.error(request, str(error))
+        return user_detail(request, user_id, status=422)
+    messages.success(request, success)
+    return redirect("user_detail", user_id=target.pk)
+
+
+@require_POST
+@role_required(Role.ADMIN)
+def account_block(request, user_id):
+    from . import lifecycle
+    from .forms import BlockAccountForm
+
+    form = BlockAccountForm(request.POST)
+    reason = form.cleaned_data["reason"] if form.is_valid() else ""
+    return _manage(request, user_id, lambda t: lifecycle.block_account(t, request.user, reason),
+                   _("The account is blocked. Active sessions are ended."))
+
+
+@require_POST
+@role_required(Role.ADMIN)
+def account_unblock(request, user_id):
+    from . import lifecycle
+
+    return _manage(request, user_id, lambda t: lifecycle.unblock_account(t, request.user),
+                   _("The account is unblocked."))
+
+
+@require_POST
+@role_required(Role.ADMIN)
+def account_close(request, user_id):
+    from . import lifecycle
+    from .forms import CloseAccountForm
+
+    target = get_object_or_404(User, pk=user_id)
+    lifecycle.check_manageable(request.user, target)
+    form = CloseAccountForm(request.POST)
+    if not form.is_valid():
+        return user_detail(request, user_id, close_form=form, status=400)
+    return _manage(request, user_id, lambda t: lifecycle.close_account(t, request.user, form.cleaned_data["reason"]),
+                   _("The account is closed. Its requests and audit are kept."))
+
+
+@require_POST
+@role_required(Role.ADMIN)
+def account_reassign(request, user_id):
+    """IT маманының жабылмаған өтінімдерін басқа белсенді маманға беру (бұғаттау не жабу алдында)."""
+    from tickets.services import TransitionError, reassign_open
+
+    from . import lifecycle
+
+    target = get_object_or_404(User, pk=user_id)
+    lifecycle.check_manageable(request.user, target)
+    specialist_id = request.POST.get("specialist", "")
+    specialist = User.objects.filter(pk=int(specialist_id)).first() if specialist_id.isdigit() else None
+    ticket_id = request.POST.get("ticket", "")
+    try:
+        if ticket_id.isdigit():
+            ticket = get_object_or_404(lifecycle.open_assignments(target), pk=int(ticket_id))
+            reassign_open(ticket, specialist, request.user,
+                          note=_("Reassigned by the administrator before blocking or closing the previous specialist's account."))
+            moved = 1
+        else:
+            moved = lifecycle.reassign_all(target, specialist, request.user)
+    except TransitionError as error:
+        messages.error(request, str(error))
+        return user_detail(request, user_id, status=422)
+    messages.success(request, ngettext("%(n)s request is reassigned.", "%(n)s requests are reassigned.", moved) % {"n": moved})
+    return redirect("user_detail", user_id=target.pk)
 
 
 @require_POST
 @role_required(Role.ADMIN)
 def change_role(request, user_id):
+    from . import lifecycle
+    from .models import AccountStatus
+
     target = get_object_or_404(User, pk=user_id)
     form = RoleForm(request.POST)
     if not form.is_valid():
         messages.error(request, _("Choose a role from the list."))
     elif target.pk == request.user.pk:
         raise PermissionDenied
+    elif lifecycle.account_status(target) == AccountStatus.CLOSED:
+        messages.error(request, _("The role of a closed account cannot be changed."))
+    elif (
+        get_role(target) == Role.IT_SPECIALIST
+        and form.cleaned_data["role"] != Role.IT_SPECIALIST
+        and lifecycle.open_assignments(target).exists()
+    ):
+        messages.error(request, _("This IT specialist still has open requests. Reassign them to another active specialist first."))
     else:
         changed = set_role(target, form.cleaned_data["role"], actor=request.user)
         if changed:
@@ -105,7 +238,10 @@ def change_role(request, user_id):
                 _("Role of %(name)s changed to: %(role)s.")
                 % {"name": target.get_full_name() or target.email, "role": Role(form.cleaned_data["role"]).label},
             )
-    return redirect(request.POST.get("next") or reverse("user_list"))
+    next_url = request.POST.get("next", "")
+    if not url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()):
+        next_url = reverse("user_list")
+    return redirect(next_url)
 
 
 # ---------- Өз профилін өңдеу (кез келген кірген пайдаланушы) ----------
