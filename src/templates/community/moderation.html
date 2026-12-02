@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load i18n community %}
+
+{% block title %}{% translate "Chat moderation" %} · CampusService{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>{% translate "Chat moderation" %}</h1>
+    <p class="page-sub">{% translate "Hidden messages are not deleted. Every hide and restore is written to the audit log." %}</p>
+  </div>
+</header>
+
+<section class="panel" aria-labelledby="reported-title">
+  <header class="panel-head"><h2 id="reported-title">{% translate "Reported messages" %}</h2></header>
+  {% if reported %}
+    <ul class="mod-list">{% for m in reported %}{% include "community/mod_item.html" with show_reports=True %}{% endfor %}</ul>
+  {% else %}
+    <div class="empty-state"><p>{% translate "No reports." %}</p></div>
+  {% endif %}
+</section>
+
+<section class="panel" aria-labelledby="recent-title">
+  <header class="panel-head"><h2 id="recent-title">{% translate "Recent messages" %}</h2></header>
+  {% if recent %}
+    <ul class="mod-list">{% for m in recent %}{% include "community/mod_item.html" %}{% endfor %}</ul>
+  {% else %}
+    <div class="empty-state"><p>{% translate "No messages yet." %}</p></div>
+  {% endif %}
+</section>
+
+<section class="panel" aria-labelledby="log-title">
+  <header class="panel-head"><h2 id="log-title">{% translate "Moderation log" %}</h2></header>
+  {% if log %}
+    <ul class="mod-log">
+      {% for entry in log %}
+        <li><time datetime="{{ entry.created_at|date:'c' }}">{{ entry.created_at|date:"d.m.Y H:i" }}</time> · {{ entry.actor|display_name }} · {{ entry.get_action_display }} · #{{ entry.message_id }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty-state"><p>{% translate "No moderation actions yet." %}</p></div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load i18n community %}
+
+{% block title %}{{ other|display_name }} · CampusService{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs" aria-label="{% translate 'Breadcrumbs' %}">
+  <a href="{% url 'student_list' %}">{% translate "Students" %}</a>
+</nav>
+<section class="card profile-card">
+  <span class="avatar avatar-lg" aria-hidden="true">{{ other|initials }}</span>
+  <div class="profile-card-main">
+    <h1>{{ other|display_name }}</h1>
+    <p><span class="role-badge role-student">{% translate "Student" %}</span></p>
+    {% if state == "friends" %}
+      <p class="friend-state friend-state-ok"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>{% translate "You are friends." %}</p>
+    {% elif state == "outgoing" %}
+      <p class="friend-state">{% translate "Friend request sent. Waiting for an answer." %}</p>
+    {% elif state == "incoming" %}
+      <p class="friend-state">{% translate "This student has sent you a friend request." %}</p>
+      <div class="picker-actions">
+        <form method="post" action="{% url 'friend_request_respond' friend_request.pk 'accept' %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% translate "Accept" %}</button></form>
+        <form method="post" action="{% url 'friend_request_respond' friend_request.pk 'decline' %}">{% csrf_token %}<button class="btn btn-ghost" type="submit">{% translate "Decline" %}</button></form>
+      </div>
+    {% else %}
+      <form method="post" action="{% url 'friend_request_send' other.pk %}">
+        {% csrf_token %}
+        <button class="btn btn-primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>{% translate "Add as a friend" %}</button>
+      </form>
+    {% endif %}
+    <p class="field-help">{% translate "Friendship does not affect access to the student chat." %}</p>
+  </div>
+</section>
+{% endblock %}

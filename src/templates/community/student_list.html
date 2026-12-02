@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load i18n community %}
+
+{% block title %}{% translate "Students" %} · CampusService{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>{% translate "Students" %}</h1>
+    <p class="page-sub">{% translate "Find a student by first or last name and open their profile to send a friend request." %}</p>
+  </div>
+</header>
+<form class="card search-form" method="get" role="search">
+  <label for="q">{% translate "First or last name" %}</label>
+  <div class="search-row">
+    <input id="q" name="q" type="search" value="{{ query }}" maxlength="100">
+    <button class="btn btn-primary" type="submit">{% translate "Search" %}</button>
+  </div>
+</form>
+<section class="panel" aria-labelledby="students-title">
+  <header class="panel-head"><h2 id="students-title">{% translate "Students" %}</h2></header>
+  {% if students %}
+    <ul class="people-list">
+      {% for s in students %}
+        <li><a class="person" href="{% url 'student_profile' s.pk %}"><span class="avatar" aria-hidden="true">{{ s|initials }}</span><span>{{ s|display_name }}</span></a></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty-state"><p>{% translate "No students found." %}</p></div>
+  {% endif %}
+</section>
+{% endblock %}

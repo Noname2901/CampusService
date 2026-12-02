@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% translate "Student chat" %} · CampusService{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>{% translate "Student chat" %}</h1>
+    <p class="page-sub">{% translate "One room for all Nur University students. Only first and last names are shown. Be respectful: any message can be reported to the administrator." %}</p>
+  </div>
+  <a class="btn btn-secondary" href="{% url 'student_list' %}"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>{% translate "Students" %}</a>
+</header>
+
+<section class="chat panel" aria-labelledby="chat-title">
+  <h2 id="chat-title" class="visually-hidden">{% translate "Messages" %}</h2>
+  <div class="chat-log" id="chat-log" data-chat-log data-chat-url="{% url 'community_chat' %}?partial=1" tabindex="0" aria-label="{% translate 'Messages' %}">
+    {% include "community/chat_messages.html" %}
+  </div>
+  <form class="chat-form" method="post" action="{% url 'community_chat' %}" id="chat-end" data-chat-form>
+    {% csrf_token %}
+    <div class="field chat-field{% if form.text.errors %} field-invalid{% endif %}">
+      <label for="{{ form.text.id_for_label }}">{{ form.text.label }}</label>
+      {{ form.text }}
+      {% for error in form.text.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+    <button class="btn btn-primary chat-send" type="submit">{% translate "Send" %}</button>
+  </form>
+</section>
+<script src="{% static 'js/chat.js' %}" defer></script>
+{% endblock %}

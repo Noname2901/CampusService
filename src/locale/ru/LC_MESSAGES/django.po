@@ -9,7 +9,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
 
-#| msgid "Users and roles"
 msgid "Accounts and roles"
 msgstr "Учётные записи и роли"
 
@@ -73,15 +72,12 @@ msgstr "Преподаватель"
 msgid "IT specialist"
 msgstr "IT-специалист"
 
-#| msgid "Administration"
 msgid "Administrator"
 msgstr "Администратор"
 
-#| msgid "Profile"
 msgid "profile"
 msgstr "профиль"
 
-#| msgid "Profile"
 msgid "profiles"
 msgstr "профили"
 
@@ -111,7 +107,6 @@ msgstr[3] "Слишком много неудачных попыток. Повт
 msgid "Registration complete. Your role is Student."
 msgstr "Регистрация завершена. Ваша роль — студент."
 
-#| msgid "Choose a floor first"
 msgid "Choose a role from the list."
 msgstr "Выберите роль из списка."
 
@@ -119,7 +114,6 @@ msgstr "Выберите роль из списка."
 msgid "Role of %(name)s changed to: %(role)s."
 msgstr "Роль пользователя %(name)s изменена: %(role)s."
 
-#| msgid "Nur University"
 msgid "Nur University directories"
 msgstr "Справочники университета «Нұр»"
 
@@ -144,11 +138,9 @@ msgstr "количество этажей"
 msgid "active"
 msgstr "активно"
 
-#| msgid "Building"
 msgid "building"
 msgstr "корпус"
 
-#| msgid "Building"
 msgid "buildings"
 msgstr "корпуса"
 
@@ -164,7 +156,6 @@ msgstr "Компьютерный класс"
 msgid "Laboratory"
 msgstr "Лаборатория"
 
-#| msgid "Floor"
 msgid "floor"
 msgstr "этаж"
 
@@ -174,15 +165,12 @@ msgstr "номер"
 msgid "type"
 msgstr "тип"
 
-#| msgid "Seats"
 msgid "seats"
 msgstr "количество мест"
 
-#| msgid "Classroom"
 msgid "room"
 msgstr "аудитория"
 
-#| msgid "Classrooms"
 msgid "rooms"
 msgstr "аудитории"
 
@@ -193,11 +181,9 @@ msgstr "Количество этажей в корпусе: %(count)s."
 msgid "label"
 msgstr "обозначение"
 
-#| msgid "Workstation"
 msgid "workstation"
 msgstr "рабочее место"
 
-#| msgid "Workstation"
 msgid "workstations"
 msgstr "рабочие места"
 
@@ -207,7 +193,6 @@ msgstr "Компьютер"
 msgid "Monitor"
 msgstr "Монитор"
 
-#| msgid "Directories"
 msgid "Projector"
 msgstr "Проектор"
 
@@ -226,7 +211,6 @@ msgstr "Колонки"
 msgid "Microphone"
 msgstr "Микрофон"
 
-#| msgid "Print"
 msgid "Printer"
 msgstr "Принтер"
 
@@ -236,11 +220,9 @@ msgstr "Лабораторный прибор"
 msgid "model"
 msgstr "модель"
 
-#| msgid "Inventory numbers"
 msgid "inventory number"
 msgstr "инвентарный номер"
 
-#| msgid "Classroom equipment"
 msgid "equipment"
 msgstr "оборудование"
 
@@ -253,13 +235,99 @@ msgstr "порядок"
 msgid "issue category"
 msgstr "категория неисправности"
 
-#| msgid "Directories"
 msgid "issue categories"
 msgstr "категории неисправностей"
 
-#| msgid "Report a problem in this classroom"
 msgid "Scan to report a problem in this classroom"
 msgstr "Отсканируйте, чтобы сообщить о проблеме в этой аудитории"
+
+msgid "Student community"
+msgstr "Студенческое сообщество"
+
+msgid "Message"
+msgstr "Сообщение"
+
+msgid "Write a message."
+msgstr "Напишите сообщение."
+
+msgid "Reason (optional)"
+msgstr "Причина (необязательно)"
+
+msgid "chat message"
+msgstr "сообщение чата"
+
+msgid "chat messages"
+msgstr "сообщения чата"
+
+msgid "message report"
+msgstr "жалоба на сообщение"
+
+msgid "message reports"
+msgstr "жалобы на сообщения"
+
+msgid "Hidden"
+msgstr "Скрыто"
+
+msgid "Restored"
+msgstr "Восстановлено"
+
+msgid "moderation action"
+msgstr "действие модерации"
+
+msgid "moderation actions"
+msgstr "действия модерации"
+
+msgid "Pending"
+msgstr "В очереди"
+
+msgid "Accepted"
+msgstr "Принята"
+
+msgid "Declined"
+msgstr "Отклонена"
+
+msgid "friend request"
+msgstr "запрос в друзья"
+
+msgid "friend requests"
+msgstr "запросы в друзья"
+
+msgid "You cannot report your own message."
+msgstr "Нельзя пожаловаться на своё сообщение."
+
+msgid "You cannot send a friend request to yourself."
+msgstr "Нельзя отправить запрос в друзья самому себе."
+
+msgid "You are already friends."
+msgstr "Вы уже друзья."
+
+msgid "There is already an open friend request between you."
+msgstr "Между вами уже есть открытый запрос в друзья."
+
+msgid "This friend request has already been answered."
+msgstr "На этот запрос уже ответили."
+
+#, python-format
+msgid "Student #%(id)s"
+msgstr "Студент #%(id)s"
+
+msgid "Thank you. The administrator will review the message."
+msgstr "Спасибо. Администратор проверит сообщение."
+
+msgid "The message is hidden."
+msgstr "Сообщение скрыто."
+
+msgid "The message is visible again."
+msgstr "Сообщение снова видно."
+
+msgid "The friend request is sent."
+msgstr "Запрос в друзья отправлен."
+
+msgid "The friend request is accepted."
+msgstr "Запрос в друзья принят."
+
+msgid "The friend request is declined."
+msgstr "Запрос в друзья отклонён."
 
 msgid "Personal deadlines"
 msgstr "Личные дедлайны"
@@ -327,7 +395,6 @@ msgstr "дедлайны"
 msgid "The deadline is saved."
 msgstr "Дедлайн сохранён."
 
-#| msgid "The queue is empty."
 msgid "The deadline is updated."
 msgstr "Дедлайн обновлён."
 
@@ -340,15 +407,11 @@ msgstr "Отправка email"
 msgid "New request for the IT duty service"
 msgstr "Новая заявка для дежурной IT-службы"
 
-#| msgid "Every request has a specialist."
 msgid "Request assigned to a specialist"
 msgstr "Заявка назначена специалисту"
 
 msgid "Deadline reminder"
 msgstr "Напоминание о дедлайне"
-
-msgid "Pending"
-msgstr "В очереди"
 
 msgid "Sending"
 msgstr "Отправляется"
@@ -702,6 +765,127 @@ msgstr "Начать заново"
 msgid "Building %(code)s, floor %(number)s"
 msgstr "Корпус %(code)s, этаж %(number)s"
 
+msgid "Student chat"
+msgstr "Студенческий чат"
+
+msgid "One room for all Nur University students. Only first and last names are shown. Be respectful: any message can be reported to the administrator."
+msgstr "Одна комната для всех студентов университета «Нұр». Показываются только имя и фамилия. Будьте вежливы: на любое сообщение можно пожаловаться администратору."
+
+msgid "Students"
+msgstr "Студенты"
+
+msgid "Messages"
+msgstr "Сообщения"
+
+msgid "Send"
+msgstr "Отправить"
+
+msgid "You"
+msgstr "Вы"
+
+msgid "The message is hidden by the administrator."
+msgstr "Сообщение скрыто администратором."
+
+msgid "You reported this message."
+msgstr "Вы пожаловались на это сообщение."
+
+#| msgid "Computer lab"
+msgid "Complain"
+msgstr "Пожаловаться"
+
+msgid "Send the report"
+msgstr "Отправить жалобу"
+
+msgid "No messages yet. Write the first one!"
+msgstr "Сообщений пока нет. Напишите первое!"
+
+msgid "Complaint"
+msgstr "Жалоба"
+
+msgid "Show again"
+msgstr "Показать снова"
+
+msgid "Hide"
+msgstr "Скрыть"
+
+msgid "Chat moderation"
+msgstr "Модерация чата"
+
+msgid "Hidden messages are not deleted. Every hide and restore is written to the audit log."
+msgstr "Скрытые сообщения не удаляются. Каждое скрытие и восстановление записывается в журнал аудита."
+
+msgid "Reported messages"
+msgstr "Сообщения с жалобами"
+
+msgid "No reports."
+msgstr "Жалоб нет."
+
+msgid "Recent messages"
+msgstr "Последние сообщения"
+
+msgid "No messages yet."
+msgstr "Сообщений пока нет."
+
+msgid "Moderation log"
+msgstr "Журнал модерации"
+
+msgid "No moderation actions yet."
+msgstr "Действий модерации пока нет."
+
+msgid "My profile"
+msgstr "Мой профиль"
+
+msgid "Other students see only your first and last name."
+msgstr "Другие студенты видят только ваши имя и фамилию."
+
+msgid "Incoming friend requests"
+msgstr "Входящие запросы в друзья"
+
+msgid "Accept"
+msgstr "Принять"
+
+msgid "Decline"
+msgstr "Отклонить"
+
+msgid "No incoming requests."
+msgstr "Входящих запросов нет."
+
+msgid "Friends"
+msgstr "Друзья"
+
+msgid "No friends yet."
+msgstr "Друзей пока нет."
+
+msgid "Find students"
+msgstr "Найти студентов"
+
+msgid "Sent requests"
+msgstr "Отправленные запросы"
+
+msgid "You are friends."
+msgstr "Вы друзья."
+
+msgid "Friend request sent. Waiting for an answer."
+msgstr "Запрос отправлен. Ожидается ответ."
+
+msgid "This student has sent you a friend request."
+msgstr "Этот студент отправил вам запрос в друзья."
+
+msgid "Add as a friend"
+msgstr "Добавить в друзья"
+
+msgid "Friendship does not affect access to the student chat."
+msgstr "Дружба не влияет на доступ к студенческому чату."
+
+msgid "Find a student by first or last name and open their profile to send a friend request."
+msgstr "Найдите студента по имени или фамилии и откройте профиль, чтобы отправить запрос в друзья."
+
+msgid "First or last name"
+msgstr "Имя или фамилия"
+
+msgid "No students found."
+msgstr "Студенты не найдены."
+
 msgid "Technical issues in classrooms, reported in one place"
 msgstr "Заявки о технических неполадках в аудиториях — в одном месте"
 
@@ -796,6 +980,9 @@ msgstr "Закрыть меню"
 msgid "Request queue"
 msgstr "Очередь заявок"
 
+msgid "Profile and friends"
+msgstr "Профиль и друзья"
+
 msgid "Notifications"
 msgstr "Уведомления"
 
@@ -833,21 +1020,20 @@ msgstr "Срок"
 msgid "[CampusService] Reminder: %(title)s"
 msgstr "[CampusService] Напоминание: %(title)s"
 
-#| msgid "Request %(number)s is assigned to you."
+#, python-format
 msgid "Request %(number)s in classroom %(room)s is assigned to you."
 msgstr "Вам назначена заявка %(number)s в аудитории %(room)s."
 
 msgid "Problem type"
 msgstr "Тип неисправности"
 
-#| msgid "Open the request queue"
 msgid "Open the request"
 msgstr "Открыть заявку"
 
 msgid "The link opens after signing in; CampusService access rules apply."
 msgstr "Ссылка откроется после входа; действуют правила доступа CampusService."
 
-#| msgid "Request %(number)s is assigned to you."
+#, python-format
 msgid "[CampusService] Request %(number)s is assigned to you — %(room)s"
 msgstr "[CampusService] Вам назначена заявка %(number)s — %(room)s"
 
@@ -1065,41 +1251,33 @@ msgstr "Заявка"
 msgid "Waiting"
 msgstr "Ожидает"
 
-#| msgid "Choose a classroom"
 msgid "Choose a classroom."
 msgstr "Выберите аудиторию."
 
-#| msgid "%(total)s workstation"
-#| msgid_plural "%(total)s workstations"
 msgid "Not a specific workstation"
 msgstr "Не конкретное рабочее место"
 
 msgid "Choose a workstation from the list."
 msgstr "Выберите рабочее место из списка."
 
-#| msgid "Problem type"
 msgid "Choose a problem type"
 msgstr "Выберите тип неисправности"
 
 msgid "What exactly does not work? Up to 2000 characters."
 msgstr "Что именно не работает? До 2000 символов."
 
-#| msgid "Where is the problem?"
 msgid "Describe the problem."
 msgstr "Опишите неисправность."
 
 msgid "The workstation does not belong to the chosen classroom."
 msgstr "Рабочее место не относится к выбранной аудитории."
 
-#| msgid "Request %(number)s"
 msgid "Request number"
 msgstr "Номер заявки"
 
-#| msgid "IT specialist"
 msgid "Choose a specialist"
 msgstr "Выберите специалиста"
 
-#| msgid "The administrator assigns an IT specialist."
 msgid "Choose an active IT specialist."
 msgstr "Выберите активного IT-специалиста."
 
@@ -1118,52 +1296,42 @@ msgstr "Дата окончания не может быть раньше дат
 msgid "New"
 msgstr "Новая"
 
-#| msgid "Assignee"
 msgid "Assigned"
 msgstr "Назначена"
 
 msgid "Solved"
 msgstr "Решена"
 
-#| msgid "Close menu"
 msgid "Closed"
 msgstr "Закрыта"
 
-#| msgid "Author"
 msgid "author"
 msgstr "автор"
 
 msgid "category"
 msgstr "категория"
 
-#| msgid "Description"
 msgid "description"
 msgstr "описание"
 
-#| msgid "Status"
 msgid "status"
 msgstr "статус"
 
-#| msgid "Assignee"
 msgid "assignee"
 msgstr "ответственный"
 
-#| msgid "Solution"
 msgid "solution"
 msgstr "решение"
 
-#| msgid "Created"
 msgid "created"
 msgstr "создана"
 
-#| msgid "Not assigned"
 msgid "assigned"
 msgstr "назначена"
 
 msgid "work started"
 msgstr "начало работы"
 
-#| msgid "Mark as solved"
 msgid "solved"
 msgstr "решена"
 
@@ -1173,55 +1341,42 @@ msgstr "закрыта"
 msgid "updated"
 msgstr "обновлена"
 
-#| msgid "Request"
 msgid "request"
 msgstr "заявка"
 
-#| msgid "Requests"
 msgid "requests"
 msgstr "заявки"
 
-#| msgid "Not assigned"
 msgid "Specialist assigned"
 msgstr "Назначен специалист"
 
-#| msgid "History"
 msgid "history entry"
 msgstr "запись истории"
 
-#| msgid "History"
 msgid "history"
 msgstr "история"
 
-#| msgid "Comments"
 msgid "comment"
 msgstr "комментарий"
 
-#| msgid "Comments"
 msgid "comments"
 msgstr "комментарии"
 
-#| msgid "Request created"
 msgid "Request registered"
 msgstr "Заявка зарегистрирована"
 
-#| msgid "Assigned to me"
 msgid "Assigned to you"
 msgstr "Назначена вам"
 
-#| msgid "Send comment"
 msgid "New comment"
 msgstr "Новый комментарий"
 
-#| msgid "Notifications"
 msgid "notification"
 msgstr "уведомление"
 
-#| msgid "Notifications"
 msgid "notifications"
 msgstr "уведомления"
 
-#| msgid "Choose a classroom"
 msgid "Choose an active classroom and category."
 msgstr "Выберите активную аудиторию и категорию."
 
@@ -1237,7 +1392,6 @@ msgstr "В работу можно взять только назначенну�
 msgid "Only a request in progress can be marked as solved."
 msgstr "Решённой можно отметить только заявку в работе."
 
-#| msgid "Check the solution"
 msgid "Describe the solution."
 msgstr "Опишите решение."
 
@@ -1253,11 +1407,10 @@ msgstr "Напишите, почему проблема не решена."
 msgid "Comments cannot be added to a closed request."
 msgstr "К закрытой заявке нельзя добавить комментарий."
 
-#| msgid "The queue is empty."
 msgid "The comment is empty."
 msgstr "Комментарий пустой."
 
-#| msgid "%(minutes)s min"
+#, python-format
 msgid "%(n)s min"
 msgstr "%(n)s мин"
 
@@ -1269,24 +1422,20 @@ msgstr "%(n)s ч"
 msgid "%(n)s d"
 msgstr "%(n)s дн."
 
-#| msgid "IT specialist"
 msgid "The specialist is assigned."
 msgstr "Специалист назначен."
 
 msgid "The request is in progress."
 msgstr "Заявка взята в работу."
 
-#| msgid "The specialist replies and marks the request as solved."
 msgid "The request is marked as solved."
 msgstr "Заявка отмечена как решённая."
 
 msgid "Thank you! The request is closed."
 msgstr "Спасибо! Заявка закрыта."
 
-#| msgid "No open requests are assigned to you."
 msgid "The request is returned to work."
 msgstr "Заявка возвращена в работу."
 
-#| msgid "No comments yet."
 msgid "The comment is added."
 msgstr "Комментарий добавлен."
