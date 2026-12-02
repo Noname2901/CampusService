@@ -10,9 +10,9 @@ from django.utils import translation
 
 LOCALE_DIR = Path(settings.LOCALE_PATHS[0])
 
-KK_HEADLINE = "Аудиториядағы техникалық ақаулар туралы өтінімдер — бір жерде"
-RU_HEADLINE = "Заявки о технических неполадках в аудиториях — в одном месте"
-EN_HEADLINE = "Technical issues in classrooms, reported in one place"
+KK_HEADLINE = "Аудиториядағы ақауды хабарлаңыз"
+RU_HEADLINE = "Сообщите о неисправности в аудитории"
+EN_HEADLINE = "Report a problem in a classroom"
 
 
 def read_po(lang):
@@ -110,3 +110,60 @@ class InfrastructureTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json(), {"status": "ok", "database": "postgresql"})
+
+
+class DigitalCampusHomeTests(TestCase):
+    """Басты бет: екі баған, кампус картасы, өтінім үлгісі, үш қадам және «Бағдар»."""
+
+    def test_guest_sees_login_and_register(self):
+        response = self.client.get(reverse("home"))
+        self.assertContains(response, 'class="btn btn-lg home-btn-ghost" href="/accounts/login/"')
+        self.assertContains(response, 'class="btn btn-lg home-btn-accent" href="/accounts/register/"')
+        self.assertNotContains(response, "Өтінім беру келесі кезеңде қосылады")
+        self.assertNotContains(response, 'role="status"')
+
+    def test_signed_in_user_goes_to_cabinet(self):
+        from accounts.models import Role
+
+        from .helpers import make_user
+
+        self.client.force_login(make_user(Role.STUDENT))
+        response = self.client.get(reverse("home"))
+        self.assertContains(response, "Кабинетке өту")
+        self.assertContains(response, reverse("dashboard"))
+        self.assertNotContains(response, 'href="/accounts/register/"')
+        self.assertContains(response, reverse("ticket_create"))
+
+    def test_map_example_steps_and_bagdar(self):
+        response = self.client.get(reverse("home"))
+        for text in (
+            "data-campus-map",
+            "Өтінім үлгісі",
+            "Проектор істемейді",
+            "Жаңа", "Жұмыста", "Шешілді",
+            "Ақауды хабарлаңыз", "Жұмысты бақылаңыз", "Шешімді растаңыз",
+            "БАҒДАР",
+            "img/bagdar/avatar",
+            'aria-controls="bagdar-bubble"',
+            "data-map-pause",
+        ):
+            with self.subTest(text=text):
+                self.assertContains(response, text)
+
+    def test_home_in_three_languages(self):
+        for lang, texts in (
+            ("ru", ("Пример заявки", "Не работает проектор", "Подтвердите решение")),
+            ("en", ("Example request", "The projector is not working", "Confirm the solution")),
+        ):
+            with self.subTest(lang=lang):
+                self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = lang
+                response = self.client.get(reverse("home"))
+                for text in texts:
+                    self.assertContains(response, text)
+
+    def test_bagdar_has_inline_slot_under_actions_on_phones(self):
+        """Телефонда облачко батырмалардың астында, бет ағынында ашылады (батырмаларды жаппайды)."""
+        response = self.client.get(reverse("home"))
+        html = response.content.decode()
+        self.assertIn("data-bagdar-slot", html)
+        self.assertLess(html.index('class="home-actions"'), html.index("data-bagdar-slot"))

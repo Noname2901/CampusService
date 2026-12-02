@@ -247,7 +247,6 @@ msgstr "Студенческое сообщество"
 msgid "Message"
 msgstr "Сообщение"
 
-#| msgid "Write a message."
 msgid "Write a message…"
 msgstr "Напишите сообщение…"
 
@@ -889,35 +888,72 @@ msgstr "Имя или фамилия"
 msgid "No students found."
 msgstr "Студенты не найдены."
 
-msgid "Technical issues in classrooms, reported in one place"
-msgstr "Заявки о технических неполадках в аудиториях — в одном месте"
+msgid "Report a problem in a classroom"
+msgstr "Сообщите о неисправности в аудитории"
 
-msgid "CampusService helps students and teachers find a classroom and its equipment, send a request to the IT service and follow it until the problem is solved."
-msgstr "CampusService помогает студентам и преподавателям найти аудиторию и оборудование, отправить заявку в IT-службу и следить за ней до решения проблемы."
+msgid "A projector, a computer or Wi-Fi stopped working? Send a request in a minute: the IT service gets it, a specialist is assigned, and you follow every status until the problem is solved."
+msgstr "Не работает проектор, компьютер или Wi-Fi? Отправьте заявку за минуту: её получит IT-служба, назначит специалиста, а вы будете видеть каждый статус до решения проблемы."
 
-msgid "Registration and sign-in are available. Sending requests will be added in the next stage."
-msgstr "Регистрация и вход уже доступны. Подача заявок появится на следующем этапе."
+msgid "Go to the cabinet"
+msgstr "Перейти в кабинет"
 
-msgid "Go to my cabinet"
-msgstr "Перейти в личный кабинет"
+msgid "Students and teachers send requests. In a classroom, scan the QR code on the door: the form opens with that room already chosen."
+msgstr "Заявки отправляют студенты и преподаватели. В аудитории отсканируйте QR-код на двери: форма откроется с уже выбранной аудиторией."
 
-msgid "How it will work"
-msgstr "Как это будет работать"
+msgid "Pause the animation"
+msgstr "Остановить анимацию"
 
-msgid "Find the building, the classroom and the equipment."
-msgstr "Вы находите корпус, аудиторию и оборудование."
+msgid "Play the animation"
+msgstr "Включить анимацию"
 
-msgid "Describe the problem and send a request."
-msgstr "Описываете неполадку и отправляете заявку."
+msgid "Schematic map of the seven Nur University buildings. Building C is highlighted."
+msgstr "Условная карта семи корпусов университета «Нұр». Корпус C выделен."
 
-msgid "The administrator assigns an IT specialist."
-msgstr "Администратор назначает IT-специалиста."
+msgid "Example request"
+msgstr "Пример заявки"
 
-msgid "The specialist replies and marks the request as solved."
-msgstr "Специалист отвечает и отмечает заявку как решённую."
+msgid "The projector is not working"
+msgstr "Не работает проектор"
 
-msgid "You confirm the solution or reopen the request."
-msgstr "Вы подтверждаете решение или повторно открываете заявку."
+#, python-format
+msgid "Status changes from “%(a)s” to “%(b)s” and then “%(c)s”."
+msgstr "Статус меняется: «%(a)s» → «%(b)s» → «%(c)s»."
+
+msgid "How a request goes"
+msgstr "Как проходит заявка"
+
+msgid "Report the problem"
+msgstr "Сообщите о неисправности"
+
+msgid "Choose the building, the classroom and the problem type, then describe in a few words what happened."
+msgstr "Выберите корпус, аудиторию и тип неисправности и в нескольких словах опишите, что случилось."
+
+msgid "Follow the work"
+msgstr "Следите за работой"
+
+msgid "The administrator assigns an IT specialist. Each status change comes as a notification on the site."
+msgstr "Администратор назначает IT-специалиста. О каждой смене статуса приходит уведомление на сайте."
+
+msgid "Confirm the solution"
+msgstr "Подтвердите решение"
+
+msgid "When the specialist marks the request as solved, confirm it or reopen it with a reason."
+msgstr "Когда специалист отметит заявку как решённую, подтвердите решение или откройте заявку снова, указав причину."
+
+msgid "Bagdar hint"
+msgstr "Подсказка Бағдар"
+
+msgid "How to send a request"
+msgstr "Как отправить заявку"
+
+msgid "Log in, press “Report a problem”, choose the building, the classroom and the problem type, and write two or three sentences about what is wrong."
+msgstr "Войдите, нажмите «Сообщить о проблеме», выберите корпус, аудиторию и тип неисправности и в двух-трёх предложениях опишите, что не так."
+
+msgid "Log in and send a request"
+msgstr "Войти и отправить заявку"
+
+msgid "Close the hint"
+msgstr "Закрыть подсказку"
 
 msgid "Delete the deadline"
 msgstr "Удаление дедлайна"

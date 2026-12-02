@@ -1726,3 +1726,495 @@ a.chat-author {
     gap: 14px;
   }
 }
+
+/* ---------- Басты бет: «цифрлық кампус» (тіркелу бетінің стилі) ---------- */
+.home-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 70% 60% at 72% 30%, var(--night-2) 0%, rgba(11, 29, 74, 0) 70%),
+    linear-gradient(180deg, var(--night) 0%, #040b20 100%);
+  color-scheme: dark;
+}
+
+.home-page :focus-visible {
+  outline-color: #8fd3ff;
+}
+
+.home-page .site-header {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.home-main {
+  flex: 1;
+}
+
+.home-btn-accent {
+  background: #8fd3ff;
+  color: var(--night);
+  border-color: #8fd3ff;
+}
+
+.home-btn-accent:hover {
+  background: #b5e3ff;
+  border-color: #b5e3ff;
+}
+
+.home-btn-ghost {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--night-text);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.home-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.home-hero-grid {
+  display: grid;
+  gap: 24px;
+  padding-top: 28px;
+  padding-bottom: 32px;
+}
+
+.home-copy h1 {
+  max-width: 14ch;
+  margin-bottom: 18px;
+  font-size: clamp(2.1rem, 8vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.home-lead {
+  max-width: 46ch;
+  margin: 0 0 24px;
+  color: var(--night-muted);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.home-note {
+  max-width: 46ch;
+  margin: 20px 0 0;
+  color: var(--night-muted);
+  font-size: 0.9375rem;
+}
+
+/* Карта */
+.home-map {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.map-stage {
+  position: relative;
+  height: 72vw;
+  min-height: 260px;
+  max-height: 380px;
+  border: 1px solid rgba(143, 211, 255, 0.14);
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 70% 25%, rgba(143, 211, 255, 0.08) 0%, rgba(143, 211, 255, 0) 60%), rgba(4, 11, 32, 0.4);
+  overflow: hidden;
+}
+
+.campus-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.map-ticket {
+  padding: 12px 14px;
+  border: 1px solid rgba(143, 211, 255, 0.35);
+  border-radius: 14px;
+  background: rgba(6, 15, 43, 0.88);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.map-ticket-label {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 1px 8px;
+  border: 1px dashed rgba(143, 211, 255, 0.6);
+  border-radius: 999px;
+  color: #8fd3ff;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.map-ticket-title {
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+
+.map-ticket-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+}
+
+.map-ticket-steps li {
+  position: relative;
+  padding-top: 10px;
+  color: var(--night-muted);
+}
+
+.map-ticket-steps li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.15);
+  transform-origin: left center;
+}
+
+.map-ticket-steps li::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: #8fd3ff;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 600ms ease;
+}
+
+.map-ticket-steps li.is-done::after,
+.map-ticket-steps li.is-current::after {
+  transform: scaleX(1);
+}
+
+.map-ticket-steps li.is-current {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.map-pause {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(6, 15, 43, 0.75);
+  color: var(--night-text);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.map-pause[hidden] {
+  display: none;
+}
+
+.map-pause:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.map-pause .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Үш қадам */
+.home-steps {
+  padding: 8px 0 120px;
+}
+
+.home-steps h2 {
+  margin: 0 0 20px;
+  text-wrap: balance;
+}
+
+.home-step-list {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.home-step-list li {
+  position: relative;
+  padding: 20px 20px 20px 72px;
+  border-top: 1px solid rgba(143, 211, 255, 0.25);
+  counter-increment: step;
+}
+
+.home-step-list li::before {
+  content: counter(step);
+  position: absolute;
+  left: 16px;
+  top: 18px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(143, 211, 255, 0.6);
+  border-radius: 50%;
+  color: #8fd3ff;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-step-list h3 {
+  margin: 0 0 6px;
+  font-size: 1.125rem;
+}
+
+.home-step-list p {
+  margin: 0;
+  color: var(--night-muted);
+}
+
+/* Бағдар */
+.bagdar {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.bagdar > * {
+  pointer-events: auto;
+}
+
+.bagdar-toggle {
+  -webkit-tap-highlight-color: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 5px 14px 5px 6px;
+  border: 1px solid rgba(143, 211, 255, 0.5);
+  border-radius: 999px;
+  background: #0b1d4a;
+  color: var(--night-text);
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 24px rgba(143, 211, 255, 0.18);
+  cursor: pointer;
+  touch-action: manipulation;
+  transform-origin: 50% 100%;
+}
+
+.bagdar-toggle:hover {
+  border-color: #8fd3ff;
+}
+
+.bagdar-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.bagdar-bubble {
+  position: relative;
+  width: min(320px, calc(100vw - 24px));
+  padding: 14px 44px 14px 16px;
+  border-radius: 16px 16px 4px 16px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.bagdar-cta {
+  margin-top: 10px;
+}
+
+.bagdar-bubble p {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.bagdar-bubble .bagdar-title {
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.bagdar-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.bagdar-close:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.bagdar-close:focus-visible {
+  outline-color: var(--focus);
+}
+
+@media (min-width: 768px) and (pointer: fine) {
+  .bagdar-toggle {
+    animation: bagdar-sway 4.5s ease-in-out infinite;
+  }
+
+  .motion-paused .bagdar-toggle,
+  .bagdar.is-open .bagdar-toggle,
+  .bagdar-toggle:hover,
+  .bagdar-toggle:focus-visible {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes bagdar-sway {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+/* Телефонда: тек аватар-батырма (атауы көрінбейді), облачко экран енінде. */
+@media (max-width: 600px) {
+  .bagdar-toggle {
+    padding: 5px;
+  }
+
+  .bagdar-bubble {
+    max-height: 50vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .bagdar-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .home-page .account {
+    display: none;
+  }
+
+  /* Тоқтату батырмасы — тек белгіше; атауы экранды оқу құралдарына қалады. */
+  .map-pause span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .map-pause {
+    width: 40px;
+    min-height: 40px;
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+@media (min-width: 960px) {
+  .home-hero-grid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: 48px;
+    min-height: calc(100vh - 180px);
+    padding-top: 40px;
+    padding-bottom: 56px;
+  }
+
+  .home-map {
+    position: relative;
+  }
+
+  .map-stage {
+    height: min(560px, 64vh);
+    max-height: none;
+  }
+
+  .map-ticket {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    width: 300px;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  .home-step-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .home-step-list li {
+    padding: 72px 8px 8px 0;
+  }
+
+  .home-step-list li::before {
+    left: 0;
+    top: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bagdar-toggle {
+    animation: none;
+  }
+
+  .map-ticket-steps li::after {
+    transition: none;
+  }
+}
+
+/* Телефонда «Бағдар» облачкосы бет ағынында (батырмалардың астында), ештеңені жаппайды. */
+.bagdar-slot:empty {
+  display: none;
+}
+
+.bagdar-bubble.bagdar-bubble-inline {
+  width: 100%;
+  margin-top: 16px;
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  max-height: none;
+  overflow: visible;
+  scroll-margin-bottom: 96px;
+}
