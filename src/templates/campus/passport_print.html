@@ -1,0 +1,32 @@
+{% load i18n static %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ room.code }} · {% translate "QR sign" %} · CampusService</title>
+  <link rel="stylesheet" href="{% static 'css/print.css' %}">
+</head>
+<body>
+  <div class="toolbar">
+    <a class="tool-link" href="{% url 'room_passport' room.code %}">← {% translate "Classroom passport" %}</a>
+    <button class="tool-btn" type="button" onclick="window.print()">{% translate "Print" %}</button>
+  </div>
+
+  <main class="sign" aria-label="{% translate 'QR sign' %}">
+    <header class="sign-head">
+      <span class="sign-mark" aria-hidden="true">Н</span>
+      <span class="sign-brand"><strong>CampusService</strong><span>{% translate "Nur University" %}</span></span>
+    </header>
+
+    <p class="sign-code">{{ room.code }}</p>
+    <p class="sign-place">{{ room.building.name }} · {% blocktranslate with number=room.floor %}Floor {{ number }}{% endblocktranslate %}</p>
+
+    <div class="sign-qr" role="img" aria-label="{% translate 'QR code to the classroom passport' %}">{{ qr }}</div>
+
+    <ul class="sign-captions">
+      {% for lang, text in captions %}<li lang="{{ lang }}">{{ text }}</li>{% endfor %}
+    </ul>
+    <p class="sign-url">{{ url }}</p>
+  </main>
+</body>
+</html>

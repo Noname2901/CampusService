@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% blocktranslate with code=room.code %}Classroom {{ code }}{% endblocktranslate %} · CampusService{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block content %}
+<article class="passport" aria-labelledby="passport-title">
+  <section class="focus passport-hero reveal">
+    <div class="focus-main">
+      <p class="focus-label">{% translate "Classroom passport" %} · {{ room.building.name }}</p>
+      <h1 class="passport-code" id="passport-title">{{ room.code }}</h1>
+      <p class="focus-text">{{ room.get_room_type_display }} · {% blocktranslate with number=room.floor %}Floor {{ number }}{% endblocktranslate %}</p>
+    </div>
+    {% if not user.is_authenticated or user_role == "student" or user_role == "teacher" %}
+      <a class="btn btn-accent btn-lg focus-cta" href="{% url 'ticket_create' %}?room={{ room.pk }}" data-testid="report-button">
+        <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>{% translate "Report a problem" %}
+      </a>
+    {% elif user_role == "it_specialist" or user_role == "admin" %}
+      <a class="btn btn-accent btn-lg focus-cta" href="{% url 'queue' %}?view=open&amp;room={{ room.pk }}">
+        {% translate "Requests for this classroom" %}<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+      </a>
+    {% endif %}
+  </section>
+
+  <div class="stat-row reveal" style="--i:1">
+    <div class="stat-tile stat-static"><span class="stat-tile-label">{% translate "Building" %}</span><strong class="stat-tile-text">{{ room.building.code }} — {{ room.building.name }}</strong><span class="stat-tile-sub">{{ room.building.address }}</span></div>
+    <div class="stat-tile stat-static"><span class="stat-tile-label">{% translate "Floor" %}</span><strong class="stat-tile-value" data-metric="floor">{{ room.floor }}</strong></div>
+    <div class="stat-tile stat-static"><span class="stat-tile-label">{% translate "Seats" %}</span><strong class="stat-tile-value" data-metric="capacity">{{ room.capacity }}</strong></div>
+    <div class="stat-tile stat-static{% if open_tickets %} stat-tile-attention{% endif %}"><span class="stat-tile-label">{% translate "Open requests" %}</span><strong class="stat-tile-value" data-metric="open-tickets">{{ open_tickets }}</strong></div>
+  </div>
+
+  <section class="panel reveal" style="--i:2" aria-labelledby="equipment-title">
+    <header class="panel-head"><h2 id="equipment-title">{% translate "Classroom equipment" %}</h2></header>
+    {% if not computers %}<p class="panel-note">{% translate "There are no computers in this classroom." %}</p>{% endif %}
+    <ul class="equipment-summary">
+      {% for item in equipment %}
+        <li><span>{{ item.label }}</span><span class="equipment-count">× {{ item.count }}</span></li>
+      {% endfor %}
+      {% if workstations %}
+        <li><span>{% translate "Workstations (computer and monitor)" %}</span><span class="equipment-count">× {{ workstations }}</span></li>
+      {% endif %}
+    </ul>
+    {% if not equipment and not workstations %}<p class="panel-note">{% translate "No equipment is registered." %}</p>{% endif %}
+  </section>
+
+  <p class="passport-privacy reveal" style="--i:3">{% translate "This public page shows only information about the classroom and the total number of open requests." %}</p>
+
+  {% if is_campus_admin %}
+    <nav class="quick-links reveal" style="--i:4" aria-label="{% translate 'Administration' %}">
+      <a href="{% url 'room_passport_print' room.code %}"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg>{% translate "Print the QR sign" %}</a>
+      <a href="{% url 'room_detail' room.pk %}"><svg class="icon" aria-hidden="true"><use href="#i-building"></use></svg>{% translate "Inventory numbers" %}</a>
+    </nav>
+  {% endif %}
+</article>
+{% endblock %}

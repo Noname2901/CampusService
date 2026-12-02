@@ -27,6 +27,10 @@ services:
         value: "1"
       - key: DJANGO_CLIENT_IP_HEADER
         value: X-Forwarded-For
+      # QR кодтар (аудитория паспорты) Render берген RENDER_EXTERNAL_URL мекенжайына апарады.
+      # Өз домені қосылса, мұнда https://… мекенжайын көрсетіңіз.
+      - key: DJANGO_PUBLIC_BASE_URL
+        value: ""
       - key: DJANGO_MIGRATE_ON_START
         value: "0"                # миграцияларды preDeployCommand орындайды
       - key: DATABASE_URL

@@ -236,6 +236,10 @@ msgstr "ақау санаты"
 msgid "issue categories"
 msgstr "ақау санаттары"
 
+#| msgid "Report a problem in this classroom"
+msgid "Scan to report a problem in this classroom"
+msgstr "Осы аудиториядағы ақау туралы хабарлау үшін сканерлеңіз"
+
 msgid "Access denied"
 msgstr "Қолжетімділік жоқ"
 
@@ -268,18 +272,15 @@ msgstr "Сәлем, %(name)s!"
 msgid "Your role: %(role)s."
 msgstr "Сіздің рөліңіз: %(role)s."
 
-#| msgid "Choose a specialist"
 msgid "Waiting for a specialist"
 msgstr "Маман тағайындауды күтуде"
 
-#| msgid "%(total)s request found"
-#| msgid_plural "%(total)s requests found"
+#, python-format
 msgid "%(total)s new request today"
 msgid_plural "%(total)s new requests today"
 msgstr[0] "Бүгін %(total)s жаңа өтінім"
 msgstr[1] "Бүгін %(total)s жаңа өтінім"
 
-#| msgid "Request queue"
 msgid "Open the request queue"
 msgstr "Өтінімдер кезегін ашу"
 
@@ -301,23 +302,18 @@ msgstr "Тағайындауды күтетін өтінімдер"
 msgid "All"
 msgstr "Барлығы"
 
-#| msgid "Find new requests and assign IT specialists."
 msgid "Every request has a specialist."
 msgstr "Барлық өтінімге маман тағайындалған."
 
-#| msgid "requests"
 msgid "Latest requests"
 msgstr "Соңғы өтінімдер"
 
-#| msgid "No comments yet."
 msgid "No requests yet."
 msgstr "Әзірге өтінім жоқ."
 
-#| msgid "Open classroom"
 msgid "View classrooms"
 msgstr "Аудиторияларды қарау"
 
-#| msgid "Administrator"
 msgid "Administration"
 msgstr "Басқару"
 
@@ -330,21 +326,18 @@ msgstr "Пайдаланушылар және рөлдер"
 msgid "Directories"
 msgstr "Анықтамалықтар"
 
-#| msgid "Assigned to you"
 msgid "Assigned to me"
 msgstr "Маған тағайындалған"
 
-#| msgid "Take into work"
+#, python-format
 msgid "%(total)s to take into work"
 msgid_plural "%(total)s to take into work"
 msgstr[0] "Жұмысқа алу керек: %(total)s"
 msgstr[1] "Жұмысқа алу керек: %(total)s"
 
-#| msgid "Request queue"
 msgid "My requests in the queue"
 msgstr "Кезектегі менің өтінімдерім"
 
-#| msgid "Take into work"
 msgid "To take into work"
 msgstr "Жұмысқа алу керек"
 
@@ -357,16 +350,12 @@ msgstr "Кезектегі жаңа"
 msgid "My assigned requests"
 msgstr "Маған тағайындалған өтінімдер"
 
-#| msgid "Requests the administrator assigned to you."
 msgid "No open requests are assigned to you."
 msgstr "Сізге тағайындалған ашық өтінім жоқ."
 
 msgid "Something does not work in a classroom?"
 msgstr "Аудиторияда бірдеңе істемей тұр ма?"
 
-#| msgid ""
-#| "Choose the place, the problem type and describe what happened. You will "
-#| "get a request number right away."
 msgid "Choose the classroom, describe the problem and get a request number right away."
 msgstr "Аудиторияны таңдап, ақауды сипаттаңыз — өтінім нөмірі бірден беріледі."
 
@@ -382,7 +371,6 @@ msgstr "Растауыңызды күтуде"
 msgid "Closed requests"
 msgstr "Жабылған өтінімдер"
 
-#| msgid "Describe the solution."
 msgid "Check the solution"
 msgstr "Шешімді тексеріңіз"
 
@@ -395,7 +383,6 @@ msgstr "Менің өтінімдерім"
 msgid "You have not sent any requests yet."
 msgstr "Сіз әлі өтінім жібермегенсіз."
 
-#| msgid "Total requests"
 msgid "No other requests."
 msgstr "Басқа өтінім жоқ."
 
@@ -451,19 +438,21 @@ msgstr "«Нұр» университеті"
 msgid "Skip to content"
 msgstr "Негізгі мазмұнға өту"
 
-msgid "Breadcrumbs"
-msgstr "Навигация жолы"
+#, python-format
+msgid "Classroom %(code)s"
+msgstr "%(code)s аудиториясы"
 
-msgid "Classrooms"
-msgstr "Аудиториялар"
+#| msgid "Classrooms"
+msgid "Classroom passport"
+msgstr "Аудитория паспорты"
 
 #, python-format
 msgid "Floor %(number)s"
 msgstr "%(number)s-қабат"
 
-#, python-format
-msgid "Classroom %(code)s"
-msgstr "%(code)s аудиториясы"
+#| msgid "Report a problem in this classroom"
+msgid "Requests for this classroom"
+msgstr "Осы аудиторияның өтінімдері"
 
 msgid "Building"
 msgstr "Корпус"
@@ -471,14 +460,12 @@ msgstr "Корпус"
 msgid "Floor"
 msgstr "Қабат"
 
-msgid "Type"
-msgstr "Түрі"
-
 msgid "Seats"
 msgstr "Орын саны"
 
-msgid "Report a problem in this classroom"
-msgstr "Осы аудиториядағы ақау туралы хабарлау"
+#| msgid "Send request"
+msgid "Open requests"
+msgstr "Ашық өтінімдер"
 
 msgid "Classroom equipment"
 msgstr "Аудитория жабдығы"
@@ -486,8 +473,44 @@ msgstr "Аудитория жабдығы"
 msgid "There are no computers in this classroom."
 msgstr "Бұл аудиторияда компьютер жоқ."
 
+msgid "Workstations (computer and monitor)"
+msgstr "Жұмыс орындары (компьютер және монитор)"
+
 msgid "No equipment is registered."
 msgstr "Тіркелген жабдық жоқ."
+
+msgid "This public page shows only information about the classroom and the total number of open requests."
+msgstr "Бұл жалпыға ашық бетте тек аудитория туралы мәліметтер мен ашық өтінімдердің жалпы саны көрсетіледі."
+
+msgid "Print the QR sign"
+msgstr "QR тақтайшаны басып шығару"
+
+#| msgid "inventory number"
+msgid "Inventory numbers"
+msgstr "Инвентарлық нөмірлер"
+
+#| msgid "Reassign"
+msgid "QR sign"
+msgstr "QR тақтайша"
+
+#| msgid "Printer"
+msgid "Print"
+msgstr "Басып шығару"
+
+msgid "QR code to the classroom passport"
+msgstr "Аудитория паспортына апаратын QR код"
+
+msgid "Breadcrumbs"
+msgstr "Навигация жолы"
+
+msgid "Classrooms"
+msgstr "Аудиториялар"
+
+msgid "Type"
+msgstr "Түрі"
+
+msgid "Report a problem in this classroom"
+msgstr "Осы аудиториядағы ақау туралы хабарлау"
 
 #, python-format
 msgid "%(total)s workstation"
@@ -574,7 +597,6 @@ msgstr "Сіз шешімді растайсыз немесе өтінімді �
 msgid "Main menu"
 msgstr "Негізгі мәзір"
 
-#| msgid "Closed requests"
 msgid "Close menu"
 msgstr "Мәзірді жабу"
 
@@ -587,7 +609,6 @@ msgstr "Хабарламалар"
 msgid "CampusService is a student project. Nur University is fictional."
 msgstr "CampusService — оқу жобасы. «Нұр» университеті ойдан шығарылған."
 
-#| msgid "Main menu"
 msgid "Open menu"
 msgstr "Мәзірді ашу"
 
@@ -597,7 +618,6 @@ msgid_plural "%(total)s unread"
 msgstr[0] "%(total)s оқылмаған"
 msgstr[1] "%(total)s оқылмаған"
 
-#| msgid "profile"
 msgid "Profile"
 msgstr "Профиль"
 
@@ -609,6 +629,10 @@ msgstr "Интерфейс тілі"
 
 msgid "Choose the place, the problem type and describe what happened. You will get a request number right away."
 msgstr "Орынды, ақау түрін таңдап, не болғанын сипаттаңыз. Өтінім нөмірі бірден беріледі."
+
+#, python-format
+msgid "Classroom selected: %(code)s. Choose the problem type and describe what happened."
+msgstr "%(code)s аудиториясы таңдалды. Ақау түрін таңдап, не болғанын сипаттаңыз."
 
 msgid "Where is the problem?"
 msgstr "Ақау қай жерде?"
@@ -761,7 +785,6 @@ msgstr "Таңдалған сүзгілерге сәйкес өтінім жоқ
 msgid "The queue is empty."
 msgstr "Кезек бос."
 
-#| msgid "requests"
 msgid "All requests"
 msgstr "Барлық өтінімдер"
 
@@ -805,7 +828,6 @@ msgstr "Мамандар бойынша"
 msgid "Total"
 msgstr "Барлығы"
 
-#| msgid "Requests"
 msgid "Request"
 msgstr "Өтінім"
 
@@ -974,7 +996,7 @@ msgstr "Жабылған өтінімге түсініктеме қосуға б
 msgid "The comment is empty."
 msgstr "Түсініктеме бос."
 
-#| msgid "%(minutes)s min"
+#, python-format
 msgid "%(n)s min"
 msgstr "%(n)s мин"
 

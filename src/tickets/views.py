@@ -52,12 +52,18 @@ def create(request):
                 return redirect("ticket_detail", pk=ticket.pk)
     else:
         initial = {}
-        room = Room.objects.active().filter(pk=request.GET.get("room") or 0).select_related("building").first()
+        room_id = request.GET.get("room", "")
+        room = (
+            Room.objects.active().filter(pk=int(room_id), building__is_active=True).select_related("building").first()
+            if room_id.isdigit()
+            else None
+        )
         if room:
             initial = {"building": room.building.code, "floor": room.floor, "room": room.pk}
         elif request.GET.get("building"):
             initial = {"building": request.GET["building"]}
         form = TicketForm(initial=initial)
+        return render(request, "tickets/create.html", {"form": form, "preset_room": room})
     return render(request, "tickets/create.html", {"form": form})
 
 

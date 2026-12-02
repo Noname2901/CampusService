@@ -799,6 +799,75 @@
   color: var(--primary);
 }
 
+/* ---------- Аудитория паспорты (5-кезең) ---------- */
+.passport-code {
+  margin: 6px 0 4px;
+  color: #fff;
+  font-size: clamp(2.75rem, 9vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.stat-static {
+  box-shadow: none;
+}
+
+.stat-static:hover {
+  transform: none;
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+.stat-tile-text {
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.stat-tile-sub {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.equipment-summary {
+  display: grid;
+  margin: 0;
+  padding: 0 18px 6px;
+  list-style: none;
+}
+
+.equipment-summary li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.equipment-summary li:last-child {
+  border-bottom: 0;
+}
+
+.equipment-count {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.passport-privacy {
+  margin: 14px 2px 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* Қонақ үшін (бүйірлік мәзірсіз) паспорт ортада, ені шектеулі. */
+body:not(.app-body) .passport {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 20px 0 12px;
+}
+
 /* ---------- Кезек ---------- */
 .queue-layout {
   display: grid;

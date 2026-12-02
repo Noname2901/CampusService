@@ -32,6 +32,10 @@ DEBUG = env_bool("DJANGO_DEBUG")
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
 CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
 
+# QR кодтағы жалпыға ашық мекенжай (5-кезең). Бос болса — Render берген RENDER_EXTERNAL_URL,
+# ол да болмаса — сұраудың өз мекенжайы (жергілікті орта).
+PUBLIC_BASE_URL = env("DJANGO_PUBLIC_BASE_URL", "") or env("RENDER_EXTERNAL_URL", "")
+
 # Render web service өзінің onrender.com атауын осы айнымалыда береді (docs/adr/0003).
 RENDER_EXTERNAL_HOSTNAME = env("RENDER_EXTERNAL_HOSTNAME", "")
 if RENDER_EXTERNAL_HOSTNAME:
