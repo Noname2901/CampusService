@@ -1,0 +1,1 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate with number=p.number room=p.room %}[CampusService] New request {{ number }} — {{ room }}{% endblocktranslate %}{% endautoescape %}

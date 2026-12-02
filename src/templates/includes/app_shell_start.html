@@ -29,6 +29,7 @@
           <li><a href="{% url 'queue' %}" {% if name == 'queue' or name == 'ticket_detail' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-queue"></use></svg><span>{% translate "Request queue" %}</span>{% if nav_counts.queue %}<span class="nav-count nav-count-accent" title="{% if user_role == 'admin' %}{% translate 'Not assigned' %}{% else %}{% translate 'Assigned to me' %}{% endif %}">{{ nav_counts.queue }}</span>{% endif %}</a></li>
         {% endif %}
         <li><a href="{% url 'room_picker' %}" {% if name == 'room_picker' or name == 'room_detail' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-building"></use></svg><span>{% translate "Classrooms" %}</span></a></li>
+        <li><a href="{% url 'deadline_list' %}" {% if name == 'deadline_list' or name == 'deadline_create' or name == 'deadline_edit' or name == 'deadline_delete' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><span>{% translate "My deadlines" %}</span></a></li>
         <li><a href="{% url 'notifications' %}" {% if name == 'notifications' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg><span>{% translate "Notifications" %}</span>{% if unread_notifications %}<span class="nav-count">{{ unread_notifications }}</span>{% endif %}</a></li>
       </ul>
       {% if is_campus_admin %}

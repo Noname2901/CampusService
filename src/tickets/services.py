@@ -13,13 +13,17 @@
 Рұқсат жоқ болса — PermissionDenied (403), ауысу мүмкін емес болса — TransitionError (422).
 Әр өзгеріс TicketHistory-ге жазылады және хабарлама жасайды (NFR-07, CS-12).
 """
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied
 from django.db import IntegrityError, transaction
+from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from accounts.models import Role
+from mailer.models import MessageKind
+from mailer.outbox import absolute_url, enqueue
 from accounts.services import get_role
 
 from .models import (
@@ -148,6 +152,20 @@ def _clean_text(value, max_length, empty_message):
     return text
 
 
+def _queue_email(kind, to_email, key, ticket):
+    enqueue(
+        kind,
+        to_email,
+        key,
+        ticket=ticket,
+        payload={
+            "number": ticket.number,
+            "room": ticket.room.code,
+            "url": absolute_url(reverse("ticket_detail", args=[ticket.pk])),
+        },
+    )
+
+
 # ---------- Әрекеттер ----------
 
 
@@ -173,6 +191,8 @@ def create_ticket(author, room, category, description, workstation=None):
     entry = _record(ticket, author, HistoryKind.CREATED, "")
     # Автордың өзіне «тіркелді» хабарламасы (CS-12).
     deliver_notification(author, ticket, NotificationKind.CREATED, ticket.status, f"history:{entry.pk}")
+    # IT кезекші қызметіне хат — осы транзакцияда кезекке қойылады, жіберуді outbox өңдеушісі орындайды.
+    _queue_email(MessageKind.TICKET_CREATED, settings.IT_DUTY_EMAIL, f"ticket_created:{ticket.pk}", ticket)
     return ticket
 
 
@@ -197,6 +217,9 @@ def assign(ticket, specialist, actor):
     entry = _record(ticket, actor, HistoryKind.ASSIGNED, old_status, old_assignee=old_assignee)
     _notify([ticket.author], entry, NotificationKind.STATUS)
     _notify([specialist], entry, NotificationKind.ASSIGNED_TO_YOU)
+    # Әр нақты тағайындау — жаңа тарих жазбасы. Сол маманды қайта сақтау қабылданбайды (жоғарыда),
+    # сондықтан екінші хат болмайды; қайта тағайындағанда жаңа маман хат алады.
+    _queue_email(MessageKind.TICKET_ASSIGNED, specialist.email, f"ticket_assigned:history:{entry.pk}", ticket)
     return ticket
 
 

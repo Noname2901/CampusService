@@ -34,6 +34,7 @@ CampusService — «Нұр» университетіне арналған те�
 - Интерфейс: `templates/base.html` → кірген пайдаланушыға `includes/app_shell_start.html` (бүйірлік мәзір, жоғарғы панель), қонаққа `includes/public_start.html`. Стильдер: `static/css/main.css` (токендер, формалар), `static/css/app.css` (қабық, кабинет, кезек). Кабинет деректері — `tickets/dashboard.py`. Аудитория паспорты мен QR — `campus/passport.py` (паспортта өтінімдер бойынша тек жалпы сан).
 - Мәтін ұзын қазақ сөздерін ортасынан бөлмеуі керек: `overflow-wrap: anywhere` қолданбау.
 - Рөл тек `accounts.services.set_role` арқылы өзгереді; беттерді `accounts.permissions.role_required` қорғайды.
+- Email тек `mailer.outbox.enqueue` арқылы, өзгеріспен бір транзакцияда кезекке қойылады; тікелей `send_mail` шақырмау. Жіберу — `process_outbox` (gunicorn ішіндегі ағын, `manage.py send_outbox`). Дедлайндар — `src/deadlines/` (`deadlines.services` арқылы ғана сақталады). Шешім: [ADR-0004](docs/adr/0004-email-outbox.md).
 - Өтінім мәртебесі мен жауапты тек `tickets.services` арқылы өзгереді: рұқсат жоқ — `PermissionDenied` (403), ауысу мүмкін емес — `TransitionError` (422).
 - Іске қосу және тексеру командалары: README, «Жергілікті іске қосу» бөлімі.
 - Тесттер: `docker compose exec web python manage.py test tests`. Қалпына келтіру жаттығуы: `./scripts/restore_drill.sh`.

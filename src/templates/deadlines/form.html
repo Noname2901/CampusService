@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% if is_new %}{% translate "Add a deadline" %}{% else %}{% translate "Edit the deadline" %}{% endif %} · CampusService{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs" aria-label="{% translate 'Breadcrumbs' %}">
+  <a href="{% url 'deadline_list' %}">{% translate "My deadlines" %}</a>
+</nav>
+<header class="page-header reveal">
+  <div><h1>{% if is_new %}{% translate "Add a deadline" %}{% else %}{% translate "Edit the deadline" %}{% endif %}</h1></div>
+</header>
+
+<form class="card deadline-form reveal" style="--i:1" method="post" novalidate>
+  {% csrf_token %}
+  {% include "includes/field.html" with field=form.title %}
+  <div class="field-row">
+    {% include "includes/field.html" with field=form.due_at %}
+    {% include "includes/field.html" with field=form.remind_before %}
+  </div>
+  <p class="field-help">{% blocktranslate with email=user.email %}The reminder is sent to {{ email }}. If you move or delete the deadline, the old reminder is cancelled.{% endblocktranslate %}</p>
+  <div class="picker-actions">
+    <button class="btn btn-primary" type="submit">{% translate "Save" %}</button>
+    <a class="btn btn-ghost" href="{% url 'deadline_list' %}">{% translate "Cancel" %}</a>
+  </div>
+</form>
+{% endblock %}

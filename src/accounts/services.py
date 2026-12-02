@@ -13,7 +13,7 @@ DIRECTORY_PERMISSIONS = [
     ("campus", action, model)
     for model in ("building", "room", "workstation", "equipment", "issuecategory")
     for action in ("add", "change", "view")
-] + [("accounts", "view", "rolechange")]
+] + [("accounts", "view", "rolechange"), ("mailer", "view", "outboxmessage"), ("mailer", "view", "deliveryattempt")]
 
 
 def get_role(user):

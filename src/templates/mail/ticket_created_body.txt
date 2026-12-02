@@ -1,0 +1,6 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate with number=p.number room=p.room %}A new request {{ number }} was sent for classroom {{ room }}.{% endblocktranslate %}
+{% if ticket %}{% translate "Problem type" %}: {{ ticket.category.name }}
+{% translate "Description" %}: {{ ticket.description|truncatechars:300 }}
+{% endif %}
+{% translate "Open the request" %}: {{ p.url }}
+{% translate "The link opens after signing in; CampusService access rules apply." %}{% endautoescape %}

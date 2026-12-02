@@ -868,6 +868,82 @@ body:not(.app-body) .passport {
   padding: 20px 0 12px;
 }
 
+/* ---------- Жеке дедлайндар (6-кезең) ---------- */
+.deadline-list {
+  margin: 0;
+  padding: 0 18px 6px;
+  list-style: none;
+}
+
+.deadline-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.deadline-item:last-child {
+  border-bottom: 0;
+}
+
+.deadline-main {
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.deadline-title {
+  margin: 0 0 4px;
+  font-weight: 650;
+}
+
+.deadline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.reminder {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.reminder-sent {
+  color: var(--success);
+}
+
+.reminder-failed {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.deadline-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.deadline-list-past .deadline-title {
+  color: var(--muted);
+}
+
+input[type="datetime-local"] {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+
 /* ---------- Кезек ---------- */
 .queue-layout {
   display: grid;

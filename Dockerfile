@@ -18,7 +18,8 @@ RUN apt-get update \
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 
-COPY manage.py render.yaml ./
+# gunicorn.conf.py — email outbox өңдеушісін әр жұмыс процесінде іске қосады (docs/adr/0004).
+COPY manage.py render.yaml gunicorn.conf.py ./
 COPY docker/entrypoint.sh ./docker/entrypoint.sh
 COPY src ./src
 COPY tests ./tests
