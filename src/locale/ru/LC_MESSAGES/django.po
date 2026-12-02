@@ -270,62 +270,140 @@ msgstr "Здравствуйте, %(name)s!"
 msgid "Your role: %(role)s."
 msgstr "Ваша роль: %(role)s."
 
-msgid "Notifications"
-msgstr "Уведомления"
+#| msgid "Choose a specialist"
+msgid "Waiting for a specialist"
+msgstr "Ждут назначения специалиста"
 
-msgid "Registration and status changes of requests."
-msgstr "Регистрация заявок и изменение их статуса."
+#| msgid "%(total)s request found"
+#| msgid_plural "%(total)s requests found"
+msgid "%(total)s new request today"
+msgid_plural "%(total)s new requests today"
+msgstr[0] "Сегодня %(total)s новая заявка"
+msgstr[1] "Сегодня %(total)s новые заявки"
+msgstr[2] "Сегодня %(total)s новых заявок"
+msgstr[3] "Сегодня %(total)s новой заявки"
 
-msgid "Classrooms"
-msgstr "Аудитории"
+#| msgid "Request queue"
+msgid "Open the request queue"
+msgstr "Открыть очередь заявок"
 
-msgid "Find a classroom by building and floor and see its equipment."
-msgstr "Найдите аудиторию по корпусу и этажу и посмотрите её оборудование."
+msgid "Not assigned"
+msgstr "Не назначен"
 
-msgid "Report a problem"
-msgstr "Сообщить о неисправности"
+msgid "New today"
+msgstr "Новые сегодня"
 
-msgid "Choose the classroom and describe what does not work."
-msgstr "Выберите аудиторию и опишите, что не работает."
+msgid "In work"
+msgstr "Выполняются"
 
-msgid "My requests"
-msgstr "Мои заявки"
+msgid "Waiting for the author"
+msgstr "Ждут подтверждения автора"
 
-msgid "Statuses, history and solutions of your requests."
-msgstr "Статусы, история и решения ваших заявок."
+msgid "Waiting for assignment"
+msgstr "Ждут назначения"
 
-msgid "My assigned requests"
-msgstr "Назначенные мне заявки"
+msgid "All"
+msgstr "Все"
 
-msgid "Requests the administrator assigned to you."
-msgstr "Заявки, которые администратор назначил вам."
+#| msgid "Find new requests and assign IT specialists."
+msgid "Every request has a specialist."
+msgstr "У всех заявок есть ответственный."
 
-msgid "Request queue"
-msgstr "Очередь заявок"
+#| msgid "requests"
+msgid "Latest requests"
+msgstr "Последние заявки"
 
-msgid "All requests with filters."
-msgstr "Все заявки с фильтрами."
+#| msgid "No comments yet."
+msgid "No requests yet."
+msgstr "Заявок пока нет."
 
-msgid "Find new requests and assign IT specialists."
-msgstr "Найдите новые заявки и назначьте IT-специалистов."
+#| msgid "Open classroom"
+msgid "View classrooms"
+msgstr "Посмотреть аудитории"
+
+#| msgid "Administrator"
+msgid "Administration"
+msgstr "Администрирование"
 
 msgid "Report"
 msgstr "Отчёт"
 
-msgid "Requests by status and specialist for a period."
-msgstr "Заявки по статусам и специалистам за период."
-
 msgid "Users and roles"
 msgstr "Пользователи и роли"
-
-msgid "Assign teacher, IT specialist and administrator roles."
-msgstr "Назначение ролей преподавателя, IT-специалиста и администратора."
 
 msgid "Directories"
 msgstr "Справочники"
 
-msgid "Buildings, classrooms, equipment and issue categories."
-msgstr "Корпуса, аудитории, оборудование и категории неисправностей."
+#| msgid "Assigned to you"
+msgid "Assigned to me"
+msgstr "Назначены мне"
+
+#| msgid "Take into work"
+msgid "%(total)s to take into work"
+msgid_plural "%(total)s to take into work"
+msgstr[0] "Взять в работу: %(total)s"
+msgstr[1] "Взять в работу: %(total)s"
+msgstr[2] "Взять в работу: %(total)s"
+msgstr[3] "Взять в работу: %(total)s"
+
+#| msgid "Request queue"
+msgid "My requests in the queue"
+msgstr "Мои заявки в очереди"
+
+#| msgid "Take into work"
+msgid "To take into work"
+msgstr "Взять в работу"
+
+msgid "In progress"
+msgstr "В работе"
+
+msgid "New in the queue"
+msgstr "Новые в очереди"
+
+msgid "My assigned requests"
+msgstr "Назначенные мне заявки"
+
+#| msgid "Requests the administrator assigned to you."
+msgid "No open requests are assigned to you."
+msgstr "Открытых заявок, назначенных вам, нет."
+
+msgid "Something does not work in a classroom?"
+msgstr "В аудитории что-то не работает?"
+
+#| msgid ""
+#| "Choose the place, the problem type and describe what happened. You will "
+#| "get a request number right away."
+msgid "Choose the classroom, describe the problem and get a request number right away."
+msgstr "Выберите аудиторию и опишите проблему — номер заявки вы получите сразу."
+
+msgid "Report a problem"
+msgstr "Сообщить о проблеме"
+
+msgid "Open"
+msgstr "Открытые"
+
+msgid "Waiting for your confirmation"
+msgstr "Ждут вашего подтверждения"
+
+msgid "Closed requests"
+msgstr "Закрытые заявки"
+
+#| msgid "Describe the solution."
+msgid "Check the solution"
+msgstr "Проверьте решение"
+
+msgid "The specialist marked these requests as solved. Confirm the result or return the request to work."
+msgstr "Специалист отметил эти заявки как решённые. Подтвердите результат или верните заявку в работу."
+
+msgid "My requests"
+msgstr "Мои заявки"
+
+msgid "You have not sent any requests yet."
+msgstr "Вы ещё не отправляли заявок."
+
+#| msgid "Total requests"
+msgid "No other requests."
+msgstr "Других заявок нет."
 
 msgid "Log in to CampusService"
 msgstr "Вход в CampusService"
@@ -379,28 +457,11 @@ msgstr "Университет «Нұр»"
 msgid "Skip to content"
 msgstr "Перейти к содержанию"
 
-msgid "Main menu"
-msgstr "Главное меню"
-
-#, python-format
-msgid "%(total)s unread"
-msgid_plural "%(total)s unread"
-msgstr[0] "%(total)s непрочитанное"
-msgstr[1] "%(total)s непрочитанных"
-msgstr[2] "%(total)s непрочитанных"
-msgstr[3] "%(total)s непрочитанного"
-
-msgid "Interface language"
-msgstr "Язык интерфейса"
-
-msgid "Log out"
-msgstr "Выйти"
-
-msgid "CampusService is a student project. Nur University is fictional."
-msgstr "CampusService — учебный проект. Университет «Нұр» вымышленный."
-
 msgid "Breadcrumbs"
 msgstr "Навигационная цепочка"
+
+msgid "Classrooms"
+msgstr "Аудитории"
 
 #, python-format
 msgid "Floor %(number)s"
@@ -423,7 +484,7 @@ msgid "Seats"
 msgstr "Количество мест"
 
 msgid "Report a problem in this classroom"
-msgstr "Сообщить о неисправности в этой аудитории"
+msgstr "Сообщить о проблеме в этой аудитории"
 
 msgid "Classroom equipment"
 msgstr "Оборудование аудитории"
@@ -522,6 +583,44 @@ msgstr "Специалист отвечает и отмечает заявку �
 msgid "You confirm the solution or reopen the request."
 msgstr "Вы подтверждаете решение или повторно открываете заявку."
 
+msgid "Main menu"
+msgstr "Главное меню"
+
+#| msgid "Closed requests"
+msgid "Close menu"
+msgstr "Закрыть меню"
+
+msgid "Request queue"
+msgstr "Очередь заявок"
+
+msgid "Notifications"
+msgstr "Уведомления"
+
+msgid "CampusService is a student project. Nur University is fictional."
+msgstr "CampusService — учебный проект. Университет «Нұр» вымышленный."
+
+#| msgid "Main menu"
+msgid "Open menu"
+msgstr "Открыть меню"
+
+#, python-format
+msgid "%(total)s unread"
+msgid_plural "%(total)s unread"
+msgstr[0] "%(total)s непрочитанное"
+msgstr[1] "%(total)s непрочитанных"
+msgstr[2] "%(total)s непрочитанных"
+msgstr[3] "%(total)s непрочитанного"
+
+#| msgid "profile"
+msgid "Profile"
+msgstr "Профиль"
+
+msgid "Log out"
+msgstr "Выйти"
+
+msgid "Interface language"
+msgstr "Язык интерфейса"
+
 msgid "Choose the place, the problem type and describe what happened. You will get a request number right away."
 msgstr "Выберите место и тип неисправности и опишите, что случилось. Номер заявки вы получите сразу."
 
@@ -552,9 +651,6 @@ msgstr "Автор"
 
 msgid "Assignee"
 msgstr "Ответственный"
-
-msgid "Not assigned"
-msgstr "Не назначен"
 
 msgid "Created"
 msgstr "Создана"
@@ -623,9 +719,6 @@ msgstr "Возвращена в работу"
 msgid "Status changed"
 msgstr "Статус изменён"
 
-msgid "You have not sent any requests yet."
-msgstr "Вы ещё не отправляли заявок."
-
 msgid "Mark all as read"
 msgstr "Отметить все как прочитанные"
 
@@ -658,14 +751,8 @@ msgstr "Уведомлений пока нет."
 msgid "The oldest new requests are shown first."
 msgstr "Сначала показаны самые старые новые заявки."
 
-msgid "Filters"
-msgstr "Фильтры"
-
-msgid "Apply filters"
-msgstr "Применить фильтры"
-
-msgid "Clear filters"
-msgstr "Сбросить фильтры"
+msgid "Queues"
+msgstr "Очереди"
 
 #, python-format
 msgid "%(total)s request found"
@@ -675,11 +762,24 @@ msgstr[1] "Найдено %(total)s заявки"
 msgstr[2] "Найдено %(total)s заявок"
 msgstr[3] "Найдено %(total)s заявки"
 
+msgid "Filters"
+msgstr "Фильтры"
+
+msgid "Apply filters"
+msgstr "Применить фильтры"
+
+msgid "Clear filters"
+msgstr "Сбросить фильтры"
+
 msgid "No requests match the selected filters."
 msgstr "Нет заявок, подходящих под выбранные фильтры."
 
 msgid "The queue is empty."
 msgstr "Очередь пуста."
+
+#| msgid "requests"
+msgid "All requests"
+msgstr "Все заявки"
 
 msgid "Basic report"
 msgstr "Базовый отчёт"
@@ -692,9 +792,6 @@ msgstr "Показать отчёт"
 
 msgid "Total requests"
 msgstr "Всего заявок"
-
-msgid "Closed requests"
-msgstr "Закрытые заявки"
 
 msgid "Average time to assign"
 msgstr "Среднее время назначения"
@@ -724,11 +821,12 @@ msgstr "По специалистам"
 msgid "Total"
 msgstr "Всего"
 
-msgid "Open"
-msgstr "Открытые"
+#| msgid "Requests"
+msgid "Request"
+msgstr "Заявка"
 
-msgid "Number"
-msgstr "Номер"
+msgid "Waiting"
+msgstr "Ожидает"
 
 msgid "The text is too long."
 msgstr "Текст слишком длинный."
@@ -757,9 +855,6 @@ msgstr "Рабочее место не относится к выбранной 
 msgid "Request number"
 msgstr "Номер заявки"
 
-msgid "All"
-msgstr "Все"
-
 msgid "Choose a specialist"
 msgstr "Выберите специалиста"
 
@@ -783,9 +878,6 @@ msgstr "Новая"
 
 msgid "Assigned"
 msgstr "Назначена"
-
-msgid "In progress"
-msgstr "В работе"
 
 msgid "Solved"
 msgstr "Решена"
@@ -897,6 +989,18 @@ msgstr "К закрытой заявке нельзя добавить комм�
 
 msgid "The comment is empty."
 msgstr "Комментарий пустой."
+
+#| msgid "%(minutes)s min"
+msgid "%(n)s min"
+msgstr "%(n)s мин"
+
+#, python-format
+msgid "%(n)s h"
+msgstr "%(n)s ч"
+
+#, python-format
+msgid "%(n)s d"
+msgstr "%(n)s дн."
 
 msgid "The specialist is assigned."
 msgstr "Специалист назначен."

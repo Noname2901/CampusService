@@ -1,0 +1,16 @@
+{% load i18n ticket_tags %}<li class="ticket-item">
+  <a class="ticket-item-link" href="{% url 'ticket_detail' t.pk %}">
+    <span class="ticket-item-top">
+      <span class="ticket-number">{{ t.number }}</span>
+      {% include "tickets/status_badge.html" with status=t.status label=t.get_status_display %}
+    </span>
+    <span class="ticket-item-title">{{ t.category.name }} · <span class="code">{{ t.room.code }}{% if t.workstation %} / {{ t.workstation.label }}{% endif %}</span></span>
+    <span class="ticket-item-meta">
+      <span class="meta-age" title="{{ t.created_at|date:'d.m.Y H:i' }}"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>{{ t.created_at|age }}</span>
+      {% if show_assignee %}
+        {% if t.assignee %}<span>{{ t.assignee.get_full_name|default:t.assignee.email }}</span>{% else %}<span class="meta-warn">{% translate "Not assigned" %}</span>{% endif %}
+      {% endif %}
+      {% if show_author %}<span>{% translate "Author" %}: {{ t.author.get_full_name|default:t.author.email }}</span>{% endif %}
+    </span>
+  </a>
+</li>

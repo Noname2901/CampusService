@@ -1,0 +1,1270 @@
+/* CampusService — қосымша қабығы: бүйірлік мәзір, жоғарғы панель, кабинет, кезек.
+ * Визуалды негіз — кіру беті: терең көк фон, көгілдір акцент, ұқыпты типографика.
+ * Тығыздық Linear-ге, кезек құрылымы Jira Service Management-ке бағдарланған.
+ */
+
+:root {
+  --sidebar-w: 260px;
+  --topbar-h: 60px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 140ms;
+  --dur: 220ms;
+  --shadow-1: 0 1px 2px rgba(10, 22, 51, 0.05), 0 1px 3px rgba(10, 22, 51, 0.04);
+  --shadow-2: 0 10px 28px rgba(10, 22, 51, 0.12);
+  --selected: #e7efff;
+  --warn: #8a5300;
+  --attention-border: #efc56e;
+  --attention-bg: #fff9ec;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --selected: #1c2b52;
+    --warn: #ffc56b;
+    --attention-border: #8a6a24;
+    --attention-bg: #2a2313;
+  }
+}
+
+/* ---------- Белгішелер ---------- */
+.icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.icon-sm {
+  width: 16px;
+  height: 16px;
+}
+
+.icon-lg {
+  width: 30px;
+  height: 30px;
+}
+
+/* ---------- Батырмалар ---------- */
+.btn-accent {
+  background: var(--accent);
+  color: var(--night);
+  box-shadow: 0 6px 18px rgba(92, 188, 255, 0.25);
+}
+
+.btn-accent:hover {
+  background: var(--accent-hover);
+}
+
+.btn-lg {
+  min-height: 52px;
+  padding: 12px 22px;
+  font-size: 1rem;
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 0.875rem;
+}
+
+.btn .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.icon-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.icon-btn:hover {
+  background: var(--surface-2);
+}
+
+.icon-btn:active {
+  transform: scale(0.92);
+}
+
+/* ---------- Қабық ---------- */
+.app-body {
+  background: var(--bg);
+}
+
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Бүйірлік баған бүкіл бет биіктігінде қою көк (мәзір өзі экранға жабысып тұрады). */
+@media (min-width: 1024px) {
+  .app {
+    background: linear-gradient(90deg, #060f2b 0 var(--sidebar-w), transparent var(--sidebar-w));
+  }
+}
+
+/* Аудитория коды мен өтінім нөмірі сызықшадан бөлінбейді. */
+.code,
+.ticket-number,
+.ticket-link {
+  white-space: nowrap;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  padding: 14px 12px 16px;
+  color: #c9d6f2;
+  background:
+    radial-gradient(120% 50% at 0% 0%, rgba(92, 188, 255, 0.14), transparent 60%),
+    linear-gradient(180deg, #0a1a43 0%, #060f2b 55%, #050b20 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sidebar :focus-visible {
+  outline-color: var(--accent);
+}
+
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px;
+}
+
+.brand-dark strong {
+  color: #fff;
+}
+
+.brand-dark .brand-text small {
+  color: #9db0d8;
+}
+
+.sidebar .brand-mark,
+.topbar-brand .brand-mark {
+  background: linear-gradient(135deg, #5cbcff 0%, #1f4fd8 100%);
+  color: #fff;
+}
+
+.sidebar-close {
+  display: none;
+  color: #c9d6f2;
+}
+
+.sidebar-close:hover {
+  background: rgba(143, 211, 255, 0.1);
+}
+
+.sidebar-cta {
+  margin: 0 4px;
+}
+
+.side-nav ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.side-nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  color: #c9d6f2;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.side-nav a > span:first-of-type {
+  flex: 1;
+  min-width: 0;
+}
+
+.side-nav a .icon {
+  color: #8ea6d6;
+  transition: color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.side-nav a:hover {
+  background: rgba(143, 211, 255, 0.08);
+  color: #fff;
+}
+
+.side-nav a:hover .icon {
+  transform: translateX(1px);
+}
+
+.side-nav a:active {
+  background: rgba(143, 211, 255, 0.16);
+}
+
+.side-nav a[aria-current="page"] {
+  background: rgba(143, 211, 255, 0.14);
+  color: #fff;
+}
+
+.side-nav a[aria-current="page"] .icon {
+  color: var(--accent);
+}
+
+.side-nav a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 9px;
+  bottom: 9px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+}
+
+.side-nav-label {
+  margin: 20px 12px 6px;
+  color: #7f94bf;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.nav-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-count-accent {
+  background: var(--accent);
+  color: var(--night);
+}
+
+.sidebar-foot {
+  margin: auto 8px 0;
+  color: #7f94bf;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+/* ---------- Жоғарғы панель ---------- */
+.app-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--topbar-h);
+  padding: 8px 28px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(243, 245, 250, 0.86);
+  backdrop-filter: saturate(1.4) blur(10px);
+}
+
+@media (prefers-color-scheme: dark) {
+  .topbar {
+    background: rgba(17, 20, 27, 0.86);
+  }
+}
+
+.menu-btn,
+.topbar-brand {
+  display: none;
+}
+
+.topbar-brand {
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.topbar-brand .brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  font-size: 1rem;
+}
+
+.topbar-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.topbar .btn-lang {
+  min-width: 40px;
+  min-height: 36px;
+  padding: 4px 8px;
+  font-size: 0.8125rem;
+}
+
+.bell {
+  color: var(--text);
+}
+
+.bell-dot {
+  position: absolute;
+  top: 2px;
+  right: 1px;
+  display: grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border: 2px solid var(--bg);
+  border-radius: 999px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.profile {
+  position: relative;
+}
+
+.profile > summary {
+  list-style: none;
+}
+
+.profile > summary::-webkit-details-marker {
+  display: none;
+}
+
+.profile-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.profile-trigger:hover {
+  background: var(--surface-2);
+}
+
+.profile-trigger:active {
+  transform: scale(0.97);
+}
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1f4fd8 0%, #5cbcff 100%);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.avatar-sm {
+  width: 24px;
+  height: 24px;
+  font-size: 0.625rem;
+}
+
+.profile-text {
+  display: grid;
+  line-height: 1.25;
+}
+
+.profile-name {
+  max-width: 200px;
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-role {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.profile-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 270px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-2);
+  animation: pop var(--dur) var(--ease);
+}
+
+.profile-menu p {
+  margin: 0 0 8px;
+}
+
+.profile-menu-name {
+  font-weight: 700;
+}
+
+.profile-menu-meta {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.profile-menu form {
+  margin-top: 12px;
+}
+
+/* ---------- Бет ---------- */
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: 1240px;
+  padding: 28px 32px 56px;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  letter-spacing: -0.01em;
+}
+
+.page-sub {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+/* Ескі беттердегі тақырыптар да тығызырақ. */
+.app-body .page-head h1 {
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Кабинет: басты блок ---------- */
+.focus {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px 28px;
+  overflow: hidden;
+  padding: 26px 28px;
+  border-radius: 18px;
+  color: #e8f0ff;
+  background:
+    radial-gradient(90% 140% at 100% 0%, rgba(92, 188, 255, 0.3), transparent 55%),
+    linear-gradient(135deg, #0d2259 0%, #071538 55%, #060f2b 100%);
+  box-shadow: 0 14px 36px rgba(6, 15, 43, 0.25);
+}
+
+/* Кіру бетіндегі нүктелерге ұқсас әлсіз өрнек. */
+.focus::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(143, 211, 255, 0.28) 1px, transparent 1.6px);
+  background-size: 18px 18px;
+  mask-image: linear-gradient(110deg, transparent 35%, #000 100%);
+  pointer-events: none;
+}
+
+.focus > * {
+  position: relative;
+  z-index: 1;
+}
+
+.focus-label {
+  margin: 0;
+  color: #a9cdfd;
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+.focus-value {
+  margin: 6px 0 4px;
+  color: #fff;
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  font-weight: 750;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.focus-text {
+  margin: 4px 0 0;
+  max-width: 52ch;
+  color: #c6d5f3;
+}
+
+.focus-cta {
+  justify-self: end;
+}
+
+/* ---------- Санауыштар ---------- */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.stat-tile {
+  display: grid;
+  align-content: space-between;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  color: inherit;
+  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.stat-tile:hover {
+  transform: translateY(-2px);
+  border-color: #b9c9ec;
+  box-shadow: var(--shadow-2);
+}
+
+.stat-tile:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.stat-tile-label {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.stat-tile-value {
+  font-size: 1.625rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-tile-attention {
+  border-color: var(--attention-border);
+  background: var(--attention-bg);
+}
+
+/* ---------- Панельдер және тізімдер ---------- */
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.panel {
+  padding: 4px 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+.panel + .panel {
+  margin-top: 16px;
+}
+
+.board-grid .panel + .panel {
+  margin-top: 0;
+}
+
+.panel-attention {
+  border-color: var(--attention-border);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px 6px;
+}
+
+.panel-head h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.panel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.panel-link:hover {
+  text-decoration: underline;
+}
+
+.panel-note {
+  margin: 0 18px 8px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.ticket-list {
+  margin: 0;
+  padding: 0 6px;
+  list-style: none;
+}
+
+.ticket-item + .ticket-item {
+  border-top: 1px solid var(--border);
+}
+
+.ticket-item-link {
+  display: grid;
+  gap: 3px;
+  margin: 2px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.ticket-item-link:hover {
+  background: var(--surface-2);
+}
+
+.ticket-item-link:active {
+  transform: scale(0.99);
+}
+
+.ticket-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ticket-number {
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticket-item-title {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.ticket-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.meta-age {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.meta-warn {
+  color: var(--warn);
+  font-weight: 600;
+}
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 28px 20px 24px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-state p {
+  margin: 0;
+}
+
+.empty-state .icon {
+  color: var(--primary);
+  opacity: 0.7;
+}
+
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.quick-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.quick-links a:hover {
+  border-color: #b9c9ec;
+}
+
+.quick-links a:active {
+  transform: scale(0.97);
+}
+
+.quick-links .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--primary);
+}
+
+/* ---------- Кезек ---------- */
+.queue-layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.queue-views {
+  position: sticky;
+  top: calc(var(--topbar-h) + 16px);
+}
+
+.queue-views ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  list-style: none;
+}
+
+.queue-views a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.queue-views a:hover {
+  background: var(--surface-2);
+}
+
+.queue-views a[aria-current="page"] {
+  background: var(--selected);
+  color: var(--primary);
+}
+
+.queue-view-count {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.queue-views a[aria-current="page"] .queue-view-count {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.queue-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 10px;
+}
+
+.queue-head h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.queue-head .result-count {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.filters-box {
+  margin-bottom: 12px;
+}
+
+.filters-box > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.filters-box > summary::-webkit-details-marker {
+  display: none;
+}
+
+.filters-box[open] > summary {
+  margin-bottom: 10px;
+}
+
+.filter-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  animation: pop var(--dur) var(--ease);
+}
+
+.field-compact {
+  margin: 0;
+}
+
+.field-compact label {
+  margin-bottom: 4px;
+  font-size: 0.8125rem;
+}
+
+.field-compact input,
+.field-compact select {
+  min-height: 42px;
+  padding: 6px 10px;
+}
+
+.filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 8px;
+}
+
+/* Тығыз кесте */
+.ticket-table th {
+  padding: 10px 14px;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ticket-table td {
+  padding: 10px 14px;
+}
+
+.ticket-table tbody tr {
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.ticket-table tbody tr:hover {
+  background: var(--surface-2);
+}
+
+.cell-sub {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.person {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ticket-table .ticket-link {
+  text-decoration: none;
+}
+
+.ticket-table .ticket-link:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 1200px) {
+  .ticket-table .person,
+  .ticket-table td[data-label] {
+    white-space: nowrap;
+  }
+
+  .ticket-table .cell-sub {
+    white-space: normal;
+  }
+}
+
+.col-age {
+  color: var(--muted);
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* Кезек пен «Менің өтінімдерім»: телефонда ықшам тізім, кең экранда кесте. */
+.ticket-list-compact {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .ticket-list-compact {
+    display: block;
+    padding: 4px 6px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: var(--shadow-1);
+  }
+
+  .ticket-list-compact + .table-wrap {
+    display: none;
+  }
+}
+
+/* Кең кесте тар экранда өз ішінде айналады; бет көлденең жылжымайды. */
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.report-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.report-grid > * {
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .report-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+}
+
+.report-table th,
+.report-table td {
+  white-space: nowrap;
+}
+
+.report-table td:first-child {
+  white-space: normal;
+  min-width: 9rem;
+}
+
+/* ---------- Қозғалыс ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.js .reveal {
+  animation: rise 380ms var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+/* ---------- Планшет және телефон ---------- */
+@media (max-width: 1199px) {
+  .page {
+    padding: 24px 24px 48px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* JavaScript жұмыс істегенде мәзір сырғымалы панельге айналады. */
+  .js .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(86vw, 300px);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+    transform: translateX(-104%);
+    visibility: hidden;
+    transition: transform var(--dur) var(--ease), visibility 0s linear var(--dur);
+  }
+
+  .js .sidebar.is-open {
+    transform: none;
+    visibility: visible;
+    transition: transform var(--dur) var(--ease), visibility 0s;
+  }
+
+  /* JavaScript-сіз: мәзір беттің басында тұрады. */
+  html:not(.js) .sidebar {
+    position: static;
+    height: auto;
+  }
+
+  .js .sidebar-close {
+    display: inline-grid;
+  }
+
+  .sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    display: block;
+    background: rgba(5, 11, 32, 0.55);
+    opacity: 0;
+    transition: opacity var(--dur) var(--ease);
+  }
+
+  .sidebar-backdrop[hidden] {
+    display: none;
+  }
+
+  .sidebar-backdrop.is-visible {
+    opacity: 1;
+  }
+
+  .js .menu-btn {
+    display: inline-grid;
+    margin-left: -6px;
+  }
+
+  .topbar-brand {
+    display: inline-flex;
+  }
+
+  .topbar {
+    padding: 8px 16px;
+  }
+
+  .queue-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .queue-views {
+    position: static;
+  }
+
+  /* Кезек көріністері — көлденең «чиптер»; тек осы жолақ айналады, бет емес. */
+  .queue-views ul {
+    display: flex;
+    gap: 8px;
+    padding: 2px 2px 6px;
+    overflow-x: auto;
+    border: 0;
+    background: transparent;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+  }
+
+  .queue-views li {
+    flex: none;
+    scroll-snap-align: start;
+  }
+
+  .queue-views a {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    white-space: nowrap;
+  }
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+@media (max-width: 899px) {
+  .board-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .page {
+    padding: 18px 16px 40px;
+  }
+
+  .topbar {
+    gap: 4px;
+    padding: 6px 10px;
+  }
+
+  .topbar-brand strong,
+  .profile-text {
+    display: none;
+  }
+
+  .topbar .btn-lang {
+    min-width: 34px;
+    padding: 4px 6px;
+  }
+
+  .lang-group {
+    gap: 4px;
+  }
+
+  .profile-trigger {
+    padding: 4px;
+  }
+
+  .profile-menu {
+    position: fixed;
+    top: calc(var(--topbar-h) + 4px);
+    right: 10px;
+    left: auto;
+    width: min(300px, calc(100vw - 20px));
+  }
+
+  .focus {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 22px 20px;
+  }
+
+  .focus-cta {
+    justify-self: stretch;
+  }
+
+  .stat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat-tile-value {
+    font-size: 1.375rem;
+  }
+
+  /* iOS 16px-тен кіші өрісте бетті үлкейтеді. */
+  .field-compact input,
+  .field-compact select {
+    font-size: 1rem;
+  }
+}
+
+/* Қозғалысты азайту баптауы: анимациялар мен ауысулар өшеді, күйлер бірден көрінеді. */
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal,
+  .profile-menu,
+  .filter-bar {
+    animation: none;
+  }
+
+  .js .sidebar,
+  .js .sidebar.is-open,
+  .sidebar-backdrop,
+  .side-nav a,
+  .side-nav a .icon,
+  .stat-tile,
+  .ticket-item-link,
+  .quick-links a,
+  .icon-btn,
+  .profile-trigger {
+    transition: none;
+  }
+
+  .stat-tile:hover,
+  .stat-tile:active,
+  .ticket-item-link:active,
+  .quick-links a:active,
+  .icon-btn:active,
+  .profile-trigger:active,
+  .side-nav a:hover .icon {
+    transform: none;
+  }
+}

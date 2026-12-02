@@ -268,62 +268,136 @@ msgstr "Сәлем, %(name)s!"
 msgid "Your role: %(role)s."
 msgstr "Сіздің рөліңіз: %(role)s."
 
-msgid "Notifications"
-msgstr "Хабарламалар"
+#| msgid "Choose a specialist"
+msgid "Waiting for a specialist"
+msgstr "Маман тағайындауды күтуде"
 
-msgid "Registration and status changes of requests."
-msgstr "Өтінімдердің тіркелуі және мәртебесінің өзгеруі."
+#| msgid "%(total)s request found"
+#| msgid_plural "%(total)s requests found"
+msgid "%(total)s new request today"
+msgid_plural "%(total)s new requests today"
+msgstr[0] "Бүгін %(total)s жаңа өтінім"
+msgstr[1] "Бүгін %(total)s жаңа өтінім"
 
-msgid "Classrooms"
-msgstr "Аудиториялар"
+#| msgid "Request queue"
+msgid "Open the request queue"
+msgstr "Өтінімдер кезегін ашу"
 
-msgid "Find a classroom by building and floor and see its equipment."
-msgstr "Корпус пен қабат бойынша аудиторияны тауып, оның жабдығын көріңіз."
+msgid "Not assigned"
+msgstr "Тағайындалмаған"
 
-msgid "Report a problem"
-msgstr "Ақау туралы хабарлау"
+msgid "New today"
+msgstr "Бүгін жаңа"
 
-msgid "Choose the classroom and describe what does not work."
-msgstr "Аудиторияны таңдап, не істемейтінін сипаттаңыз."
+msgid "In work"
+msgstr "Орындалуда"
 
-msgid "My requests"
-msgstr "Менің өтінімдерім"
+msgid "Waiting for the author"
+msgstr "Автордың растауын күтуде"
 
-msgid "Statuses, history and solutions of your requests."
-msgstr "Өтінімдеріңіздің мәртебесі, тарихы және шешімдері."
+msgid "Waiting for assignment"
+msgstr "Тағайындауды күтетін өтінімдер"
 
-msgid "My assigned requests"
-msgstr "Маған тағайындалған өтінімдер"
+msgid "All"
+msgstr "Барлығы"
 
-msgid "Requests the administrator assigned to you."
-msgstr "Әкімші сізге тағайындаған өтінімдер."
+#| msgid "Find new requests and assign IT specialists."
+msgid "Every request has a specialist."
+msgstr "Барлық өтінімге маман тағайындалған."
 
-msgid "Request queue"
-msgstr "Өтінімдер кезегі"
+#| msgid "requests"
+msgid "Latest requests"
+msgstr "Соңғы өтінімдер"
 
-msgid "All requests with filters."
-msgstr "Сүзгілері бар барлық өтінімдер."
+#| msgid "No comments yet."
+msgid "No requests yet."
+msgstr "Әзірге өтінім жоқ."
 
-msgid "Find new requests and assign IT specialists."
-msgstr "Жаңа өтінімдерді тауып, IT мамандарын тағайындаңыз."
+#| msgid "Open classroom"
+msgid "View classrooms"
+msgstr "Аудиторияларды қарау"
+
+#| msgid "Administrator"
+msgid "Administration"
+msgstr "Басқару"
 
 msgid "Report"
 msgstr "Есеп"
 
-msgid "Requests by status and specialist for a period."
-msgstr "Кезең бойынша мәртебелер мен мамандар бөлінісіндегі өтінімдер."
-
 msgid "Users and roles"
 msgstr "Пайдаланушылар және рөлдер"
-
-msgid "Assign teacher, IT specialist and administrator roles."
-msgstr "Оқытушы, IT маманы және әкімші рөлдерін тағайындау."
 
 msgid "Directories"
 msgstr "Анықтамалықтар"
 
-msgid "Buildings, classrooms, equipment and issue categories."
-msgstr "Корпустар, аудиториялар, жабдық және ақау санаттары."
+#| msgid "Assigned to you"
+msgid "Assigned to me"
+msgstr "Маған тағайындалған"
+
+#| msgid "Take into work"
+msgid "%(total)s to take into work"
+msgid_plural "%(total)s to take into work"
+msgstr[0] "Жұмысқа алу керек: %(total)s"
+msgstr[1] "Жұмысқа алу керек: %(total)s"
+
+#| msgid "Request queue"
+msgid "My requests in the queue"
+msgstr "Кезектегі менің өтінімдерім"
+
+#| msgid "Take into work"
+msgid "To take into work"
+msgstr "Жұмысқа алу керек"
+
+msgid "In progress"
+msgstr "Жұмыста"
+
+msgid "New in the queue"
+msgstr "Кезектегі жаңа"
+
+msgid "My assigned requests"
+msgstr "Маған тағайындалған өтінімдер"
+
+#| msgid "Requests the administrator assigned to you."
+msgid "No open requests are assigned to you."
+msgstr "Сізге тағайындалған ашық өтінім жоқ."
+
+msgid "Something does not work in a classroom?"
+msgstr "Аудиторияда бірдеңе істемей тұр ма?"
+
+#| msgid ""
+#| "Choose the place, the problem type and describe what happened. You will "
+#| "get a request number right away."
+msgid "Choose the classroom, describe the problem and get a request number right away."
+msgstr "Аудиторияны таңдап, ақауды сипаттаңыз — өтінім нөмірі бірден беріледі."
+
+msgid "Report a problem"
+msgstr "Ақау туралы хабарлау"
+
+msgid "Open"
+msgstr "Ашық"
+
+msgid "Waiting for your confirmation"
+msgstr "Растауыңызды күтуде"
+
+msgid "Closed requests"
+msgstr "Жабылған өтінімдер"
+
+#| msgid "Describe the solution."
+msgid "Check the solution"
+msgstr "Шешімді тексеріңіз"
+
+msgid "The specialist marked these requests as solved. Confirm the result or return the request to work."
+msgstr "Маман бұл өтінімдерді шешілді деп белгіледі. Нәтижені растаңыз немесе өтінімді қайта жұмысқа қайтарыңыз."
+
+msgid "My requests"
+msgstr "Менің өтінімдерім"
+
+msgid "You have not sent any requests yet."
+msgstr "Сіз әлі өтінім жібермегенсіз."
+
+#| msgid "Total requests"
+msgid "No other requests."
+msgstr "Басқа өтінім жоқ."
 
 msgid "Log in to CampusService"
 msgstr "CampusService жүйесіне кіру"
@@ -377,26 +451,11 @@ msgstr "«Нұр» университеті"
 msgid "Skip to content"
 msgstr "Негізгі мазмұнға өту"
 
-msgid "Main menu"
-msgstr "Негізгі мәзір"
-
-#, python-format
-msgid "%(total)s unread"
-msgid_plural "%(total)s unread"
-msgstr[0] "%(total)s оқылмаған"
-msgstr[1] "%(total)s оқылмаған"
-
-msgid "Interface language"
-msgstr "Интерфейс тілі"
-
-msgid "Log out"
-msgstr "Шығу"
-
-msgid "CampusService is a student project. Nur University is fictional."
-msgstr "CampusService — оқу жобасы. «Нұр» университеті ойдан шығарылған."
-
 msgid "Breadcrumbs"
 msgstr "Навигация жолы"
+
+msgid "Classrooms"
+msgstr "Аудиториялар"
 
 #, python-format
 msgid "Floor %(number)s"
@@ -512,6 +571,42 @@ msgstr "Маман жауап береді және өтінімді шешіл�
 msgid "You confirm the solution or reopen the request."
 msgstr "Сіз шешімді растайсыз немесе өтінімді қайта ашасыз."
 
+msgid "Main menu"
+msgstr "Негізгі мәзір"
+
+#| msgid "Closed requests"
+msgid "Close menu"
+msgstr "Мәзірді жабу"
+
+msgid "Request queue"
+msgstr "Өтінімдер кезегі"
+
+msgid "Notifications"
+msgstr "Хабарламалар"
+
+msgid "CampusService is a student project. Nur University is fictional."
+msgstr "CampusService — оқу жобасы. «Нұр» университеті ойдан шығарылған."
+
+#| msgid "Main menu"
+msgid "Open menu"
+msgstr "Мәзірді ашу"
+
+#, python-format
+msgid "%(total)s unread"
+msgid_plural "%(total)s unread"
+msgstr[0] "%(total)s оқылмаған"
+msgstr[1] "%(total)s оқылмаған"
+
+#| msgid "profile"
+msgid "Profile"
+msgstr "Профиль"
+
+msgid "Log out"
+msgstr "Шығу"
+
+msgid "Interface language"
+msgstr "Интерфейс тілі"
+
 msgid "Choose the place, the problem type and describe what happened. You will get a request number right away."
 msgstr "Орынды, ақау түрін таңдап, не болғанын сипаттаңыз. Өтінім нөмірі бірден беріледі."
 
@@ -542,9 +637,6 @@ msgstr "Автор"
 
 msgid "Assignee"
 msgstr "Жауапты"
-
-msgid "Not assigned"
-msgstr "Тағайындалмаған"
 
 msgid "Created"
 msgstr "Тіркелген уақыты"
@@ -613,9 +705,6 @@ msgstr "Қайта жұмысқа қайтарылды"
 msgid "Status changed"
 msgstr "Мәртебе өзгерді"
 
-msgid "You have not sent any requests yet."
-msgstr "Сіз әлі өтінім жібермегенсіз."
-
 msgid "Mark all as read"
 msgstr "Барлығын оқылды деп белгілеу"
 
@@ -648,6 +737,15 @@ msgstr "Хабарлама әлі жоқ."
 msgid "The oldest new requests are shown first."
 msgstr "Алдымен ең ескі жаңа өтінімдер көрсетіледі."
 
+msgid "Queues"
+msgstr "Кезектер"
+
+#, python-format
+msgid "%(total)s request found"
+msgid_plural "%(total)s requests found"
+msgstr[0] "%(total)s өтінім табылды"
+msgstr[1] "%(total)s өтінім табылды"
+
 msgid "Filters"
 msgstr "Сүзгілер"
 
@@ -657,17 +755,15 @@ msgstr "Сүзгілерді қолдану"
 msgid "Clear filters"
 msgstr "Сүзгілерді тазалау"
 
-#, python-format
-msgid "%(total)s request found"
-msgid_plural "%(total)s requests found"
-msgstr[0] "%(total)s өтінім табылды"
-msgstr[1] "%(total)s өтінім табылды"
-
 msgid "No requests match the selected filters."
 msgstr "Таңдалған сүзгілерге сәйкес өтінім жоқ."
 
 msgid "The queue is empty."
 msgstr "Кезек бос."
+
+#| msgid "requests"
+msgid "All requests"
+msgstr "Барлық өтінімдер"
 
 msgid "Basic report"
 msgstr "Базалық есеп"
@@ -680,9 +776,6 @@ msgstr "Есепті көрсету"
 
 msgid "Total requests"
 msgstr "Барлық өтінімдер"
-
-msgid "Closed requests"
-msgstr "Жабылған өтінімдер"
 
 msgid "Average time to assign"
 msgstr "Тағайындаудың орташа уақыты"
@@ -712,11 +805,12 @@ msgstr "Мамандар бойынша"
 msgid "Total"
 msgstr "Барлығы"
 
-msgid "Open"
-msgstr "Ашық"
+#| msgid "Requests"
+msgid "Request"
+msgstr "Өтінім"
 
-msgid "Number"
-msgstr "Нөмірі"
+msgid "Waiting"
+msgstr "Күтуде"
 
 msgid "The text is too long."
 msgstr "Мәтін тым ұзын."
@@ -745,9 +839,6 @@ msgstr "Бұл жұмыс орны таңдалған аудиторияға ж�
 msgid "Request number"
 msgstr "Өтінім нөмірі"
 
-msgid "All"
-msgstr "Барлығы"
-
 msgid "Choose a specialist"
 msgstr "Маманды таңдаңыз"
 
@@ -771,9 +862,6 @@ msgstr "Жаңа"
 
 msgid "Assigned"
 msgstr "Тағайындалды"
-
-msgid "In progress"
-msgstr "Жұмыста"
 
 msgid "Solved"
 msgstr "Шешілді"
@@ -885,6 +973,18 @@ msgstr "Жабылған өтінімге түсініктеме қосуға б
 
 msgid "The comment is empty."
 msgstr "Түсініктеме бос."
+
+#| msgid "%(minutes)s min"
+msgid "%(n)s min"
+msgstr "%(n)s мин"
+
+#, python-format
+msgid "%(n)s h"
+msgstr "%(n)s сағ"
+
+#, python-format
+msgid "%(n)s d"
+msgstr "%(n)s күн"
 
 msgid "The specialist is assigned."
 msgstr "Маман тағайындалды."

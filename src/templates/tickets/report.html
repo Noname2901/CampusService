@@ -35,27 +35,27 @@
 <div class="report-grid">
   <section class="card" aria-labelledby="by-status-title">
     <h2 id="by-status-title">{% translate "By status" %}</h2>
-    <table class="report-table">
+    <div class="table-scroll"><table class="report-table">
       <thead><tr><th scope="col">{% translate "Status" %}</th><th scope="col">{% translate "Requests" %}</th></tr></thead>
       <tbody>
         {% for value, label, count in report.by_status %}
           <tr><td>{% include "tickets/status_badge.html" with status=value label=label %}</td><td data-status="{{ value }}">{{ count }}</td></tr>
         {% endfor %}
       </tbody>
-    </table>
+    </table></div>
   </section>
 
   <section class="card" aria-labelledby="by-assignee-title">
     <h2 id="by-assignee-title">{% translate "By specialist" %}</h2>
     {% if report.by_assignee %}
-      <table class="report-table">
+      <div class="table-scroll"><table class="report-table">
         <thead><tr><th scope="col">{% translate "IT specialist" %}</th><th scope="col">{% translate "Total" %}</th><th scope="col">{% translate "Open" %}</th><th scope="col">{% translate "Closed requests" %}</th></tr></thead>
         <tbody>
           {% for row in report.by_assignee %}
             <tr><td>{{ row.name }}</td><td>{{ row.total }}</td><td>{{ row.open }}</td><td>{{ row.closed }}</td></tr>
           {% endfor %}
         </tbody>
-      </table>
+      </table></div>
     {% else %}
       <p class="muted">{% translate "No data" %}</p>
     {% endif %}

@@ -27,6 +27,63 @@
     });
   });
 
+  // ---------- Телефондағы бүйірлік мәзір ----------
+  var sidebar = document.querySelector("[data-sidebar]");
+  var opener = document.querySelector("[data-sidebar-open]");
+  var backdrop = document.querySelector(".sidebar-backdrop");
+  var mobile = window.matchMedia("(max-width: 1023px)");
+
+  function setMenu(open) {
+    if (!sidebar || !opener) return;
+    sidebar.classList.toggle("is-open", open);
+    document.body.classList.toggle("menu-open", open);
+    opener.setAttribute("aria-expanded", open ? "true" : "false");
+    if (backdrop) {
+      if (open) {
+        backdrop.hidden = false;
+        requestAnimationFrame(function () { backdrop.classList.add("is-visible"); });
+      } else {
+        backdrop.classList.remove("is-visible");
+        window.setTimeout(function () { if (!sidebar.classList.contains("is-open")) backdrop.hidden = true; }, reduceMotion.matches ? 0 : 220);
+      }
+    }
+    if (open) {
+      var first = sidebar.querySelector("[aria-current='page']") || sidebar.querySelector("a, button");
+      if (first) first.focus({ preventScroll: true });
+    } else if (mobile.matches) {
+      opener.focus({ preventScroll: true });
+    }
+  }
+
+  if (sidebar && opener) {
+    opener.addEventListener("click", function () { setMenu(!sidebar.classList.contains("is-open")); });
+    document.querySelectorAll("[data-sidebar-close]").forEach(function (el) {
+      el.addEventListener("click", function () { setMenu(false); });
+    });
+    sidebar.addEventListener("click", function (event) {
+      if (event.target.closest("a") && mobile.matches) setMenu(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && sidebar.classList.contains("is-open")) setMenu(false);
+    });
+    // Экран кеңейсе, мәзір күйі тазаланады.
+    mobile.addEventListener("change", function () { setMenu(false); });
+  }
+
+  // ---------- Профиль мәзірі: сыртқа басқанда немесе Esc арқылы жабылады ----------
+  document.addEventListener("click", function (event) {
+    document.querySelectorAll("details[data-dropdown][open]").forEach(function (menu) {
+      if (!menu.contains(event.target)) menu.removeAttribute("open");
+    });
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    document.querySelectorAll("details[data-dropdown][open]").forEach(function (menu) {
+      menu.removeAttribute("open");
+      menu.querySelector("summary").focus();
+    });
+  });
+
   // Аудитория таңдау: корпус не қабат өзгерсе, форма бірден жіберіледі.
   document.addEventListener("change", function (event) {
     var select = event.target;

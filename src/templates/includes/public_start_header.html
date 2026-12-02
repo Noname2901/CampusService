@@ -1,0 +1,20 @@
+{% load i18n %}<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{% url 'home' %}">
+      <span class="brand-mark" aria-hidden="true">Н</span>
+      <span class="brand-text">
+        <strong>CampusService</strong>
+        <small>{% translate "Nur University" %}</small>
+      </span>
+    </a>
+    <div class="header-tools">
+      {% include "includes/lang_switch.html" %}
+      {% if not hide_account %}
+        <div class="account">
+          <a class="btn btn-ghost" href="{% url 'login' %}">{% translate "Log in" %}</a>
+          <a class="btn btn-primary" href="{% url 'register' %}">{% translate "Register" %}</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</header>

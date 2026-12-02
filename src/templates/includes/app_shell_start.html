@@ -1,0 +1,84 @@
+{% load i18n %}{% with name=request.resolver_match.url_name %}
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="{% translate 'Main menu' %}" data-sidebar>
+    <div class="sidebar-head">
+      <a class="brand brand-dark" href="{% url 'dashboard' %}">
+        <span class="brand-mark" aria-hidden="true">Н</span>
+        <span class="brand-text">
+          <strong>CampusService</strong>
+          <small>{% translate "Nur University" %}</small>
+        </span>
+      </a>
+      <button class="icon-btn sidebar-close" type="button" data-sidebar-close aria-label="{% translate 'Close menu' %}">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+
+    {% if user_role == "student" or user_role == "teacher" %}
+      <a class="btn btn-accent sidebar-cta" href="{% url 'ticket_create' %}">
+        <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>{% translate "Report a problem" %}
+      </a>
+    {% endif %}
+
+    <nav class="side-nav">
+      <ul>
+        <li><a href="{% url 'dashboard' %}" {% if name == 'dashboard' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg><span>{% translate "My cabinet" %}</span></a></li>
+        {% if user_role == "student" or user_role == "teacher" %}
+          <li><a href="{% url 'my_tickets' %}" {% if name == 'my_tickets' or name == 'ticket_detail' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg><span>{% translate "My requests" %}</span>{% if nav_counts.awaiting %}<span class="nav-count nav-count-accent" title="{% translate 'Waiting for your confirmation' %}">{{ nav_counts.awaiting }}</span>{% endif %}</a></li>
+        {% else %}
+          <li><a href="{% url 'queue' %}" {% if name == 'queue' or name == 'ticket_detail' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-queue"></use></svg><span>{% translate "Request queue" %}</span>{% if nav_counts.queue %}<span class="nav-count nav-count-accent" title="{% if user_role == 'admin' %}{% translate 'Not assigned' %}{% else %}{% translate 'Assigned to me' %}{% endif %}">{{ nav_counts.queue }}</span>{% endif %}</a></li>
+        {% endif %}
+        <li><a href="{% url 'room_picker' %}" {% if name == 'room_picker' or name == 'room_detail' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-building"></use></svg><span>{% translate "Classrooms" %}</span></a></li>
+        <li><a href="{% url 'notifications' %}" {% if name == 'notifications' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg><span>{% translate "Notifications" %}</span>{% if unread_notifications %}<span class="nav-count">{{ unread_notifications }}</span>{% endif %}</a></li>
+      </ul>
+      {% if is_campus_admin %}
+        <p class="side-nav-label">{% translate "Administration" %}</p>
+        <ul>
+          <li><a href="{% url 'report' %}" {% if name == 'report' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg><span>{% translate "Report" %}</span></a></li>
+          <li><a href="{% url 'user_list' %}" {% if name == 'user_list' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg><span>{% translate "Users and roles" %}</span></a></li>
+          <li><a href="{% url 'admin:index' %}"><svg class="icon" aria-hidden="true"><use href="#i-database"></use></svg><span>{% translate "Directories" %}</span></a></li>
+        </ul>
+      {% endif %}
+    </nav>
+
+    <p class="sidebar-foot">{% translate "CampusService is a student project. Nur University is fictional." %}</p>
+  </aside>
+  <div class="sidebar-backdrop" data-sidebar-close hidden></div>
+
+  <div class="app-main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" type="button" data-sidebar-open aria-controls="sidebar" aria-expanded="false" aria-label="{% translate 'Open menu' %}">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+      </button>
+      <a class="brand topbar-brand" href="{% url 'dashboard' %}" aria-label="CampusService">
+        <span class="brand-mark" aria-hidden="true">Н</span>
+        <strong>CampusService</strong>
+      </a>
+      <div class="topbar-tools">
+        {% include "includes/lang_switch.html" with suffix="-top" %}
+        <a class="icon-btn bell" href="{% url 'notifications' %}" aria-label="{% translate 'Notifications' %}{% if unread_notifications %} — {% blocktranslate count total=unread_notifications %}{{ total }} unread{% plural %}{{ total }} unread{% endblocktranslate %}{% endif %}">
+          <svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg>
+          {% if unread_notifications %}<span class="bell-dot">{{ unread_notifications }}</span>{% endif %}
+        </a>
+        <details class="profile" data-dropdown>
+          <summary class="profile-trigger" aria-label="{% translate 'Profile' %}">
+            <span class="avatar" aria-hidden="true">{{ user.first_name|slice:":1"|default:user.email|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}</span>
+            <span class="profile-text">
+              <span class="profile-name">{{ user.get_full_name|default:user.email }}</span>
+              <span class="profile-role">{{ user_role_label }}</span>
+            </span>
+          </summary>
+          <div class="profile-menu">
+            <p class="profile-menu-name">{{ user.get_full_name|default:user.email }}</p>
+            <p class="profile-menu-meta">{{ user.email }}</p>
+            <p><span class="role-badge role-{{ user_role }}">{{ user_role_label }}</span></p>
+            <form action="{% url 'logout' %}" method="post">
+              {% csrf_token %}
+              <button class="btn btn-ghost btn-block" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-logout"></use></svg>{% translate "Log out" %}</button>
+            </form>
+          </div>
+        </details>
+      </div>
+    </header>
+    <main id="main" class="page">
+{% endwith %}

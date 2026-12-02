@@ -4,32 +4,66 @@
 {% block title %}{% translate "Request queue" %} · CampusService{% endblock %}
 
 {% block content %}
-<section class="page-head">
-  <h1>{% translate "Request queue" %}</h1>
-  <p class="lead">{% translate "The oldest new requests are shown first." %}</p>
-</section>
+<header class="page-header reveal">
+  <div>
+    <h1>{% translate "Request queue" %}</h1>
+    <p class="page-sub">{% translate "The oldest new requests are shown first." %}</p>
+  </div>
+</header>
 
-<form class="card filters" method="get" action="{% url 'queue' %}" role="search" aria-label="{% translate 'Filters' %}">
-  <div class="filter-grid">
-    {% for field in form %}
-      <div class="field">
-        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-        {% if field.name == "q" %}{{ field }}{% else %}{{ field.as_widget }}{% endif %}
+<div class="queue-layout">
+  <nav class="queue-views reveal" style="--i:1" aria-label="{% translate 'Queues' %}">
+    <ul>
+      {% for code, label, count in views %}
+        <li>
+          <a href="?view={{ code }}" {% if code == current_view %}aria-current="page"{% endif %}>
+            <span>{{ label }}</span><span class="queue-view-count">{{ count }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+
+  <section class="queue-main reveal" style="--i:2" aria-labelledby="queue-title">
+    <div class="queue-head">
+      <h2 id="queue-title">{{ current_label }}</h2>
+      <p class="result-count" role="status">{% blocktranslate count total=page.paginator.count %}{{ total }} request found{% plural %}{{ total }} requests found{% endblocktranslate %}</p>
+    </div>
+
+    <details class="filters-box" {% if is_filtered %}open{% endif %} data-filters>
+      <summary class="btn btn-secondary btn-sm">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-search"></use></svg>{% translate "Filters" %}{% if active_filters %} <span class="nav-count">{{ active_filters }}</span>{% endif %}
+      </summary>
+      <form class="filter-bar" method="get" action="{% url 'queue' %}" role="search" aria-label="{% translate 'Filters' %}">
+        <input type="hidden" name="view" value="{{ current_view }}">
+        {% for field in form %}
+          <div class="field field-compact">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {% if field.name == "q" %}{{ field }}{% else %}{{ field.as_widget }}{% endif %}
+          </div>
+        {% endfor %}
+        <div class="filter-actions">
+          <button class="btn btn-primary btn-sm" type="submit">{% translate "Apply filters" %}</button>
+          {% if is_filtered %}<a class="btn btn-ghost btn-sm" href="?view={{ current_view }}">{% translate "Clear filters" %}</a>{% endif %}
+        </div>
+      </form>
+    </details>
+
+    {% if page.object_list %}
+      {% include "tickets/ticket_table.html" with tickets=page.object_list show_author=True %}
+      {% include "tickets/pager.html" %}
+    {% else %}
+      <div class="empty-state">
+        <svg class="icon icon-lg" aria-hidden="true"><use href="#i-inbox"></use></svg>
+        {% if is_filtered %}
+          <p>{% translate "No requests match the selected filters." %}</p>
+          <a class="btn btn-secondary" href="?view={{ current_view }}">{% translate "Clear filters" %}</a>
+        {% else %}
+          <p>{% translate "The queue is empty." %}</p>
+          {% if current_view != "all" %}<a class="btn btn-secondary" href="?view=all">{% translate "All requests" %}</a>{% endif %}
+        {% endif %}
       </div>
-    {% endfor %}
-  </div>
-  <div class="picker-actions">
-    <button class="btn btn-primary" type="submit">{% translate "Apply filters" %}</button>
-    {% if is_filtered %}<a class="btn btn-ghost" href="{% url 'queue' %}">{% translate "Clear filters" %}</a>{% endif %}
-  </div>
-</form>
-
-<p class="result-count" role="status">{% blocktranslate count total=page.paginator.count %}{{ total }} request found{% plural %}{{ total }} requests found{% endblocktranslate %}</p>
-
-{% if page.object_list %}
-  {% include "tickets/ticket_table.html" with tickets=page.object_list show_author=True %}
-  {% include "tickets/pager.html" %}
-{% else %}
-  <p class="empty">{% if is_filtered %}{% translate "No requests match the selected filters." %}{% else %}{% translate "The queue is empty." %}{% endif %}</p>
-{% endif %}
+    {% endif %}
+  </section>
+</div>
 {% endblock %}
