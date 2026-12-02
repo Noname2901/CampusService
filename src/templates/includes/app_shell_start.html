@@ -1,5 +1,5 @@
-{% load i18n %}{% with name=request.resolver_match.url_name %}
-<div class="app">
+{% load i18n static %}{% with name=request.resolver_match.url_name %}
+<div class="app{% if bagdar_enabled %} has-bagdar{% endif %}">
   <aside class="sidebar" id="sidebar" aria-label="{% translate 'Main menu' %}" data-sidebar>
     <div class="sidebar-head">
       <a class="brand brand-dark" href="{% url 'dashboard' %}">
@@ -62,6 +62,12 @@
       </a>
       <div class="topbar-tools">
         {% include "includes/lang_switch.html" with suffix="-top" %}
+        {% if bagdar_enabled %}
+          {# Телефон мен планшетте «Бағдар» батырмасы жоғарғы панельде: беттің мазмұнын жаппайды. #}
+          <button class="icon-btn bagdar-top" type="button" data-bagdar-open aria-controls="bagdar-panel" aria-expanded="false" aria-label="{% translate 'Open Bagdar assistant' %}">
+            <img src="{% static 'img/bagdar/robot-96.webp' %}" width="34" height="34" alt="">
+          </button>
+        {% endif %}
         <a class="icon-btn bell" href="{% url 'notifications' %}" aria-label="{% translate 'Notifications' %}{% if unread_notifications %} — {% blocktranslate count total=unread_notifications %}{{ total }} unread{% plural %}{{ total }} unread{% endblocktranslate %}{% endif %}">
           <svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg>
           {% if unread_notifications %}<span class="bell-dot">{{ unread_notifications }}</span>{% endif %}

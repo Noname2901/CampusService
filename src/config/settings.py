@@ -56,6 +56,7 @@ INSTALLED_APPS = [
     "mailer",
     "deadlines",
     "community",
+    "bagdar",
 ]
 
 MIDDLEWARE = [
@@ -85,6 +86,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "accounts.context_processors.role",
+                "bagdar.context_processors.assistant",
             ],
         },
     },
@@ -163,6 +165,18 @@ STORAGES = {
         else "django.contrib.staticfiles.storage.StaticFilesStorage"
     },
 }
+
+# ---------- «Бағдар» ИИ-көмекшісі (docs/adr/0005-bagdar-assistant.md) ----------
+# OpenAI-үйлесімді Chat Completions API: Ollama (…/v1), Groq, Gemini OpenAI endpoint т.б.
+# Кілт тек серверде. Модель бапталмаса не қолжетімсіз болса — кірістірілген кеңестер.
+BAGDAR_ENABLED = env_bool("BAGDAR_ENABLED", "1")
+BAGDAR_LLM_BASE_URL = env("BAGDAR_LLM_BASE_URL", "")
+BAGDAR_LLM_API_KEY = env("BAGDAR_LLM_API_KEY", "")
+BAGDAR_LLM_MODEL = env("BAGDAR_LLM_MODEL", "")
+BAGDAR_LLM_TIMEOUT = float(env("BAGDAR_LLM_TIMEOUT", "20"))
+BAGDAR_RATE_PER_MINUTE = int(env("BAGDAR_RATE_PER_MINUTE", "5"))
+BAGDAR_RATE_PER_DAY = int(env("BAGDAR_RATE_PER_DAY", "50"))
+BAGDAR_MAX_INPUT = int(env("BAGDAR_MAX_INPUT", "500"))
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 

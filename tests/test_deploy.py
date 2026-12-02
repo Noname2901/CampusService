@@ -129,7 +129,10 @@ class RenderBlueprintTests(SimpleTestCase):
                 self.assertIn(line, self.text)
 
     def test_no_secret_values_in_blueprint(self):
-        for key in ("BACKUP_S3_ACCESS_KEY_ID", "BACKUP_S3_SECRET_ACCESS_KEY", "BACKUP_S3_ENDPOINT_URL", "BACKUP_S3_BUCKET"):
+        for key in (
+            "BACKUP_S3_ACCESS_KEY_ID", "BACKUP_S3_SECRET_ACCESS_KEY", "BACKUP_S3_ENDPOINT_URL", "BACKUP_S3_BUCKET",
+            "BAGDAR_LLM_API_KEY", "BAGDAR_LLM_BASE_URL", "BAGDAR_LLM_MODEL",
+        ):
             with self.subTest(key=key):
                 self.assertRegex(self.text, rf"key: {key}[^\n]*\n\s+sync: false")
         self.assertNotRegex(self.text, r"(?i)password\s*:")

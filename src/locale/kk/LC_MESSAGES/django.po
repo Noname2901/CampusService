@@ -112,6 +112,111 @@ msgstr "Рөлді тізімнен таңдаңыз."
 msgid "Role of %(name)s changed to: %(role)s."
 msgstr "%(name)s рөлі өзгертілді: %(role)s."
 
+msgid "Bagdar assistant"
+msgstr "Бағдар көмекшісі"
+
+msgid "When the specialist marks your request as Solved, open its card: confirm the solution (the request is closed) or reopen it with a reason (it returns to In progress)."
+msgstr "Маман өтінімді «Шешілді» деп белгілегенде, оның карточкасын ашыңыз: шешімді растаңыз (өтінім жабылады) немесе себебін жазып қайта ашыңыз («Жұмыста» күйіне оралады)."
+
+msgid "My requests"
+msgstr "Менің өтінімдерім"
+
+msgid "Statuses: New → Assigned → In progress → Solved → Closed. Write the request number, for example NUR-2026-00001, and I will show its current status."
+msgstr "Мәртебелер: Жаңа → Тағайындалды → Жұмыста → Шешілді → Жабылды. Өтінім нөмірін жазыңыз, мысалы NUR-2026-00001, мен оның қазіргі мәртебесін көрсетемін."
+
+msgid "Scan the QR code on the classroom door: the room passport opens, and “Report a problem” opens the form with that classroom already chosen."
+msgstr "Аудитория есігіндегі QR кодты сканерлеңіз: аудитория паспорты ашылады, ал «Ақау туралы хабарлау» форманы сол аудиториямен ашады."
+
+msgid "Classrooms"
+msgstr "Аудиториялар"
+
+msgid "In “My deadlines” you add a deadline with a time and an optional email reminder. Only you see your deadlines; times are in Asia/Almaty."
+msgstr "«Менің дедлайндарым» бөлімінде уақыты мен қажет болса email еске салғышы бар дедлайн қосасыз. Дедлайндарыңызды тек сіз көресіз; уақыт Asia/Almaty бойынша."
+
+msgid "My deadlines"
+msgstr "Менің дедлайндарым"
+
+msgid "The student chat is one room for all signed-in students. Others see your first and last name, not your email. You can report a message to the administrator."
+msgstr "Студенттер чаты — жүйеге кірген барлық студенттерге ортақ бір бөлме. Басқалар атыңыз бен тегіңізді көреді, email-іңізді көрмейді. Хабарламаға әкімшіге шағымдануға болады."
+
+msgid "Student chat"
+msgstr "Студенттер чаты"
+
+msgid "Open a student’s profile and press “Add as a friend”. The student accepts or declines the request in “Profile and friends”."
+msgstr "Студенттің профилін ашып, «Досқа қосу» батырмасын басыңыз. Студент сұрауды «Профиль және достар» бөлімінде қабылдайды не қабылдамайды."
+
+msgid "Profile and friends"
+msgstr "Профиль және достар"
+
+msgid "A new account is a Student. Teacher, IT specialist and Administrator roles are given only by an administrator."
+msgstr "Жаңа аккаунт — Студент. Оқытушы, IT маманы және Әкімші рөлдерін тек әкімші береді."
+
+msgid "Every status change of your request comes as a notification on the site. New requests are also emailed to the IT duty service."
+msgstr "Өтініміңіздің мәртебесі әр өзгергенде сайтта хабарлама келеді. Жаңа өтінімдер IT кезекші қызметіне email арқылы да жіберіледі."
+
+msgid "Notifications"
+msgstr "Хабарламалар"
+
+msgid "Press “Report a problem”, choose the building, the floor, the classroom and the problem type, and describe what happened. The request gets a number like NUR-2026-00001."
+msgstr "«Ақау туралы хабарлау» батырмасын басып, корпусты, қабатты, аудиторияны және ақау түрін таңдаңыз, не болғанын сипаттаңыз. Өтінімге NUR-2026-00001 сияқты нөмір беріледі."
+
+msgid "Report a problem"
+msgstr "Ақау туралы хабарлау"
+
+msgid "I can explain how to send a request, what the statuses mean, how QR codes, deadlines, the student chat and friends work, and show the status of your request by its number (for example NUR-2026-00001). For anything else, see the README or contact the IT duty service."
+msgstr "Мен өтінімді қалай жіберуді, мәртебелердің мағынасын, QR код, дедлайндар, студенттер чаты мен достар қалай жұмыс істейтінін түсіндіре аламын және өтініміңіздің мәртебесін нөмірі бойынша көрсетемін (мысалы, NUR-2026-00001). Басқа сұрақтар бойынша README-ді қараңыз немесе IT кезекші қызметіне хабарласыңыз."
+
+msgid "Model"
+msgstr "Модель"
+
+msgid "Built-in hints"
+msgstr "Кірістірілген кеңестер"
+
+msgid "Request data"
+msgstr "Өтінім деректері"
+
+msgid "Bagdar request"
+msgstr "Бағдарға сұрау"
+
+msgid "Bagdar requests"
+msgstr "Бағдарға сұраулар"
+
+msgid "Too many questions in a minute. Wait a little and ask again."
+msgstr "Бір минутта сұрақ тым көп. Сәл күтіп, қайта сұраңыз."
+
+msgid "The daily limit of questions to Bagdar is reached. Try again tomorrow."
+msgstr "Бағдарға бүгінгі сұрақтар шегі таусылды. Ертең қайталап көріңіз."
+
+#, python-format
+msgid "%(number)s · %(room)s · %(category)s — status: %(status)s (updated %(when)s)."
+msgstr "%(number)s · %(room)s · %(category)s — мәртебесі: %(status)s (жаңартылды %(when)s)."
+
+#, python-format
+msgid "I did not find request %(number)s among the requests you can open. Check the number in “My requests”."
+msgstr "Сіз аша алатын өтінімдердің арасында %(number)s табылмады. Нөмірді «Менің өтінімдерім» бөлімінен тексеріңіз."
+
+msgid "Open the request"
+msgstr "Өтінімді ашу"
+
+msgid "You have no requests yet."
+msgstr "Сізде әлі өтінім жоқ."
+
+msgid "Your latest requests:"
+msgstr "Соңғы өтінімдеріңіз:"
+
+msgid "The AI model is unavailable now, so this is a built-in hint."
+msgstr "ИИ моделі қазір қолжетімсіз, сондықтан бұл — кірістірілген кеңес."
+
+msgid "Built-in hint."
+msgstr "Кірістірілген кеңес."
+
+msgid "Write your question."
+msgstr "Сұрағыңызды жазыңыз."
+
+#, python-format
+msgid "The question is too long: at most %(n)s characters."
+msgstr "Сұрақ тым ұзын: ең көбі %(n)s таңба."
+
 msgid "Nur University directories"
 msgstr "«Нұр» университетінің анықтамалықтары"
 
@@ -557,9 +662,6 @@ msgstr "Аудиторияда бірдеңе істемей тұр ма?"
 msgid "Choose the classroom, describe the problem and get a request number right away."
 msgstr "Аудиторияны таңдап, ақауды сипаттаңыз — өтінім нөмірі бірден беріледі."
 
-msgid "Report a problem"
-msgstr "Ақау туралы хабарлау"
-
 msgid "Open"
 msgstr "Ашық"
 
@@ -574,9 +676,6 @@ msgstr "Шешімді тексеріңіз"
 
 msgid "The specialist marked these requests as solved. Confirm the result or return the request to work."
 msgstr "Маман бұл өтінімдерді шешілді деп белгіледі. Нәтижені растаңыз немесе өтінімді қайта жұмысқа қайтарыңыз."
-
-msgid "My requests"
-msgstr "Менің өтінімдерім"
 
 msgid "You have not sent any requests yet."
 msgstr "Сіз әлі өтінім жібермегенсіз."
@@ -695,9 +794,6 @@ msgstr "Аудитория паспортына апаратын QR код"
 msgid "Breadcrumbs"
 msgstr "Навигация жолы"
 
-msgid "Classrooms"
-msgstr "Аудиториялар"
-
 msgid "Type"
 msgstr "Түрі"
 
@@ -755,9 +851,6 @@ msgstr "Басынан бастау"
 #, python-format
 msgid "Building %(code)s, floor %(number)s"
 msgstr "%(code)s корпусы, %(number)s-қабат"
-
-msgid "Student chat"
-msgstr "Студенттер чаты"
 
 msgid "One room for all Nur University students. Only first and last names are shown. Be respectful: any message can be reported to the administrator."
 msgstr "«Нұр» университетінің барлық студенттеріне ортақ бір бөлме. Тек аты мен тегі көрсетіледі. Сыпайы болыңыз: кез келген хабарламаға әкімшіге шағымдануға болады."
@@ -962,9 +1055,6 @@ msgstr "Дедлайн қосу"
 msgid "Edit the deadline"
 msgstr "Дедлайнды өзгерту"
 
-msgid "My deadlines"
-msgstr "Менің дедлайндарым"
-
 #, python-format
 msgid "The reminder is sent to %(email)s. If you move or delete the deadline, the old reminder is cancelled."
 msgstr "Еске салғыш %(email)s мекенжайына жіберіледі. Дедлайнды ауыстырсаңыз не жойсаңыз, ескі еске салғыш болдырылмайды."
@@ -1007,17 +1097,14 @@ msgstr "Мәзірді жабу"
 msgid "Request queue"
 msgstr "Өтінімдер кезегі"
 
-msgid "Profile and friends"
-msgstr "Профиль және достар"
-
-msgid "Notifications"
-msgstr "Хабарламалар"
-
 msgid "CampusService is a student project. Nur University is fictional."
 msgstr "CampusService — оқу жобасы. «Нұр» университеті ойдан шығарылған."
 
 msgid "Open menu"
 msgstr "Мәзірді ашу"
+
+msgid "Open Bagdar assistant"
+msgstr "Бағдар көмекшісін ашу"
 
 #, python-format
 msgid "%(total)s unread"
@@ -1030,6 +1117,51 @@ msgstr "Профиль"
 
 msgid "Log out"
 msgstr "Шығу"
+
+msgid "Bagdar is thinking…"
+msgstr "Бағдар ойланып жатыр…"
+
+msgid "Bagdar is answering…"
+msgstr "Бағдар жауап беріп жатыр…"
+
+msgid "Bagdar could not answer. Check the connection and try again."
+msgstr "Бағдар жауап бере алмады. Байланысты тексеріп, қайталап көріңіз."
+
+msgid "Try again"
+msgstr "Қайталау"
+
+msgid "AI assistant of CampusService"
+msgstr "CampusService ИИ-көмекшісі"
+
+msgid "CampusService hints (the AI model is not connected)"
+msgstr "CampusService кеңестері (ИИ моделі қосылмаған)"
+
+msgid "New dialog"
+msgstr "Жаңа диалог"
+
+msgid "Close Bagdar"
+msgstr "Бағдарды жабу"
+
+msgid "Hello! I can explain how CampusService works and show the status of your request by its number, for example NUR-2026-00001."
+msgstr "Сәлем! Мен CampusService қалай жұмыс істейтінін түсіндіріп, өтініміңіздің мәртебесін нөмірі бойынша көрсете аламын, мысалы NUR-2026-00001."
+
+msgid "How do I send a request?"
+msgstr "Өтінімді қалай жіберемін?"
+
+msgid "Status of my requests"
+msgstr "Менің өтінімдерімнің мәртебесі"
+
+msgid "What do the statuses mean?"
+msgstr "Мәртебелер нені білдіреді?"
+
+msgid "Write your question"
+msgstr "Сұрағыңызды жазыңыз"
+
+msgid "Write your question…"
+msgstr "Сұрағыңызды жазыңыз…"
+
+msgid "Do not write passwords or personal data. Answers may contain mistakes; Bagdar only reads your requests and changes nothing."
+msgstr "Құпиясөз бен жеке деректерді жазбаңыз. Жауаптарда қате болуы мүмкін; Бағдар өтінімдеріңізді тек оқиды, ештеңені өзгертпейді."
 
 msgid "Interface language"
 msgstr "Интерфейс тілі"
@@ -1051,9 +1183,6 @@ msgstr "%(room)s аудиториясындағы %(number)s өтінімі сі
 
 msgid "Problem type"
 msgstr "Ақау түрі"
-
-msgid "Open the request"
-msgstr "Өтінімді ашу"
 
 msgid "The link opens after signing in; CampusService access rules apply."
 msgstr "Сілтеме жүйеге кіргеннен кейін ашылады; CampusService қолжетімділік ережелері әрекет етеді."

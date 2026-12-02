@@ -35,6 +35,7 @@ CampusService — «Нұр» университетіне арналған те�
 - Мәтін ұзын қазақ сөздерін ортасынан бөлмеуі керек: `overflow-wrap: anywhere` қолданбау.
 - Рөл тек `accounts.services.set_role` арқылы өзгереді; беттерді `accounts.permissions.role_required` қорғайды.
 - Email тек `mailer.outbox.enqueue` арқылы, өзгеріспен бір транзакцияда кезекке қойылады; тікелей `send_mail` шақырмау. Жіберу — `process_outbox` (gunicorn ішіндегі ағын, `manage.py send_outbox`). Дедлайндар — `src/deadlines/` (`deadlines.services` арқылы ғана сақталады). Шешім: [ADR-0004](docs/adr/0004-email-outbox.md).
+- «Бағдар» ИИ-көмекшісі — `src/bagdar/` (тек оқу): өтінім деректері `tickets.services.visible_tickets` арқылы, модельге жіберілмейді; сайт туралы мәліметтер — `bagdar/knowledge.py` (жаңа мүмкіндік қосылса, жаңарту). Шешім: [ADR-0005](docs/adr/0005-bagdar-assistant.md).
 - Өтінім мәртебесі мен жауапты тек `tickets.services` арқылы өзгереді: рұқсат жоқ — `PermissionDenied` (403), ауысу мүмкін емес — `TransitionError` (422).
 - Іске қосу және тексеру командалары: README, «Жергілікті іске қосу» бөлімі.
 - Тесттер: `docker compose exec web python manage.py test tests`. Қалпына келтіру жаттығуы: `./scripts/restore_drill.sh`.
