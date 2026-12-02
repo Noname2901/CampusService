@@ -286,3 +286,32 @@ class LimitTests(Base):
         client.force_login(self.student)
         response = client.post(reverse("bagdar_ask"), json.dumps({"message": "qr"}), content_type="application/json")
         self.assertEqual(response.status_code, 403)
+
+
+@override_settings(BAGDAR_LLM_BASE_URL="", BAGDAR_LLM_MODEL="")
+class NicknameKnowledgeTests(Base):
+    """Профиль (никнейм, аватар) қосылғаннан кейін «Бағдардың» білімі жаңартылған."""
+
+    def test_facts_describe_nickname_in_chat(self):
+        from bagdar.knowledge import FACTS
+
+        self.assertIn("nickname if", FACTS)
+        self.assertIn("otherwise the author's first and last name", FACTS)
+        self.assertIn("Emails are never shown", FACTS)
+        self.assertIn("Edit profile", FACTS)
+
+    def test_builtin_chat_hint_mentions_nickname(self):
+        for lang, question, expected in (
+            ("kk", "Чатта мені қалай көреді?", "никнейм"),
+            ("ru", "Что видно в чате?", "никнейм"),
+            ("en", "What do others see in the chat?", "nickname"),
+        ):
+            with self.subTest(lang=lang):
+                self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = lang
+                text = self.ask(question).json()["reply"]["text"]
+                self.assertIn(expected, text.lower())
+                self.assertIn("email", text.lower())
+
+    def test_builtin_profile_hint_links_to_editor(self):
+        reply = self.ask("Никнейм қалай қоямын?").json()["reply"]
+        self.assertEqual(reply["link"]["url"], reverse("profile_edit"))

@@ -63,6 +63,24 @@ msgstr "This password is not allowed."
 msgid "Role"
 msgstr "Role"
 
+msgid "Nickname (optional)"
+msgstr "Nickname (optional)"
+
+msgid "3–32 characters: Kazakh, Russian or Latin letters, digits, underscore. Case does not matter: Nur_07 and nur_07 are the same nickname."
+msgstr "3–32 characters: Kazakh, Russian or Latin letters, digits, underscore. Case does not matter: Nur_07 and nur_07 are the same nickname."
+
+msgid "This nickname is already taken. Choose another one."
+msgstr "This nickname is already taken. Choose another one."
+
+msgid "New avatar"
+msgstr "New avatar"
+
+msgid "Choose an image file."
+msgstr "Choose an image file."
+
+msgid "JPEG, PNG or WebP, up to 5 MB, from 64 to 4096 px on each side. The image is cropped to a square."
+msgstr "JPEG, PNG or WebP, up to 5 MB, from 64 to 4096 px on each side. The image is cropped to a square."
+
 msgid "Student"
 msgstr "Student"
 
@@ -74,6 +92,12 @@ msgstr "IT specialist"
 
 msgid "Administrator"
 msgstr "Administrator"
+
+msgid "nickname"
+msgstr "nickname"
+
+msgid "avatar"
+msgstr "avatar"
 
 msgid "profile"
 msgstr "profile"
@@ -96,6 +120,31 @@ msgstr "login throttle"
 msgid "login throttles"
 msgstr "login throttles"
 
+msgid "The nickname must be 3 to 32 characters long."
+msgstr "The nickname must be 3 to 32 characters long."
+
+msgid "Use only Kazakh, Russian or Latin letters, digits and the underscore."
+msgstr "Use only Kazakh, Russian or Latin letters, digits and the underscore."
+
+msgid "Use either Latin or Cyrillic letters in one nickname, not both."
+msgstr "Use either Latin or Cyrillic letters in one nickname, not both."
+
+msgid "The file is larger than 5 MB."
+msgstr "The file is larger than 5 MB."
+
+msgid "The file is not a JPEG, PNG or WebP image."
+msgstr "The file is not a JPEG, PNG or WebP image."
+
+msgid "The image is too large: the longest side must be at most 4096 px."
+msgstr "The image is too large: the longest side must be at most 4096 px."
+
+msgid "The image is too small: the shortest side must be at least 64 px."
+msgstr "The image is too small: the shortest side must be at least 64 px."
+
+#, python-format
+msgid "Student #%(id)s"
+msgstr "Student #%(id)s"
+
 #, python-format
 msgid "Too many failed attempts. Try again in %(minutes)s minute."
 msgid_plural "Too many failed attempts. Try again in %(minutes)s minutes."
@@ -111,6 +160,15 @@ msgstr "Choose a role from the list."
 #, python-format
 msgid "Role of %(name)s changed to: %(role)s."
 msgstr "Role of %(name)s changed to: %(role)s."
+
+msgid "The profile is saved."
+msgstr "The profile is saved."
+
+msgid "The avatar is updated."
+msgstr "The avatar is updated."
+
+msgid "The avatar is deleted. Your initials are shown instead."
+msgstr "The avatar is deleted. Your initials are shown instead."
 
 msgid "Bagdar assistant"
 msgstr "Bagdar assistant"
@@ -136,8 +194,8 @@ msgstr "In “My deadlines” you add a deadline with a time and an optional ema
 msgid "My deadlines"
 msgstr "My deadlines"
 
-msgid "The student chat is one room for all signed-in students. Others see your first and last name, not your email. You can report a message to the administrator."
-msgstr "The student chat is one room for all signed-in students. Others see your first and last name, not your email. You can report a message to the administrator."
+msgid "The student chat is one room for all signed-in students. Others see your nickname if you set one, otherwise your first and last name; your email is never shown. You can report a message to the administrator."
+msgstr "The student chat is one room for all signed-in students. Others see your nickname if you set one, otherwise your first and last name; your email is never shown. You can report a message to the administrator."
 
 msgid "Student chat"
 msgstr "Student chat"
@@ -147,6 +205,12 @@ msgstr "Open a student’s profile and press “Add as a friend”. The student 
 
 msgid "Profile and friends"
 msgstr "Profile and friends"
+
+msgid "Open the account menu (top right) → “Edit profile”: change your first and last name, set an optional nickname and upload an avatar. The email and the role do not change there."
+msgstr "Open the account menu (top right) → “Edit profile”: change your first and last name, set an optional nickname and upload an avatar. The email and the role do not change there."
+
+msgid "Edit profile"
+msgstr "Edit profile"
 
 msgid "A new account is a Student. Teacher, IT specialist and Administrator roles are given only by an administrator."
 msgstr "A new account is a Student. Teacher, IT specialist and Administrator roles are given only by an administrator."
@@ -213,7 +277,6 @@ msgstr "Built-in hint."
 msgid "Write your question."
 msgstr "Write your question."
 
-#, python-format
 msgid "The question is too long: at most %(n)s characters."
 msgstr "The question is too long: at most %(n)s characters."
 
@@ -412,10 +475,6 @@ msgstr "There is already an open friend request between you."
 
 msgid "This friend request has already been answered."
 msgstr "This friend request has already been answered."
-
-#, python-format
-msgid "Student #%(id)s"
-msgstr "Student #%(id)s"
 
 msgid "Thank you. The administrator will review the message."
 msgstr "Thank you. The administrator will review the message."
@@ -689,6 +748,43 @@ msgstr "Log in to CampusService"
 msgid "No account yet?"
 msgstr "No account yet?"
 
+#, python-format
+msgid "You sign in with %(email)s. The email and the role do not change here."
+msgstr "You sign in with %(email)s. The email and the role do not change here."
+
+msgid "Avatar"
+msgstr "Avatar"
+
+msgid "Your avatar is shown in the chat, the student list and your profile."
+msgstr "Your avatar is shown in the chat, the student list and your profile."
+
+msgid "No avatar yet: your initials are shown instead."
+msgstr "No avatar yet: your initials are shown instead."
+
+msgid "Replace the avatar"
+msgstr "Replace the avatar"
+
+msgid "Upload the avatar"
+msgstr "Upload the avatar"
+
+msgid "Delete the avatar? Your initials will be shown instead."
+msgstr "Delete the avatar? Your initials will be shown instead."
+
+msgid "Delete the avatar"
+msgstr "Delete the avatar"
+
+msgid "Avatar upload is not configured on this server yet."
+msgstr "Avatar upload is not configured on this server yet."
+
+msgid "Name and nickname"
+msgstr "Name and nickname"
+
+msgid "In the student community others see your nickname. If it is empty, they see your first and last name."
+msgstr "In the student community others see your nickname. If it is empty, they see your first and last name."
+
+msgid "Save the profile"
+msgstr "Save the profile"
+
 msgid "Create an account"
 msgstr "Create an account"
 
@@ -852,8 +948,8 @@ msgstr "Start over"
 msgid "Building %(code)s, floor %(number)s"
 msgstr "Building %(code)s, floor %(number)s"
 
-msgid "One room for all Nur University students. Only first and last names are shown. Be respectful: any message can be reported to the administrator."
-msgstr "One room for all Nur University students. Only first and last names are shown. Be respectful: any message can be reported to the administrator."
+msgid "One room for all Nur University students. Only nicknames or first and last names are shown. Be respectful: any message can be reported to the administrator."
+msgstr "One room for all Nur University students. Only nicknames or first and last names are shown. Be respectful: any message can be reported to the administrator."
 
 msgid "Students"
 msgstr "Students"
@@ -918,8 +1014,8 @@ msgstr "No moderation actions yet."
 msgid "My profile"
 msgstr "My profile"
 
-msgid "Other students see only your first and last name."
-msgstr "Other students see only your first and last name."
+msgid "Other students see your nickname, or your first and last name if the nickname is empty. Your email is never shown."
+msgstr "Other students see your nickname, or your first and last name if the nickname is empty. Your email is never shown."
 
 msgid "Incoming friend requests"
 msgstr "Incoming friend requests"
@@ -960,14 +1056,17 @@ msgstr "Add as a friend"
 msgid "Friendship does not affect access to the student chat."
 msgstr "Friendship does not affect access to the student chat."
 
-msgid "Find a student by first or last name and open their profile to send a friend request."
-msgstr "Find a student by first or last name and open their profile to send a friend request."
+msgid "Find a student by name or nickname and open their profile to send a friend request."
+msgstr "Find a student by name or nickname and open their profile to send a friend request."
 
-msgid "First or last name"
-msgstr "First or last name"
+msgid "Name or nickname"
+msgstr "Name or nickname"
 
 msgid "No students found."
 msgstr "No students found."
+
+msgid "Open Bagdar assistant"
+msgstr "Open Bagdar assistant"
 
 msgid "Report a problem in a classroom"
 msgstr "Report a problem in a classroom"
@@ -1102,9 +1201,6 @@ msgstr "CampusService is a student project. Nur University is fictional."
 
 msgid "Open menu"
 msgstr "Open menu"
-
-msgid "Open Bagdar assistant"
-msgstr "Open Bagdar assistant"
 
 #, python-format
 msgid "%(total)s unread"

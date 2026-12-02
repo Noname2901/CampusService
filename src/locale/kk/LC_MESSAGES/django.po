@@ -63,6 +63,24 @@ msgstr "Бұл құпиясөзді қолдануға болмайды."
 msgid "Role"
 msgstr "Рөл"
 
+msgid "Nickname (optional)"
+msgstr "Никнейм (міндетті емес)"
+
+msgid "3–32 characters: Kazakh, Russian or Latin letters, digits, underscore. Case does not matter: Nur_07 and nur_07 are the same nickname."
+msgstr "3–32 таңба: қазақ, орыс не латын әріптері, цифрлар, астын сызу. Регистр маңызды емес: Nur_07 және nur_07 — бір никнейм."
+
+msgid "This nickname is already taken. Choose another one."
+msgstr "Бұл никнейм бос емес. Басқасын таңдаңыз."
+
+msgid "New avatar"
+msgstr "Жаңа аватар"
+
+msgid "Choose an image file."
+msgstr "Сурет файлын таңдаңыз."
+
+msgid "JPEG, PNG or WebP, up to 5 MB, from 64 to 4096 px on each side. The image is cropped to a square."
+msgstr "JPEG, PNG не WebP, 5 МБ-қа дейін, әр жағы 64–4096 px. Сурет шаршыға қиылады."
+
 msgid "Student"
 msgstr "Студент"
 
@@ -74,6 +92,12 @@ msgstr "IT маманы"
 
 msgid "Administrator"
 msgstr "Әкімші"
+
+msgid "nickname"
+msgstr "никнейм"
+
+msgid "avatar"
+msgstr "аватар"
 
 msgid "profile"
 msgstr "профиль"
@@ -96,6 +120,31 @@ msgstr "кіру әрекеттерін шектеу"
 msgid "login throttles"
 msgstr "кіру әрекеттерін шектеу"
 
+msgid "The nickname must be 3 to 32 characters long."
+msgstr "Никнейм 3–32 таңбадан тұруы керек."
+
+msgid "Use only Kazakh, Russian or Latin letters, digits and the underscore."
+msgstr "Тек қазақ, орыс не латын әріптерін, цифрларды және астын сызуды қолданыңыз."
+
+msgid "Use either Latin or Cyrillic letters in one nickname, not both."
+msgstr "Бір никнеймде не латын, не кирилл әріптерін қолданыңыз, екеуін араластырмаңыз."
+
+msgid "The file is larger than 5 MB."
+msgstr "Файл 5 МБ-тан үлкен."
+
+msgid "The file is not a JPEG, PNG or WebP image."
+msgstr "Файл JPEG, PNG не WebP суреті емес."
+
+msgid "The image is too large: the longest side must be at most 4096 px."
+msgstr "Сурет тым үлкен: ең үлкен жағы 4096 px-тен аспауы керек."
+
+msgid "The image is too small: the shortest side must be at least 64 px."
+msgstr "Сурет тым кішкентай: ең кіші жағы кемінде 64 px болуы керек."
+
+#, python-format
+msgid "Student #%(id)s"
+msgstr "Студент #%(id)s"
+
 #, python-format
 msgid "Too many failed attempts. Try again in %(minutes)s minute."
 msgid_plural "Too many failed attempts. Try again in %(minutes)s minutes."
@@ -111,6 +160,15 @@ msgstr "Рөлді тізімнен таңдаңыз."
 #, python-format
 msgid "Role of %(name)s changed to: %(role)s."
 msgstr "%(name)s рөлі өзгертілді: %(role)s."
+
+msgid "The profile is saved."
+msgstr "Профиль сақталды."
+
+msgid "The avatar is updated."
+msgstr "Аватар жаңартылды."
+
+msgid "The avatar is deleted. Your initials are shown instead."
+msgstr "Аватар жойылды. Оның орнына инициалдарыңыз көрсетіледі."
 
 msgid "Bagdar assistant"
 msgstr "Бағдар көмекшісі"
@@ -136,8 +194,8 @@ msgstr "«Менің дедлайндарым» бөлімінде уақыты 
 msgid "My deadlines"
 msgstr "Менің дедлайндарым"
 
-msgid "The student chat is one room for all signed-in students. Others see your first and last name, not your email. You can report a message to the administrator."
-msgstr "Студенттер чаты — жүйеге кірген барлық студенттерге ортақ бір бөлме. Басқалар атыңыз бен тегіңізді көреді, email-іңізді көрмейді. Хабарламаға әкімшіге шағымдануға болады."
+msgid "The student chat is one room for all signed-in students. Others see your nickname if you set one, otherwise your first and last name; your email is never shown. You can report a message to the administrator."
+msgstr "Студенттер чаты — жүйеге кірген барлық студенттерге ортақ бір бөлме. Никнейм қойсаңыз, басқалар соны көреді, әйтпесе атыңыз бен тегіңізді; email ешқашан көрсетілмейді. Хабарламаға әкімшіге шағымдануға болады."
 
 msgid "Student chat"
 msgstr "Студенттер чаты"
@@ -147,6 +205,12 @@ msgstr "Студенттің профилін ашып, «Досқа қосу» 
 
 msgid "Profile and friends"
 msgstr "Профиль және достар"
+
+msgid "Open the account menu (top right) → “Edit profile”: change your first and last name, set an optional nickname and upload an avatar. The email and the role do not change there."
+msgstr "Тіркелгі мәзірін ашыңыз (жоғарғы оң жақта) → «Профильді өңдеу»: атыңыз бен тегіңізді өзгертіп, міндетті емес никнейм қойып, аватар жүктей аласыз. Email мен рөл мұнда өзгермейді."
+
+msgid "Edit profile"
+msgstr "Профильді өңдеу"
 
 msgid "A new account is a Student. Teacher, IT specialist and Administrator roles are given only by an administrator."
 msgstr "Жаңа аккаунт — Студент. Оқытушы, IT маманы және Әкімші рөлдерін тек әкімші береді."
@@ -213,7 +277,6 @@ msgstr "Кірістірілген кеңес."
 msgid "Write your question."
 msgstr "Сұрағыңызды жазыңыз."
 
-#, python-format
 msgid "The question is too long: at most %(n)s characters."
 msgstr "Сұрақ тым ұзын: ең көбі %(n)s таңба."
 
@@ -412,10 +475,6 @@ msgstr "Сіздердің араңызда ашық сұрау бар."
 
 msgid "This friend request has already been answered."
 msgstr "Бұл сұрауға жауап берілген."
-
-#, python-format
-msgid "Student #%(id)s"
-msgstr "Студент #%(id)s"
 
 msgid "Thank you. The administrator will review the message."
 msgstr "Рақмет. Әкімші хабарламаны қарайды."
@@ -689,6 +748,43 @@ msgstr "CampusService жүйесіне кіру"
 msgid "No account yet?"
 msgstr "Есептік жазбаңыз жоқ па?"
 
+#, python-format
+msgid "You sign in with %(email)s. The email and the role do not change here."
+msgstr "Сіз %(email)s арқылы кіресіз. Email мен рөл мұнда өзгермейді."
+
+msgid "Avatar"
+msgstr "Аватар"
+
+msgid "Your avatar is shown in the chat, the student list and your profile."
+msgstr "Аватарыңыз чатта, студенттер тізімінде және профиліңізде көрсетіледі."
+
+msgid "No avatar yet: your initials are shown instead."
+msgstr "Аватар әлі жоқ: оның орнына инициалдарыңыз көрсетіледі."
+
+msgid "Replace the avatar"
+msgstr "Аватарды ауыстыру"
+
+msgid "Upload the avatar"
+msgstr "Аватарды жүктеу"
+
+msgid "Delete the avatar? Your initials will be shown instead."
+msgstr "Аватарды жою керек пе? Оның орнына инициалдарыңыз көрсетіледі."
+
+msgid "Delete the avatar"
+msgstr "Аватарды жою"
+
+msgid "Avatar upload is not configured on this server yet."
+msgstr "Аватар жүктеу бұл серверде әлі бапталмаған."
+
+msgid "Name and nickname"
+msgstr "Аты-жөні және никнейм"
+
+msgid "In the student community others see your nickname. If it is empty, they see your first and last name."
+msgstr "Студенттер қауымдастығында басқалар никнейміңізді көреді. Ол бос болса, атыңыз бен тегіңіз көрінеді."
+
+msgid "Save the profile"
+msgstr "Профильді сақтау"
+
 msgid "Create an account"
 msgstr "Есептік жазба ашу"
 
@@ -852,8 +948,8 @@ msgstr "Басынан бастау"
 msgid "Building %(code)s, floor %(number)s"
 msgstr "%(code)s корпусы, %(number)s-қабат"
 
-msgid "One room for all Nur University students. Only first and last names are shown. Be respectful: any message can be reported to the administrator."
-msgstr "«Нұр» университетінің барлық студенттеріне ортақ бір бөлме. Тек аты мен тегі көрсетіледі. Сыпайы болыңыз: кез келген хабарламаға әкімшіге шағымдануға болады."
+msgid "One room for all Nur University students. Only nicknames or first and last names are shown. Be respectful: any message can be reported to the administrator."
+msgstr "«Нұр» университетінің барлық студенттеріне ортақ бір бөлме. Тек никнейм не аты-жөні көрсетіледі. Сыпайы болыңыз: кез келген хабарламаға әкімшіге шағымдануға болады."
 
 msgid "Students"
 msgstr "Студенттер"
@@ -918,8 +1014,8 @@ msgstr "Әзірге модерация әрекеті жоқ."
 msgid "My profile"
 msgstr "Менің профилім"
 
-msgid "Other students see only your first and last name."
-msgstr "Басқа студенттер тек атыңыз бен тегіңізді көреді."
+msgid "Other students see your nickname, or your first and last name if the nickname is empty. Your email is never shown."
+msgstr "Басқа студенттер никнейміңізді, ал ол бос болса, атыңыз бен тегіңізді көреді. Email ешқашан көрсетілмейді."
 
 msgid "Incoming friend requests"
 msgstr "Достыққа кіріс сұраулар"
@@ -960,14 +1056,17 @@ msgstr "Досқа қосу"
 msgid "Friendship does not affect access to the student chat."
 msgstr "Достық студенттер чатына қатынауға әсер етпейді."
 
-msgid "Find a student by first or last name and open their profile to send a friend request."
-msgstr "Студентті аты не тегі бойынша тауып, достыққа сұрау жіберу үшін профилін ашыңыз."
+msgid "Find a student by name or nickname and open their profile to send a friend request."
+msgstr "Студентті аты-жөні не никнеймі бойынша тауып, достыққа сұрау жіберу үшін профилін ашыңыз."
 
-msgid "First or last name"
-msgstr "Аты не тегі"
+msgid "Name or nickname"
+msgstr "Аты-жөні не никнейм"
 
 msgid "No students found."
 msgstr "Студент табылмады."
+
+msgid "Open Bagdar assistant"
+msgstr "Бағдар көмекшісін ашу"
 
 msgid "Report a problem in a classroom"
 msgstr "Аудиториядағы ақауды хабарлаңыз"
@@ -1102,9 +1201,6 @@ msgstr "CampusService — оқу жобасы. «Нұр» университет
 
 msgid "Open menu"
 msgstr "Мәзірді ашу"
-
-msgid "Open Bagdar assistant"
-msgstr "Бағдар көмекшісін ашу"
 
 #, python-format
 msgid "%(total)s unread"

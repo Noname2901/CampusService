@@ -130,3 +130,58 @@ class RoleForm(forms.Form):
     role = forms.ChoiceField(
         label=_("Role"), choices=Role.choices, error_messages={"required": REQUIRED}
     )
+
+
+class ProfileForm(forms.Form):
+    """Өз профилін өңдеу: аты, тегі, міндетті емес никнейм. Email және рөл мұнда өзгермейді."""
+
+    first_name = forms.CharField(
+        label=_("First name"), max_length=150, error_messages={"required": REQUIRED},
+        widget=forms.TextInput(attrs={"autocomplete": "given-name"}),
+    )
+    last_name = forms.CharField(
+        label=_("Last name"), max_length=150, error_messages={"required": REQUIRED},
+        widget=forms.TextInput(attrs={"autocomplete": "family-name"}),
+    )
+    nickname = forms.CharField(
+        label=_("Nickname (optional)"), required=False, max_length=64,
+        help_text=_("3–32 characters: Kazakh, Russian or Latin letters, digits, underscore. Case does not matter: Nur_07 and nur_07 are the same nickname."),
+        widget=forms.TextInput(attrs={"autocomplete": "off", "spellcheck": "false", "autocapitalize": "off", "placeholder": "nur_07…"}),
+    )
+
+    def __init__(self, *args, user=None, **kwargs):
+        self.user = user
+        super().__init__(*args, **kwargs)
+
+    def clean_first_name(self):
+        return self.cleaned_data["first_name"].strip()
+
+    def clean_last_name(self):
+        return self.cleaned_data["last_name"].strip()
+
+    def clean_nickname(self):
+        from .models import Profile
+        from .profile import nickname_error, nickname_key, normalize_nickname
+
+        value = normalize_nickname(self.cleaned_data.get("nickname"))
+        if not value:
+            return ""
+        error = nickname_error(value)
+        if error:
+            raise ValidationError(error)
+        taken = Profile.objects.filter(nickname_key=nickname_key(value)).exclude(user=self.user).exists()
+        if taken:
+            raise ValidationError(NICKNAME_TAKEN)
+        return value
+
+
+NICKNAME_TAKEN = _("This nickname is already taken. Choose another one.")
+
+
+class AvatarForm(forms.Form):
+    avatar = forms.FileField(
+        label=_("New avatar"),
+        error_messages={"required": _("Choose an image file.")},
+        help_text=_("JPEG, PNG or WebP, up to 5 MB, from 64 to 4096 px on each side. The image is cropped to a square."),
+        widget=forms.ClearableFileInput(attrs={"accept": "image/jpeg,image/png,image/webp"}),
+    )

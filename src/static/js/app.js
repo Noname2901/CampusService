@@ -105,3 +105,10 @@
     form.submit();
   });
 })();
+
+// Қайтарылмайтын әрекет алдында растау (мысалы, аватарды жою). JavaScript-сіз форма әдеттегідей жіберіледі.
+document.addEventListener("submit", function (event) {
+  var form = event.target;
+  var question = form && form.getAttribute && form.getAttribute("data-confirm");
+  if (question && !window.confirm(question)) event.preventDefault();
+});

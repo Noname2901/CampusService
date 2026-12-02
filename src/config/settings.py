@@ -166,6 +166,36 @@ STORAGES = {
     },
 }
 
+# ---------- Аватарлар ----------
+# Жергілікті — MEDIA_ROOT/avatars (Docker томы). Render-де — бөлек Cloudflare R2 bucket,
+# тек аватарларға арналған жеке кілттермен (README, «Аватарлар: R2»). Bucket жабық: суреттер
+# тек кірген пайдаланушыларға Django арқылы беріледі (accounts.views.avatar).
+MEDIA_ROOT = Path(env("DJANGO_MEDIA_ROOT", str(SRC_DIR.parent / "media")))
+AVATAR_S3_BUCKET = env("AVATAR_S3_BUCKET", "")
+if AVATAR_S3_BUCKET:
+    STORAGES["avatars"] = {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "bucket_name": AVATAR_S3_BUCKET,
+            "endpoint_url": env("AVATAR_S3_ENDPOINT_URL", ""),
+            "access_key": env("AVATAR_S3_ACCESS_KEY_ID", ""),
+            "secret_key": env("AVATAR_S3_SECRET_ACCESS_KEY", ""),
+            "region_name": "auto",
+            "signature_version": "s3v4",
+            "default_acl": None,
+            "querystring_auth": True,
+            "file_overwrite": False,
+            "location": env("AVATAR_S3_PREFIX", "avatars"),
+        },
+    }
+else:
+    STORAGES["avatars"] = {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+        "OPTIONS": {"location": str(MEDIA_ROOT / "avatars")},
+    }
+# Render-де диск уақытша: R2 бапталмаса, аватар жүктеу өшіріледі (файлдар келесі deploy-да жоғалмауы үшін).
+AVATARS_ENABLED = bool(AVATAR_S3_BUCKET) or not os.environ.get("RENDER")
+
 # ---------- «Бағдар» ИИ-көмекшісі (docs/adr/0005-bagdar-assistant.md) ----------
 # OpenAI-үйлесімді Chat Completions API: Ollama (…/v1), Groq, Gemini OpenAI endpoint т.б.
 # Кілт тек серверде. Модель бапталмаса не қолжетімсіз болса — кірістірілген кеңестер.

@@ -25,6 +25,9 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    volumes:
+      # Аватарлар (жергілікті сақтау): контейнер қайта жасалғанда да сақталады.
+      - media:/app/media
     ports:
       - "${WEB_PORT:-8000}:8000"
     healthcheck:
@@ -36,3 +39,4 @@ services:
 
 volumes:
   pgdata:
+  media:

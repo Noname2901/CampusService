@@ -131,6 +131,7 @@ class RenderBlueprintTests(SimpleTestCase):
     def test_no_secret_values_in_blueprint(self):
         for key in (
             "BACKUP_S3_ACCESS_KEY_ID", "BACKUP_S3_SECRET_ACCESS_KEY", "BACKUP_S3_ENDPOINT_URL", "BACKUP_S3_BUCKET",
+            "AVATAR_S3_ACCESS_KEY_ID", "AVATAR_S3_SECRET_ACCESS_KEY", "AVATAR_S3_ENDPOINT_URL", "AVATAR_S3_BUCKET",
             "BAGDAR_LLM_API_KEY", "BAGDAR_LLM_BASE_URL", "BAGDAR_LLM_MODEL",
         ):
             with self.subTest(key=key):

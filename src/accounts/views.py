@@ -14,10 +14,10 @@ from django.utils.translation import ngettext
 from django.views.decorators.http import require_http_methods, require_POST
 
 from . import throttle
-from .forms import LoginForm, RegistrationForm, RoleForm
+from .forms import NICKNAME_TAKEN, AvatarForm, LoginForm, ProfileForm, RegistrationForm, RoleForm
 from .models import Role
 from .permissions import role_required
-from .services import get_role, set_role
+from .services import NicknameTaken, get_role, remove_avatar, set_avatar, set_role, update_profile
 
 User = get_user_model()
 
@@ -106,3 +106,93 @@ def change_role(request, user_id):
                 % {"name": target.get_full_name() or target.email, "role": Role(form.cleaned_data["role"]).label},
             )
     return redirect(request.POST.get("next") or reverse("user_list"))
+
+
+# ---------- Өз профилін өңдеу (кез келген кірген пайдаланушы) ----------
+# URL-да пайдаланушы id жоқ: әрқашан request.user өңделеді, бөтен профильге қол жетпейді.
+
+
+def _profile_page(request, form, avatar_form, status=200):
+    from .profile import avatars_enabled
+
+    return render(
+        request,
+        "accounts/profile_edit.html",
+        {"form": form, "avatar_form": avatar_form, "avatars_enabled": avatars_enabled()},
+        status=status,
+    )
+
+
+@role_required()
+@require_http_methods(["GET", "POST"])
+def profile_edit(request):
+    from .models import Profile
+
+    profile, _created = Profile.objects.get_or_create(user=request.user)
+    initial = {"first_name": request.user.first_name, "last_name": request.user.last_name, "nickname": profile.nickname}
+    form = ProfileForm(request.POST or None, initial=initial, user=request.user)
+    if request.method == "POST" and form.is_valid():
+        data = form.cleaned_data
+        try:
+            update_profile(request.user, data["first_name"], data["last_name"], data["nickname"])
+        except NicknameTaken:
+            # Тексеруден кейін басқа біреу дәл осы никнеймді сақтап үлгерді.
+            form.add_error("nickname", NICKNAME_TAKEN)
+        else:
+            messages.success(request, _("The profile is saved."))
+            return redirect("profile_edit")
+    return _profile_page(request, form, AvatarForm(), status=400 if form.errors else 200)
+
+
+@role_required()
+@require_POST
+def avatar_upload(request):
+    from .profile import AvatarError, avatars_enabled
+
+    if not avatars_enabled():
+        raise PermissionDenied
+    avatar_form = AvatarForm(request.POST, request.FILES)
+    if avatar_form.is_valid():
+        try:
+            set_avatar(request.user, avatar_form.cleaned_data["avatar"])
+        except AvatarError as error:
+            avatar_form.add_error("avatar", str(error))
+        else:
+            messages.success(request, _("The avatar is updated."))
+            return redirect("profile_edit")
+    form = ProfileForm(
+        initial={"first_name": request.user.first_name, "last_name": request.user.last_name,
+                 "nickname": request.user.profile.nickname},
+        user=request.user,
+    )
+    return _profile_page(request, form, avatar_form, status=400)
+
+
+@role_required()
+@require_POST
+def avatar_delete(request):
+    remove_avatar(request.user)
+    messages.success(request, _("The avatar is deleted. Your initials are shown instead."))
+    return redirect("profile_edit")
+
+
+@role_required()
+@require_http_methods(["GET", "HEAD"])
+def avatar(request, user_id):
+    """Аватарды тек кірген пайдаланушыларға береді (bucket жабық). Нұсқа URL-дағы ?v= арқылы ауысады."""
+    from django.http import FileResponse, Http404
+
+    from .models import Profile
+
+    profile = Profile.objects.filter(user_id=user_id).first()
+    if profile is None or not profile.avatar:
+        raise Http404
+    try:
+        handle = profile.avatar.open("rb")
+    except (FileNotFoundError, OSError):
+        raise Http404 from None
+    response = FileResponse(handle, content_type="image/webp")
+    response["Cache-Control"] = "private, max-age=604800, immutable"
+    response["X-Content-Type-Options"] = "nosniff"
+    response["Content-Security-Policy"] = "default-src 'none'"
+    return response

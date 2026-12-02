@@ -59,6 +59,16 @@ services:
         sync: false
       - key: IT_DUTY_EMAIL             # дежурный IT-қызметтің ортақ мекенжайы
         sync: false
+      # Аватарлар: бөлек Cloudflare R2 bucket (жабық), тек осы bucket-ке Object Read & Write кілті.
+      # Бапталмаса, сайт жұмыс істейді, тек аватар жүктеу өшірулі (README, «Аватарлар: R2»).
+      - key: AVATAR_S3_ENDPOINT_URL        # https://<ACCOUNT_ID>.r2.cloudflarestorage.com
+        sync: false
+      - key: AVATAR_S3_BUCKET              # мысалы, campusservice-avatars
+        sync: false
+      - key: AVATAR_S3_ACCESS_KEY_ID       # Object Read & Write, тек аватар bucket-і
+        sync: false
+      - key: AVATAR_S3_SECRET_ACCESS_KEY
+        sync: false
       # «Бағдар» ИИ-көмекшісі (docs/adr/0005). Бос болса — модельсіз: кірістірілген кеңестер + өтінім мәртебесі.
       # OpenAI-үйлесімді API: Ollama (http://<private-service>:11434/v1) не таңдалған провайдер.
       - key: BAGDAR_LLM_BASE_URL

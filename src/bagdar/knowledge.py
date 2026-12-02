@@ -25,8 +25,12 @@ Verified facts about the site:
   to the IT duty address, and the assigned specialist gets an email.
 - "My deadlines": personal deadlines visible only to their owner, with an optional email reminder
   (at the due time or 15 min, 1 h, 3 h, 1 day, 2 days before). Times are in Asia/Almaty.
-- "Student chat": one shared room for all signed-in students; first and last names are shown, emails are not.
+- "Student chat": one shared room for all signed-in students. Each message shows the author's nickname if
+  the author has set one, otherwise the author's first and last name. Emails are never shown.
   Any message can be reported; an administrator can hide it.
+- "Edit profile" (account menu, top right): every user can change only their own first name, last name,
+  optional nickname (unique regardless of letter case) and avatar (JPEG, PNG or WebP up to 5 MB).
+  The sign-in email and the role do not change there. Students can be found by name or nickname.
 - Friends: on another student's profile you can send a friend request; the recipient accepts or declines
   it in "Profile and friends". Friendship does not affect access to the chat.
 - Interface languages: Kazakh (default), Russian, English.
@@ -81,13 +85,18 @@ TOPICS = [
     },
     {
         "keys": ("чат", "chat"),
-        "text": _("The student chat is one room for all signed-in students. Others see your first and last name, not your email. You can report a message to the administrator."),
+        "text": _("The student chat is one room for all signed-in students. Others see your nickname if you set one, otherwise your first and last name; your email is never shown. You can report a message to the administrator."),
         "link": ("community_chat", _("Student chat")),
     },
     {
         "keys": ("достық", "досқа", "достар", "друз", "friend"),
         "text": _("Open a student’s profile and press “Add as a friend”. The student accepts or declines the request in “Profile and friends”."),
         "link": ("my_profile", _("Profile and friends")),
+    },
+    {
+        "keys": ("никнейм", "nickname", "аватар", "avatar", "профиль", "profile"),
+        "text": _("Open the account menu (top right) → “Edit profile”: change your first and last name, set an optional nickname and upload an avatar. The email and the role do not change there."),
+        "link": ("profile_edit", _("Edit profile")),
     },
     {
         "keys": ("рөл", "роль", "role", "маман", "специалист", "specialist", "әкімші", "админ", "admin"),
