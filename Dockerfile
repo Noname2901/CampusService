@@ -28,7 +28,8 @@ COPY tests ./tests
 # олар тек collectstatic командасы үшін қажет.
 RUN DJANGO_SECRET_KEY=build-only POSTGRES_PASSWORD=build-only \
     python manage.py collectstatic --noinput \
-    && chmod +x docker/entrypoint.sh
+    && chmod +x docker/entrypoint.sh \
+    && mkdir -p /app/media/avatars && chown -R app:app /app/media
 
 USER app
 

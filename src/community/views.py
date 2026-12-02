@@ -23,7 +23,7 @@ def _students():
 
 
 def _chat_messages(user):
-    qs = ChatMessage.objects.select_related("author").annotate(
+    qs = ChatMessage.objects.select_related("author", "author__profile").annotate(
         reported_by_me=Count("reports", filter=Q(reports__reporter=user))
     )
     return list(qs.order_by("-created_at", "-id")[:CHAT_PAGE])[::-1]
@@ -102,10 +102,15 @@ def restore(request, pk):
 @role_required(Role.STUDENT)
 def student_list(request):
     query = request.GET.get("q", "").strip()
-    students = _students().exclude(pk=request.user.pk).order_by("first_name", "last_name")
+    students = _students().select_related("profile").exclude(pk=request.user.pk).order_by("first_name", "last_name")
     if query:
+        from accounts.profile import nickname_key
+
         for word in query.split()[:3]:
-            students = students.filter(Q(first_name__icontains=word) | Q(last_name__icontains=word))
+            # Никнейм бойынша да іздеу: регистр мен Unicode пішіні маңызды емес (NFKC + casefold).
+            students = students.filter(
+                Q(first_name__icontains=word) | Q(last_name__icontains=word) | Q(profile__nickname_key__contains=nickname_key(word))
+            )
     return render(request, "community/student_list.html", {"students": students[:50], "query": query})
 
 

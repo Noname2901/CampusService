@@ -1,4 +1,4 @@
-{% load i18n %}{% with name=request.resolver_match.url_name %}
+{% load i18n profile_tags %}{% with name=request.resolver_match.url_name %}
 <div class="app">
   <aside class="sidebar" id="sidebar" aria-label="{% translate 'Main menu' %}" data-sidebar>
     <div class="sidebar-head">
@@ -68,7 +68,7 @@
         </a>
         <details class="profile" data-dropdown>
           <summary class="profile-trigger" aria-label="{% translate 'Profile' %}">
-            <span class="avatar" aria-hidden="true">{{ user.first_name|slice:":1"|default:user.email|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}</span>
+            {% avatar user %}
             <span class="profile-text">
               <span class="profile-name">{{ user.get_full_name|default:user.email }}</span>
               <span class="profile-role">{{ user_role_label }}</span>
@@ -78,6 +78,7 @@
             <p class="profile-menu-name">{{ user.get_full_name|default:user.email }}</p>
             <p class="profile-menu-meta">{{ user.email }}</p>
             <p><span class="role-badge role-{{ user_role }}">{{ user_role_label }}</span></p>
+            <a class="btn btn-ghost btn-block" href="{% url 'profile_edit' %}"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>{% translate "Edit profile" %}</a>
             <form action="{% url 'logout' %}" method="post">
               {% csrf_token %}
               <button class="btn btn-ghost btn-block" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-logout"></use></svg>{% translate "Log out" %}</button>

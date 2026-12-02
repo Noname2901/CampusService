@@ -8,6 +8,10 @@ urlpatterns = [
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
     path("register/", views.register, name="register"),
     path("cabinet/", views.dashboard, name="dashboard"),
+    path("profile/", views.profile_edit, name="profile_edit"),
+    path("profile/avatar/", views.avatar_upload, name="avatar_upload"),
+    path("profile/avatar/delete/", views.avatar_delete, name="avatar_delete"),
+    path("avatars/<int:user_id>/", views.avatar, name="avatar"),
     path("users/", views.user_list, name="user_list"),
     path("users/<int:user_id>/role/", views.change_role, name="change_role"),
 ]

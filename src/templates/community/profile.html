@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n community %}
+{% load i18n community profile_tags %}
 
 {% block title %}{{ other|display_name }} · CampusService{% endblock %}
 
@@ -8,7 +8,7 @@
   <a href="{% url 'student_list' %}">{% translate "Students" %}</a>
 </nav>
 <section class="card profile-card">
-  <span class="avatar avatar-lg" aria-hidden="true">{{ other|initials }}</span>
+  {% avatar other 'lg' %}
   <div class="profile-card-main">
     <h1>{{ other|display_name }}</h1>
     <p><span class="role-badge role-student">{% translate "Student" %}</span></p>

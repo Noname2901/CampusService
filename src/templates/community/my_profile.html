@@ -1,15 +1,16 @@
 {% extends "base.html" %}
-{% load i18n community %}
+{% load i18n community profile_tags %}
 
 {% block title %}{% translate "My profile" %} · CampusService{% endblock %}
 
 {% block content %}
 <section class="card profile-card">
-  <span class="avatar avatar-lg" aria-hidden="true">{{ user|initials }}</span>
+  {% avatar user 'lg' %}
   <div class="profile-card-main">
     <h1>{{ user|display_name }}</h1>
     <p><span class="role-badge role-student">{% translate "Student" %}</span></p>
-    <p class="field-help">{% translate "Other students see only your first and last name." %}</p>
+    <p class="field-help">{% translate "Other students see your nickname, or your first and last name if the nickname is empty. Your email is never shown." %}</p>
+    <p><a class="btn btn-secondary btn-sm" href="{% url 'profile_edit' %}">{% translate "Edit profile" %}</a></p>
   </div>
 </section>
 
@@ -19,7 +20,7 @@
     <ul class="people-list">
       {% for r in incoming %}
         <li class="person-row">
-          <a class="person" href="{% url 'student_profile' r.from_user_id %}"><span class="avatar" aria-hidden="true">{{ r.from_user|initials }}</span><span>{{ r.from_user|display_name }}</span></a>
+          <a class="person" href="{% url 'student_profile' r.from_user_id %}">{% avatar r.from_user %}<span>{{ r.from_user|display_name }}</span></a>
           <div class="person-actions">
             <form method="post" action="{% url 'friend_request_respond' r.pk 'accept' %}">{% csrf_token %}<button class="btn btn-primary btn-sm" type="submit">{% translate "Accept" %}</button></form>
             <form method="post" action="{% url 'friend_request_respond' r.pk 'decline' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% translate "Decline" %}</button></form>
@@ -37,7 +38,7 @@
   {% if friends %}
     <ul class="people-list">
       {% for f in friends %}
-        <li><a class="person" href="{% url 'student_profile' f.pk %}"><span class="avatar" aria-hidden="true">{{ f|initials }}</span><span>{{ f|display_name }}</span></a></li>
+        <li><a class="person" href="{% url 'student_profile' f.pk %}">{% avatar f %}<span>{{ f|display_name }}</span></a></li>
       {% endfor %}
     </ul>
   {% else %}
@@ -50,7 +51,7 @@
   <header class="panel-head"><h2 id="outgoing-title">{% translate "Sent requests" %}</h2></header>
   <ul class="people-list">
     {% for r in outgoing %}
-      <li><a class="person" href="{% url 'student_profile' r.to_user_id %}"><span class="avatar" aria-hidden="true">{{ r.to_user|initials }}</span><span>{{ r.to_user|display_name }}</span></a></li>
+      <li><a class="person" href="{% url 'student_profile' r.to_user_id %}">{% avatar r.to_user %}<span>{{ r.to_user|display_name }}</span></a></li>
     {% endfor %}
   </ul>
 </section>

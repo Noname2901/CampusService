@@ -1,17 +1,16 @@
+"""Қауымдастықтағы атау: никнейм, бос болса — аты мен тегі (NFR-09). Email ешқашан көрсетілмейді."""
 from django import template
-from django.utils.translation import gettext as _
+
+from accounts.templatetags.profile_tags import public_name, user_initials
 
 register = template.Library()
 
 
 @register.filter
 def display_name(user):
-    """Чатта тек аты мен тегі (NFR-09). Email ешқашан көрсетілмейді."""
-    name = user.get_full_name().strip()
-    return name or _("Student #%(id)s") % {"id": user.pk}
+    return public_name(user)
 
 
 @register.filter
 def initials(user):
-    letters = (user.first_name[:1] + user.last_name[:1]).upper()
-    return letters or "?"
+    return user_initials(user)

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load i18n profile_tags %}
+
+{% block title %}{% translate "Edit profile" %} · CampusService{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>{% translate "Edit profile" %}</h1>
+    <p class="page-sub">{% blocktranslate with email=user.email %}You sign in with {{ email }}. The email and the role do not change here.{% endblocktranslate %}</p>
+  </div>
+</header>
+
+<div class="profile-edit">
+  <section class="card profile-avatar-card" aria-labelledby="avatar-title">
+    <h2 id="avatar-title">{% translate "Avatar" %}</h2>
+    <div class="profile-avatar-row">
+      {% avatar user 'xl' %}
+      <p class="field-help">{% if user.profile.avatar %}{% translate "Your avatar is shown in the chat, the student list and your profile." %}{% else %}{% translate "No avatar yet: your initials are shown instead." %}{% endif %}</p>
+    </div>
+    {% if avatars_enabled %}
+      <form method="post" action="{% url 'avatar_upload' %}" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        {% include "includes/field.html" with field=avatar_form.avatar %}
+        <div class="picker-actions">
+          <button class="btn btn-primary" type="submit">{% if user.profile.avatar %}{% translate "Replace the avatar" %}{% else %}{% translate "Upload the avatar" %}{% endif %}</button>
+        </div>
+      </form>
+      {% if user.profile.avatar %}
+        <form method="post" action="{% url 'avatar_delete' %}" class="profile-avatar-delete" data-confirm="{% translate 'Delete the avatar? Your initials will be shown instead.' %}">
+          {% csrf_token %}
+          <button class="btn btn-ghost" type="submit">{% translate "Delete the avatar" %}</button>
+        </form>
+      {% endif %}
+    {% else %}
+      <p class="notice">{% translate "Avatar upload is not configured on this server yet." %}</p>
+    {% endif %}
+  </section>
+
+  <form class="card profile-form" method="post" action="{% url 'profile_edit' %}" novalidate aria-labelledby="details-title">
+    {% csrf_token %}
+    <h2 id="details-title">{% translate "Name and nickname" %}</h2>
+    <div class="field-row">
+      {% include "includes/field.html" with field=form.first_name %}
+      {% include "includes/field.html" with field=form.last_name %}
+    </div>
+    {% include "includes/field.html" with field=form.nickname %}
+    <p class="field-help">{% translate "In the student community others see your nickname. If it is empty, they see your first and last name." %}</p>
+    <div class="picker-actions">
+      <button class="btn btn-primary" type="submit">{% translate "Save the profile" %}</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

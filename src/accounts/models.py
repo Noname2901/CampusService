@@ -2,6 +2,8 @@ from django.conf import settings
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
+from .profile import NICKNAME_MAX, avatar_storage, avatar_upload_to, nickname_key
+
 
 class Role(models.TextChoices):
     """CampusService рөлдері (product-plan.md, 2-бөлім)."""
@@ -23,10 +25,32 @@ class Profile(models.Model):
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="profile"
     )
     role = models.CharField(max_length=20, choices=Role.choices, default=Role.STUDENT)
+    # Міндетті емес никнейм (қауымдастықта аты-жөнінің орнына көрсетіледі).
+    nickname = models.CharField(_("nickname"), max_length=NICKNAME_MAX, blank=True, default="")
+    # Бірегейлік кілті: Unicode NFKC + casefold. Бос никнейм — NULL (бірнеше пайдаланушыға рұқсат).
+    nickname_key = models.CharField(max_length=NICKNAME_MAX * 3, null=True, blank=True, editable=False)
+    avatar = models.FileField(
+        _("avatar"), upload_to=avatar_upload_to, storage=avatar_storage, blank=True, default="", max_length=200
+    )
 
     class Meta:
         verbose_name = _("profile")
         verbose_name_plural = _("profiles")
+        constraints = [
+            models.UniqueConstraint(fields=["nickname_key"], name="unique_nickname_key"),
+            # Кілт тек бос емес никнеймге болады және бос жол болмайды.
+            models.CheckConstraint(
+                condition=(models.Q(nickname="", nickname_key__isnull=True) | (~models.Q(nickname="") & ~models.Q(nickname_key=""))),
+                name="nickname_key_matches_nickname",
+            ),
+        ]
+
+    def save(self, *args, **kwargs):
+        self.nickname_key = nickname_key(self.nickname)
+        update_fields = kwargs.get("update_fields")
+        if update_fields is not None and "nickname" in update_fields:
+            kwargs["update_fields"] = set(update_fields) | {"nickname_key"}
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return f"{self.user.get_username()} ({self.get_role_display()})"

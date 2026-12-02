@@ -70,3 +70,64 @@ def set_role(user, new_role, actor=None):
 
     RoleChange.objects.create(user=user, old_role=old_role, new_role=new_role, changed_by=actor)
     return True
+
+
+# ---------- Профиль: аты-жөні, никнейм, аватар ----------
+
+
+class NicknameTaken(Exception):
+    pass
+
+
+def update_profile(user, first_name, last_name, nickname):
+    """Пайдаланушы тек өз профилін өзгертеді (view request.user-ді ғана береді).
+
+    Никнейм бірегейлігін PostgreSQL тексереді (unique_nickname_key): екі адам бір уақытта
+    бір никнеймді сақтаса, біреуі NicknameTaken алады.
+    """
+    from django.db import IntegrityError
+
+    from .profile import normalize_nickname
+
+    try:
+        with transaction.atomic():
+            user.first_name = first_name
+            user.last_name = last_name
+            user.save(update_fields=["first_name", "last_name"])
+            profile, _ = Profile.objects.select_for_update().get_or_create(user=user)
+            profile.nickname = normalize_nickname(nickname)
+            profile.save(update_fields=["nickname"])
+    except IntegrityError:
+        raise NicknameTaken from None
+    return profile
+
+
+def set_avatar(user, upload):
+    """Аватарды тексеріп, қайта кодтап сақтайды; ескі файл транзакция сәтті аяқталғанда жойылады."""
+    from .profile import process_avatar
+
+    content = process_avatar(upload)
+    with transaction.atomic():
+        profile, _ = Profile.objects.select_for_update().get_or_create(user=user)
+        old = profile.avatar.name if profile.avatar else ""
+        profile.avatar.save("avatar.webp", content, save=False)
+        profile.save(update_fields=["avatar"])
+        _delete_file_later(profile, old)
+    return profile
+
+
+def remove_avatar(user):
+    with transaction.atomic():
+        profile, _ = Profile.objects.select_for_update().get_or_create(user=user)
+        old = profile.avatar.name if profile.avatar else ""
+        profile.avatar = ""
+        profile.save(update_fields=["avatar"])
+        _delete_file_later(profile, old)
+    return profile
+
+
+def _delete_file_later(profile, name):
+    if not name:
+        return
+    storage = profile.avatar.storage
+    transaction.on_commit(lambda: storage.delete(name))

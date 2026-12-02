@@ -63,6 +63,24 @@ msgstr "Этот пароль использовать нельзя."
 msgid "Role"
 msgstr "Роль"
 
+msgid "Nickname (optional)"
+msgstr "Никнейм (необязательно)"
+
+msgid "3–32 characters: Kazakh, Russian or Latin letters, digits, underscore. Case does not matter: Nur_07 and nur_07 are the same nickname."
+msgstr "3–32 символа: казахские, русские или латинские буквы, цифры, подчёркивание. Регистр не важен: Nur_07 и nur_07 — один никнейм."
+
+msgid "This nickname is already taken. Choose another one."
+msgstr "Этот никнейм уже занят. Выберите другой."
+
+msgid "New avatar"
+msgstr "Новый аватар"
+
+msgid "Choose an image file."
+msgstr "Выберите файл изображения."
+
+msgid "JPEG, PNG or WebP, up to 5 MB, from 64 to 4096 px on each side. The image is cropped to a square."
+msgstr "JPEG, PNG или WebP, до 5 МБ, каждая сторона от 64 до 4096 px. Изображение обрезается до квадрата."
+
 msgid "Student"
 msgstr "Студент"
 
@@ -74,6 +92,12 @@ msgstr "IT-специалист"
 
 msgid "Administrator"
 msgstr "Администратор"
+
+msgid "nickname"
+msgstr "никнейм"
+
+msgid "avatar"
+msgstr "аватар"
 
 msgid "profile"
 msgstr "профиль"
@@ -96,6 +120,31 @@ msgstr "ограничение попыток входа"
 msgid "login throttles"
 msgstr "ограничения попыток входа"
 
+msgid "The nickname must be 3 to 32 characters long."
+msgstr "Никнейм должен содержать от 3 до 32 символов."
+
+msgid "Use only Kazakh, Russian or Latin letters, digits and the underscore."
+msgstr "Используйте только казахские, русские или латинские буквы, цифры и подчёркивание."
+
+msgid "Use either Latin or Cyrillic letters in one nickname, not both."
+msgstr "Используйте в никнейме либо латиницу, либо кириллицу, не смешивайте их."
+
+msgid "The file is larger than 5 MB."
+msgstr "Файл больше 5 МБ."
+
+msgid "The file is not a JPEG, PNG or WebP image."
+msgstr "Файл не является изображением JPEG, PNG или WebP."
+
+msgid "The image is too large: the longest side must be at most 4096 px."
+msgstr "Изображение слишком большое: длинная сторона — не более 4096 px."
+
+msgid "The image is too small: the shortest side must be at least 64 px."
+msgstr "Изображение слишком маленькое: короткая сторона — не менее 64 px."
+
+#, python-format
+msgid "Student #%(id)s"
+msgstr "Студент #%(id)s"
+
 #, python-format
 msgid "Too many failed attempts. Try again in %(minutes)s minute."
 msgid_plural "Too many failed attempts. Try again in %(minutes)s minutes."
@@ -113,6 +162,15 @@ msgstr "Выберите роль из списка."
 #, python-format
 msgid "Role of %(name)s changed to: %(role)s."
 msgstr "Роль пользователя %(name)s изменена: %(role)s."
+
+msgid "The profile is saved."
+msgstr "Профиль сохранён."
+
+msgid "The avatar is updated."
+msgstr "Аватар обновлён."
+
+msgid "The avatar is deleted. Your initials are shown instead."
+msgstr "Аватар удалён. Вместо него показываются ваши инициалы."
 
 msgid "Nur University directories"
 msgstr "Справочники университета «Нұр»"
@@ -247,7 +305,6 @@ msgstr "Студенческое сообщество"
 msgid "Message"
 msgstr "Сообщение"
 
-#| msgid "Write a message."
 msgid "Write a message…"
 msgstr "Напишите сообщение…"
 
@@ -310,10 +367,6 @@ msgstr "Между вами уже есть открытый запрос в д�
 
 msgid "This friend request has already been answered."
 msgstr "На этот запрос уже ответили."
-
-#, python-format
-msgid "Student #%(id)s"
-msgstr "Студент #%(id)s"
 
 msgid "Thank you. The administrator will review the message."
 msgstr "Спасибо. Администратор проверит сообщение."
@@ -597,6 +650,46 @@ msgstr "Вход в CampusService"
 msgid "No account yet?"
 msgstr "Ещё нет учётной записи?"
 
+msgid "Edit profile"
+msgstr "Редактировать профиль"
+
+#, python-format
+msgid "You sign in with %(email)s. The email and the role do not change here."
+msgstr "Вы входите с %(email)s. Email и роль здесь не меняются."
+
+msgid "Avatar"
+msgstr "Аватар"
+
+msgid "Your avatar is shown in the chat, the student list and your profile."
+msgstr "Аватар показывается в чате, списке студентов и вашем профиле."
+
+msgid "No avatar yet: your initials are shown instead."
+msgstr "Аватара пока нет: вместо него показываются ваши инициалы."
+
+msgid "Replace the avatar"
+msgstr "Заменить аватар"
+
+msgid "Upload the avatar"
+msgstr "Загрузить аватар"
+
+msgid "Delete the avatar? Your initials will be shown instead."
+msgstr "Удалить аватар? Вместо него будут показаны ваши инициалы."
+
+msgid "Delete the avatar"
+msgstr "Удалить аватар"
+
+msgid "Avatar upload is not configured on this server yet."
+msgstr "Загрузка аватаров на этом сервере ещё не настроена."
+
+msgid "Name and nickname"
+msgstr "Имя и никнейм"
+
+msgid "In the student community others see your nickname. If it is empty, they see your first and last name."
+msgstr "В студенческом сообществе другие видят ваш никнейм. Если он пуст — ваши имя и фамилию."
+
+msgid "Save the profile"
+msgstr "Сохранить профиль"
+
 msgid "Create an account"
 msgstr "Создание учётной записи"
 
@@ -772,8 +865,8 @@ msgstr "Корпус %(code)s, этаж %(number)s"
 msgid "Student chat"
 msgstr "Студенческий чат"
 
-msgid "One room for all Nur University students. Only first and last names are shown. Be respectful: any message can be reported to the administrator."
-msgstr "Одна комната для всех студентов университета «Нұр». Показываются только имя и фамилия. Будьте вежливы: на любое сообщение можно пожаловаться администратору."
+msgid "One room for all Nur University students. Only nicknames or first and last names are shown. Be respectful: any message can be reported to the administrator."
+msgstr "Одна комната для всех студентов университета «Нұр». Показываются только никнейм или имя и фамилия. Будьте вежливы: на любое сообщение можно пожаловаться администратору."
 
 msgid "Students"
 msgstr "Студенты"
@@ -838,8 +931,8 @@ msgstr "Действий модерации пока нет."
 msgid "My profile"
 msgstr "Мой профиль"
 
-msgid "Other students see only your first and last name."
-msgstr "Другие студенты видят только ваши имя и фамилию."
+msgid "Other students see your nickname, or your first and last name if the nickname is empty. Your email is never shown."
+msgstr "Другие студенты видят ваш никнейм, а если он пуст — имя и фамилию. Email никогда не показывается."
 
 msgid "Incoming friend requests"
 msgstr "Входящие запросы в друзья"
@@ -880,11 +973,11 @@ msgstr "Добавить в друзья"
 msgid "Friendship does not affect access to the student chat."
 msgstr "Дружба не влияет на доступ к студенческому чату."
 
-msgid "Find a student by first or last name and open their profile to send a friend request."
-msgstr "Найдите студента по имени или фамилии и откройте профиль, чтобы отправить запрос в друзья."
+msgid "Find a student by name or nickname and open their profile to send a friend request."
+msgstr "Найдите студента по имени или никнейму и откройте профиль, чтобы отправить запрос в друзья."
 
-msgid "First or last name"
-msgstr "Имя или фамилия"
+msgid "Name or nickname"
+msgstr "Имя или никнейм"
 
 msgid "No students found."
 msgstr "Студенты не найдены."

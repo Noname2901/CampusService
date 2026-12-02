@@ -1,7 +1,8 @@
-{% load i18n community %}{% if chat_items %}<ol class="chat-list" aria-live="polite">
+{% load i18n community profile_tags %}{% if chat_items %}<ol class="chat-list" aria-live="polite">
   {% for m in chat_items %}
     <li class="chat-msg{% if m.author_id == user.pk %} chat-msg-mine{% endif %}{% if m.is_hidden %} chat-msg-hidden{% endif %}" id="m{{ m.pk }}" data-id="{{ m.pk }}">
       <div class="chat-msg-head">
+        {% avatar m.author 'sm' 'chat-avatar' %}
         {% if m.author_id == user.pk %}<span class="chat-author">{% translate "You" %}</span>{% else %}<a class="chat-author" href="{% url 'student_profile' m.author_id %}">{{ m.author|display_name }}</a>{% endif %}
         <time datetime="{{ m.created_at|date:'c' }}">{{ m.created_at|date:"d.m H:i" }}</time>
       </div>
