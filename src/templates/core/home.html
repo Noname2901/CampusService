@@ -17,6 +17,11 @@
     </a>
     <div class="header-tools">
       {% include "includes/lang_switch.html" %}
+      {% if bagdar_enabled %}
+        <button class="icon-btn bagdar-top" type="button" data-bagdar-open aria-controls="bagdar-panel" aria-expanded="false" aria-label="{% translate 'Open Bagdar assistant' %}">
+          <img src="{% static 'img/bagdar/robot-96.webp' %}" width="34" height="34" alt="">
+        </button>
+      {% endif %}
       {% if user.is_authenticated %}
         <div class="account"><a class="btn home-btn-ghost" href="{% url 'dashboard' %}">{% translate "My cabinet" %}</a></div>
       {% else %}
@@ -95,6 +100,7 @@
   </section>
 </main>
 
+{% if bagdar_enabled %}{% include "includes/bagdar_assistant.html" with placement="home" %}{% else %}
 <aside class="bagdar" aria-label="{% translate 'Bagdar hint' %}" data-bagdar>
   <div class="bagdar-bubble" id="bagdar-bubble" role="dialog" aria-labelledby="bagdar-title" hidden>
     <p class="bagdar-title" id="bagdar-title">{% translate "How to send a request" %}</p>
@@ -107,11 +113,11 @@
     <button class="bagdar-close" type="button" data-bagdar-close aria-label="{% translate 'Close the hint' %}"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
   </div>
   <button class="bagdar-toggle" type="button" aria-expanded="false" aria-controls="bagdar-bubble" data-bagdar-toggle>
-    {# Аватарды ауыстыру: static/img/bagdar/avatar.svg файлын сол атаумен ауыстыру жеткілікті (шаршы, 96×96 не одан үлкен). #}
-    <img class="bagdar-avatar" src="{% static 'img/bagdar/avatar.svg' %}" width="40" height="40" alt="">
+    <img class="bagdar-avatar" src="{% static 'img/bagdar/robot-96.webp' %}" srcset="{% static 'img/bagdar/robot-192.webp' %} 2x" width="40" height="40" alt="">
     <span class="bagdar-name" translate="no">БАҒДАР</span>
   </button>
 </aside>
+{% endif %}
 
 {% include "includes/public_footer.html" %}
 {% endblock %}

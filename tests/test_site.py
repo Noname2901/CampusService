@@ -132,7 +132,7 @@ class DigitalCampusHomeTests(TestCase):
         self.assertContains(response, "Кабинетке өту")
         self.assertContains(response, reverse("dashboard"))
         self.assertNotContains(response, 'href="/accounts/register/"')
-        self.assertContains(response, reverse("ticket_create"))
+        self.assertContains(response, "data-bagdar-ai")  # кірген пайдаланушыға — ИИ-көмекші
 
     def test_map_example_steps_and_bagdar(self):
         response = self.client.get(reverse("home"))
@@ -143,7 +143,7 @@ class DigitalCampusHomeTests(TestCase):
             "Жаңа", "Жұмыста", "Шешілді",
             "Ақауды хабарлаңыз", "Жұмысты бақылаңыз", "Шешімді растаңыз",
             "БАҒДАР",
-            "img/bagdar/avatar",
+            "img/bagdar/robot-96",
             'aria-controls="bagdar-bubble"',
             "data-map-pause",
         ):

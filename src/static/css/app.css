@@ -2218,3 +2218,577 @@ a.chat-author {
   overflow: visible;
   scroll-margin-bottom: 96px;
 }
+
+/* ---------- «Бағдар» ИИ-көмекшісі ---------- */
+/* Батырма тұрақты орында (оң жақ төменгі бұрыш). Беттің төменгі бөлігінде орын қалдырамыз:
+   соңғы батырмалар мен өрістер «Бағдардың» астында қалмайды. */
+.home-page .home-steps {
+  padding-bottom: 120px;
+}
+
+.bagdar-ai {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.bagdar-ai > * {
+  pointer-events: auto;
+}
+
+.bagdar-dock {
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 4px 16px 4px 4px;
+  border: 1px solid rgba(143, 211, 255, 0.55);
+  border-radius: 999px;
+  background: #0b1d4a;
+  color: #e8f0ff;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 10px 28px rgba(5, 11, 32, 0.35), 0 0 22px rgba(143, 211, 255, 0.2);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.bagdar-dock:hover {
+  border-color: #8fd3ff;
+  background: #10276a;
+}
+
+.bagdar-dock:focus-visible {
+  outline: 3px solid #8fd3ff;
+  outline-offset: 3px;
+}
+
+.bagdar-dock-robot {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  transform-origin: 50% 90%;
+}
+
+/* Ұшатын робот — тек безендіру, басуға кедергі жасамайды. */
+.bagdar-flyer {
+  display: none;
+  pointer-events: none !important;
+}
+
+/* Ноутбук: робот батырманың үстінде шағын аумақта баяу оңға-солға ұшады. */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .bagdar-ai {
+    --flight: 180px;
+  }
+
+  .bagdar-flyer {
+    display: block;
+    position: absolute;
+    right: 6px;
+    bottom: 66px;
+    width: 64px;
+    height: 64px;
+    filter: drop-shadow(0 8px 14px rgba(5, 11, 32, 0.35));
+    animation: bagdar-fly 14s ease-in-out infinite alternate, bagdar-bob 3.2s ease-in-out infinite;
+    z-index: -1;
+  }
+
+  /* Ноутбукта робот батырманың үстінде ұшып жүр, батырманың өзінде — тек атау. */
+  .bagdar-dock {
+    padding: 4px 22px;
+  }
+
+  .bagdar-dock .bagdar-dock-robot {
+    display: none;
+  }
+
+  .bagdar-dock::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #8fd3ff;
+    box-shadow: 0 0 10px #8fd3ff;
+  }
+
+  .bagdar-ai.is-open .bagdar-flyer,
+  .bagdar-dock:hover ~ .bagdar-flyer,
+  .bagdar-dock:focus-visible ~ .bagdar-flyer,
+  .bagdar-ai:focus-within .bagdar-flyer {
+    animation-play-state: paused;
+  }
+
+  .bagdar-ai.is-open .bagdar-flyer {
+    opacity: 0;
+  }
+}
+
+@keyframes bagdar-fly {
+  from { translate: 0 0; }
+  to { translate: calc(-1 * var(--flight, 180px)) 0; }
+}
+
+@keyframes bagdar-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+
+/* iPhone және басқа сенсорлы экрандар: шағын тербеліс, атауы жасырын (батырма дөңгелек). */
+@media (max-width: 899px), (hover: none) {
+  .bagdar-dock {
+    padding: 4px;
+    border-radius: 50%;
+  }
+
+  .bagdar-dock-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .bagdar-dock-robot {
+    animation: bagdar-sway-mobile 3.6s ease-in-out infinite;
+  }
+
+  .bagdar-ai.is-open .bagdar-dock-robot {
+    animation: none;
+  }
+}
+
+@keyframes bagdar-sway-mobile {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-5deg); }
+  70% { transform: rotate(5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bagdar-flyer,
+  .bagdar-dock-robot {
+    animation: none !important;
+  }
+}
+
+/* Панель */
+.bagdar-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(400px, calc(100vw - 32px));
+  max-height: min(600px, calc(100dvh - 120px));
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 24px 60px rgba(5, 11, 32, 0.35);
+  overflow: hidden;
+}
+
+.bagdar-panel[hidden] {
+  display: none;
+}
+
+.bagdar-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px 12px 14px;
+  background: linear-gradient(135deg, #060f2b 0%, #0b1d4a 100%);
+  color: #e8f0ff;
+}
+
+.bagdar-panel-avatar {
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+
+.bagdar-panel-titles {
+  flex: 1;
+  min-width: 0;
+}
+
+.bagdar-panel-titles h2 {
+  margin: 0;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+}
+
+.bagdar-panel-titles p {
+  margin: 0;
+  color: #b9c7e6;
+  font-size: 0.8125rem;
+}
+
+.bagdar-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #e8f0ff;
+  cursor: pointer;
+}
+
+.bagdar-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.bagdar-icon-btn:focus-visible {
+  outline: 3px solid #8fd3ff;
+  outline-offset: -3px;
+}
+
+.bagdar-log {
+  flex: 1;
+  min-height: 120px;
+  margin: 0;
+  padding: 14px;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.bagdar-msg {
+  max-width: 88%;
+  padding: 9px 12px;
+  border-radius: 14px;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.bagdar-msg p {
+  margin: 0;
+  overflow-wrap: break-word;
+  white-space: pre-line;
+}
+
+/* Жауап — «Бағдардың» жанындағы облачко. */
+.bagdar-msg-bot {
+  position: relative;
+  justify-self: start;
+  margin-left: 34px;
+  border-top-left-radius: 4px;
+  background: var(--surface-2);
+}
+
+.bagdar-msg-bot::before {
+  content: "";
+  position: absolute;
+  left: -34px;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  background: url("../img/bagdar/robot-96.webp") center / contain no-repeat;
+}
+
+.bagdar-msg-user {
+  justify-self: end;
+  border-top-right-radius: 4px;
+  background: var(--primary);
+  color: var(--primary-text);
+}
+
+.bagdar-msg.is-error {
+  border: 1px solid var(--danger);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.bagdar-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.bagdar-note {
+  margin-top: 6px !important;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.bagdar-retry {
+  margin-top: 8px;
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bagdar-dots {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.bagdar-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+  animation: bagdar-dot 1.1s ease-in-out infinite;
+}
+
+.bagdar-dots span:nth-child(2) { animation-delay: 0.15s; }
+.bagdar-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes bagdar-dot {
+  0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bagdar-dots span {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+.bagdar-status {
+  min-height: 1.25em;
+  margin: 0;
+  padding: 0 14px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.bagdar-status.is-error {
+  color: var(--danger);
+}
+
+.bagdar-suggest {
+  display: flex;
+  flex: none;
+  flex-wrap: nowrap;
+  gap: 6px;
+  padding: 6px 14px 2px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.bagdar-chip {
+  flex: none;
+}
+
+.bagdar-status,
+.bagdar-form,
+.bagdar-privacy,
+.bagdar-panel-head {
+  flex: none;
+}
+
+.bagdar-chip {
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.bagdar-chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.bagdar-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 14px 6px;
+}
+
+.bagdar-form textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  max-height: 120px;
+  padding: 10px 12px;
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  resize: none;
+}
+
+.bagdar-send {
+  min-height: 44px;
+}
+
+.bagdar-privacy {
+  margin: 0;
+  padding: 4px 14px 12px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* Телефон: панель — экран еніндегі төменгі парақ, мәзір (z-index 40) одан жоғары. */
+@media (max-width: 600px) {
+  .bagdar-ai {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .bagdar-panel {
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 68px);
+    width: auto;
+    max-height: calc(100dvh - 150px);
+  }
+
+  .bagdar-suggest {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .bagdar-chip {
+    flex: none;
+  }
+}
+
+/* ---- «Бағдар» кабинет қабығында (placement="shell") ---- */
+/* Жоғарғы панельдегі батырма — тек телефон мен планшетте. */
+.bagdar-top {
+  display: none;
+  padding: 0;
+}
+
+.bagdar-top img {
+  width: 34px;
+  height: 34px;
+  transform-origin: 50% 90%;
+}
+
+.bagdar-top[aria-expanded="true"] {
+  background: var(--surface-2);
+}
+
+@media (min-width: 1024px) {
+  /* Ноутбук: батырма бүйірлік мәзірдің төменгі бөлігінде — бет мазмұнын, өрістер мен батырмаларды жаппайды. */
+  .app.has-bagdar .sidebar {
+    padding-bottom: 184px;
+  }
+
+  .bagdar-ai--shell {
+    z-index: 41; /* бүйірлік мәзірдің (40) үстінде; телефонда мәзір «Бағдардан» жоғары */
+    left: 12px;
+    right: auto;
+    width: calc(var(--sidebar-w) - 24px);
+    align-items: stretch;
+  }
+
+  .bagdar-ai--shell .bagdar-dock {
+    justify-content: center;
+    border-color: rgba(143, 211, 255, 0.4);
+    background: rgba(143, 211, 255, 0.1);
+  }
+
+  .bagdar-ai--shell .bagdar-dock:hover {
+    background: rgba(143, 211, 255, 0.18);
+  }
+
+  .bagdar-ai--shell .bagdar-flyer {
+    left: 0;
+    right: auto;
+  }
+
+  .bagdar-ai--shell {
+    --flight: calc(88px - var(--sidebar-w));
+  }
+
+  /* Диалог бүйірлік мәзірдің оң жағында, «Бағдардың» жанында. */
+  .bagdar-ai--shell .bagdar-panel {
+    position: fixed;
+    left: calc(var(--sidebar-w) + 16px);
+    bottom: 16px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .bagdar-top {
+    display: inline-grid;
+  }
+
+  .bagdar-ai--shell .bagdar-dock,
+  .bagdar-ai--shell .bagdar-flyer,
+  .bagdar-ai--home .bagdar-dock,
+  .bagdar-ai--home .bagdar-flyer {
+    display: none !important;
+  }
+
+  .bagdar-ai--shell .bagdar-panel,
+  .bagdar-ai--home .bagdar-panel {
+    position: fixed;
+    top: 64px;
+    right: 12px;
+    width: min(400px, calc(100vw - 24px));
+    max-height: calc(100dvh - 80px);
+  }
+
+  .bagdar-top img {
+    animation: bagdar-sway-mobile 3.6s ease-in-out infinite;
+  }
+
+  .bagdar-top[aria-expanded="true"] img {
+    animation: none;
+  }
+}
+
+@media (max-width: 639px) {
+  /* Жоғарғы панельде орын: логотип бүйірлік мәзірде бар. */
+  .app.has-bagdar .topbar-brand {
+    display: none;
+  }
+
+  .bagdar-ai--shell .bagdar-panel,
+  .bagdar-ai--home .bagdar-panel {
+    left: 8px;
+    right: 8px;
+    width: auto;
+    top: 60px;
+    bottom: auto;
+    max-height: calc(100dvh - 72px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bagdar-top img {
+    animation: none !important;
+  }
+}
+
+/* Басты беттің қараңғы тақырыбындағы батырма */
+.home-page .bagdar-top {
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+}

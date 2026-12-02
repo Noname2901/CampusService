@@ -59,6 +59,20 @@ services:
         sync: false
       - key: IT_DUTY_EMAIL             # дежурный IT-қызметтің ортақ мекенжайы
         sync: false
+      # «Бағдар» ИИ-көмекшісі (docs/adr/0005). Бос болса — модельсіз: кірістірілген кеңестер + өтінім мәртебесі.
+      # OpenAI-үйлесімді API: Ollama (http://<private-service>:11434/v1) не таңдалған провайдер.
+      - key: BAGDAR_LLM_BASE_URL
+        sync: false
+      - key: BAGDAR_LLM_MODEL            # мысалы, qwen2.5:1.5b
+        sync: false
+      - key: BAGDAR_LLM_API_KEY          # сыртқы провайдер кілті; Ollama үшін бос
+        sync: false
+      - key: BAGDAR_LLM_TIMEOUT
+        value: "20"
+      - key: BAGDAR_RATE_PER_MINUTE
+        value: "5"
+      - key: BAGDAR_RATE_PER_DAY
+        value: "50"
       # Ай сайынғы қалпына келтіру тексеруі осы сервистің Shell бетінен іске қосылады (ADR-0003).
       # Мұнда R2-нің ТЕК ОҚУҒА арналған кілті: сайт бұзылса да, көшірмелерді өзгерту не жою мүмкін емес.
       - key: BACKUP_S3_PREFIX

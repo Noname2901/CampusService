@@ -1,0 +1,55 @@
+{% load i18n static %}{# «Бағдар» ИИ-көмекшісі: кірген пайдаланушыға әр бетте (app_shell_end.html, басты бет). #}
+<aside class="bagdar-ai bagdar-ai--{{ placement|default:"corner" }}" aria-label="{% translate 'Bagdar assistant' %}" data-bagdar-ai
+       data-ask-url="{% url 'bagdar_ask' %}" data-reset-url="{% url 'bagdar_reset' %}"
+       data-text-thinking="{% translate 'Bagdar is thinking…' %}" data-text-answering="{% translate 'Bagdar is answering…' %}"
+       data-text-error="{% translate 'Bagdar could not answer. Check the connection and try again.' %}"
+       data-text-retry="{% translate 'Try again' %}" data-text-empty="{% translate 'Write your question.' %}">
+  <section class="bagdar-panel" id="bagdar-panel" role="dialog" aria-labelledby="bagdar-panel-title" hidden>
+    <header class="bagdar-panel-head">
+      <img class="bagdar-panel-avatar" src="{% static 'img/bagdar/robot-96.webp' %}" srcset="{% static 'img/bagdar/robot-192.webp' %} 2x" width="44" height="44" alt="">
+      <div class="bagdar-panel-titles">
+        <h2 id="bagdar-panel-title" translate="no">БАҒДАР</h2>
+        <p>{% if bagdar_model %}{% translate "AI assistant of CampusService" %}{% else %}{% translate "CampusService hints (the AI model is not connected)" %}{% endif %}</p>
+      </div>
+      <button class="bagdar-icon-btn" type="button" data-bagdar-reset title="{% translate 'New dialog' %}" aria-label="{% translate 'New dialog' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+      <button class="bagdar-icon-btn" type="button" data-bagdar-close aria-label="{% translate 'Close Bagdar' %}"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </header>
+
+    <ol class="bagdar-log" data-bagdar-log aria-live="polite" aria-relevant="additions">
+      <li class="bagdar-msg bagdar-msg-bot bagdar-msg-intro">
+        <p>{% translate "Hello! I can explain how CampusService works and show the status of your request by its number, for example NUR-2026-00001." %}</p>
+      </li>
+      {% for m in bagdar_messages %}
+        <li class="bagdar-msg bagdar-msg-{{ m.role }}{% if m.source %} bagdar-src-{{ m.source }}{% endif %}">
+          <p>{{ m.text|linebreaksbr }}</p>
+          {% if m.link %}<a class="bagdar-link" href="{{ m.link.url }}">{{ m.link.label }}</a>{% endif %}
+          {% if m.note %}<p class="bagdar-note">{{ m.note }}</p>{% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+    <p class="bagdar-status" data-bagdar-status role="status"></p>
+
+    <div class="bagdar-suggest" data-bagdar-suggest>
+      <button type="button" class="bagdar-chip">{% translate "How do I send a request?" %}</button>
+      <button type="button" class="bagdar-chip">{% translate "Status of my requests" %}</button>
+      <button type="button" class="bagdar-chip">{% translate "What do the statuses mean?" %}</button>
+    </div>
+
+    <form class="bagdar-form" data-bagdar-form method="post" action="{% url 'bagdar_ask' %}">
+      {% csrf_token %}
+      <label class="visually-hidden" for="bagdar-input">{% translate "Write your question" %}</label>
+      <textarea id="bagdar-input" name="message" rows="2" maxlength="500" autocomplete="off"
+                placeholder="{% translate 'Write your question…' %}"></textarea>
+      <button class="btn btn-primary bagdar-send" type="submit">{% translate "Send" %}</button>
+    </form>
+    <p class="bagdar-privacy">{% translate "Do not write passwords or personal data. Answers may contain mistakes; Bagdar only reads your requests and changes nothing." %}</p>
+  </section>
+
+  <button class="bagdar-dock" type="button" aria-expanded="false" aria-controls="bagdar-panel" data-bagdar-dock>
+    <img class="bagdar-dock-robot" src="{% static 'img/bagdar/robot-96.webp' %}" srcset="{% static 'img/bagdar/robot-192.webp' %} 2x" width="48" height="48" alt="">
+    <span class="bagdar-dock-label" translate="no">БАҒДАР</span>
+  </button>
+  {# Ноутбукта батырманың үстінде шағын аумақта ұшып жүретін робот (тек безендіру). #}
+  <img class="bagdar-flyer" src="{% static 'img/bagdar/robot-96.webp' %}" srcset="{% static 'img/bagdar/robot-192.webp' %} 2x" width="64" height="64" alt="" aria-hidden="true">
+</aside>
+<script src="{% static 'js/bagdar-assistant.js' %}" defer></script>
