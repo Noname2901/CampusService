@@ -3,95 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060f2b">
   <title>{% block title %}CampusService · {% translate "Nur University" %}{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
   <script src="{% static 'js/app.js' %}" defer></script>
   {% block head %}{% endblock %}
 </head>
-<body class="{% block body_class %}{% endblock %}">
+<body class="{% block body_class %}{% if user.is_authenticated %}app-body{% endif %}{% endblock %}">
   <a class="skip-link" href="#main">{% translate "Skip to content" %}</a>
+  {% include "includes/icons.html" %}
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="{% url 'home' %}">
-        <span class="brand-mark" aria-hidden="true">Н</span>
-        <span class="brand-text">
-          <strong>CampusService</strong>
-          <small>{% translate "Nur University" %}</small>
-        </span>
-      </a>
-
-      {% block nav %}
-      {% if user.is_authenticated %}
-        <nav class="main-nav" aria-label="{% translate 'Main menu' %}">
-          {% with name=request.resolver_match.url_name %}
-          <a href="{% url 'dashboard' %}" {% if name == 'dashboard' %}aria-current="page"{% endif %}>{% translate "My cabinet" %}</a>
-          {% if user_role == "student" or user_role == "teacher" %}
-            <a href="{% url 'ticket_create' %}" {% if name == 'ticket_create' %}aria-current="page"{% endif %}>{% translate "Report a problem" %}</a>
-            <a href="{% url 'my_tickets' %}" {% if name == 'my_tickets' %}aria-current="page"{% endif %}>{% translate "My requests" %}</a>
-          {% else %}
-            <a href="{% url 'queue' %}" {% if name == 'queue' %}aria-current="page"{% endif %}>{% translate "Request queue" %}</a>
-          {% endif %}
-          <a href="{% url 'room_picker' %}" {% if name == 'room_picker' or name == 'room_detail' %}aria-current="page"{% endif %}>{% translate "Classrooms" %}</a>
-          <a href="{% url 'notifications' %}" {% if name == 'notifications' %}aria-current="page"{% endif %}>{% translate "Notifications" %}{% if unread_notifications %} <span class="count-badge" aria-label="{% blocktranslate count total=unread_notifications %}{{ total }} unread{% plural %}{{ total }} unread{% endblocktranslate %}">{{ unread_notifications }}</span>{% endif %}</a>
-          {% if is_campus_admin %}
-            <a href="{% url 'report' %}" {% if name == 'report' %}aria-current="page"{% endif %}>{% translate "Report" %}</a>
-            <a href="{% url 'user_list' %}" {% if name == 'user_list' %}aria-current="page"{% endif %}>{% translate "Users and roles" %}</a>
-            <a href="{% url 'admin:index' %}">{% translate "Directories" %}</a>
-          {% endif %}
-          {% endwith %}
-        </nav>
-      {% endif %}
-      {% endblock %}
-
-      <div class="header-tools">
-        <form class="lang-switch" action="{% url 'set_language' %}" method="post">
-          {% csrf_token %}
-          <input type="hidden" name="next" value="{{ request.get_full_path }}">
-          <span class="visually-hidden" id="lang-label">{% translate "Interface language" %}</span>
-          <div class="lang-group" role="group" aria-labelledby="lang-label">
-            {% get_available_languages as available_languages %}
-            {% get_language_info_list for available_languages as languages %}
-            {% for language in languages %}
-              <button class="btn btn-lang" type="submit" name="language" value="{{ language.code }}"
-                      lang="{{ language.code }}" aria-label="{{ language.name_local }}"
-                      aria-pressed="{% if language.code == LANGUAGE_CODE %}true{% else %}false{% endif %}">{{ language.code|upper }}</button>
-            {% endfor %}
-          </div>
-        </form>
-
-        {% block account %}
-        {% if user.is_authenticated %}
-          <div class="account">
-            <span class="account-name">{{ user.get_full_name|default:user.email }}</span>
-            <span class="role-badge role-{{ user_role }}">{{ user_role_label }}</span>
-            <form action="{% url 'logout' %}" method="post">
-              {% csrf_token %}
-              <button class="btn btn-ghost" type="submit">{% translate "Log out" %}</button>
-            </form>
-          </div>
-        {% else %}
-          <div class="account">
-            <a class="btn btn-ghost" href="{% url 'login' %}">{% translate "Log in" %}</a>
-            <a class="btn btn-primary" href="{% url 'register' %}">{% translate "Register" %}</a>
-          </div>
-        {% endif %}
-        {% endblock %}
-      </div>
-    </div>
-  </header>
-
-  {% block main %}
-  <main id="main" class="container">
-    {% include "includes/messages.html" %}
-    {% block content %}{% endblock %}
-  </main>
+  {% block page %}
+  {# Кірген пайдаланушы: бүйірлік мәзір және жоғарғы панель; қонақ: қарапайым тақырып. #}
+  {% if user.is_authenticated %}{% include "includes/app_shell_start.html" %}{% else %}{% include "includes/public_start.html" %}{% endif %}
+      {% include "includes/messages.html" %}
+      {% block content %}{% endblock %}
+  {% if user.is_authenticated %}{% include "includes/app_shell_end.html" %}{% else %}{% include "includes/public_end.html" %}{% endif %}
   {% endblock %}
-
-  <footer class="site-footer">
-    <div class="container">
-      <p>{% translate "CampusService is a student project. Nur University is fictional." %}</p>
-    </div>
-  </footer>
 </body>
 </html>

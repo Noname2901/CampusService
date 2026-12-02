@@ -16,7 +16,7 @@ from . import throttle
 from .forms import LoginForm, RegistrationForm, RoleForm
 from .models import Role
 from .permissions import role_required
-from .services import set_role
+from .services import get_role, set_role
 
 User = get_user_model()
 
@@ -59,7 +59,10 @@ def register(request):
 
 @role_required()
 def dashboard(request):
-    return render(request, "accounts/dashboard.html")
+    from tickets.dashboard import dashboard_context
+
+    role = get_role(request.user)
+    return render(request, "accounts/dashboard.html", {"board": dashboard_context(request.user, role)})
 
 
 @role_required(Role.ADMIN)

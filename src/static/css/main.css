@@ -1,28 +1,31 @@
-/* CampusService — стильдер (1–2-кезеңдер). */
+/* CampusService — негізгі стильдер. Қосымша қабығы, кабинет және кезек: app.css. */
 
+/* Түстер кіру бетінен алынған: терең көк (--night), көгілдір акцент (--accent). */
 :root {
-  --bg: #f6f7fb;
+  --bg: #f3f5fa;
   --surface: #ffffff;
-  --surface-2: #eef1f8;
-  --text: #1b1f2a;
-  --muted: #4a5163;
-  --primary: #1d4ed8;
-  --primary-hover: #1e40af;
+  --surface-2: #eef2f9;
+  --text: #111a2e;
+  --muted: #4f5a73;
+  --primary: #1f4fd8;
+  --primary-hover: #1a43b8;
   --primary-text: #ffffff;
-  --border: #d6dae5;
-  --input-border: #8a93a8;
+  --accent: #8fd3ff;
+  --accent-hover: #b5e3ff;
+  --border: #dfe5f0;
+  --input-border: #8e99b2;
   --notice-bg: #fff7e0;
   --notice-border: #e0b84a;
   --danger: #b42318;
   --danger-bg: #fdecea;
   --success: #116b3a;
   --success-bg: #e7f6ec;
-  --focus: #f59e0b;
+  --focus: #1f8ae0;
   --radius: 12px;
   --gutter: 16px;
   --press-duration: 150ms;
 
-  --night: #061230;
+  --night: #060f2b;
   --night-2: #0b1d4a;
   --night-text: #e8f0ff;
   --night-muted: #b9c7e6;
@@ -70,7 +73,9 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
   font-size: 1rem;
   line-height: 1.55;
-  overflow-wrap: anywhere;
+  /* Сөз тек жолға мүлдем сыймаса ғана бөлінеді («anywhere» ұзын қазақ сөздерін ортасынан бөлетін). */
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 a {

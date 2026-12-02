@@ -31,6 +31,8 @@ CampusService — «Нұр» университетіне арналған те�
 ## Код
 
 - Django жобасы: `manage.py` (түбірде), `src/config/` (баптаулар), `src/core/`, `src/accounts/` (рөлдер, аудит), `src/campus/` (анықтамалықтар), `src/tickets/` (өтінімдер, тарих, хабарламалар, есеп), `src/templates/`, `src/locale/`.
+- Интерфейс: `templates/base.html` → кірген пайдаланушыға `includes/app_shell_start.html` (бүйірлік мәзір, жоғарғы панель), қонаққа `includes/public_start.html`. Стильдер: `static/css/main.css` (токендер, формалар), `static/css/app.css` (қабық, кабинет, кезек). Кабинет деректері — `tickets/dashboard.py`.
+- Мәтін ұзын қазақ сөздерін ортасынан бөлмеуі керек: `overflow-wrap: anywhere` қолданбау.
 - Рөл тек `accounts.services.set_role` арқылы өзгереді; беттерді `accounts.permissions.role_required` қорғайды.
 - Өтінім мәртебесі мен жауапты тек `tickets.services` арқылы өзгереді: рұқсат жоқ — `PermissionDenied` (403), ауысу мүмкін емес — `TransitionError` (422).
 - Іске қосу және тексеру командалары: README, «Жергілікті іске қосу» бөлімі.

@@ -4,7 +4,7 @@ from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
-from django.db.models import Case, IntegerField, Value, When
+from django.db.models import Case, Count, IntegerField, Q, Value, When
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.translation import gettext as _
@@ -12,6 +12,7 @@ from django.views.decorators.http import require_http_methods, require_POST
 
 from accounts.models import Role
 from accounts.permissions import role_required
+from accounts.services import get_role
 from campus.models import Room
 
 from . import services
@@ -70,11 +71,39 @@ def my_tickets(request):
     return render(request, "tickets/my_list.html", {"page": page})
 
 
+def queue_views(user, role):
+    """Кезек көріністері (Jira Service Management-тегі «queues» сияқты): атауы және шарты."""
+    views = [
+        ("open", _("Open"), ~Q(status=Status.CLOSED)),
+        ("unassigned", _("Not assigned"), Q(status=Status.NEW)),
+    ]
+    if role == Role.IT_SPECIALIST:
+        views.append(("mine", _("Assigned to me"), Q(assignee=user) & ~Q(status=Status.CLOSED)))
+    views += [
+        ("in_work", _("In work"), Q(status__in=[Status.ASSIGNED, Status.IN_PROGRESS])),
+        ("solved", _("Waiting for the author"), Q(status=Status.SOLVED)),
+        ("closed", _("Closed"), Q(status=Status.CLOSED)),
+        ("all", _("All requests"), Q()),
+    ]
+    return views
+
+
 @role_required(Role.IT_SPECIALIST, Role.ADMIN)
 def queue(request):
     """Ортақ кезек (CS-05, CS-07). Әдепкі рет: ең ескі «Жаңа» өтінімдер алдымен."""
+    role = get_role(request.user)
     form = QueueFilterForm(request.GET or None)
-    tickets = services.visible_tickets(request.user)
+    base = services.visible_tickets(request.user)
+    views = queue_views(request.user, role)
+    codes = [code for code, _, _ in views]
+    current = request.GET.get("view")
+    if current not in codes:
+        # Мәртебе сүзгісі нақты берілсе, барлық өтінімдер ішінен іздейміз.
+        current = "all" if request.GET.get("status") else "open"
+    condition = next(cond for code, _, cond in views if code == current)
+
+    counts = base.aggregate(**{code: Count("id", filter=cond) for code, _, cond in views})
+    tickets = base.filter(condition)
     if form.is_bound:
         tickets = form.filter(tickets)
     tickets = tickets.annotate(
@@ -83,10 +112,20 @@ def queue(request):
     page = Paginator(tickets, 25).get_page(request.GET.get("page"))
     query = request.GET.copy()
     query.pop("page", None)
+    filter_names = [name for name in form.fields if request.GET.get(name)]
     return render(
         request,
         "tickets/queue.html",
-        {"form": form, "page": page, "query": query.urlencode(), "is_filtered": form.is_bound and form.is_filtered},
+        {
+            "form": form,
+            "page": page,
+            "query": query.urlencode(),
+            "views": [(code, label, counts[code]) for code, label, _ in views],
+            "current_view": current,
+            "current_label": next(label for code, label, _ in views if code == current),
+            "active_filters": len(filter_names),
+            "is_filtered": bool(filter_names),
+        },
     )
 
 
