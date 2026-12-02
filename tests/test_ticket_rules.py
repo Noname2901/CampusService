@@ -379,8 +379,11 @@ class ReportTests(Base):
         old = self.new_ticket()
         Ticket.objects.filter(pk=old.pk).update(created_at=now - timedelta(days=40))
 
+        # Кезең ең ерте өтінімнің (90 минут бұрын) жергілікті күнінен басталады: Asia/Almaty түн
+        # ортасынан кейін іске қосылса да тест тұрақты (бұрын 00:00–01:30 аралығында құлайтын).
+        date_from = timezone.localdate(now - timedelta(minutes=90))
         data = self.client.get(
-            reverse("report"), {"date_from": self.today.isoformat(), "date_to": self.today.isoformat()}
+            reverse("report"), {"date_from": date_from.isoformat(), "date_to": timezone.localdate(now).isoformat()}
         ).context["report"]
 
         self.assertEqual(data["total"], 2)
