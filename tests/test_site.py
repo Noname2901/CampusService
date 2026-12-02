@@ -160,3 +160,10 @@ class DigitalCampusHomeTests(TestCase):
                 response = self.client.get(reverse("home"))
                 for text in texts:
                     self.assertContains(response, text)
+
+    def test_bagdar_has_inline_slot_under_actions_on_phones(self):
+        """Телефонда облачко батырмалардың астында, бет ағынында ашылады (батырмаларды жаппайды)."""
+        response = self.client.get(reverse("home"))
+        html = response.content.decode()
+        self.assertIn("data-bagdar-slot", html)
+        self.assertLess(html.index('class="home-actions"'), html.index("data-bagdar-slot"))

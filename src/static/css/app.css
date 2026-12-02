@@ -2203,3 +2203,18 @@ a.chat-author {
     transition: none;
   }
 }
+
+/* Телефонда «Бағдар» облачкосы бет ағынында (батырмалардың астында), ештеңені жаппайды. */
+.bagdar-slot:empty {
+  display: none;
+}
+
+.bagdar-bubble.bagdar-bubble-inline {
+  width: 100%;
+  margin-top: 16px;
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  max-height: none;
+  overflow: visible;
+  scroll-margin-bottom: 96px;
+}
