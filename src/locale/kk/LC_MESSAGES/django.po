@@ -245,7 +245,6 @@ msgstr "Студенттер қауымдастығы"
 msgid "Message"
 msgstr "Хабарлама"
 
-#| msgid "Write a message."
 msgid "Write a message…"
 msgstr "Хабарлама жазыңыз…"
 
@@ -877,35 +876,72 @@ msgstr "Аты не тегі"
 msgid "No students found."
 msgstr "Студент табылмады."
 
-msgid "Technical issues in classrooms, reported in one place"
-msgstr "Аудиториядағы техникалық ақаулар туралы өтінімдер — бір жерде"
+msgid "Report a problem in a classroom"
+msgstr "Аудиториядағы ақауды хабарлаңыз"
 
-msgid "CampusService helps students and teachers find a classroom and its equipment, send a request to the IT service and follow it until the problem is solved."
-msgstr "CampusService студенттер мен оқытушыларға аудитория мен жабдықты табуға, IT қызметіне өтінім жіберуге және мәселе шешілгенше оны бақылауға көмектеседі."
+msgid "A projector, a computer or Wi-Fi stopped working? Send a request in a minute: the IT service gets it, a specialist is assigned, and you follow every status until the problem is solved."
+msgstr "Проектор, компьютер не Wi-Fi істемей тұр ма? Өтінімді бір минутта жіберіңіз: оны IT қызметі алады, маман тағайындалады, ал сіз мәселе шешілгенше әр мәртебені көріп отырасыз."
 
-msgid "Registration and sign-in are available. Sending requests will be added in the next stage."
-msgstr "Тіркелу және жүйеге кіру қолжетімді. Өтінім беру келесі кезеңде қосылады."
+msgid "Go to the cabinet"
+msgstr "Кабинетке өту"
 
-msgid "Go to my cabinet"
-msgstr "Жеке кабинетке өту"
+msgid "Students and teachers send requests. In a classroom, scan the QR code on the door: the form opens with that room already chosen."
+msgstr "Өтінімді студенттер мен оқытушылар жібереді. Аудиторияда есіктегі QR кодты сканерлеңіз: форма сол аудиториямен ашылады."
 
-msgid "How it will work"
-msgstr "Қалай жұмыс істейтін болады"
+msgid "Pause the animation"
+msgstr "Анимацияны тоқтату"
 
-msgid "Find the building, the classroom and the equipment."
-msgstr "Корпусты, аудиторияны және жабдықты табасыз."
+msgid "Play the animation"
+msgstr "Анимацияны қосу"
 
-msgid "Describe the problem and send a request."
-msgstr "Ақауды сипаттап, өтінім жібересіз."
+msgid "Schematic map of the seven Nur University buildings. Building C is highlighted."
+msgstr "«Нұр» университетінің жеті корпусының шартты картасы. C корпусы белгіленген."
 
-msgid "The administrator assigns an IT specialist."
-msgstr "Әкімші IT маманын тағайындайды."
+msgid "Example request"
+msgstr "Өтінім үлгісі"
 
-msgid "The specialist replies and marks the request as solved."
-msgstr "Маман жауап береді және өтінімді шешілді деп белгілейді."
+msgid "The projector is not working"
+msgstr "Проектор істемейді"
 
-msgid "You confirm the solution or reopen the request."
-msgstr "Сіз шешімді растайсыз немесе өтінімді қайта ашасыз."
+#, python-format
+msgid "Status changes from “%(a)s” to “%(b)s” and then “%(c)s”."
+msgstr "Мәртебе «%(a)s» → «%(b)s» → «%(c)s» болып ауысады."
+
+msgid "How a request goes"
+msgstr "Өтінім қалай өтеді"
+
+msgid "Report the problem"
+msgstr "Ақауды хабарлаңыз"
+
+msgid "Choose the building, the classroom and the problem type, then describe in a few words what happened."
+msgstr "Корпусты, аудиторияны және ақау түрін таңдап, не болғанын бірнеше сөзбен жазыңыз."
+
+msgid "Follow the work"
+msgstr "Жұмысты бақылаңыз"
+
+msgid "The administrator assigns an IT specialist. Each status change comes as a notification on the site."
+msgstr "Әкімші IT маманын тағайындайды. Мәртебенің әр өзгерісі сайтта хабарлама болып келеді."
+
+msgid "Confirm the solution"
+msgstr "Шешімді растаңыз"
+
+msgid "When the specialist marks the request as solved, confirm it or reopen it with a reason."
+msgstr "Маман өтінімді «Шешілді» деп белгілегенде, оны растаңыз немесе себебін жазып қайта ашыңыз."
+
+msgid "Bagdar hint"
+msgstr "Бағдар кеңесі"
+
+msgid "How to send a request"
+msgstr "Өтінімді қалай жіберуге болады"
+
+msgid "Log in, press “Report a problem”, choose the building, the classroom and the problem type, and write two or three sentences about what is wrong."
+msgstr "Жүйеге кіріп, «Ақау туралы хабарлау» батырмасын басыңыз, корпусты, аудиторияны және ақау түрін таңдап, не бұзылғанын екі-үш сөйлеммен жазыңыз."
+
+msgid "Log in and send a request"
+msgstr "Кіріп, өтінім жіберу"
+
+msgid "Close the hint"
+msgstr "Кеңесті жабу"
 
 msgid "Delete the deadline"
 msgstr "Дедлайнды жою"

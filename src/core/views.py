@@ -7,7 +7,13 @@ from django.views.decorators.http import require_GET
 
 @require_GET
 def home(request):
-    return render(request, "core/home.html")
+    from tickets.models import Status
+
+    return render(
+        request,
+        "core/home.html",
+        {"status_new": Status.NEW.label, "status_progress": Status.IN_PROGRESS.label, "status_solved": Status.SOLVED.label},
+    )
 
 
 @never_cache
