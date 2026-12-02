@@ -12,6 +12,7 @@ urlpatterns = [
     path("accounts/", include("accounts.urls")),
     path("rooms/", include("campus.urls")),
     path("deadlines/", include("deadlines.urls")),
+    path("community/", include("community.urls")),
     *passport_urlpatterns,  # /p/C-101/ — жалпыға ашық аудитория паспорты
     path("", include("tickets.urls")),
     path("admin/", admin.site.urls),

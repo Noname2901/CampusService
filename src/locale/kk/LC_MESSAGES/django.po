@@ -9,7 +9,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n!=1);\n"
 
-#| msgid "Users and roles"
 msgid "Accounts and roles"
 msgstr "Есептік жазбалар және рөлдер"
 
@@ -73,15 +72,12 @@ msgstr "Оқытушы"
 msgid "IT specialist"
 msgstr "IT маманы"
 
-#| msgid "Administration"
 msgid "Administrator"
 msgstr "Әкімші"
 
-#| msgid "Profile"
 msgid "profile"
 msgstr "профиль"
 
-#| msgid "Profile"
 msgid "profiles"
 msgstr "профильдер"
 
@@ -109,7 +105,6 @@ msgstr[1] "Сәтсіз әрекеттер тым көп. %(minutes)s минут
 msgid "Registration complete. Your role is Student."
 msgstr "Тіркелу аяқталды. Сіздің рөліңіз — студент."
 
-#| msgid "Choose a floor first"
 msgid "Choose a role from the list."
 msgstr "Рөлді тізімнен таңдаңыз."
 
@@ -117,7 +112,6 @@ msgstr "Рөлді тізімнен таңдаңыз."
 msgid "Role of %(name)s changed to: %(role)s."
 msgstr "%(name)s рөлі өзгертілді: %(role)s."
 
-#| msgid "Nur University"
 msgid "Nur University directories"
 msgstr "«Нұр» университетінің анықтамалықтары"
 
@@ -142,11 +136,9 @@ msgstr "қабаттар саны"
 msgid "active"
 msgstr "белсенді"
 
-#| msgid "Building"
 msgid "building"
 msgstr "корпус"
 
-#| msgid "Building"
 msgid "buildings"
 msgstr "корпустар"
 
@@ -162,7 +154,6 @@ msgstr "Компьютерлік сынып"
 msgid "Laboratory"
 msgstr "Зертхана"
 
-#| msgid "Floor"
 msgid "floor"
 msgstr "қабат"
 
@@ -172,15 +163,12 @@ msgstr "нөмірі"
 msgid "type"
 msgstr "түрі"
 
-#| msgid "Seats"
 msgid "seats"
 msgstr "орын саны"
 
-#| msgid "Classroom"
 msgid "room"
 msgstr "аудитория"
 
-#| msgid "Classrooms"
 msgid "rooms"
 msgstr "аудиториялар"
 
@@ -191,11 +179,9 @@ msgstr "Корпустағы қабаттар саны: %(count)s."
 msgid "label"
 msgstr "белгісі"
 
-#| msgid "Workstation"
 msgid "workstation"
 msgstr "жұмыс орны"
 
-#| msgid "Workstation"
 msgid "workstations"
 msgstr "жұмыс орындары"
 
@@ -205,7 +191,6 @@ msgstr "Компьютер"
 msgid "Monitor"
 msgstr "Монитор"
 
-#| msgid "Directories"
 msgid "Projector"
 msgstr "Проектор"
 
@@ -224,7 +209,6 @@ msgstr "Колонкалар"
 msgid "Microphone"
 msgstr "Микрофон"
 
-#| msgid "Print"
 msgid "Printer"
 msgstr "Принтер"
 
@@ -234,11 +218,9 @@ msgstr "Зертхана құралы"
 msgid "model"
 msgstr "моделі"
 
-#| msgid "Inventory numbers"
 msgid "inventory number"
 msgstr "инвентарлық нөмірі"
 
-#| msgid "Classroom equipment"
 msgid "equipment"
 msgstr "жабдық"
 
@@ -251,13 +233,103 @@ msgstr "реті"
 msgid "issue category"
 msgstr "ақау санаты"
 
-#| msgid "Directories"
 msgid "issue categories"
 msgstr "ақау санаттары"
 
-#| msgid "Report a problem in this classroom"
 msgid "Scan to report a problem in this classroom"
 msgstr "Осы аудиториядағы ақау туралы хабарлау үшін сканерлеңіз"
+
+msgid "Student community"
+msgstr "Студенттер қауымдастығы"
+
+msgid "Message"
+msgstr "Хабарлама"
+
+#| msgid "Write a message."
+msgid "Write a message…"
+msgstr "Хабарлама жазыңыз…"
+
+msgid "Write a message."
+msgstr "Хабарлама жазыңыз."
+
+msgid "Reason (optional)"
+msgstr "Себебі (міндетті емес)"
+
+msgid "chat message"
+msgstr "чат хабарламасы"
+
+msgid "chat messages"
+msgstr "чат хабарламалары"
+
+msgid "message report"
+msgstr "хабарламаға шағым"
+
+msgid "message reports"
+msgstr "хабарламаларға шағымдар"
+
+msgid "Hidden"
+msgstr "Жасырылды"
+
+msgid "Restored"
+msgstr "Қайтарылды"
+
+msgid "moderation action"
+msgstr "модерация әрекеті"
+
+msgid "moderation actions"
+msgstr "модерация әрекеттері"
+
+msgid "Pending"
+msgstr "Кезекте"
+
+msgid "Accepted"
+msgstr "Қабылданды"
+
+msgid "Declined"
+msgstr "Қабылданбады"
+
+msgid "friend request"
+msgstr "достыққа сұрау"
+
+msgid "friend requests"
+msgstr "достыққа сұраулар"
+
+msgid "You cannot report your own message."
+msgstr "Өз хабарламаңызға шағымдануға болмайды."
+
+msgid "You cannot send a friend request to yourself."
+msgstr "Өзіңізге достыққа сұрау жіберуге болмайды."
+
+msgid "You are already friends."
+msgstr "Сіздер бұрыннан доссыздар."
+
+msgid "There is already an open friend request between you."
+msgstr "Сіздердің араңызда ашық сұрау бар."
+
+msgid "This friend request has already been answered."
+msgstr "Бұл сұрауға жауап берілген."
+
+#, python-format
+msgid "Student #%(id)s"
+msgstr "Студент #%(id)s"
+
+msgid "Thank you. The administrator will review the message."
+msgstr "Рақмет. Әкімші хабарламаны қарайды."
+
+msgid "The message is hidden."
+msgstr "Хабарлама жасырылды."
+
+msgid "The message is visible again."
+msgstr "Хабарлама қайта көрінеді."
+
+msgid "The friend request is sent."
+msgstr "Достыққа сұрау жіберілді."
+
+msgid "The friend request is accepted."
+msgstr "Достыққа сұрау қабылданды."
+
+msgid "The friend request is declined."
+msgstr "Достыққа сұрау қабылданбады."
 
 msgid "Personal deadlines"
 msgstr "Жеке дедлайндар"
@@ -325,7 +397,6 @@ msgstr "дедлайндар"
 msgid "The deadline is saved."
 msgstr "Дедлайн сақталды."
 
-#| msgid "The queue is empty."
 msgid "The deadline is updated."
 msgstr "Дедлайн жаңартылды."
 
@@ -338,15 +409,11 @@ msgstr "Email жіберу"
 msgid "New request for the IT duty service"
 msgstr "IT кезекші қызметіне жаңа өтінім"
 
-#| msgid "Every request has a specialist."
 msgid "Request assigned to a specialist"
 msgstr "Өтінім маманға тағайындалды"
 
 msgid "Deadline reminder"
 msgstr "Дедлайн туралы еске салғыш"
-
-msgid "Pending"
-msgstr "Кезекте"
 
 msgid "Sending"
 msgstr "Жіберілуде"
@@ -690,6 +757,126 @@ msgstr "Басынан бастау"
 msgid "Building %(code)s, floor %(number)s"
 msgstr "%(code)s корпусы, %(number)s-қабат"
 
+msgid "Student chat"
+msgstr "Студенттер чаты"
+
+msgid "One room for all Nur University students. Only first and last names are shown. Be respectful: any message can be reported to the administrator."
+msgstr "«Нұр» университетінің барлық студенттеріне ортақ бір бөлме. Тек аты мен тегі көрсетіледі. Сыпайы болыңыз: кез келген хабарламаға әкімшіге шағымдануға болады."
+
+msgid "Students"
+msgstr "Студенттер"
+
+msgid "Messages"
+msgstr "Хабарламалар"
+
+msgid "Send"
+msgstr "Жіберу"
+
+msgid "You"
+msgstr "Сіз"
+
+msgid "The message is hidden by the administrator."
+msgstr "Хабарламаны әкімші жасырды."
+
+msgid "You reported this message."
+msgstr "Сіз бұл хабарламаға шағымдандыңыз."
+
+msgid "Complain"
+msgstr "Шағымдану"
+
+msgid "Send the report"
+msgstr "Шағым жіберу"
+
+msgid "No messages yet. Write the first one!"
+msgstr "Әзірге хабарлама жоқ. Біріншісін жазыңыз!"
+
+msgid "Complaint"
+msgstr "Шағым"
+
+msgid "Show again"
+msgstr "Қайта көрсету"
+
+msgid "Hide"
+msgstr "Жасыру"
+
+msgid "Chat moderation"
+msgstr "Чат модерациясы"
+
+msgid "Hidden messages are not deleted. Every hide and restore is written to the audit log."
+msgstr "Жасырылған хабарламалар жойылмайды. Әр жасыру мен қайтару аудит журналына жазылады."
+
+msgid "Reported messages"
+msgstr "Шағым түскен хабарламалар"
+
+msgid "No reports."
+msgstr "Шағым жоқ."
+
+msgid "Recent messages"
+msgstr "Соңғы хабарламалар"
+
+msgid "No messages yet."
+msgstr "Әзірге хабарлама жоқ."
+
+msgid "Moderation log"
+msgstr "Модерация журналы"
+
+msgid "No moderation actions yet."
+msgstr "Әзірге модерация әрекеті жоқ."
+
+msgid "My profile"
+msgstr "Менің профилім"
+
+msgid "Other students see only your first and last name."
+msgstr "Басқа студенттер тек атыңыз бен тегіңізді көреді."
+
+msgid "Incoming friend requests"
+msgstr "Достыққа кіріс сұраулар"
+
+msgid "Accept"
+msgstr "Қабылдау"
+
+msgid "Decline"
+msgstr "Қабылдамау"
+
+msgid "No incoming requests."
+msgstr "Кіріс сұрау жоқ."
+
+msgid "Friends"
+msgstr "Достар"
+
+msgid "No friends yet."
+msgstr "Әзірге дос жоқ."
+
+msgid "Find students"
+msgstr "Студенттерді табу"
+
+msgid "Sent requests"
+msgstr "Жіберілген сұраулар"
+
+msgid "You are friends."
+msgstr "Сіздер доссыздар."
+
+msgid "Friend request sent. Waiting for an answer."
+msgstr "Сұрау жіберілді. Жауап күтілуде."
+
+msgid "This student has sent you a friend request."
+msgstr "Бұл студент сізге достыққа сұрау жіберді."
+
+msgid "Add as a friend"
+msgstr "Досқа қосу"
+
+msgid "Friendship does not affect access to the student chat."
+msgstr "Достық студенттер чатына қатынауға әсер етпейді."
+
+msgid "Find a student by first or last name and open their profile to send a friend request."
+msgstr "Студентті аты не тегі бойынша тауып, достыққа сұрау жіберу үшін профилін ашыңыз."
+
+msgid "First or last name"
+msgstr "Аты не тегі"
+
+msgid "No students found."
+msgstr "Студент табылмады."
+
 msgid "Technical issues in classrooms, reported in one place"
 msgstr "Аудиториядағы техникалық ақаулар туралы өтінімдер — бір жерде"
 
@@ -784,6 +971,9 @@ msgstr "Мәзірді жабу"
 msgid "Request queue"
 msgstr "Өтінімдер кезегі"
 
+msgid "Profile and friends"
+msgstr "Профиль және достар"
+
 msgid "Notifications"
 msgstr "Хабарламалар"
 
@@ -819,21 +1009,20 @@ msgstr "Мерзімі"
 msgid "[CampusService] Reminder: %(title)s"
 msgstr "[CampusService] Еске салу: %(title)s"
 
-#| msgid "Request %(number)s is assigned to you."
+#, python-format
 msgid "Request %(number)s in classroom %(room)s is assigned to you."
 msgstr "%(room)s аудиториясындағы %(number)s өтінімі сізге тағайындалды."
 
 msgid "Problem type"
 msgstr "Ақау түрі"
 
-#| msgid "Open the request queue"
 msgid "Open the request"
 msgstr "Өтінімді ашу"
 
 msgid "The link opens after signing in; CampusService access rules apply."
 msgstr "Сілтеме жүйеге кіргеннен кейін ашылады; CampusService қолжетімділік ережелері әрекет етеді."
 
-#| msgid "Request %(number)s is assigned to you."
+#, python-format
 msgid "[CampusService] Request %(number)s is assigned to you — %(room)s"
 msgstr "[CampusService] %(number)s өтінімі сізге тағайындалды — %(room)s"
 
@@ -1049,41 +1238,33 @@ msgstr "Өтінім"
 msgid "Waiting"
 msgstr "Күтуде"
 
-#| msgid "Choose a classroom"
 msgid "Choose a classroom."
 msgstr "Аудиторияны таңдаңыз."
 
-#| msgid "%(total)s workstation"
-#| msgid_plural "%(total)s workstations"
 msgid "Not a specific workstation"
 msgstr "Нақты жұмыс орны емес"
 
 msgid "Choose a workstation from the list."
 msgstr "Жұмыс орнын тізімнен таңдаңыз."
 
-#| msgid "Problem type"
 msgid "Choose a problem type"
 msgstr "Ақау түрін таңдаңыз"
 
 msgid "What exactly does not work? Up to 2000 characters."
 msgstr "Нақты не істемейді? 2000 таңбаға дейін."
 
-#| msgid "Where is the problem?"
 msgid "Describe the problem."
 msgstr "Ақауды сипаттаңыз."
 
 msgid "The workstation does not belong to the chosen classroom."
 msgstr "Бұл жұмыс орны таңдалған аудиторияға жатпайды."
 
-#| msgid "Request %(number)s"
 msgid "Request number"
 msgstr "Өтінім нөмірі"
 
-#| msgid "IT specialist"
 msgid "Choose a specialist"
 msgstr "Маманды таңдаңыз"
 
-#| msgid "The administrator assigns an IT specialist."
 msgid "Choose an active IT specialist."
 msgstr "Белсенді IT маманын таңдаңыз."
 
@@ -1102,52 +1283,42 @@ msgstr "Аяқталу күні басталу күнінен бұрын бол�
 msgid "New"
 msgstr "Жаңа"
 
-#| msgid "Assignee"
 msgid "Assigned"
 msgstr "Тағайындалды"
 
 msgid "Solved"
 msgstr "Шешілді"
 
-#| msgid "Close menu"
 msgid "Closed"
 msgstr "Жабылды"
 
-#| msgid "Author"
 msgid "author"
 msgstr "автор"
 
 msgid "category"
 msgstr "санат"
 
-#| msgid "Description"
 msgid "description"
 msgstr "сипаттама"
 
-#| msgid "Status"
 msgid "status"
 msgstr "мәртебе"
 
-#| msgid "Assignee"
 msgid "assignee"
 msgstr "жауапты"
 
-#| msgid "Solution"
 msgid "solution"
 msgstr "шешім"
 
-#| msgid "Created"
 msgid "created"
 msgstr "жасалған уақыты"
 
-#| msgid "Not assigned"
 msgid "assigned"
 msgstr "тағайындалған уақыты"
 
 msgid "work started"
 msgstr "жұмыс басталған уақыты"
 
-#| msgid "Mark as solved"
 msgid "solved"
 msgstr "шешілген уақыты"
 
@@ -1157,55 +1328,42 @@ msgstr "жабылған уақыты"
 msgid "updated"
 msgstr "жаңартылған уақыты"
 
-#| msgid "Request"
 msgid "request"
 msgstr "өтінім"
 
-#| msgid "Requests"
 msgid "requests"
 msgstr "өтінімдер"
 
-#| msgid "Not assigned"
 msgid "Specialist assigned"
 msgstr "Маман тағайындалды"
 
-#| msgid "History"
 msgid "history entry"
 msgstr "тарих жазбасы"
 
-#| msgid "History"
 msgid "history"
 msgstr "тарих"
 
-#| msgid "Comments"
 msgid "comment"
 msgstr "түсініктеме"
 
-#| msgid "Comments"
 msgid "comments"
 msgstr "түсініктемелер"
 
-#| msgid "Request created"
 msgid "Request registered"
 msgstr "Өтінім тіркелді"
 
-#| msgid "Assigned to me"
 msgid "Assigned to you"
 msgstr "Сізге тағайындалды"
 
-#| msgid "Send comment"
 msgid "New comment"
 msgstr "Жаңа түсініктеме"
 
-#| msgid "Notifications"
 msgid "notification"
 msgstr "хабарлама"
 
-#| msgid "Notifications"
 msgid "notifications"
 msgstr "хабарламалар"
 
-#| msgid "Choose a classroom"
 msgid "Choose an active classroom and category."
 msgstr "Белсенді аудитория мен санатты таңдаңыз."
 
@@ -1221,7 +1379,6 @@ msgstr "Жұмысқа тек тағайындалған өтінімді алу
 msgid "Only a request in progress can be marked as solved."
 msgstr "Шешілді деп тек жұмыстағы өтінімді белгілеуге болады."
 
-#| msgid "Check the solution"
 msgid "Describe the solution."
 msgstr "Шешімді сипаттаңыз."
 
@@ -1237,11 +1394,10 @@ msgstr "Мәселе неге шешілмегенін жазыңыз."
 msgid "Comments cannot be added to a closed request."
 msgstr "Жабылған өтінімге түсініктеме қосуға болмайды."
 
-#| msgid "The queue is empty."
 msgid "The comment is empty."
 msgstr "Түсініктеме бос."
 
-#| msgid "%(minutes)s min"
+#, python-format
 msgid "%(n)s min"
 msgstr "%(n)s мин"
 
@@ -1253,24 +1409,20 @@ msgstr "%(n)s сағ"
 msgid "%(n)s d"
 msgstr "%(n)s күн"
 
-#| msgid "IT specialist"
 msgid "The specialist is assigned."
 msgstr "Маман тағайындалды."
 
 msgid "The request is in progress."
 msgstr "Өтінім жұмысқа алынды."
 
-#| msgid "The specialist replies and marks the request as solved."
 msgid "The request is marked as solved."
 msgstr "Өтінім шешілді деп белгіленді."
 
 msgid "Thank you! The request is closed."
 msgstr "Рақмет! Өтінім жабылды."
 
-#| msgid "No open requests are assigned to you."
 msgid "The request is returned to work."
 msgstr "Өтінім қайта жұмысқа қайтарылды."
 
-#| msgid "No comments yet."
 msgid "The comment is added."
 msgstr "Түсініктеме қосылды."

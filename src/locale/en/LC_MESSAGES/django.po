@@ -9,7 +9,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#| msgid "Users and roles"
 msgid "Accounts and roles"
 msgstr "Accounts and roles"
 
@@ -73,15 +72,12 @@ msgstr "Teacher"
 msgid "IT specialist"
 msgstr "IT specialist"
 
-#| msgid "Administration"
 msgid "Administrator"
 msgstr "Administrator"
 
-#| msgid "Profile"
 msgid "profile"
 msgstr "profile"
 
-#| msgid "Profile"
 msgid "profiles"
 msgstr "profiles"
 
@@ -109,7 +105,6 @@ msgstr[1] "Too many failed attempts. Try again in %(minutes)s minutes."
 msgid "Registration complete. Your role is Student."
 msgstr "Registration complete. Your role is Student."
 
-#| msgid "Choose a floor first"
 msgid "Choose a role from the list."
 msgstr "Choose a role from the list."
 
@@ -117,7 +112,6 @@ msgstr "Choose a role from the list."
 msgid "Role of %(name)s changed to: %(role)s."
 msgstr "Role of %(name)s changed to: %(role)s."
 
-#| msgid "Nur University"
 msgid "Nur University directories"
 msgstr "Nur University directories"
 
@@ -142,11 +136,9 @@ msgstr "number of floors"
 msgid "active"
 msgstr "active"
 
-#| msgid "Building"
 msgid "building"
 msgstr "building"
 
-#| msgid "Building"
 msgid "buildings"
 msgstr "buildings"
 
@@ -162,7 +154,6 @@ msgstr "Computer lab"
 msgid "Laboratory"
 msgstr "Laboratory"
 
-#| msgid "Floor"
 msgid "floor"
 msgstr "floor"
 
@@ -172,15 +163,12 @@ msgstr "number"
 msgid "type"
 msgstr "type"
 
-#| msgid "Seats"
 msgid "seats"
 msgstr "seats"
 
-#| msgid "Classroom"
 msgid "room"
 msgstr "room"
 
-#| msgid "Classrooms"
 msgid "rooms"
 msgstr "rooms"
 
@@ -191,11 +179,9 @@ msgstr "The building has only %(count)s floors."
 msgid "label"
 msgstr "label"
 
-#| msgid "Workstation"
 msgid "workstation"
 msgstr "workstation"
 
-#| msgid "Workstation"
 msgid "workstations"
 msgstr "workstations"
 
@@ -205,7 +191,6 @@ msgstr "Computer"
 msgid "Monitor"
 msgstr "Monitor"
 
-#| msgid "Directories"
 msgid "Projector"
 msgstr "Projector"
 
@@ -224,7 +209,6 @@ msgstr "Speakers"
 msgid "Microphone"
 msgstr "Microphone"
 
-#| msgid "Print"
 msgid "Printer"
 msgstr "Printer"
 
@@ -234,11 +218,9 @@ msgstr "Laboratory device"
 msgid "model"
 msgstr "model"
 
-#| msgid "Inventory numbers"
 msgid "inventory number"
 msgstr "inventory number"
 
-#| msgid "Classroom equipment"
 msgid "equipment"
 msgstr "equipment"
 
@@ -251,13 +233,103 @@ msgstr "order"
 msgid "issue category"
 msgstr "issue category"
 
-#| msgid "Directories"
 msgid "issue categories"
 msgstr "issue categories"
 
-#| msgid "Report a problem in this classroom"
 msgid "Scan to report a problem in this classroom"
 msgstr "Scan to report a problem in this classroom"
+
+msgid "Student community"
+msgstr "Student community"
+
+msgid "Message"
+msgstr "Message"
+
+#| msgid "Write a message."
+msgid "Write a message…"
+msgstr "Write a message…"
+
+msgid "Write a message."
+msgstr "Write a message."
+
+msgid "Reason (optional)"
+msgstr "Reason (optional)"
+
+msgid "chat message"
+msgstr "chat message"
+
+msgid "chat messages"
+msgstr "chat messages"
+
+msgid "message report"
+msgstr "message report"
+
+msgid "message reports"
+msgstr "message reports"
+
+msgid "Hidden"
+msgstr "Hidden"
+
+msgid "Restored"
+msgstr "Restored"
+
+msgid "moderation action"
+msgstr "moderation action"
+
+msgid "moderation actions"
+msgstr "moderation actions"
+
+msgid "Pending"
+msgstr "Pending"
+
+msgid "Accepted"
+msgstr "Accepted"
+
+msgid "Declined"
+msgstr "Declined"
+
+msgid "friend request"
+msgstr "friend request"
+
+msgid "friend requests"
+msgstr "friend requests"
+
+msgid "You cannot report your own message."
+msgstr "You cannot report your own message."
+
+msgid "You cannot send a friend request to yourself."
+msgstr "You cannot send a friend request to yourself."
+
+msgid "You are already friends."
+msgstr "You are already friends."
+
+msgid "There is already an open friend request between you."
+msgstr "There is already an open friend request between you."
+
+msgid "This friend request has already been answered."
+msgstr "This friend request has already been answered."
+
+#, python-format
+msgid "Student #%(id)s"
+msgstr "Student #%(id)s"
+
+msgid "Thank you. The administrator will review the message."
+msgstr "Thank you. The administrator will review the message."
+
+msgid "The message is hidden."
+msgstr "The message is hidden."
+
+msgid "The message is visible again."
+msgstr "The message is visible again."
+
+msgid "The friend request is sent."
+msgstr "The friend request is sent."
+
+msgid "The friend request is accepted."
+msgstr "The friend request is accepted."
+
+msgid "The friend request is declined."
+msgstr "The friend request is declined."
 
 msgid "Personal deadlines"
 msgstr "Personal deadlines"
@@ -325,7 +397,6 @@ msgstr "deadlines"
 msgid "The deadline is saved."
 msgstr "The deadline is saved."
 
-#| msgid "The queue is empty."
 msgid "The deadline is updated."
 msgstr "The deadline is updated."
 
@@ -338,15 +409,11 @@ msgstr "Email delivery"
 msgid "New request for the IT duty service"
 msgstr "New request for the IT duty service"
 
-#| msgid "Every request has a specialist."
 msgid "Request assigned to a specialist"
 msgstr "Request assigned to a specialist"
 
 msgid "Deadline reminder"
 msgstr "Deadline reminder"
-
-msgid "Pending"
-msgstr "Pending"
 
 msgid "Sending"
 msgstr "Sending"
@@ -690,6 +757,126 @@ msgstr "Start over"
 msgid "Building %(code)s, floor %(number)s"
 msgstr "Building %(code)s, floor %(number)s"
 
+msgid "Student chat"
+msgstr "Student chat"
+
+msgid "One room for all Nur University students. Only first and last names are shown. Be respectful: any message can be reported to the administrator."
+msgstr "One room for all Nur University students. Only first and last names are shown. Be respectful: any message can be reported to the administrator."
+
+msgid "Students"
+msgstr "Students"
+
+msgid "Messages"
+msgstr "Messages"
+
+msgid "Send"
+msgstr "Send"
+
+msgid "You"
+msgstr "You"
+
+msgid "The message is hidden by the administrator."
+msgstr "The message is hidden by the administrator."
+
+msgid "You reported this message."
+msgstr "You reported this message."
+
+msgid "Complain"
+msgstr "Complain"
+
+msgid "Send the report"
+msgstr "Send the report"
+
+msgid "No messages yet. Write the first one!"
+msgstr "No messages yet. Write the first one!"
+
+msgid "Complaint"
+msgstr "Complaint"
+
+msgid "Show again"
+msgstr "Show again"
+
+msgid "Hide"
+msgstr "Hide"
+
+msgid "Chat moderation"
+msgstr "Chat moderation"
+
+msgid "Hidden messages are not deleted. Every hide and restore is written to the audit log."
+msgstr "Hidden messages are not deleted. Every hide and restore is written to the audit log."
+
+msgid "Reported messages"
+msgstr "Reported messages"
+
+msgid "No reports."
+msgstr "No reports."
+
+msgid "Recent messages"
+msgstr "Recent messages"
+
+msgid "No messages yet."
+msgstr "No messages yet."
+
+msgid "Moderation log"
+msgstr "Moderation log"
+
+msgid "No moderation actions yet."
+msgstr "No moderation actions yet."
+
+msgid "My profile"
+msgstr "My profile"
+
+msgid "Other students see only your first and last name."
+msgstr "Other students see only your first and last name."
+
+msgid "Incoming friend requests"
+msgstr "Incoming friend requests"
+
+msgid "Accept"
+msgstr "Accept"
+
+msgid "Decline"
+msgstr "Decline"
+
+msgid "No incoming requests."
+msgstr "No incoming requests."
+
+msgid "Friends"
+msgstr "Friends"
+
+msgid "No friends yet."
+msgstr "No friends yet."
+
+msgid "Find students"
+msgstr "Find students"
+
+msgid "Sent requests"
+msgstr "Sent requests"
+
+msgid "You are friends."
+msgstr "You are friends."
+
+msgid "Friend request sent. Waiting for an answer."
+msgstr "Friend request sent. Waiting for an answer."
+
+msgid "This student has sent you a friend request."
+msgstr "This student has sent you a friend request."
+
+msgid "Add as a friend"
+msgstr "Add as a friend"
+
+msgid "Friendship does not affect access to the student chat."
+msgstr "Friendship does not affect access to the student chat."
+
+msgid "Find a student by first or last name and open their profile to send a friend request."
+msgstr "Find a student by first or last name and open their profile to send a friend request."
+
+msgid "First or last name"
+msgstr "First or last name"
+
+msgid "No students found."
+msgstr "No students found."
+
 msgid "Technical issues in classrooms, reported in one place"
 msgstr "Technical issues in classrooms, reported in one place"
 
@@ -784,6 +971,9 @@ msgstr "Close menu"
 msgid "Request queue"
 msgstr "Request queue"
 
+msgid "Profile and friends"
+msgstr "Profile and friends"
+
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -819,21 +1009,20 @@ msgstr "Due"
 msgid "[CampusService] Reminder: %(title)s"
 msgstr "[CampusService] Reminder: %(title)s"
 
-#| msgid "Request %(number)s is assigned to you."
+#, python-format
 msgid "Request %(number)s in classroom %(room)s is assigned to you."
 msgstr "Request %(number)s in classroom %(room)s is assigned to you."
 
 msgid "Problem type"
 msgstr "Problem type"
 
-#| msgid "Open the request queue"
 msgid "Open the request"
 msgstr "Open the request"
 
 msgid "The link opens after signing in; CampusService access rules apply."
 msgstr "The link opens after signing in; CampusService access rules apply."
 
-#| msgid "Request %(number)s is assigned to you."
+#, python-format
 msgid "[CampusService] Request %(number)s is assigned to you — %(room)s"
 msgstr "[CampusService] Request %(number)s is assigned to you — %(room)s"
 
@@ -1049,41 +1238,33 @@ msgstr "Request"
 msgid "Waiting"
 msgstr "Waiting"
 
-#| msgid "Choose a classroom"
 msgid "Choose a classroom."
 msgstr "Choose a classroom."
 
-#| msgid "%(total)s workstation"
-#| msgid_plural "%(total)s workstations"
 msgid "Not a specific workstation"
 msgstr "Not a specific workstation"
 
 msgid "Choose a workstation from the list."
 msgstr "Choose a workstation from the list."
 
-#| msgid "Problem type"
 msgid "Choose a problem type"
 msgstr "Choose a problem type"
 
 msgid "What exactly does not work? Up to 2000 characters."
 msgstr "What exactly does not work? Up to 2000 characters."
 
-#| msgid "Where is the problem?"
 msgid "Describe the problem."
 msgstr "Describe the problem."
 
 msgid "The workstation does not belong to the chosen classroom."
 msgstr "The workstation does not belong to the chosen classroom."
 
-#| msgid "Request %(number)s"
 msgid "Request number"
 msgstr "Request number"
 
-#| msgid "IT specialist"
 msgid "Choose a specialist"
 msgstr "Choose a specialist"
 
-#| msgid "The administrator assigns an IT specialist."
 msgid "Choose an active IT specialist."
 msgstr "Choose an active IT specialist."
 
@@ -1102,52 +1283,42 @@ msgstr "The end date cannot be earlier than the start date."
 msgid "New"
 msgstr "New"
 
-#| msgid "Assignee"
 msgid "Assigned"
 msgstr "Assigned"
 
 msgid "Solved"
 msgstr "Solved"
 
-#| msgid "Close menu"
 msgid "Closed"
 msgstr "Closed"
 
-#| msgid "Author"
 msgid "author"
 msgstr "author"
 
 msgid "category"
 msgstr "category"
 
-#| msgid "Description"
 msgid "description"
 msgstr "description"
 
-#| msgid "Status"
 msgid "status"
 msgstr "status"
 
-#| msgid "Assignee"
 msgid "assignee"
 msgstr "assignee"
 
-#| msgid "Solution"
 msgid "solution"
 msgstr "solution"
 
-#| msgid "Created"
 msgid "created"
 msgstr "created"
 
-#| msgid "Not assigned"
 msgid "assigned"
 msgstr "assigned"
 
 msgid "work started"
 msgstr "work started"
 
-#| msgid "Mark as solved"
 msgid "solved"
 msgstr "solved"
 
@@ -1157,55 +1328,42 @@ msgstr "closed"
 msgid "updated"
 msgstr "updated"
 
-#| msgid "Request"
 msgid "request"
 msgstr "request"
 
-#| msgid "Requests"
 msgid "requests"
 msgstr "requests"
 
-#| msgid "Not assigned"
 msgid "Specialist assigned"
 msgstr "Specialist assigned"
 
-#| msgid "History"
 msgid "history entry"
 msgstr "history entry"
 
-#| msgid "History"
 msgid "history"
 msgstr "history"
 
-#| msgid "Comments"
 msgid "comment"
 msgstr "comment"
 
-#| msgid "Comments"
 msgid "comments"
 msgstr "comments"
 
-#| msgid "Request created"
 msgid "Request registered"
 msgstr "Request registered"
 
-#| msgid "Assigned to me"
 msgid "Assigned to you"
 msgstr "Assigned to you"
 
-#| msgid "Send comment"
 msgid "New comment"
 msgstr "New comment"
 
-#| msgid "Notifications"
 msgid "notification"
 msgstr "notification"
 
-#| msgid "Notifications"
 msgid "notifications"
 msgstr "notifications"
 
-#| msgid "Choose a classroom"
 msgid "Choose an active classroom and category."
 msgstr "Choose an active classroom and category."
 
@@ -1221,7 +1379,6 @@ msgstr "Only an assigned request can be taken into work."
 msgid "Only a request in progress can be marked as solved."
 msgstr "Only a request in progress can be marked as solved."
 
-#| msgid "Check the solution"
 msgid "Describe the solution."
 msgstr "Describe the solution."
 
@@ -1237,11 +1394,10 @@ msgstr "Explain why the problem is not solved."
 msgid "Comments cannot be added to a closed request."
 msgstr "Comments cannot be added to a closed request."
 
-#| msgid "The queue is empty."
 msgid "The comment is empty."
 msgstr "The comment is empty."
 
-#| msgid "%(minutes)s min"
+#, python-format
 msgid "%(n)s min"
 msgstr "%(n)s min"
 
@@ -1253,24 +1409,20 @@ msgstr "%(n)s h"
 msgid "%(n)s d"
 msgstr "%(n)s d"
 
-#| msgid "IT specialist"
 msgid "The specialist is assigned."
 msgstr "The specialist is assigned."
 
 msgid "The request is in progress."
 msgstr "The request is in progress."
 
-#| msgid "The specialist replies and marks the request as solved."
 msgid "The request is marked as solved."
 msgstr "The request is marked as solved."
 
 msgid "Thank you! The request is closed."
 msgstr "Thank you! The request is closed."
 
-#| msgid "No open requests are assigned to you."
 msgid "The request is returned to work."
 msgstr "The request is returned to work."
 
-#| msgid "No comments yet."
 msgid "The comment is added."
 msgstr "The comment is added."

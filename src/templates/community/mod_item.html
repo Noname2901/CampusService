@@ -1,0 +1,21 @@
+{% load i18n community %}<li class="mod-item{% if m.is_hidden %} chat-msg-hidden{% endif %}">
+  <div class="chat-msg-head">
+    <span class="chat-author">{{ m.author|display_name }}</span>
+    <time datetime="{{ m.created_at|date:'c' }}">{{ m.created_at|date:"d.m.Y H:i" }}</time>
+    <span class="muted">#{{ m.pk }}</span>
+  </div>
+  <p class="chat-text">{{ m.text|linebreaksbr }}</p>
+  {% if show_reports %}
+    <ul class="mod-reports">
+      {% for r in m.reports.all %}<li>{% translate "Complaint" %}: {{ r.reason|default:"—" }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+  <div class="mod-actions">
+    {% if m.is_hidden %}
+      <span class="muted">{% translate "Hidden" %}</span>
+      <form method="post" action="{% url 'chat_restore' m.pk %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% translate "Show again" %}</button></form>
+    {% else %}
+      <form method="post" action="{% url 'chat_hide' m.pk %}">{% csrf_token %}<button class="btn btn-secondary btn-sm" type="submit">{% translate "Hide" %}</button></form>
+    {% endif %}
+  </div>
+</li>

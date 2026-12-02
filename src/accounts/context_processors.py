@@ -28,4 +28,9 @@ def _nav_counts(user, current):
         return {"queue": tickets.filter(status=Status.NEW).count()}
     if current == Role.IT_SPECIALIST:
         return {"queue": tickets.filter(assignee=user, status__in=[Status.ASSIGNED, Status.IN_PROGRESS]).count()}
-    return {"awaiting": tickets.filter(author=user, status=Status.SOLVED).count()}
+    counts = {"awaiting": tickets.filter(author=user, status=Status.SOLVED).count()}
+    if current == Role.STUDENT:
+        incoming = user.friend_requests_received.filter(status="pending").count()
+        if incoming:
+            counts["friend_requests"] = incoming
+    return counts

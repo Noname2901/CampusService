@@ -1,0 +1,30 @@
+{% load i18n community %}{% if chat_items %}<ol class="chat-list" aria-live="polite">
+  {% for m in chat_items %}
+    <li class="chat-msg{% if m.author_id == user.pk %} chat-msg-mine{% endif %}{% if m.is_hidden %} chat-msg-hidden{% endif %}" id="m{{ m.pk }}" data-id="{{ m.pk }}">
+      <div class="chat-msg-head">
+        {% if m.author_id == user.pk %}<span class="chat-author">{% translate "You" %}</span>{% else %}<a class="chat-author" href="{% url 'student_profile' m.author_id %}">{{ m.author|display_name }}</a>{% endif %}
+        <time datetime="{{ m.created_at|date:'c' }}">{{ m.created_at|date:"d.m H:i" }}</time>
+      </div>
+      {% if m.is_hidden %}
+        <p class="chat-text muted">{% translate "The message is hidden by the administrator." %}</p>
+      {% else %}
+        <p class="chat-text">{{ m.text|linebreaksbr }}</p>
+        {% if m.author_id != user.pk %}
+          {% if m.reported_by_me %}
+            <p class="chat-reported">{% translate "You reported this message." %}</p>
+          {% else %}
+            <details class="chat-report">
+              <summary>{% translate "Complain" %}</summary>
+              <form method="post" action="{% url 'chat_report' m.pk %}">
+                {% csrf_token %}
+                <label for="reason-{{ m.pk }}">{% translate "Reason (optional)" %}</label>
+                <input id="reason-{{ m.pk }}" name="reason" maxlength="300" type="text">
+                <button class="btn btn-secondary btn-sm" type="submit">{% translate "Send the report" %}</button>
+              </form>
+            </details>
+          {% endif %}
+        {% endif %}
+      {% endif %}
+    </li>
+  {% endfor %}
+</ol>{% else %}<div class="empty-state"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-inbox"></use></svg><p>{% translate "No messages yet. Write the first one!" %}</p></div>{% endif %}
