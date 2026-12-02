@@ -1,31 +1,123 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n static %}
 
-{% block content %}
-<section class="hero" aria-labelledby="hero-title">
-  <p class="eyebrow">{% translate "Nur University · 7 campus buildings" %}</p>
-  <h1 id="hero-title">{% translate "Technical issues in classrooms, reported in one place" %}</h1>
-  <p class="lead">{% translate "CampusService helps students and teachers find a classroom and its equipment, send a request to the IT service and follow it until the problem is solved." %}</p>
-  <p class="notice" role="status">{% translate "Registration and sign-in are available. Sending requests will be added in the next stage." %}</p>
-  <div class="hero-actions">
-    {% if user.is_authenticated %}
-      <a class="btn btn-primary" href="{% url 'dashboard' %}">{% translate "Go to my cabinet" %}</a>
-    {% else %}
-      <a class="btn btn-primary" href="{% url 'register' %}">{% translate "Register" %}</a>
-      <a class="btn btn-ghost" href="{% url 'login' %}">{% translate "Log in" %}</a>
-    {% endif %}
-    <a class="btn btn-ghost" href="#how">{% translate "How it will work" %}</a>
+{% block head %}<script src="{% static 'js/campus-map.js' %}" defer></script>
+<script src="{% static 'js/bagdar.js' %}" defer></script>{% endblock %}
+{% block body_class %}auth-page home-page{% endblock %}
+
+{% block page %}
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{% url 'home' %}">
+      <span class="brand-mark" aria-hidden="true">Н</span>
+      <span class="brand-text">
+        <strong translate="no">CampusService</strong>
+        <small>{% translate "Nur University" %}</small>
+      </span>
+    </a>
+    <div class="header-tools">
+      {% include "includes/lang_switch.html" %}
+      {% if bagdar_enabled %}
+        <button class="icon-btn bagdar-top" type="button" data-bagdar-open aria-controls="bagdar-panel" aria-expanded="false" aria-label="{% translate 'Open Bagdar assistant' %}">
+          <img src="{% static 'img/bagdar/robot-96.webp' %}" width="34" height="34" alt="">
+        </button>
+      {% endif %}
+      {% if user.is_authenticated %}
+        <div class="account"><a class="btn home-btn-ghost" href="{% url 'dashboard' %}">{% translate "My cabinet" %}</a></div>
+      {% else %}
+        <div class="account">
+          <a class="btn home-btn-ghost" href="{% url 'login' %}">{% translate "Log in" %}</a>
+          <a class="btn home-btn-accent" href="{% url 'register' %}">{% translate "Register" %}</a>
+        </div>
+      {% endif %}
+    </div>
   </div>
-</section>
+</header>
 
-<section id="how" class="steps" aria-labelledby="how-title">
-  <h2 id="how-title">{% translate "How it will work" %}</h2>
-  <ol class="step-list">
-    <li>{% translate "Find the building, the classroom and the equipment." %}</li>
-    <li>{% translate "Describe the problem and send a request." %}</li>
-    <li>{% translate "The administrator assigns an IT specialist." %}</li>
-    <li>{% translate "The specialist replies and marks the request as solved." %}</li>
-    <li>{% translate "You confirm the solution or reopen the request." %}</li>
-  </ol>
-</section>
+<main id="main" class="home-main">
+  <section class="home-hero" aria-labelledby="hero-title">
+    <div class="container home-hero-grid">
+      <div class="home-copy">
+        {% include "includes/messages.html" %}
+        <h1 id="hero-title">{% translate "Report a problem in a classroom" %}</h1>
+        <p class="home-lead">{% translate "A projector, a computer or Wi-Fi stopped working? Send a request in a minute: the IT service gets it, a specialist is assigned, and you follow every status until the problem is solved." %}</p>
+        <div class="home-actions">
+          {% if user.is_authenticated %}
+            <a class="btn btn-lg home-btn-accent" href="{% url 'dashboard' %}">{% translate "Go to the cabinet" %}</a>
+          {% else %}
+            <a class="btn btn-lg home-btn-ghost" href="{% url 'login' %}">{% translate "Log in" %}</a>
+            <a class="btn btn-lg home-btn-accent" href="{% url 'register' %}">{% translate "Register" %}</a>
+          {% endif %}
+        </div>
+        {# Телефонда «Бағдар» облачкосы осында, батырмалардың астында ашылады (bagdar.js). #}
+        <div class="bagdar-slot" data-bagdar-slot></div>
+        <p class="home-note">{% translate "Students and teachers send requests. In a classroom, scan the QR code on the door: the form opens with that room already chosen." %}</p>
+      </div>
+
+      <figure class="home-map" aria-labelledby="map-caption" data-campus-map>
+        <div class="map-stage" data-map-stage>
+          <canvas class="campus-canvas" aria-hidden="true"></canvas>
+          <button class="map-pause" type="button" data-map-pause aria-pressed="false"
+                  data-label-pause="{% translate 'Pause the animation' %}" data-label-play="{% translate 'Play the animation' %}">
+            <svg class="icon" aria-hidden="true"><use href="#i-pause"></use></svg><span>{% translate "Pause the animation" %}</span>
+          </button>
+        </div>
+        <figcaption id="map-caption" class="visually-hidden">{% translate "Schematic map of the seven Nur University buildings. Building C is highlighted." %}</figcaption>
+
+        <div class="map-ticket" aria-labelledby="ticket-label" data-ticket>
+          <p class="map-ticket-label" id="ticket-label">{% translate "Example request" %}</p>
+          <p class="map-ticket-title"><span translate="no">C-101</span> · {% translate "The projector is not working" %}</p>
+          <p class="visually-hidden">{% blocktranslate with a=status_new b=status_progress c=status_solved %}Status changes from “{{ a }}” to “{{ b }}” and then “{{ c }}”.{% endblocktranslate %}</p>
+          <ol class="map-ticket-steps" aria-hidden="true">
+            <li class="is-current" data-status>{{ status_new }}</li>
+            <li data-status>{{ status_progress }}</li>
+            <li data-status>{{ status_solved }}</li>
+          </ol>
+        </div>
+
+      </figure>
+    </div>
+  </section>
+
+  <section class="home-steps" aria-labelledby="steps-title">
+    <div class="container">
+      <h2 id="steps-title">{% translate "How a request goes" %}</h2>
+      <ol class="home-step-list">
+        <li>
+          <h3>{% translate "Report the problem" %}</h3>
+          <p>{% translate "Choose the building, the classroom and the problem type, then describe in a few words what happened." %}</p>
+        </li>
+        <li>
+          <h3>{% translate "Follow the work" %}</h3>
+          <p>{% translate "The administrator assigns an IT specialist. Each status change comes as a notification on the site." %}</p>
+        </li>
+        <li>
+          <h3>{% translate "Confirm the solution" %}</h3>
+          <p>{% translate "When the specialist marks the request as solved, confirm it or reopen it with a reason." %}</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+{% if bagdar_enabled %}{% include "includes/bagdar_assistant.html" with placement="home" %}{% else %}
+<aside class="bagdar" aria-label="{% translate 'Bagdar hint' %}" data-bagdar>
+  <div class="bagdar-bubble" id="bagdar-bubble" role="dialog" aria-labelledby="bagdar-title" hidden>
+    <p class="bagdar-title" id="bagdar-title">{% translate "How to send a request" %}</p>
+    <p>{% translate "Log in, press “Report a problem”, choose the building, the classroom and the problem type, and write two or three sentences about what is wrong." %}</p>
+    {% if not user.is_authenticated %}
+      <a class="btn btn-primary btn-sm bagdar-cta" href="{% url 'login' %}?next={% url 'ticket_create' %}">{% translate "Log in and send a request" %}</a>
+    {% elif user_role == "student" or user_role == "teacher" %}
+      <a class="btn btn-primary btn-sm bagdar-cta" href="{% url 'ticket_create' %}">{% translate "Report a problem" %}</a>
+    {% endif %}
+    <button class="bagdar-close" type="button" data-bagdar-close aria-label="{% translate 'Close the hint' %}"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+  </div>
+  <button class="bagdar-toggle" type="button" aria-expanded="false" aria-controls="bagdar-bubble" data-bagdar-toggle>
+    <img class="bagdar-avatar" src="{% static 'img/bagdar/robot-96.webp' %}" srcset="{% static 'img/bagdar/robot-192.webp' %} 2x" width="40" height="40" alt="">
+    <span class="bagdar-name" translate="no">БАҒДАР</span>
+  </button>
+</aside>
+{% endif %}
+
+{% include "includes/public_footer.html" %}
 {% endblock %}

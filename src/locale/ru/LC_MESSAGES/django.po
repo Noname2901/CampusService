@@ -172,6 +172,116 @@ msgstr "Аватар обновлён."
 msgid "The avatar is deleted. Your initials are shown instead."
 msgstr "Аватар удалён. Вместо него показываются ваши инициалы."
 
+msgid "Bagdar assistant"
+msgstr "Помощник Бағдар"
+
+msgid "When the specialist marks your request as Solved, open its card: confirm the solution (the request is closed) or reopen it with a reason (it returns to In progress)."
+msgstr "Когда специалист отметит заявку как «Решена», откройте её карточку: подтвердите решение (заявка закроется) или откройте заново, указав причину (вернётся в «В работе»)."
+
+msgid "My requests"
+msgstr "Мои заявки"
+
+msgid "Statuses: New → Assigned → In progress → Solved → Closed. Write the request number, for example NUR-2026-00001, and I will show its current status."
+msgstr "Статусы: Новая → Назначена → В работе → Решена → Закрыта. Напишите номер заявки, например NUR-2026-00001, и я покажу её текущий статус."
+
+msgid "Scan the QR code on the classroom door: the room passport opens, and “Report a problem” opens the form with that classroom already chosen."
+msgstr "Отсканируйте QR-код на двери аудитории: откроется паспорт аудитории, а «Сообщить о проблеме» откроет форму с уже выбранной аудиторией."
+
+msgid "Classrooms"
+msgstr "Аудитории"
+
+msgid "In “My deadlines” you add a deadline with a time and an optional email reminder. Only you see your deadlines; times are in Asia/Almaty."
+msgstr "В разделе «Мои дедлайны» добавьте дедлайн со временем и, по желанию, напоминанием на email. Ваши дедлайны видите только вы; время — Asia/Almaty."
+
+msgid "My deadlines"
+msgstr "Мои дедлайны"
+
+msgid "The student chat is one room for all signed-in students. Others see your nickname if you set one, otherwise your first and last name; your email is never shown. You can report a message to the administrator."
+msgstr "Студенческий чат — одна комната для всех вошедших студентов. Если вы задали никнейм, другие видят его, иначе — ваши имя и фамилию; email никогда не показывается. На сообщение можно пожаловаться администратору."
+
+msgid "Student chat"
+msgstr "Студенческий чат"
+
+msgid "Open a student’s profile and press “Add as a friend”. The student accepts or declines the request in “Profile and friends”."
+msgstr "Откройте профиль студента и нажмите «Добавить в друзья». Студент примет или отклонит запрос в разделе «Профиль и друзья»."
+
+msgid "Profile and friends"
+msgstr "Профиль и друзья"
+
+msgid "Open the account menu (top right) → “Edit profile”: change your first and last name, set an optional nickname and upload an avatar. The email and the role do not change there."
+msgstr "Откройте меню аккаунта (вверху справа) → «Редактировать профиль»: измените имя и фамилию, задайте необязательный никнейм и загрузите аватар. Email и роль там не меняются."
+
+msgid "Edit profile"
+msgstr "Редактировать профиль"
+
+msgid "A new account is a Student. Teacher, IT specialist and Administrator roles are given only by an administrator."
+msgstr "Новый аккаунт получает роль «Студент». Роли преподавателя, IT-специалиста и администратора назначает только администратор."
+
+msgid "Every status change of your request comes as a notification on the site. New requests are also emailed to the IT duty service."
+msgstr "О каждой смене статуса заявки приходит уведомление на сайте. Новые заявки также отправляются по email дежурной IT-службе."
+
+msgid "Notifications"
+msgstr "Уведомления"
+
+msgid "Press “Report a problem”, choose the building, the floor, the classroom and the problem type, and describe what happened. The request gets a number like NUR-2026-00001."
+msgstr "Нажмите «Сообщить о проблеме», выберите корпус, этаж, аудиторию и тип неисправности и опишите, что случилось. Заявка получит номер вида NUR-2026-00001."
+
+msgid "Report a problem"
+msgstr "Сообщить о проблеме"
+
+msgid "I can explain how to send a request, what the statuses mean, how QR codes, deadlines, the student chat and friends work, and show the status of your request by its number (for example NUR-2026-00001). For anything else, see the README or contact the IT duty service."
+msgstr "Я могу объяснить, как отправить заявку, что означают статусы, как работают QR-коды, дедлайны, студенческий чат и друзья, и показать статус вашей заявки по номеру (например, NUR-2026-00001). По другим вопросам смотрите README или обратитесь в дежурную IT-службу."
+
+msgid "Model"
+msgstr "Модель"
+
+msgid "Built-in hints"
+msgstr "Встроенные подсказки"
+
+msgid "Request data"
+msgstr "Данные заявки"
+
+msgid "Bagdar request"
+msgstr "Запрос к Бағдар"
+
+msgid "Bagdar requests"
+msgstr "Запросы к Бағдар"
+
+msgid "Too many questions in a minute. Wait a little and ask again."
+msgstr "Слишком много вопросов за минуту. Подождите немного и спросите снова."
+
+msgid "The daily limit of questions to Bagdar is reached. Try again tomorrow."
+msgstr "Дневной лимит вопросов к Бағдар исчерпан. Попробуйте завтра."
+
+#, python-format
+msgid "%(number)s · %(room)s · %(category)s — status: %(status)s (updated %(when)s)."
+msgstr "%(number)s · %(room)s · %(category)s — статус: %(status)s (обновлено %(when)s)."
+
+#, python-format
+msgid "I did not find request %(number)s among the requests you can open. Check the number in “My requests”."
+msgstr "Заявка %(number)s не найдена среди заявок, которые вы можете открыть. Проверьте номер в разделе «Мои заявки»."
+
+msgid "Open the request"
+msgstr "Открыть заявку"
+
+msgid "You have no requests yet."
+msgstr "У вас пока нет заявок."
+
+msgid "Your latest requests:"
+msgstr "Ваши последние заявки:"
+
+msgid "The AI model is unavailable now, so this is a built-in hint."
+msgstr "ИИ-модель сейчас недоступна, поэтому это встроенная подсказка."
+
+msgid "Built-in hint."
+msgstr "Встроенная подсказка."
+
+msgid "Write your question."
+msgstr "Напишите ваш вопрос."
+
+msgid "The question is too long: at most %(n)s characters."
+msgstr "Вопрос слишком длинный: не более %(n)s символов."
+
 msgid "Nur University directories"
 msgstr "Справочники университета «Нұр»"
 
@@ -617,9 +727,6 @@ msgstr "В аудитории что-то не работает?"
 msgid "Choose the classroom, describe the problem and get a request number right away."
 msgstr "Выберите аудиторию и опишите проблему — номер заявки вы получите сразу."
 
-msgid "Report a problem"
-msgstr "Сообщить о проблеме"
-
 msgid "Open"
 msgstr "Открытые"
 
@@ -635,9 +742,6 @@ msgstr "Проверьте решение"
 msgid "The specialist marked these requests as solved. Confirm the result or return the request to work."
 msgstr "Специалист отметил эти заявки как решённые. Подтвердите результат или верните заявку в работу."
 
-msgid "My requests"
-msgstr "Мои заявки"
-
 msgid "You have not sent any requests yet."
 msgstr "Вы ещё не отправляли заявок."
 
@@ -649,9 +753,6 @@ msgstr "Вход в CampusService"
 
 msgid "No account yet?"
 msgstr "Ещё нет учётной записи?"
-
-msgid "Edit profile"
-msgstr "Редактировать профиль"
 
 #, python-format
 msgid "You sign in with %(email)s. The email and the role do not change here."
@@ -795,9 +896,6 @@ msgstr "QR-код на паспорт аудитории"
 msgid "Breadcrumbs"
 msgstr "Навигационная цепочка"
 
-msgid "Classrooms"
-msgstr "Аудитории"
-
 msgid "Type"
 msgstr "Тип"
 
@@ -861,9 +959,6 @@ msgstr "Начать заново"
 #, python-format
 msgid "Building %(code)s, floor %(number)s"
 msgstr "Корпус %(code)s, этаж %(number)s"
-
-msgid "Student chat"
-msgstr "Студенческий чат"
 
 msgid "One room for all Nur University students. Only nicknames or first and last names are shown. Be respectful: any message can be reported to the administrator."
 msgstr "Одна комната для всех студентов университета «Нұр». Показываются только никнейм или имя и фамилия. Будьте вежливы: на любое сообщение можно пожаловаться администратору."
@@ -982,35 +1077,75 @@ msgstr "Имя или никнейм"
 msgid "No students found."
 msgstr "Студенты не найдены."
 
-msgid "Technical issues in classrooms, reported in one place"
-msgstr "Заявки о технических неполадках в аудиториях — в одном месте"
+msgid "Open Bagdar assistant"
+msgstr "Открыть помощника Бағдар"
 
-msgid "CampusService helps students and teachers find a classroom and its equipment, send a request to the IT service and follow it until the problem is solved."
-msgstr "CampusService помогает студентам и преподавателям найти аудиторию и оборудование, отправить заявку в IT-службу и следить за ней до решения проблемы."
+msgid "Report a problem in a classroom"
+msgstr "Сообщите о неисправности в аудитории"
 
-msgid "Registration and sign-in are available. Sending requests will be added in the next stage."
-msgstr "Регистрация и вход уже доступны. Подача заявок появится на следующем этапе."
+msgid "A projector, a computer or Wi-Fi stopped working? Send a request in a minute: the IT service gets it, a specialist is assigned, and you follow every status until the problem is solved."
+msgstr "Не работает проектор, компьютер или Wi-Fi? Отправьте заявку за минуту: её получит IT-служба, назначит специалиста, а вы будете видеть каждый статус до решения проблемы."
 
-msgid "Go to my cabinet"
-msgstr "Перейти в личный кабинет"
+msgid "Go to the cabinet"
+msgstr "Перейти в кабинет"
 
-msgid "How it will work"
-msgstr "Как это будет работать"
+msgid "Students and teachers send requests. In a classroom, scan the QR code on the door: the form opens with that room already chosen."
+msgstr "Заявки отправляют студенты и преподаватели. В аудитории отсканируйте QR-код на двери: форма откроется с уже выбранной аудиторией."
 
-msgid "Find the building, the classroom and the equipment."
-msgstr "Вы находите корпус, аудиторию и оборудование."
+msgid "Pause the animation"
+msgstr "Остановить анимацию"
 
-msgid "Describe the problem and send a request."
-msgstr "Описываете неполадку и отправляете заявку."
+msgid "Play the animation"
+msgstr "Включить анимацию"
 
-msgid "The administrator assigns an IT specialist."
-msgstr "Администратор назначает IT-специалиста."
+msgid "Schematic map of the seven Nur University buildings. Building C is highlighted."
+msgstr "Условная карта семи корпусов университета «Нұр». Корпус C выделен."
 
-msgid "The specialist replies and marks the request as solved."
-msgstr "Специалист отвечает и отмечает заявку как решённую."
+msgid "Example request"
+msgstr "Пример заявки"
 
-msgid "You confirm the solution or reopen the request."
-msgstr "Вы подтверждаете решение или повторно открываете заявку."
+msgid "The projector is not working"
+msgstr "Не работает проектор"
+
+#, python-format
+msgid "Status changes from “%(a)s” to “%(b)s” and then “%(c)s”."
+msgstr "Статус меняется: «%(a)s» → «%(b)s» → «%(c)s»."
+
+msgid "How a request goes"
+msgstr "Как проходит заявка"
+
+msgid "Report the problem"
+msgstr "Сообщите о неисправности"
+
+msgid "Choose the building, the classroom and the problem type, then describe in a few words what happened."
+msgstr "Выберите корпус, аудиторию и тип неисправности и в нескольких словах опишите, что случилось."
+
+msgid "Follow the work"
+msgstr "Следите за работой"
+
+msgid "The administrator assigns an IT specialist. Each status change comes as a notification on the site."
+msgstr "Администратор назначает IT-специалиста. О каждой смене статуса приходит уведомление на сайте."
+
+msgid "Confirm the solution"
+msgstr "Подтвердите решение"
+
+msgid "When the specialist marks the request as solved, confirm it or reopen it with a reason."
+msgstr "Когда специалист отметит заявку как решённую, подтвердите решение или откройте заявку снова, указав причину."
+
+msgid "Bagdar hint"
+msgstr "Подсказка Бағдар"
+
+msgid "How to send a request"
+msgstr "Как отправить заявку"
+
+msgid "Log in, press “Report a problem”, choose the building, the classroom and the problem type, and write two or three sentences about what is wrong."
+msgstr "Войдите, нажмите «Сообщить о проблеме», выберите корпус, аудиторию и тип неисправности и в двух-трёх предложениях опишите, что не так."
+
+msgid "Log in and send a request"
+msgstr "Войти и отправить заявку"
+
+msgid "Close the hint"
+msgstr "Закрыть подсказку"
 
 msgid "Delete the deadline"
 msgstr "Удаление дедлайна"
@@ -1030,9 +1165,6 @@ msgstr "Добавить дедлайн"
 
 msgid "Edit the deadline"
 msgstr "Изменение дедлайна"
-
-msgid "My deadlines"
-msgstr "Мои дедлайны"
 
 #, python-format
 msgid "The reminder is sent to %(email)s. If you move or delete the deadline, the old reminder is cancelled."
@@ -1076,12 +1208,6 @@ msgstr "Закрыть меню"
 msgid "Request queue"
 msgstr "Очередь заявок"
 
-msgid "Profile and friends"
-msgstr "Профиль и друзья"
-
-msgid "Notifications"
-msgstr "Уведомления"
-
 msgid "CampusService is a student project. Nur University is fictional."
 msgstr "CampusService — учебный проект. Университет «Нұр» вымышленный."
 
@@ -1101,6 +1227,51 @@ msgstr "Профиль"
 
 msgid "Log out"
 msgstr "Выйти"
+
+msgid "Bagdar is thinking…"
+msgstr "Бағдар думает…"
+
+msgid "Bagdar is answering…"
+msgstr "Бағдар отвечает…"
+
+msgid "Bagdar could not answer. Check the connection and try again."
+msgstr "Бағдар не смог ответить. Проверьте соединение и попробуйте снова."
+
+msgid "Try again"
+msgstr "Повторить"
+
+msgid "AI assistant of CampusService"
+msgstr "ИИ-помощник CampusService"
+
+msgid "CampusService hints (the AI model is not connected)"
+msgstr "Подсказки CampusService (ИИ-модель не подключена)"
+
+msgid "New dialog"
+msgstr "Новый диалог"
+
+msgid "Close Bagdar"
+msgstr "Закрыть Бағдар"
+
+msgid "Hello! I can explain how CampusService works and show the status of your request by its number, for example NUR-2026-00001."
+msgstr "Здравствуйте! Я могу объяснить, как работает CampusService, и показать статус вашей заявки по номеру, например NUR-2026-00001."
+
+msgid "How do I send a request?"
+msgstr "Как отправить заявку?"
+
+msgid "Status of my requests"
+msgstr "Статус моих заявок"
+
+msgid "What do the statuses mean?"
+msgstr "Что означают статусы?"
+
+msgid "Write your question"
+msgstr "Напишите ваш вопрос"
+
+msgid "Write your question…"
+msgstr "Напишите ваш вопрос…"
+
+msgid "Do not write passwords or personal data. Answers may contain mistakes; Bagdar only reads your requests and changes nothing."
+msgstr "Не пишите пароли и личные данные. В ответах возможны ошибки; Бағдар только читает ваши заявки и ничего не меняет."
 
 msgid "Interface language"
 msgstr "Язык интерфейса"
@@ -1122,9 +1293,6 @@ msgstr "Вам назначена заявка %(number)s в аудитории 
 
 msgid "Problem type"
 msgstr "Тип неисправности"
-
-msgid "Open the request"
-msgstr "Открыть заявку"
 
 msgid "The link opens after signing in; CampusService access rules apply."
 msgstr "Ссылка откроется после входа; действуют правила доступа CampusService."
