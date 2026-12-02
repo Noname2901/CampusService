@@ -245,6 +245,10 @@ msgstr "Студенттер қауымдастығы"
 msgid "Message"
 msgstr "Хабарлама"
 
+#| msgid "Write a message."
+msgid "Write a message…"
+msgstr "Хабарлама жазыңыз…"
+
 msgid "Write a message."
 msgstr "Хабарлама жазыңыз."
 
@@ -777,7 +781,6 @@ msgstr "Хабарламаны әкімші жасырды."
 msgid "You reported this message."
 msgstr "Сіз бұл хабарламаға шағымдандыңыз."
 
-#| msgid "Computer lab"
 msgid "Complain"
 msgstr "Шағымдану"
 

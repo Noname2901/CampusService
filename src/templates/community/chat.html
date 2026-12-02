@@ -4,7 +4,7 @@
 {% block title %}{% translate "Student chat" %} · CampusService{% endblock %}
 
 {% block content %}
-<header class="page-header">
+<header class="page-header chat-page">
   <div>
     <h1>{% translate "Student chat" %}</h1>
     <p class="page-sub">{% translate "One room for all Nur University students. Only first and last names are shown. Be respectful: any message can be reported to the administrator." %}</p>
@@ -20,7 +20,7 @@
   <form class="chat-form" method="post" action="{% url 'community_chat' %}" id="chat-end" data-chat-form>
     {% csrf_token %}
     <div class="field chat-field{% if form.text.errors %} field-invalid{% endif %}">
-      <label for="{{ form.text.id_for_label }}">{{ form.text.label }}</label>
+      <label class="visually-hidden" for="{{ form.text.id_for_label }}">{{ form.text.label }}</label>
       {{ form.text }}
       {% for error in form.text.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
     </div>

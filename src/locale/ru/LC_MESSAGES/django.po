@@ -247,6 +247,10 @@ msgstr "Студенческое сообщество"
 msgid "Message"
 msgstr "Сообщение"
 
+#| msgid "Write a message."
+msgid "Write a message…"
+msgstr "Напишите сообщение…"
+
 msgid "Write a message."
 msgstr "Напишите сообщение."
 
@@ -789,7 +793,6 @@ msgstr "Сообщение скрыто администратором."
 msgid "You reported this message."
 msgstr "Вы пожаловались на это сообщение."
 
-#| msgid "Computer lab"
 msgid "Complain"
 msgstr "Пожаловаться"
 

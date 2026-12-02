@@ -245,6 +245,10 @@ msgstr "Student community"
 msgid "Message"
 msgstr "Message"
 
+#| msgid "Write a message."
+msgid "Write a message…"
+msgstr "Write a message…"
+
 msgid "Write a message."
 msgstr "Write a message."
 
@@ -777,7 +781,6 @@ msgstr "The message is hidden by the administrator."
 msgid "You reported this message."
 msgstr "You reported this message."
 
-#| msgid "Computer lab"
 msgid "Complain"
 msgstr "Complain"
 

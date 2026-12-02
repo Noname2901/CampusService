@@ -8,7 +8,7 @@ class MessageForm(forms.Form):
     text = forms.CharField(
         label=_("Message"),
         max_length=MESSAGE_MAX_LENGTH,
-        widget=forms.Textarea(attrs={"rows": 2, "maxlength": MESSAGE_MAX_LENGTH, "autocomplete": "off"}),
+        widget=forms.Textarea(attrs={"rows": 2, "maxlength": MESSAGE_MAX_LENGTH, "autocomplete": "off", "placeholder": _("Write a message…")}),
     )
 
     def clean_text(self):

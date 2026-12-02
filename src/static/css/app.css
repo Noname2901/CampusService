@@ -1552,6 +1552,7 @@ a.chat-author {
 .chat-field textarea {
   resize: vertical;
   min-height: 48px;
+  max-height: 30vh;
   font-size: 1rem; /* iOS 16px-тен кіші өрісте бетті үлкейтеді */
 }
 
@@ -1693,8 +1694,23 @@ a.chat-author {
 }
 
 @media (max-width: 600px) {
+  /* Телефонда хабарлама жазу өрісі бірінші экранда көрінуі керек. */
+  .chat-page {
+    gap: 10px;
+  }
+
+  .chat-page .page-sub {
+    font-size: 0.875rem;
+  }
+
+  .chat-page .btn {
+    min-height: 40px;
+    padding: 6px 14px;
+  }
+
   .chat-log {
-    max-height: 58vh;
+    min-height: 180px;
+    max-height: max(180px, calc(100dvh - 400px));
     padding: 12px;
   }
 
