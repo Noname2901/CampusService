@@ -3,16 +3,22 @@ FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
-    PIP_DISABLE_PIP_VERSION_CHECK=1
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    WEB_CONCURRENCY=3
 
 WORKDIR /app
 
 RUN useradd --create-home --uid 1000 app
 
+# pg_dump / pg_restore — күнделікті резервтік көшірме және қалпына келтіру тексеруі (docs/adr/0003).
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends postgresql-client \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 
-COPY manage.py ./
+COPY manage.py render.yaml ./
 COPY docker/entrypoint.sh ./docker/entrypoint.sh
 COPY src ./src
 COPY tests ./tests
@@ -28,5 +34,6 @@ USER app
 EXPOSE 8000
 
 ENTRYPOINT ["docker/entrypoint.sh"]
+# Gunicorn жұмыс процестерінің санын WEB_CONCURRENCY айнымалысынан алады.
 CMD ["gunicorn", "--pythonpath", "src", "config.wsgi:application", \
-     "--bind", "0.0.0.0:8000", "--workers", "3", "--access-logfile", "-"]
+     "--bind", "0.0.0.0:8000", "--access-logfile", "-"]

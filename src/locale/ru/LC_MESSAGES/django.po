@@ -90,6 +90,20 @@ msgstr "изменение роли"
 msgid "role changes"
 msgstr "изменения ролей"
 
+msgid "login throttle"
+msgstr "ограничение попыток входа"
+
+msgid "login throttles"
+msgstr "ограничения попыток входа"
+
+#, python-format
+msgid "Too many failed attempts. Try again in %(minutes)s minute."
+msgid_plural "Too many failed attempts. Try again in %(minutes)s minutes."
+msgstr[0] "Слишком много неудачных попыток. Повторите через %(minutes)s минуту."
+msgstr[1] "Слишком много неудачных попыток. Повторите через %(minutes)s минуты."
+msgstr[2] "Слишком много неудачных попыток. Повторите через %(minutes)s минут."
+msgstr[3] "Слишком много неудачных попыток. Повторите через %(minutes)s минуты."
+
 msgid "Registration complete. Your role is Student."
 msgstr "Регистрация завершена. Ваша роль — студент."
 
@@ -256,7 +270,6 @@ msgstr "Здравствуйте, %(name)s!"
 msgid "Your role: %(role)s."
 msgstr "Ваша роль: %(role)s."
 
-#| msgid "workstations"
 msgid "Notifications"
 msgstr "Уведомления"
 
@@ -284,7 +297,6 @@ msgstr "Статусы, история и решения ваших заявок
 msgid "My assigned requests"
 msgstr "Назначенные мне заявки"
 
-#| msgid "The administrator assigns an IT specialist."
 msgid "Requests the administrator assigned to you."
 msgstr "Заявки, которые администратор назначил вам."
 
@@ -294,7 +306,6 @@ msgstr "Очередь заявок"
 msgid "All requests with filters."
 msgstr "Все заявки с фильтрами."
 
-#| msgid "The administrator assigns an IT specialist."
 msgid "Find new requests and assign IT specialists."
 msgstr "Найдите новые заявки и назначьте IT-специалистов."
 
@@ -371,8 +382,7 @@ msgstr "Перейти к содержанию"
 msgid "Main menu"
 msgstr "Главное меню"
 
-#| msgid "%(total)s workstation"
-#| msgid_plural "%(total)s workstations"
+#, python-format
 msgid "%(total)s unread"
 msgid_plural "%(total)s unread"
 msgstr[0] "%(total)s непрочитанное"
@@ -412,7 +422,6 @@ msgstr "Тип"
 msgid "Seats"
 msgstr "Количество мест"
 
-#| msgid "There are no computers in this classroom."
 msgid "Report a problem in this classroom"
 msgstr "Сообщить о неисправности в этой аудитории"
 
@@ -522,18 +531,16 @@ msgstr "Где неисправность?"
 msgid "Update the lists"
 msgstr "Обновить списки"
 
-#| msgid "My requests"
 msgid "Send request"
 msgstr "Отправить заявку"
 
-#| msgid "Floor %(number)s"
+#, python-format
 msgid "Request %(number)s"
 msgstr "Заявка %(number)s"
 
 msgid "Request details"
 msgstr "Сведения о заявке"
 
-#| msgid "workstation"
 msgid "Workstation"
 msgstr "Рабочее место"
 
@@ -576,7 +583,6 @@ msgstr "Что сделано?"
 msgid "Mark as solved"
 msgstr "Отметить как решённую"
 
-#| msgid "Describe the problem and send a request."
 msgid "Is the problem solved? Confirm to close the request."
 msgstr "Проблема решена? Подтвердите, чтобы закрыть заявку."
 
@@ -592,7 +598,6 @@ msgstr "Вернуть в работу"
 msgid "Comments"
 msgstr "Комментарии"
 
-#| msgid "No account yet?"
 msgid "No comments yet."
 msgstr "Комментариев пока нет."
 
@@ -608,7 +613,7 @@ msgstr "История"
 msgid "Request created"
 msgstr "Заявка создана"
 
-#| msgid "Role of %(name)s"
+#, python-format
 msgid "Assigned to %(name)s"
 msgstr "Назначена: %(name)s"
 
@@ -662,8 +667,7 @@ msgstr "Применить фильтры"
 msgid "Clear filters"
 msgstr "Сбросить фильтры"
 
-#| msgid "%(total)s workstation"
-#| msgid_plural "%(total)s workstations"
+#, python-format
 msgid "%(total)s request found"
 msgid_plural "%(total)s requests found"
 msgstr[0] "Найдена %(total)s заявка"
@@ -686,11 +690,9 @@ msgstr "Заявки, зарегистрированные за выбранны
 msgid "Show report"
 msgstr "Показать отчёт"
 
-#| msgid "My requests"
 msgid "Total requests"
 msgstr "Всего заявок"
 
-#| msgid "My requests"
 msgid "Closed requests"
 msgstr "Закрытые заявки"
 
@@ -713,11 +715,9 @@ msgstr "По статусам"
 msgid "Status"
 msgstr "Статус"
 
-#| msgid "My requests"
 msgid "Requests"
 msgstr "Заявки"
 
-#| msgid "IT specialist"
 msgid "By specialist"
 msgstr "По специалистам"
 
@@ -727,60 +727,48 @@ msgstr "Всего"
 msgid "Open"
 msgstr "Открытые"
 
-#| msgid "number"
 msgid "Number"
 msgstr "Номер"
 
 msgid "The text is too long."
 msgstr "Текст слишком длинный."
 
-#| msgid "Choose a classroom"
 msgid "Choose a classroom."
 msgstr "Выберите аудиторию."
 
-#| msgid "%(total)s workstation"
-#| msgid_plural "%(total)s workstations"
 msgid "Not a specific workstation"
 msgstr "Не конкретное рабочее место"
 
-#| msgid "Choose a role from the list."
 msgid "Choose a workstation from the list."
 msgstr "Выберите рабочее место из списка."
 
-#| msgid "Choose a role from the list."
 msgid "Choose a problem type"
 msgstr "Выберите тип неисправности"
 
 msgid "What exactly does not work? Up to 2000 characters."
 msgstr "Что именно не работает? До 2000 символов."
 
-#| msgid "Describe the problem and send a request."
 msgid "Describe the problem."
 msgstr "Опишите неисправность."
 
-#| msgid "The workstation belongs to another room."
 msgid "The workstation does not belong to the chosen classroom."
 msgstr "Рабочее место не относится к выбранной аудитории."
 
-#| msgid "inventory number"
 msgid "Request number"
 msgstr "Номер заявки"
 
 msgid "All"
 msgstr "Все"
 
-#| msgid "IT specialist"
 msgid "Choose a specialist"
 msgstr "Выберите специалиста"
 
-#| msgid "The administrator assigns an IT specialist."
 msgid "Choose an active IT specialist."
 msgstr "Выберите активного IT-специалиста."
 
 msgid "From"
 msgstr "С"
 
-#| msgid "Enter a valid email address."
 msgid "Enter a valid date."
 msgstr "Введите корректную дату."
 
@@ -808,7 +796,6 @@ msgstr "Закрыта"
 msgid "author"
 msgstr "автор"
 
-#| msgid "issue category"
 msgid "category"
 msgstr "категория"
 
@@ -830,7 +817,6 @@ msgstr "создана"
 msgid "assigned"
 msgstr "назначена"
 
-#| msgid "workstation"
 msgid "work started"
 msgstr "начало работы"
 
@@ -843,11 +829,9 @@ msgstr "закрыта"
 msgid "updated"
 msgstr "обновлена"
 
-#| msgid "My requests"
 msgid "request"
 msgstr "заявка"
 
-#| msgid "My requests"
 msgid "requests"
 msgstr "заявки"
 
@@ -866,7 +850,6 @@ msgstr "комментарий"
 msgid "comments"
 msgstr "комментарии"
 
-#| msgid "No equipment is registered."
 msgid "Request registered"
 msgstr "Заявка зарегистрирована"
 
@@ -876,15 +859,12 @@ msgstr "Назначена вам"
 msgid "New comment"
 msgstr "Новый комментарий"
 
-#| msgid "workstation"
 msgid "notification"
 msgstr "уведомление"
 
-#| msgid "workstations"
 msgid "notifications"
 msgstr "уведомления"
 
-#| msgid "Choose a classroom"
 msgid "Choose an active classroom and category."
 msgstr "Выберите активную аудиторию и категорию."
 
@@ -918,14 +898,12 @@ msgstr "К закрытой заявке нельзя добавить комм�
 msgid "The comment is empty."
 msgstr "Комментарий пустой."
 
-#| msgid "IT specialist"
 msgid "The specialist is assigned."
 msgstr "Специалист назначен."
 
 msgid "The request is in progress."
 msgstr "Заявка взята в работу."
 
-#| msgid "The specialist replies and marks the request as solved."
 msgid "The request is marked as solved."
 msgstr "Заявка отмечена как решённая."
 
