@@ -8,6 +8,7 @@ from django.core.paginator import Paginator
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 from django.utils.translation import ngettext
 from django.views.decorators.http import require_http_methods, require_POST
@@ -49,12 +50,16 @@ def register(request):
     if request.user.is_authenticated:
         return redirect("dashboard")
     form = RegistrationForm(request.POST if request.method == "POST" else None)
+    # QR → паспорт → «Ақау туралы хабарлау» → тіркелу: таңдалған аудитория сақталады (5-кезең).
+    next_url = request.POST.get("next") or request.GET.get("next") or ""
+    if not url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()):
+        next_url = ""
     if request.method == "POST" and form.is_valid():
         user = form.save()
         login(request, user, backend="accounts.backends.ThrottledModelBackend")
         messages.success(request, _("Registration complete. Your role is Student."))
-        return redirect("dashboard")
-    return render(request, "accounts/register.html", {"form": form})
+        return redirect(next_url or "dashboard")
+    return render(request, "accounts/register.html", {"form": form, "next": next_url})
 
 
 @role_required()

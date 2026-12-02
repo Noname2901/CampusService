@@ -236,6 +236,10 @@ msgstr "issue category"
 msgid "issue categories"
 msgstr "issue categories"
 
+#| msgid "Report a problem in this classroom"
+msgid "Scan to report a problem in this classroom"
+msgstr "Scan to report a problem in this classroom"
+
 msgid "Access denied"
 msgstr "Access denied"
 
@@ -268,18 +272,15 @@ msgstr "Hello, %(name)s!"
 msgid "Your role: %(role)s."
 msgstr "Your role: %(role)s."
 
-#| msgid "Choose a specialist"
 msgid "Waiting for a specialist"
 msgstr "Waiting for a specialist"
 
-#| msgid "%(total)s request found"
-#| msgid_plural "%(total)s requests found"
+#, python-format
 msgid "%(total)s new request today"
 msgid_plural "%(total)s new requests today"
 msgstr[0] "%(total)s new request today"
 msgstr[1] "%(total)s new requests today"
 
-#| msgid "Request queue"
 msgid "Open the request queue"
 msgstr "Open the request queue"
 
@@ -301,23 +302,18 @@ msgstr "Waiting for assignment"
 msgid "All"
 msgstr "All"
 
-#| msgid "Find new requests and assign IT specialists."
 msgid "Every request has a specialist."
 msgstr "Every request has a specialist."
 
-#| msgid "requests"
 msgid "Latest requests"
 msgstr "Latest requests"
 
-#| msgid "No comments yet."
 msgid "No requests yet."
 msgstr "No requests yet."
 
-#| msgid "Open classroom"
 msgid "View classrooms"
 msgstr "View classrooms"
 
-#| msgid "Administrator"
 msgid "Administration"
 msgstr "Administration"
 
@@ -330,21 +326,18 @@ msgstr "Users and roles"
 msgid "Directories"
 msgstr "Directories"
 
-#| msgid "Assigned to you"
 msgid "Assigned to me"
 msgstr "Assigned to me"
 
-#| msgid "Take into work"
+#, python-format
 msgid "%(total)s to take into work"
 msgid_plural "%(total)s to take into work"
 msgstr[0] "%(total)s to take into work"
 msgstr[1] "%(total)s to take into work"
 
-#| msgid "Request queue"
 msgid "My requests in the queue"
 msgstr "My requests in the queue"
 
-#| msgid "Take into work"
 msgid "To take into work"
 msgstr "To take into work"
 
@@ -357,16 +350,12 @@ msgstr "New in the queue"
 msgid "My assigned requests"
 msgstr "My assigned requests"
 
-#| msgid "Requests the administrator assigned to you."
 msgid "No open requests are assigned to you."
 msgstr "No open requests are assigned to you."
 
 msgid "Something does not work in a classroom?"
 msgstr "Something does not work in a classroom?"
 
-#| msgid ""
-#| "Choose the place, the problem type and describe what happened. You will "
-#| "get a request number right away."
 msgid "Choose the classroom, describe the problem and get a request number right away."
 msgstr "Choose the classroom, describe the problem and get a request number right away."
 
@@ -382,7 +371,6 @@ msgstr "Waiting for your confirmation"
 msgid "Closed requests"
 msgstr "Closed requests"
 
-#| msgid "Describe the solution."
 msgid "Check the solution"
 msgstr "Check the solution"
 
@@ -395,7 +383,6 @@ msgstr "My requests"
 msgid "You have not sent any requests yet."
 msgstr "You have not sent any requests yet."
 
-#| msgid "Total requests"
 msgid "No other requests."
 msgstr "No other requests."
 
@@ -451,19 +438,21 @@ msgstr "Nur University"
 msgid "Skip to content"
 msgstr "Skip to content"
 
-msgid "Breadcrumbs"
-msgstr "Breadcrumbs"
+#, python-format
+msgid "Classroom %(code)s"
+msgstr "Classroom %(code)s"
 
-msgid "Classrooms"
-msgstr "Classrooms"
+#| msgid "Classrooms"
+msgid "Classroom passport"
+msgstr "Classroom passport"
 
 #, python-format
 msgid "Floor %(number)s"
 msgstr "Floor %(number)s"
 
-#, python-format
-msgid "Classroom %(code)s"
-msgstr "Classroom %(code)s"
+#| msgid "Report a problem in this classroom"
+msgid "Requests for this classroom"
+msgstr "Requests for this classroom"
 
 msgid "Building"
 msgstr "Building"
@@ -471,14 +460,12 @@ msgstr "Building"
 msgid "Floor"
 msgstr "Floor"
 
-msgid "Type"
-msgstr "Type"
-
 msgid "Seats"
 msgstr "Seats"
 
-msgid "Report a problem in this classroom"
-msgstr "Report a problem in this classroom"
+#| msgid "Send request"
+msgid "Open requests"
+msgstr "Open requests"
 
 msgid "Classroom equipment"
 msgstr "Classroom equipment"
@@ -486,8 +473,44 @@ msgstr "Classroom equipment"
 msgid "There are no computers in this classroom."
 msgstr "There are no computers in this classroom."
 
+msgid "Workstations (computer and monitor)"
+msgstr "Workstations (computer and monitor)"
+
 msgid "No equipment is registered."
 msgstr "No equipment is registered."
+
+msgid "This public page shows only information about the classroom and the total number of open requests."
+msgstr "This public page shows only information about the classroom and the total number of open requests."
+
+msgid "Print the QR sign"
+msgstr "Print the QR sign"
+
+#| msgid "inventory number"
+msgid "Inventory numbers"
+msgstr "Inventory numbers"
+
+#| msgid "Reassign"
+msgid "QR sign"
+msgstr "QR sign"
+
+#| msgid "Printer"
+msgid "Print"
+msgstr "Print"
+
+msgid "QR code to the classroom passport"
+msgstr "QR code to the classroom passport"
+
+msgid "Breadcrumbs"
+msgstr "Breadcrumbs"
+
+msgid "Classrooms"
+msgstr "Classrooms"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Report a problem in this classroom"
+msgstr "Report a problem in this classroom"
 
 #, python-format
 msgid "%(total)s workstation"
@@ -574,7 +597,6 @@ msgstr "You confirm the solution or reopen the request."
 msgid "Main menu"
 msgstr "Main menu"
 
-#| msgid "Closed requests"
 msgid "Close menu"
 msgstr "Close menu"
 
@@ -587,7 +609,6 @@ msgstr "Notifications"
 msgid "CampusService is a student project. Nur University is fictional."
 msgstr "CampusService is a student project. Nur University is fictional."
 
-#| msgid "Main menu"
 msgid "Open menu"
 msgstr "Open menu"
 
@@ -597,7 +618,6 @@ msgid_plural "%(total)s unread"
 msgstr[0] "%(total)s unread"
 msgstr[1] "%(total)s unread"
 
-#| msgid "profile"
 msgid "Profile"
 msgstr "Profile"
 
@@ -609,6 +629,10 @@ msgstr "Interface language"
 
 msgid "Choose the place, the problem type and describe what happened. You will get a request number right away."
 msgstr "Choose the place, the problem type and describe what happened. You will get a request number right away."
+
+#, python-format
+msgid "Classroom selected: %(code)s. Choose the problem type and describe what happened."
+msgstr "Classroom selected: %(code)s. Choose the problem type and describe what happened."
 
 msgid "Where is the problem?"
 msgstr "Where is the problem?"
@@ -761,7 +785,6 @@ msgstr "No requests match the selected filters."
 msgid "The queue is empty."
 msgstr "The queue is empty."
 
-#| msgid "requests"
 msgid "All requests"
 msgstr "All requests"
 
@@ -805,7 +828,6 @@ msgstr "By specialist"
 msgid "Total"
 msgstr "Total"
 
-#| msgid "Requests"
 msgid "Request"
 msgstr "Request"
 
@@ -974,7 +996,7 @@ msgstr "Comments cannot be added to a closed request."
 msgid "The comment is empty."
 msgstr "The comment is empty."
 
-#| msgid "%(minutes)s min"
+#, python-format
 msgid "%(n)s min"
 msgstr "%(n)s min"
 

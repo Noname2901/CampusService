@@ -16,8 +16,8 @@
       <h1 id="auth-title">{% block auth_title %}{% endblock %}</h1>
 
       <nav class="auth-tabs" aria-label="{% translate 'Sign in or register' %}">
-        <a class="auth-tab" href="{% url 'login' %}{% if request.GET.next %}?next={{ request.GET.next|urlencode }}{% endif %}" {% if request.resolver_match.url_name == 'login' %}aria-current="page"{% endif %}>{% translate "Log in" %}</a>
-        <a class="auth-tab" href="{% url 'register' %}" {% if request.resolver_match.url_name == 'register' %}aria-current="page"{% endif %}>{% translate "Register" %}</a>
+        <a class="auth-tab" href="{% url 'login' %}{% if next %}?next={{ next|urlencode }}{% elif request.GET.next %}?next={{ request.GET.next|urlencode }}{% endif %}" {% if request.resolver_match.url_name == 'login' %}aria-current="page"{% endif %}>{% translate "Log in" %}</a>
+        <a class="auth-tab" href="{% url 'register' %}{% if next %}?next={{ next|urlencode }}{% elif request.GET.next %}?next={{ request.GET.next|urlencode }}{% endif %}" {% if request.resolver_match.url_name == 'register' %}aria-current="page"{% endif %}>{% translate "Register" %}</a>
       </nav>
 
       {% include "includes/messages.html" %}

@@ -15,6 +15,9 @@
     <div class="form-error" role="alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
   {% endif %}
 
+  {% if preset_room %}
+    <p class="message message-success preset-room" role="status">{% blocktranslate with code=preset_room.code %}Classroom selected: {{ code }}. Choose the problem type and describe what happened.{% endblocktranslate %}</p>
+  {% endif %}
   <fieldset class="place">
     <legend>{% translate "Where is the problem?" %}</legend>
     <div class="place-grid">

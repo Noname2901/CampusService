@@ -20,5 +20,5 @@
   {% include "includes/field.html" with field=form.password %}
   <button class="btn btn-primary btn-block" type="submit">{% translate "Log in" %}</button>
 </form>
-<p class="auth-switch">{% translate "No account yet?" %} <a href="{% url 'register' %}">{% translate "Register" %}</a></p>
+<p class="auth-switch">{% translate "No account yet?" %} <a href="{% url 'register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Register" %}</a></p>
 {% endblock %}

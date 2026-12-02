@@ -1,5 +1,7 @@
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _
 
+from accounts.models import Role
 from accounts.permissions import role_required
 
 from .models import Building, Equipment, Room
@@ -70,4 +72,45 @@ def room_detail(request, room_id):
             "workstations": workstations,
             "has_computers": Equipment.objects.active().filter(room=room, equipment_type="computer").exists(),
         },
+    )
+
+
+# ---------- Аудитория паспорты және QR (5-кезең) ----------
+
+
+def passport(request, code):
+    """Жалпыға ашық паспорт: кіру талап етілмейді (QR кодтан ашылады)."""
+    from django.http import Http404
+
+    from . import passport as pp
+
+    room = pp.find_room(code)
+    if room is None:
+        raise Http404
+    if room.code != code:
+        return redirect("room_passport", code=room.code)
+    return render(request, "campus/passport.html", {"room": room, **pp.summary(room)})
+
+
+@role_required(Role.ADMIN)
+def passport_print(request, code):
+    """Есікке ілуге арналған басып шығару беті: аудитория нөмірі және паспортқа апаратын QR."""
+    from django.http import Http404
+    from django.utils import translation
+
+    from . import passport as pp
+
+    room = pp.find_room(code)
+    if room is None:
+        raise Http404
+    url = pp.public_url(request, pp.passport_path(room))
+    # Тақтайша үш тілде: оны кез келген келуші оқи алуы керек.
+    captions = []
+    for lang in ("kk", "ru", "en"):
+        with translation.override(lang):
+            captions.append((lang, _("Scan to report a problem in this classroom")))
+    return render(
+        request,
+        "campus/passport_print.html",
+        {"room": room, "url": url, "qr": pp.qr_svg(url), "captions": captions},
     )

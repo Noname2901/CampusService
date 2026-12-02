@@ -1,0 +1,190 @@
+/* Аудитория есігіне арналған QR тақтайша (A4, тік). */
+:root {
+  --night: #060f2b;
+  --night-2: #0d2259;
+  --accent: #8fd3ff;
+  --primary: #1f4fd8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: #eef2f9;
+  color: var(--night);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 210mm;
+  margin: 16px auto;
+  padding: 0 16px;
+}
+
+.tool-link {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tool-btn {
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tool-btn:active {
+  transform: scale(0.97);
+}
+
+.sign {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(210mm, 100% - 32px);
+  min-height: 287mm;
+  margin: 0 auto 24px;
+  padding: 18mm 16mm 14mm;
+  border: 3mm solid var(--night);
+  border-radius: 6mm;
+  background: #fff;
+  box-shadow: 0 12px 40px rgba(6, 15, 43, 0.15);
+  text-align: center;
+}
+
+.sign-head {
+  display: flex;
+  align-items: center;
+  gap: 4mm;
+}
+
+.sign-mark {
+  display: grid;
+  place-items: center;
+  width: 14mm;
+  height: 14mm;
+  border-radius: 3.5mm;
+  background: linear-gradient(135deg, #5cbcff, var(--primary));
+  color: #fff;
+  font-size: 8mm;
+  font-weight: 800;
+}
+
+.sign-brand {
+  display: grid;
+  text-align: left;
+  line-height: 1.15;
+}
+
+.sign-brand strong {
+  font-size: 7mm;
+}
+
+.sign-brand span {
+  color: #4f5a73;
+  font-size: 4.5mm;
+}
+
+.sign-code {
+  margin: 12mm 0 0;
+  font-size: 34mm;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.sign-place {
+  margin: 4mm 0 0;
+  color: #4f5a73;
+  font-size: 7mm;
+}
+
+.sign-qr {
+  width: 105mm;
+  height: 105mm;
+  margin: 12mm 0 8mm;
+  padding: 4mm;
+  border: 1mm solid var(--accent);
+  border-radius: 5mm;
+}
+
+.sign-qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sign-captions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 5.6mm;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.sign-captions li + li {
+  color: #4f5a73;
+  font-size: 4.6mm;
+  font-weight: 500;
+}
+
+.sign-url {
+  margin: auto 0 0;
+  padding-top: 6mm;
+  color: #4f5a73;
+  font-size: 4mm;
+  overflow-wrap: break-word;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 5mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff;
+  }
+
+  .toolbar {
+    display: none;
+  }
+
+  .sign {
+    width: 100%;
+    min-height: 0;
+    height: 287mm;
+    margin: 0;
+    box-shadow: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+@media (max-width: 600px) {
+  .sign-code {
+    font-size: 22mm;
+  }
+
+  .sign-qr {
+    width: 70vw;
+    height: 70vw;
+  }
+}
