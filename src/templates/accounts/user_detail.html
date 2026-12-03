@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ target.get_full_name|default:target.email }} · CampusService{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs" aria-label="{% translate 'Breadcrumbs' %}">
+  <a href="{% url 'user_list' %}">{% translate "Users and roles" %}</a>
+</nav>
+<header class="page-header">
+  <div>
+    <h1>{{ target.get_full_name|default:target.email }}</h1>
+    <p class="page-sub">{{ target.email }}</p>
+    <p class="user-badges">
+      <span class="role-badge role-{{ target_role }}">{{ target.profile.get_role_display }}</span>
+      <span class="status-badge status-{{ target.profile.status }}">{{ target.profile.get_status_display }}</span>
+    </p>
+  </div>
+</header>
+
+<div class="user-manage">
+  {% if not manageable %}
+    <p class="notice">{% if target.pk == user.pk %}{% translate "You cannot block, unblock or close your own account." %}{% else %}{% translate "Administrator accounts are protected: they cannot be blocked, unblocked or closed here." %}{% endif %}</p>
+  {% endif %}
+
+  {% if target_role == "it_specialist" and assignments %}
+    <section class="panel panel-attention" aria-labelledby="assign-title">
+      <header class="panel-head"><h2 id="assign-title">{% translate "Open requests of this specialist" %}</h2></header>
+      <p>{% translate "Before blocking, closing or changing the role, reassign these requests to another active IT specialist. Their statuses do not change." %}</p>
+      <ul class="assign-list">
+        {% for t in assignments %}
+          <li class="assign-row">
+            <a class="ticket-link" href="{% url 'ticket_detail' t.pk %}">{{ t.number }}</a>
+            <span>{{ t.room.code }} · {{ t.category.name }}</span>
+            {% include "tickets/status_badge.html" with status=t.status label=t.get_status_display %}
+            {% if manageable %}
+            <form class="assign-form" method="post" action="{% url 'account_reassign' target.pk %}">
+              {% csrf_token %}
+              <input type="hidden" name="ticket" value="{{ t.pk }}">
+              <label class="visually-hidden" for="spec-{{ t.pk }}">{% blocktranslate with number=t.number %}New specialist for {{ number }}{% endblocktranslate %}</label>
+              <select id="spec-{{ t.pk }}" name="specialist" required>
+                <option value="">{% translate "Choose a specialist" %}</option>
+                {% for s in specialists %}<option value="{{ s.pk }}">{{ s.get_full_name|default:s.email }}</option>{% endfor %}
+              </select>
+              <button class="btn btn-secondary btn-sm" type="submit">{% translate "Reassign" %}</button>
+            </form>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+      {% if manageable %}
+        {% if specialists %}
+        <form class="assign-form assign-all" method="post" action="{% url 'account_reassign' target.pk %}">
+          {% csrf_token %}
+          <label for="spec-all">{% translate "Reassign all to" %}</label>
+          <select id="spec-all" name="specialist" required>
+            <option value="">{% translate "Choose a specialist" %}</option>
+            {% for s in specialists %}<option value="{{ s.pk }}">{{ s.get_full_name|default:s.email }}</option>{% endfor %}
+          </select>
+          <button class="btn btn-primary btn-sm" type="submit">{% translate "Reassign all" %}</button>
+        </form>
+        {% else %}
+          <p class="form-error">{% translate "There is no other active IT specialist. Assign the IT specialist role to someone first." %}</p>
+        {% endif %}
+      {% endif %}
+    </section>
+  {% endif %}
+
+  {% if target.pk != user.pk and target.profile.status != "closed" %}
+  <section class="panel" aria-labelledby="role-title">
+    <header class="panel-head"><h2 id="role-title">{% translate "Role" %}</h2></header>
+    <form class="role-form" method="post" action="{% url 'change_role' target.pk %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.path }}">
+      <label class="visually-hidden" for="role-select">{% translate "Role" %}</label>
+      <select id="role-select" name="role">
+        {% for value, label in roles %}<option value="{{ value }}" {% if target_role == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+      <button class="btn btn-secondary" type="submit">{% translate "Save" %}</button>
+    </form>
+  </section>
+  {% endif %}
+
+  {% if manageable %}
+  <section class="panel" aria-labelledby="access-title">
+    <header class="panel-head"><h2 id="access-title">{% translate "Access" %}</h2></header>
+    {% if target.profile.status == "active" %}
+      <form method="post" action="{% url 'account_block' target.pk %}" class="user-action-form">
+        {% csrf_token %}
+        {% include "includes/field.html" with field=block_form.reason %}
+        <p class="field-help">{% translate "Blocking stops access at once and ends all active sessions. The account can be unblocked later." %}</p>
+        <button class="btn btn-secondary" type="submit" {% if assignments %}disabled aria-describedby="assign-title"{% endif %}>{% translate "Block the account" %}</button>
+      </form>
+    {% elif target.profile.status == "blocked" %}
+      <form method="post" action="{% url 'account_unblock' target.pk %}" class="user-action-form">
+        {% csrf_token %}
+        <p>{% translate "The account is blocked: the person cannot sign in." %}</p>
+        <button class="btn btn-primary" type="submit">{% translate "Unblock the account" %}</button>
+      </form>
+    {% else %}
+      <p>{% translate "The account is closed. Its requests, messages and audit are kept." %}</p>
+    {% endif %}
+  </section>
+
+  {% if target.profile.status != "closed" %}
+  <section class="panel panel-danger" aria-labelledby="close-title">
+    <header class="panel-head"><h2 id="close-title">{% translate "Close the account" %}</h2></header>
+    <p>{% translate "Closing cannot be undone. The person loses access, the email and the nickname are released, the avatar is deleted. Requests, history, chat messages and the audit log are kept. Registering again with the same email creates a new student account without access to this history." %}</p>
+    <form method="post" action="{% url 'account_close' target.pk %}" class="user-action-form" novalidate>
+      {% csrf_token %}
+      {% include "includes/field.html" with field=close_form.reason %}
+      <div class="field checkbox-field{% if close_form.confirm.errors %} field-invalid{% endif %}">
+        <label>{{ close_form.confirm }} {{ close_form.confirm.label }}</label>
+        {% for error in close_form.confirm.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      </div>
+      <button class="btn btn-danger" type="submit" {% if assignments %}disabled aria-describedby="assign-title"{% endif %}>{% translate "Close the account" %}</button>
+    </form>
+  </section>
+  {% endif %}
+  {% endif %}
+
+  <section class="panel" aria-labelledby="audit-title">
+    <header class="panel-head"><h2 id="audit-title">{% translate "Audit log" %}</h2></header>
+    {% if account_actions or role_changes %}
+      <ul class="audit-list">
+        {% for a in account_actions %}
+          <li><time datetime="{{ a.created_at|date:'c' }}">{{ a.created_at|date:"d.m.Y H:i" }}</time> · <strong>{{ a.get_action_display }}</strong> · {% blocktranslate with actor=a.actor.get_full_name|default:a.actor.email %}by {{ actor }}{% endblocktranslate %}{% if a.reason %} · {% translate "Reason" %}: {{ a.reason }}{% endif %}{% if a.action == "close" %} · {% translate "Email at closing" %}: {{ a.email_snapshot }}{% endif %}</li>
+        {% endfor %}
+        {% for r in role_changes %}
+          <li><time datetime="{{ r.changed_at|date:'c' }}">{{ r.changed_at|date:"d.m.Y H:i" }}</time> · <strong>{% translate "Role" %}: {{ r.get_old_role_display }} → {{ r.get_new_role_display }}</strong>{% if r.changed_by %} · {% blocktranslate with actor=r.changed_by.get_full_name|default:r.changed_by.email %}by {{ actor }}{% endblocktranslate %}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="empty-state"><p>{% translate "No actions yet." %}</p></div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

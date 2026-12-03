@@ -14,6 +14,12 @@ class Role(models.TextChoices):
     ADMIN = "admin", _("Administrator")
 
 
+class AccountStatus(models.TextChoices):
+    ACTIVE = "active", _("Active")
+    BLOCKED = "blocked", _("Blocked")
+    CLOSED = "closed", _("Closed")
+
+
 class Profile(models.Model):
     """Пайдаланушының рөлі.
 
@@ -25,6 +31,8 @@ class Profile(models.Model):
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="profile"
     )
     role = models.CharField(max_length=20, choices=Role.choices, default=Role.STUDENT)
+    # Тек accounts.services арқылы өзгереді (block_account / unblock_account / close_account).
+    status = models.CharField(_("account status"), max_length=10, choices=AccountStatus.choices, default=AccountStatus.ACTIVE)
     # Міндетті емес никнейм (қауымдастықта аты-жөнінің орнына көрсетіледі).
     nickname = models.CharField(_("nickname"), max_length=NICKNAME_MAX, blank=True, default="")
     # Бірегейлік кілті: Unicode NFKC + casefold. Бос никнейм — NULL (бірнеше пайдаланушыға рұқсат).
@@ -100,3 +108,34 @@ class LoginThrottle(models.Model):
         verbose_name = _("login throttle")
         verbose_name_plural = _("login throttles")
         indexes = [models.Index(fields=["updated_at"])]
+
+
+class AccountActionKind(models.TextChoices):
+    BLOCK = "block", _("Blocked")
+    UNBLOCK = "unblock", _("Unblocked")
+    CLOSE = "close", _("Closed")
+
+
+class AccountAction(models.Model):
+    """Аккаунтты бұғаттау, бұғаттан шығару және жабу аудиті (NFR-07): кім, кімге, қашан, не, себебі.
+
+    Тек қосылады; өзгертілмейді және жойылмайды. Жабылғанда email босатылады, сондықтан
+    аудитте сол сәттегі email мен аты-жөні сақталады.
+    """
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="account_actions")
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="account_actions_made")
+    action = models.CharField(max_length=10, choices=AccountActionKind.choices)
+    reason = models.TextField(blank=True, max_length=500)
+    email_snapshot = models.EmailField(max_length=254)
+    name_snapshot = models.CharField(max_length=300, blank=True)
+    role_snapshot = models.CharField(max_length=20, choices=Role.choices)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+        verbose_name = _("account action")
+        verbose_name_plural = _("account actions")
+
+    def __str__(self):
+        return f"{self.email_snapshot}: {self.action}"

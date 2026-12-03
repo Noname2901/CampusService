@@ -76,9 +76,14 @@ def visible_tickets(user):
     return queryset.filter(author=user)
 
 
+def _is_active_specialist(user):
+    return bool(user) and active_specialists().filter(pk=user.pk).exists()
+
+
 def active_specialists():
     return (
-        User.objects.filter(is_active=True, profile__role=Role.IT_SPECIALIST)
+        # Бұғатталған және жабылған мамандар жаңа тағайындауларға ұсынылмайды.
+        User.objects.filter(is_active=True, profile__role=Role.IT_SPECIALIST, profile__status="active")
         .order_by("last_name", "first_name", "id")
     )
 
@@ -203,7 +208,7 @@ def assign(ticket, specialist, actor):
         raise PermissionDenied
     if ticket.status not in (Status.NEW, Status.ASSIGNED):
         raise TransitionError(_("A specialist can be assigned only to a new or assigned request."))
-    if specialist is None or not specialist.is_active or get_role(specialist) != Role.IT_SPECIALIST:
+    if not _is_active_specialist(specialist):
         raise TransitionError(_("Choose an active IT specialist."))
     if ticket.assignee_id == specialist.pk:
         raise TransitionError(_("This specialist is already assigned."))
@@ -219,6 +224,30 @@ def assign(ticket, specialist, actor):
     _notify([specialist], entry, NotificationKind.ASSIGNED_TO_YOU)
     # Әр нақты тағайындау — жаңа тарих жазбасы. Сол маманды қайта сақтау қабылданбайды (жоғарыда),
     # сондықтан екінші хат болмайды; қайта тағайындағанда жаңа маман хат алады.
+    _queue_email(MessageKind.TICKET_ASSIGNED, specialist.email, f"ticket_assigned:history:{entry.pk}", ticket)
+    return ticket
+
+
+@transaction.atomic
+def reassign_open(ticket, specialist, actor, note=""):
+    """Әкімші жабылмаған өтінімді (тағайындалды, жұмыста, шешілді) басқа белсенді маманға береді.
+
+    Мәртебе өзгермейді — тек жауапты ауысады. Аккаунтты бұғаттау не жабу алдында қолданылады.
+    """
+    ticket = _locked(ticket)
+    if get_role(actor) != Role.ADMIN:
+        raise PermissionDenied
+    if ticket.status in (Status.NEW, Status.CLOSED) or ticket.assignee_id is None:
+        raise TransitionError(_("Only an open request with a specialist can be reassigned."))
+    if not _is_active_specialist(specialist):
+        raise TransitionError(_("Choose an active IT specialist."))
+    if ticket.assignee_id == specialist.pk:
+        raise TransitionError(_("This specialist is already assigned."))
+    old_assignee = ticket.assignee
+    ticket.assignee = specialist
+    ticket.save(update_fields=["assignee", "updated_at"])
+    entry = _record(ticket, actor, HistoryKind.ASSIGNED, ticket.status, old_assignee=old_assignee, note=note)
+    _notify([specialist], entry, NotificationKind.ASSIGNED_TO_YOU)
     _queue_email(MessageKind.TICKET_ASSIGNED, specialist.email, f"ticket_assigned:history:{entry.pk}", ticket)
     return ticket
 

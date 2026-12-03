@@ -81,6 +81,36 @@ msgstr "Choose an image file."
 msgid "JPEG, PNG or WebP, up to 5 MB, from 64 to 4096 px on each side. The image is cropped to a square."
 msgstr "JPEG, PNG or WebP, up to 5 MB, from 64 to 4096 px on each side. The image is cropped to a square."
 
+msgid "Reason (optional)"
+msgstr "Reason (optional)"
+
+msgid "Reason for closing"
+msgstr "Reason for closing"
+
+msgid "Write the reason for closing the account."
+msgstr "Write the reason for closing the account."
+
+msgid "I understand that closing cannot be undone: the person loses access, the email and the nickname are released."
+msgstr "I understand that closing cannot be undone: the person loses access, the email and the nickname are released."
+
+msgid "Confirm that you want to close the account."
+msgstr "Confirm that you want to close the account."
+
+msgid "This IT specialist still has open requests. Reassign them to another active specialist first."
+msgstr "This IT specialist still has open requests. Reassign them to another active specialist first."
+
+msgid "Only an active account can be blocked."
+msgstr "Only an active account can be blocked."
+
+msgid "Only a blocked account can be unblocked."
+msgstr "Only a blocked account can be unblocked."
+
+msgid "The account is already closed."
+msgstr "The account is already closed."
+
+msgid "Reassigned by the administrator before blocking or closing the previous specialist's account."
+msgstr "Reassigned by the administrator before blocking or closing the previous specialist's account."
+
 msgid "Student"
 msgstr "Student"
 
@@ -92,6 +122,18 @@ msgstr "IT specialist"
 
 msgid "Administrator"
 msgstr "Administrator"
+
+msgid "Active"
+msgstr "Active"
+
+msgid "Blocked"
+msgstr "Blocked"
+
+msgid "Closed"
+msgstr "Closed"
+
+msgid "account status"
+msgstr "account status"
 
 msgid "nickname"
 msgstr "nickname"
@@ -119,6 +161,15 @@ msgstr "login throttle"
 
 msgid "login throttles"
 msgstr "login throttles"
+
+msgid "Unblocked"
+msgstr "Unblocked"
+
+msgid "account action"
+msgstr "account action"
+
+msgid "account actions"
+msgstr "account actions"
 
 msgid "The nickname must be 3 to 32 characters long."
 msgstr "The nickname must be 3 to 32 characters long."
@@ -154,8 +205,25 @@ msgstr[1] "Too many failed attempts. Try again in %(minutes)s minutes."
 msgid "Registration complete. Your role is Student."
 msgstr "Registration complete. Your role is Student."
 
+msgid "The account is blocked. Active sessions are ended."
+msgstr "The account is blocked. Active sessions are ended."
+
+msgid "The account is unblocked."
+msgstr "The account is unblocked."
+
+msgid "The account is closed. Its requests and audit are kept."
+msgstr "The account is closed. Its requests and audit are kept."
+
+msgid "%(n)s request is reassigned."
+msgid_plural "%(n)s requests are reassigned."
+msgstr[0] "%(n)s request is reassigned."
+msgstr[1] "%(n)s requests are reassigned."
+
 msgid "Choose a role from the list."
 msgstr "Choose a role from the list."
+
+msgid "The role of a closed account cannot be changed."
+msgstr "The role of a closed account cannot be changed."
 
 #, python-format
 msgid "Role of %(name)s changed to: %(role)s."
@@ -277,6 +345,7 @@ msgstr "Built-in hint."
 msgid "Write your question."
 msgstr "Write your question."
 
+#, python-format
 msgid "The question is too long: at most %(n)s characters."
 msgstr "The question is too long: at most %(n)s characters."
 
@@ -418,9 +487,6 @@ msgstr "Write a message…"
 
 msgid "Write a message."
 msgstr "Write a message."
-
-msgid "Reason (optional)"
-msgstr "Reason (optional)"
 
 msgid "chat message"
 msgstr "chat message"
@@ -794,14 +860,105 @@ msgstr "New accounts get the Student role. Teacher, IT specialist and administra
 msgid "Already registered?"
 msgstr "Already registered?"
 
-msgid "Every new account is a student. Only an administrator can assign another role; each change is recorded in the audit log."
-msgstr "Every new account is a student. Only an administrator can assign another role; each change is recorded in the audit log."
+msgid "Breadcrumbs"
+msgstr "Breadcrumbs"
+
+msgid "You cannot block, unblock or close your own account."
+msgstr "You cannot block, unblock or close your own account."
+
+msgid "Administrator accounts are protected: they cannot be blocked, unblocked or closed here."
+msgstr "Administrator accounts are protected: they cannot be blocked, unblocked or closed here."
+
+msgid "Open requests of this specialist"
+msgstr "Open requests of this specialist"
+
+msgid "Before blocking, closing or changing the role, reassign these requests to another active IT specialist. Their statuses do not change."
+msgstr "Before blocking, closing or changing the role, reassign these requests to another active IT specialist. Their statuses do not change."
+
+msgid "New specialist for %(number)s"
+msgstr "New specialist for %(number)s"
+
+msgid "Choose a specialist"
+msgstr "Choose a specialist"
+
+msgid "Reassign"
+msgstr "Reassign"
+
+msgid "Reassign all to"
+msgstr "Reassign all to"
+
+msgid "Reassign all"
+msgstr "Reassign all"
+
+msgid "There is no other active IT specialist. Assign the IT specialist role to someone first."
+msgstr "There is no other active IT specialist. Assign the IT specialist role to someone first."
+
+msgid "Save"
+msgstr "Save"
+
+msgid "Access"
+msgstr "Access"
+
+msgid "Blocking stops access at once and ends all active sessions. The account can be unblocked later."
+msgstr "Blocking stops access at once and ends all active sessions. The account can be unblocked later."
+
+msgid "Block the account"
+msgstr "Block the account"
+
+msgid "The account is blocked: the person cannot sign in."
+msgstr "The account is blocked: the person cannot sign in."
+
+msgid "Unblock the account"
+msgstr "Unblock the account"
+
+msgid "The account is closed. Its requests, messages and audit are kept."
+msgstr "The account is closed. Its requests, messages and audit are kept."
+
+msgid "Close the account"
+msgstr "Close the account"
+
+msgid "Closing cannot be undone. The person loses access, the email and the nickname are released, the avatar is deleted. Requests, history, chat messages and the audit log are kept. Registering again with the same email creates a new student account without access to this history."
+msgstr "Closing cannot be undone. The person loses access, the email and the nickname are released, the avatar is deleted. Requests, history, chat messages and the audit log are kept. Registering again with the same email creates a new student account without access to this history."
+
+msgid "Audit log"
+msgstr "Audit log"
+
+#, python-format
+msgid "by %(actor)s"
+msgstr "by %(actor)s"
+
+msgid "Reason"
+msgstr "Reason"
+
+msgid "Email at closing"
+msgstr "Email at closing"
+
+msgid "No actions yet."
+msgstr "No actions yet."
+
+msgid "Every new account is a student. Only an administrator can assign another role, block, unblock or close an account; each action is recorded in the audit log."
+msgstr "Every new account is a student. Only an administrator can assign another role, block, unblock or close an account; each action is recorded in the audit log."
 
 msgid "Search by name or email"
 msgstr "Search by name or email"
 
+msgid "Name or email…"
+msgstr "Name or email…"
+
+msgid "All roles"
+msgstr "All roles"
+
+msgid "Account status"
+msgstr "Account status"
+
+msgid "All statuses"
+msgstr "All statuses"
+
 msgid "Search"
 msgstr "Search"
+
+msgid "Reset filters"
+msgstr "Reset filters"
 
 msgid "You cannot change your own role."
 msgstr "You cannot change your own role."
@@ -810,8 +967,11 @@ msgstr "You cannot change your own role."
 msgid "Role of %(name)s"
 msgstr "Role of %(name)s"
 
-msgid "Save"
-msgstr "Save"
+msgid "Manage"
+msgstr "Manage"
+
+msgid "Audit"
+msgstr "Audit"
 
 msgid "No users found."
 msgstr "No users found."
@@ -886,9 +1046,6 @@ msgstr "Print"
 
 msgid "QR code to the classroom passport"
 msgstr "QR code to the classroom passport"
-
-msgid "Breadcrumbs"
-msgstr "Breadcrumbs"
 
 msgid "Type"
 msgstr "Type"
@@ -1339,9 +1496,6 @@ msgstr "Solution"
 msgid "Actions"
 msgstr "Actions"
 
-msgid "Reassign"
-msgstr "Reassign"
-
 msgid "Assign"
 msgstr "Assign"
 
@@ -1523,9 +1677,6 @@ msgstr "The workstation does not belong to the chosen classroom."
 msgid "Request number"
 msgstr "Request number"
 
-msgid "Choose a specialist"
-msgstr "Choose a specialist"
-
 msgid "Choose an active IT specialist."
 msgstr "Choose an active IT specialist."
 
@@ -1549,9 +1700,6 @@ msgstr "Assigned"
 
 msgid "Solved"
 msgstr "Solved"
-
-msgid "Closed"
-msgstr "Closed"
 
 msgid "author"
 msgstr "author"
@@ -1633,6 +1781,9 @@ msgstr "A specialist can be assigned only to a new or assigned request."
 
 msgid "This specialist is already assigned."
 msgstr "This specialist is already assigned."
+
+msgid "Only an open request with a specialist can be reassigned."
+msgstr "Only an open request with a specialist can be reassigned."
 
 msgid "Only an assigned request can be taken into work."
 msgstr "Only an assigned request can be taken into work."
