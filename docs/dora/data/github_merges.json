@@ -1,0 +1,105 @@
+{
+  "source": "GitHub REST API: repos/Noname2901/CampusService/pulls, repos/Noname2901/CampusService/actions/runs (branch=main, event=push)",
+  "fetched_at": "2026-12-03T18:11:14Z",
+  "merges": [
+    {
+      "pr": 38,
+      "sha": "66c9608",
+      "merged_at": "2026-12-02T02:57:04Z",
+      "title": "feat: 4-кезең — Render конфигурациясы, HTTPS, кіруді шектеу, күнделікті көшірме",
+      "ci_run_id": 46798910656,
+      "ci_conclusion": "success",
+      "ci_completed_at": "2026-12-02T02:59:23Z"
+    },
+    {
+      "pr": 39,
+      "sha": "e5c9bd3",
+      "merged_at": "2026-12-02T04:44:32Z",
+      "title": "feat(ui): кабинет, навигация және кезек редизайны",
+      "ci_run_id": 46812037852,
+      "ci_conclusion": "success",
+      "ci_completed_at": "2026-12-02T04:47:12Z"
+    },
+    {
+      "pr": 40,
+      "sha": "f01a37a",
+      "merged_at": "2026-12-02T05:09:36Z",
+      "title": "feat: 5-кезең — аудитория паспорты және QR тақтайша",
+      "ci_run_id": 46815042403,
+      "ci_conclusion": "success",
+      "ci_completed_at": "2026-12-02T05:12:40Z"
+    },
+    {
+      "pr": 41,
+      "sha": "5e0c0f2",
+      "merged_at": "2026-12-02T05:46:10Z",
+      "title": "Этап 6: личные дедлайны и email-уведомления (outbox)",
+      "ci_run_id": 46819539484,
+      "ci_conclusion": "success",
+      "ci_completed_at": "2026-12-02T05:49:09Z"
+    },
+    {
+      "pr": 42,
+      "sha": "dfcd27c",
+      "merged_at": "2026-12-02T07:33:56Z",
+      "title": "Этап 7: студенческое сообщество — общий чат и друзья",
+      "ci_run_id": 46833697249,
+      "ci_conclusion": "success",
+      "ci_completed_at": "2026-12-02T07:37:24Z"
+    },
+    {
+      "pr": 43,
+      "sha": "5265531",
+      "merged_at": "2026-12-02T10:45:00Z",
+      "title": "Главная страница: цифровой кампус, карта корпусов и «Бағдар»",
+      "ci_run_id": 46864311191,
+      "ci_conclusion": "success",
+      "ci_completed_at": "2026-12-02T10:47:59Z"
+    },
+    {
+      "pr": 45,
+      "sha": "0edc268",
+      "merged_at": "2026-12-02T17:35:28Z",
+      "title": "БАҒДАР: персональный ИИ-помощник (только чтение), модель через переменные Render",
+      "ci_run_id": 46933921662,
+      "ci_conclusion": "success",
+      "ci_completed_at": "2026-12-02T17:39:44Z"
+    },
+    {
+      "pr": 44,
+      "sha": "5ebd93f",
+      "merged_at": "2026-12-02T18:36:32Z",
+      "title": "Профиль: редактирование, никнейм (NFKC + casefold) и аватар",
+      "ci_run_id": 46942461516,
+      "ci_conclusion": "success",
+      "ci_completed_at": "2026-12-02T18:41:43Z"
+    },
+    {
+      "pr": 46,
+      "sha": "88bb64a",
+      "merged_at": "2026-12-03T14:18:04Z",
+      "title": "Пользователи и роли: поиск, фильтры, блокировка, разблокировка и закрытие аккаунтов",
+      "ci_run_id": 47125101820,
+      "ci_conclusion": "success",
+      "ci_completed_at": "2026-12-03T14:22:36Z"
+    },
+    {
+      "pr": 47,
+      "sha": "0ffca10",
+      "merged_at": "2026-12-03T15:25:48Z",
+      "title": "Проверка релиза: метаданные аватаров в R2, CI-тесты путей SMTP и S3, README и протокол 7.1",
+      "ci_run_id": 47138446114,
+      "ci_conclusion": "success",
+      "ci_completed_at": "2026-12-03T15:30:03Z"
+    },
+    {
+      "pr": 48,
+      "sha": "3107201",
+      "merged_at": "2026-12-03T17:41:27Z",
+      "title": "Документация релиза и портфолио: протокол 7.1, архитектура, ЛЗ 1–15",
+      "ci_run_id": 47165276547,
+      "ci_conclusion": "success",
+      "ci_completed_at": "2026-12-03T17:45:54Z"
+    }
+  ]
+}

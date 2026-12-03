@@ -52,6 +52,8 @@ jobs:
         run: python manage.py collectstatic --noinput
       - name: Тесттер
         run: python manage.py test tests -v 2
+      - name: DORA есебі деректермен сәйкес (ЛЗ10)
+        run: python3 scripts/dora_metrics.py --check
 
   compose:
     name: Docker Compose және деректердің сақталуы
