@@ -17,7 +17,7 @@ flowchart LR
   C -->|pg_dump| B1[("Cloudflare R2<br/>көшірмелер bucket")]
   W -->|аватарлар| B2[("Cloudflare R2<br/>campusservice-avatars")]
   W -->|SMTP 587| M["Пошта провайдері"]
-  W -.->|бапталса| L["LLM API<br/>(«Бағдар», ADR-0005)"]
+  W -.->|BAGDAR_LLM_* берілсе| L["LLM API<br/>(«Бағдар», ADR-0005)"]
 ```
 
 ## Қосымшалар (`src/`)
@@ -42,7 +42,7 @@ flowchart LR
 | Күнделікті көшірме | Cloudflare R2, 30 күн | `BACKUP_S3_*` |
 | Аватарлар | Бөлек R2 bucket, жабық; сайт арқылы тек кірген пайдаланушыларға | `AVATAR_S3_*` |
 | Email | SMTP (587 STARTTLS не 465 SSL) | `EMAIL_*`, `DEFAULT_FROM_EMAIL`, `IT_DUTY_EMAIL` |
-| «Бағдар» моделі | OpenAI-үйлесімді API, қазір бапталмаған | `BAGDAR_LLM_*` |
+| «Бағдар» моделі | OpenAI-үйлесімді API. Production-да модель бапталғаны бөлек расталмаған: `BAGDAR_LLM_*` мәндерін Render Environment-те тексеру керек; бос болса — модельсіз режим (кеңестер + өтінім мәртебесі) | `BAGDAR_LLM_*` |
 
 Құпиялар репозиторийде жоқ: `render.yaml`-да олар `sync: false`, мәндерін жоба иесі Render Dashboard-та енгізеді.
 
