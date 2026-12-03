@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" font-family="sans-serif" font-size="12">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="422" viewBox="0 0 640 422" font-family="sans-serif" font-size="12">
 <title>Lead time: merge → бірінші Live, минут</title>
-<rect width="640" height="400" fill="#ffffff"/>
+<rect width="640" height="422" fill="#ffffff"/>
 <text x="10" y="20" font-weight="bold" fill="#111a2e">Lead time: merge → бірінші Live (мин, ±1)</text>
-<text x="10" y="49" fill="#111a2e">#38 66c9608</text>
-<rect x="150" y="34" width="430.0" height="22" fill="#8e99b2"/>
+<text x="10" y="49" fill="#111a2e">#38 66c9608*</text>
+<rect x="150" y="34" width="430.0" height="22" fill="#1f4fd8"/>
 <text x="586.0" y="49" fill="#111a2e">61</text>
 <text x="10" y="79" fill="#111a2e">#39 e5c9bd3</text>
-<rect x="150" y="64" width="17.4" height="22" fill="#1f4fd8"/>
+<rect x="150" y="64" width="17.4" height="22" fill="#8e99b2"/>
 <text x="173.4" y="79" fill="#111a2e">2</text>
 <text x="10" y="109" fill="#111a2e">#40 f01a37a</text>
 <rect x="150" y="94" width="9.9" height="22" fill="#e0b84a"/>
@@ -15,7 +15,7 @@
 <rect x="150" y="124" width="5.9" height="22" fill="#e0b84a"/>
 <text x="161.9" y="139" fill="#111a2e">1</text>
 <text x="10" y="169" fill="#111a2e">#42 dfcd27c</text>
-<rect x="150" y="154" width="28.7" height="22" fill="#1f4fd8"/>
+<rect x="150" y="154" width="28.7" height="22" fill="#8e99b2"/>
 <text x="184.7" y="169" fill="#111a2e">4</text>
 <text x="10" y="199" fill="#111a2e">#43 5265531</text>
 <rect x="150" y="184" width="21.2" height="22" fill="#1f4fd8"/>
@@ -24,21 +24,22 @@
 <rect x="150" y="214" width="10.8" height="22" fill="#e0b84a"/>
 <text x="166.8" y="229" fill="#111a2e">2</text>
 <text x="10" y="259" fill="#111a2e">#44 5ebd93f</text>
-<rect x="150" y="244" width="38.6" height="22" fill="#1f4fd8"/>
+<rect x="150" y="244" width="38.6" height="22" fill="#8e99b2"/>
 <text x="194.6" y="259" fill="#111a2e">5</text>
 <text x="10" y="289" fill="#111a2e">#46 88bb64a</text>
-<rect x="150" y="274" width="34.8" height="22" fill="#1f4fd8"/>
+<rect x="150" y="274" width="34.8" height="22" fill="#8e99b2"/>
 <text x="190.8" y="289" fill="#111a2e">5</text>
 <text x="10" y="319" fill="#111a2e">#47 0ffca10</text>
-<rect x="150" y="304" width="50.8" height="22" fill="#1f4fd8"/>
+<rect x="150" y="304" width="50.8" height="22" fill="#8e99b2"/>
 <text x="206.8" y="319" fill="#111a2e">7</text>
 <text x="10" y="349" fill="#111a2e">#48 3107201</text>
-<rect x="150" y="334" width="39.2" height="22" fill="#1f4fd8"/>
+<rect x="150" y="334" width="39.2" height="22" fill="#8e99b2"/>
 <text x="195.2" y="349" fill="#111a2e">6</text>
+<text x="10" y="404" fill="#111a2e">* бірінші deploy (Render сервисі жасалғанда)</text>
 <rect x="10" y="374" width="12" height="12" fill="#1f4fd8"/>
 <text x="28" y="385" fill="#111a2e">CI-дан кейін</text>
-<rect x="210" y="374" width="12" height="12" fill="#e0b84a"/>
-<text x="228" y="385" fill="#111a2e">CI аяқталмай</text>
-<rect x="410" y="374" width="12" height="12" fill="#8e99b2"/>
-<text x="428" y="385" fill="#111a2e">бірінші deploy</text>
+<rect x="200" y="374" width="12" height="12" fill="#e0b84a"/>
+<text x="218" y="385" fill="#111a2e">CI аяқталмай</text>
+<rect x="390" y="374" width="12" height="12" fill="#8e99b2"/>
+<text x="408" y="385" fill="#111a2e">сол минутта, реті белгісіз</text>
 </svg>

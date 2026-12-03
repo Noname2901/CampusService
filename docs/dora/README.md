@@ -20,6 +20,6 @@
 | Сборка | **Иә** | `docker compose build` (Compose job), `collectstatic`. Production образын Render өзі Dockerfile-дан жинайды |
 | Тәуелділіктерді сканерлеу | **Жоқ (CI-да)** | Trivy мен Gitleaks бір рет қолмен іске қосылған (ЛЗ7: [scan_results.md](../security/scan_results.md), [gitleaks-report.json](../security/gitleaks-report.json)); CI қадамы жоқ |
 | Артефактты жариялау | **Жоқ** | `upload-artifact`, тіркеуге образ жариялау не GitHub Release жоқ |
-| `main`-ды қорғау | **Жоқ** | GitHub API: `branches/main` → `protected: false`; branch protection жеке репозиторийде тегін тарифта қолжетімсіз (API 403 «Upgrade to GitHub Pro or make this repository public»). Ішінара орнын басатыны: Render `autoDeployTrigger: checksPass` — бірақ 11 SHA-ның 3-еуінде бірінші deploy CI аяқталмай басталған ([dashboard.md](dashboard.md)) |
+| `main`-ды қорғау | **Жоқ** | GitHub API: `branches/main` → `protected: false`; branch protection жеке репозиторийде тегін тарифта қолжетімсіз (API 403 «Upgrade to GitHub Pro or make this repository public»). Ішінара орнын басатыны: Render `autoDeployTrigger: checksPass`. 11 SHA бойынша бірінші deploy: 2 — CI-дан кейін, 3 — CI аяқталмай, 6 — CI-мен бір минутта (реті белгісіз) ([dashboard.md](dashboard.md)) |
 | CD | **Иә** | Render Blueprint: `autoDeployTrigger: checksPass`, `preDeployCommand: python manage.py migrate --noinput`, `/health/` health check |
 | DORA есебін тексеру | **Иә (осы PR)** | CI қадамы `python3 scripts/dora_metrics.py --check` |
