@@ -1,0 +1,48 @@
+
+
+  █ THRESHOLDS 
+
+    failures
+    ✓ 'rate<0.01' rate=0.00%
+
+    read_ms
+    ✗ 'p(95)<2000' p(95)=3.4s
+
+    write_ms
+    ✗ 'p(95)<3000' p(95)=3.34s
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 6682    11.058335/s
+    checks_succeeded...: 100.00% 6682 out of 6682
+    checks_failed......: 0.00%   0 out of 6682
+
+    ✓ login 302
+    ✓ read 200
+    ✓ create 302
+
+    CUSTOM
+    failures.......................: 0.00%  0 out of 6529
+    read_ms........................: avg=2.9s  med=2.89s p(90)=3.3s  p(95)=3.4s  max=4.01s  count=5356
+    write_ms.......................: avg=2.79s med=2.79s p(90)=3.24s p(95)=3.34s max=3.89s  count=1173
+
+    HTTP
+    http_req_duration..............: avg=2.96s med=2.88s p(90)=3.3s  p(95)=3.42s max=21.28s count=7922
+      { expected_response:true }...: avg=2.96s med=2.88s p(90)=3.3s  p(95)=3.42s max=21.28s count=7922
+    http_req_failed................: 0.00%  0 out of 7922
+    http_reqs......................: 7922   13.110465/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.54s med=3.99s p(90)=6.59s p(95)=6.99s max=28.11s count=6632
+    iterations.....................: 6632   10.975587/s
+    vus............................: 6      min=6         max=50
+    vus_max........................: 50     min=50        max=50
+
+    NETWORK
+    data_received..................: 312 MB 516 kB/s
+    data_sent......................: 2.2 MB 3.6 kB/s
+
+
+
+time="2026-12-03T19:00:07Z" level=error msg="thresholds on metrics 'read_ms, write_ms' have been crossed"

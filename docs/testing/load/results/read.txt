@@ -1,0 +1,43 @@
+
+
+  █ THRESHOLDS 
+
+    failures
+    ✓ 'rate<0.01' rate=0.00%
+
+    read_ms
+    ✗ 'p(95)<1000' p(95)=1.49s
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4027    13.312955/s
+    checks_succeeded...: 100.00% 4027 out of 4027
+    checks_failed......: 0.00%   0 out of 4027
+
+    ✓ login 302
+    ✓ read 200
+
+    CUSTOM
+    failures.......................: 0.00%  0 out of 3751
+    read_ms........................: avg=1.16s med=1.18s p(90)=1.4s p(95)=1.49s max=2s     count=3751
+
+    HTTP
+    http_req_duration..............: avg=1.24s med=1.17s p(90)=1.4s p(95)=1.5s  max=12.69s count=4057
+      { expected_response:true }...: avg=1.24s med=1.17s p(90)=1.4s p(95)=1.5s  max=12.69s count=4057
+    http_req_failed................: 0.00%  0 out of 4057
+    http_reqs......................: 4057   13.412133/s
+
+    EXECUTION
+    iteration_duration.............: avg=2.26s med=2.18s p(90)=2.4s p(95)=2.5s  max=15.69s count=3997
+    iterations.....................: 3997   13.213778/s
+    vus............................: 5      min=5         max=30
+    vus_max........................: 30     min=30        max=30
+
+    NETWORK
+    data_received..................: 172 MB 568 kB/s
+    data_sent......................: 727 kB 2.4 kB/s
+
+
+
+time="2026-12-03T18:41:54Z" level=error msg="thresholds on metrics 'read_ms' have been crossed"
