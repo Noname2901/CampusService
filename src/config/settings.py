@@ -186,6 +186,9 @@ if AVATAR_S3_BUCKET:
             "querystring_auth": True,
             "file_overwrite": False,
             "location": env("AVATAR_S3_PREFIX", "avatars"),
+            # Аватар әрқашан WebP (accounts.profile.process_avatar). Python 3.12 slim образында
+            # mimetypes .webp-ті білмейді, сондықтан түрі анық беріледі (әйтпесе application/octet-stream).
+            "object_parameters": {"ContentType": "image/webp", "CacheControl": "private, max-age=604800"},
         },
     }
 else:

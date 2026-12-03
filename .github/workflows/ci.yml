@@ -38,8 +38,8 @@ jobs:
           cache: pip
       - name: gettext және PostgreSQL клиенті (pg_dump, pg_restore)
         run: sudo apt-get update && sudo apt-get install -y gettext postgresql-client
-      - name: Тәуелділіктер
-        run: pip install -r requirements.txt
+      - name: Тәуелділіктер (+ S3 эмуляторы moto, тек тесттерге)
+        run: pip install -r requirements-dev.txt
       - name: Аударма файлдары .po-мен сәйкес
         run: |
           cd src && python ../manage.py compilemessages
