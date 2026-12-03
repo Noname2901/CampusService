@@ -122,6 +122,7 @@
 - «Бағдар»: production-дағы модель конфигурациясы бөлек расталмаған — Render Environment-те `BAGDAR_LLM_BASE_URL` және `BAGDAR_LLM_MODEL` берілгенін тексеру керек; бос болса, модельсіз режим жұмыс істейді (кеңестер + өтінім мәртебесі). Тірі модельдің жауабы тексерілмеген ([ADR-0005](docs/adr/0005-bagdar-assistant.md)).
 - Чат хабарламаларын сақтау мерзімі шешілмеген (product-plan.md, 9-бөлім, 3-сұрақ): автоматты жою жоқ.
 - `v0.1.0` тегі репозиторийде жоқ (жоба иесінің қарауынан кейін).
+- Жүктеме (ЛЗ11, тек жергілікті тест стенді, Render шектеулерімен): NFR-02 өтті, NFR-01 және NFR-03 p95 бойынша өтпеді ([есеп](docs/testing/load/load-test-report.md)); басқа команданың UAT-і өткізілмеді.
 - ЛЗ портфолиосындағы олқылықтар: [docs/labs/README.md](docs/labs/README.md).
 
 ### Жоспарланғаны
@@ -439,6 +440,7 @@ cd src && python ../manage.py compilemessages
 | Қауіпсіздік: STRIDE, RAID, сканерлеу (ЛЗ7) | [docs/security/](docs/security/) |
 | SoW, SLA/SLO, бюджет (ЛЗ8) | [docs/contracts/sow.md](docs/contracts/sow.md), [docs/sla/sla_slo.md](docs/sla/sla_slo.md), [docs/finmodel/](docs/finmodel/) |
 | Спринттер және ағын метрикалары (ЛЗ9) | [docs/sprints/](docs/sprints/) |
+| Тестілеу жоспары, UAT, runbook, postmortem, жүктеме тесті (ЛЗ11) | [docs/testing/](docs/testing/test-plan.md) |
 
 ## Жұмыс тәртібі
 

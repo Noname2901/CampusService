@@ -1,0 +1,15 @@
+# Жүктеме тестінің стенді (ЛЗ11): Render тарифтеріне жақын шектеулер.
+# web: 0.5 CPU / 512 MB, 2 gunicorn worker (render.yaml: 0.5c-512mb, WEB_CONCURRENCY=2);
+# db: 0.1 CPU / 256 MB (render.yaml: PostgreSQL 0.1c-256mb).
+# Іске қосу: docker compose -f compose.yaml -f compose.load.yaml up -d --build
+services:
+  web:
+    cpus: 0.5
+    mem_limit: 512m
+    environment:
+      WEB_CONCURRENCY: "2"
+      IT_DUTY_EMAIL: ""
+      OUTBOX_WORKER: "0"
+  db:
+    cpus: 0.1
+    mem_limit: 256m
