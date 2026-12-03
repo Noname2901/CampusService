@@ -1,0 +1,3 @@
+# Тек тесттерге (CI «Django тесттері» қадамы). Production образына кірмейді.
+-r requirements.txt
+moto[s3,server]==5.2.6
