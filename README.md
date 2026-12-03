@@ -6,11 +6,18 @@
 
 Толық сипаттама мен әзірлеу кезеңдері: [docs/product-plan.md](docs/product-plan.md).
 
+| | |
+| --- | --- |
+| Жұмыс істейтін сайт | **https://campusservice.onrender.com** |
+| Архитектура | [docs/architecture.md](docs/architecture.md) |
+| Шығарылым хаттамасы (7.1) | [docs/release/protocol-7.1.md](docs/release/protocol-7.1.md) |
+| Портфолио: ЛЗ 1–15 | [docs/labs/README.md](docs/labs/README.md) |
+
 ## Жобаның күйі
 
 ### Репозиторийде расталғаны
 
-- ЛЗ1–ЛЗ9 құжаттары мен артефакттары (төмендегі тізім).
+- ЛЗ1–ЛЗ9 құжаттары мен артефакттары; толық тізімі мен олқылықтары — [docs/labs/README.md](docs/labs/README.md).
 - 18 User Story (CS-01–CS-18) және 15 функционалдық емес талап.
 - GitHub Issue үлгілері (`.github/ISSUE_TEMPLATE`).
 - ЛЗ6 болжамының деректері, ноутбугы және нәтижелері.
@@ -102,23 +109,24 @@
 
 ### Production (Render) — 03.12.2026 расталғаны
 
-- Сайт жұмыс істейді: https://campusservice.onrender.com (HTTPS, `Strict-Transport-Security` бар).
-- `/health/` → `{"status": "ok", "database": "postgresql"}`: production-дағы PostgreSQL қосылған.
-- `main`-нің соңғы нұсқасы (PR #46-ға дейін) іске қосылған: профиль, «Бағдар», аккаунттарды басқару маршруттары жауап береді.
-- CI-да расталғаны: өтінімнің толық циклі рөлдер бойынша (`tests.test_ticket_flow`), аватар S3/R2 жолы S3 эмуляторымен және еске салғыш нақты SMTP бэкенді арқылы тест SMTP серверімен (`tests.test_release_paths`).
+- Render-де Live: `main` коммиті `0ffca10` (PR #47). CI сол коммитте сәтті: [Actions run 47138446114](https://github.com/Noname2901/CampusService/actions/runs/47138446114).
+- https://campusservice.onrender.com HTTPS арқылы ашылады, `Strict-Transport-Security` бар; `/health/` → `{"status": "ok", "database": "postgresql"}`.
+- Өтінімнің толық циклі екі құрылғыда: **NUR-2026-00005** «Жабылды» мәртебесіне дейін өтті (жоба иесі растады).
+- Аватар R2 арқылы жұмыс істейді және SMTP арқылы дедлайн еске салғышы келді (жоба иесі растады).
+- CI-да: өтінім циклі рөлдер бойынша (`tests.test_ticket_flow`), аватардың S3/R2 жолы (S3 эмуляторы) және еске салғыштың SMTP жолы (`tests.test_release_paths`).
+- Толығырақ және дәлелдердің күйі: [docs/release/protocol-7.1.md](docs/release/protocol-7.1.md).
 
-### Әзірге жоқ (иесінің тексеруін күтеді)
+### Әзірге жоқ
 
-- Шығарылым критерийі (7.1): 1–2-тармақтар ішінара расталды (жоғарыда); 3–5-тармақтар — екі құрылғыдағы толық цикл және хаттама: [docs/release/protocol-7.1.md](docs/release/protocol-7.1.md).
-- Нақты R2 bucket-ке аватар жүктеу Render-де тексерілмеген: `AVATAR_S3_*` енгізілгені белгісіз («Аватарлар: R2»).
-- Нақты SMTP арқылы хат жеткізу Render-де тексерілмеген: `EMAIL_*` мәндерін жоба иесі енгізеді («Email баптау»).
+- 7.1 хаттамасының дәлелдері: әзірлеуші ноутбугының өшірулі екені, құрылғылардың атауы, 01–04 скриншоттары берілмеген; аватардың қайта deploy-дан кейін сақталуы және «Шығыс хаттар» жазбасы тіркелмеген.
 - «Бағдар» тірі модельмен тексерілмеген: провайдер таңдалмаған (ADR-0005). Production-да модельсіз режим (кеңестер + өтінім мәртебесі).
 - Чат хабарламаларын сақтау мерзімі шешілмеген (product-plan.md, 9-бөлім, 3-сұрақ): автоматты жою жоқ.
-- `v0.1.0` тегі репозиторийде жоқ.
+- `v0.1.0` тегі репозиторийде жоқ (жоба иесінің қарауынан кейін).
+- ЛЗ портфолиосындағы олқылықтар: [docs/labs/README.md](docs/labs/README.md).
 
 ### Жоспарланғаны
 
-1. **`v0.1.0` тегі** — 7.1 хаттамасы толтырылғаннан кейін.
+1. **`v0.1.0` тегі** — 7.1 хаттамасының дәлелдері толықтырылып, жоба иесі қарағаннан кейін.
 2. **«Бағдар» — өтінім санатын ұсыну (ЛЗ-12):** кілт сөздер ережелерімен салыстырып бағалау жоспарланған, замерлер әлі жүргізілмеген ([bagdar-lz12-plan.md](docs/ai/bagdar-lz12-plan.md)).
 3. «Бағдар» модель провайдері — иесінің шешімі ([ADR-0005](docs/adr/0005-bagdar-assistant.md)).
 
@@ -416,6 +424,9 @@ cd src && python ../manage.py compilemessages
 | Тақырып | Файл |
 | --- | --- |
 | Өнім жоспары және кезеңдер | [docs/product-plan.md](docs/product-plan.md) |
+| Архитектура | [docs/architecture.md](docs/architecture.md) |
+| Шығарылым хаттамасы (7.1) | [docs/release/protocol-7.1.md](docs/release/protocol-7.1.md) |
+| Портфолио: ЛЗ 1–15 | [docs/labs/README.md](docs/labs/README.md) |
 | «Бағдар» ЛЗ-12 бағалау жоспары | [docs/ai/bagdar-lz12-plan.md](docs/ai/bagdar-lz12-plan.md) |
 | Талаптарға шолу (ЛЗ4) | [docs/requirements/README.md](docs/requirements/README.md) |
 | Backlog және User Story | [docs/requirements/backlog.md](docs/requirements/backlog.md), [issues/](docs/requirements/issues/) |
