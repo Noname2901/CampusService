@@ -1,5 +1,8 @@
 {% load i18n %}<footer class="site-footer">
-  <div class="container">
+  <div class="container footer-inner">
     <p>{% translate "CampusService is a student project. Nur University is fictional." %}</p>
+    <nav class="footer-nav" aria-label="{% translate 'Help' %}">
+      <a href="{% url 'safety_support' %}"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-shield"></use></svg>{% translate "Safety and support" %}</a>
+    </nav>
   </div>
 </footer>

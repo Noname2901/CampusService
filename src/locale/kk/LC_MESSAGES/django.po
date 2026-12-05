@@ -561,6 +561,42 @@ msgstr "Достыққа сұрау қабылданды."
 msgid "The friend request is declined."
 msgstr "Достыққа сұрау қабылданбады."
 
+msgid "Unified emergency dispatch service"
+msgstr "ТЖ бірыңғай кезекшілік-диспетчерлік қызметі"
+
+msgid "Any emergency: fire, accident, threat to life."
+msgstr "Кез келген төтенше жағдай: өрт, апат, өмірге қауіп."
+
+msgid "Police"
+msgstr "Полиция"
+
+msgid "Crime, violence, public order."
+msgstr "Құқықбұзушылық, зорлық-зомбылық, қоғамдық тәртіп."
+
+msgid "Firefighting service"
+msgstr "Өрт сөндіру қызметі"
+
+msgid "Fire, smoke, the smell of burning."
+msgstr "Өрт, түтін, күйік иісі."
+
+msgid "Emergency medical care"
+msgstr "Жедел медициналық жәрдем"
+
+msgid "Injury, loss of consciousness, a sudden illness."
+msgstr "Жарақат, есінен тану, кенет ауырып қалу."
+
+msgid "Gas emergency service"
+msgstr "Газдың авариялық қызметі"
+
+msgid "The smell of gas or a gas leak."
+msgstr "Газ иісі не газдың шығуы."
+
+msgid "Psychological assistance service"
+msgstr "Психологиялық көмек қызметі"
+
+msgid "When you need to talk to a psychologist."
+msgstr "Психологпен сөйлесу қажет болғанда."
+
 msgid "Personal deadlines"
 msgstr "Жеке дедлайндар"
 
@@ -776,7 +812,6 @@ msgstr "Маған тағайындалған өтінімдер"
 msgid "No open requests are assigned to you."
 msgstr "Сізге тағайындалған ашық өтінім жоқ."
 
-#| msgid "This student has sent you a friend request."
 msgid "The queue has no new requests."
 msgstr "Кезекте жаңа өтінім жоқ."
 
@@ -816,14 +851,12 @@ msgstr "Есептік жазбаңыз жоқ па?"
 msgid "Avatar"
 msgstr "Аватар"
 
-#| msgid "Check the solution"
 msgid "Change the photo"
 msgstr "Суретті өзгерту"
 
 msgid "JPEG, PNG or WebP · up to 5 MB"
 msgstr "JPEG, PNG не WebP · 5 МБ дейін"
 
-#| msgid "Save the profile"
 msgid "Save the photo"
 msgstr "Суретті сақтау"
 
@@ -1220,7 +1253,6 @@ msgstr "Студент табылмады."
 msgid "Open Bagdar assistant"
 msgstr "Бағдар көмекшісін ашу"
 
-#| msgid "Choose a building first"
 msgid "The main building of Nur University"
 msgstr "«Нұр» университетінің бас корпусы"
 
@@ -1324,6 +1356,36 @@ msgstr "Кіріп, өтінім жіберу"
 msgid "Close the hint"
 msgstr "Кеңесті жабу"
 
+msgid "Safety and support"
+msgstr "Қауіпсіздік және қолдау"
+
+msgid "If someone’s life or health is at risk, call the emergency services first. CampusService does not receive emergency calls."
+msgstr "Біреудің өміріне не денсаулығына қауіп төнсе, алдымен шұғыл қызметтерге қоңырау шалыңыз. CampusService шұғыл қоңырауларды қабылдамайды."
+
+msgid "Emergency numbers in Kazakhstan"
+msgstr "Қазақстанның шұғыл қызметтерінің нөмірлері"
+
+#, python-format
+msgid "Call %(number)s: %(name)s"
+msgstr "%(number)s нөміріне қоңырау шалу: %(name)s"
+
+msgid "Source:"
+msgstr "Дереккөз:"
+
+msgid "gov.kz — “About Kazakhstan”, section “Useful Phone Numbers in Kazakhstan”"
+msgstr "gov.kz — «Қазақстан туралы», «Қазақстандағы пайдалы телефон нөмірлері» бөлімі"
+
+#, python-format
+msgid "Checked on %(date)s."
+msgstr "Тексерілген күні: %(date)s."
+
+#| msgid "Report a problem in a classroom"
+msgid "A technical problem in a classroom?"
+msgstr "Аудиторияда техникалық ақау бар ма?"
+
+msgid "A projector, a computer or Wi-Fi does not work — this is not an emergency. Send a request to the IT service of the university."
+msgstr "Проектор, компьютер не Wi-Fi істемейді — бұл төтенше жағдай емес. Университеттің IT қызметіне өтінім жіберіңіз."
+
 msgid "Delete the deadline"
 msgstr "Дедлайнды жою"
 
@@ -1376,11 +1438,9 @@ msgstr "Өткен"
 msgid "Quick navigation"
 msgstr "Жылдам навигация"
 
-#| msgid "My cabinet"
 msgid "Cabinet"
 msgstr "Кабинет"
 
-#| msgid "Queues"
 msgid "Queue"
 msgstr "Кезек"
 
@@ -1392,6 +1452,9 @@ msgstr "Негізгі мәзір"
 
 msgid "Close menu"
 msgstr "Мәзірді жабу"
+
+msgid "Help"
+msgstr "Көмек"
 
 msgid "CampusService is a student project. Nur University is fictional."
 msgstr "CampusService — оқу жобасы. «Нұр» университеті ойдан шығарылған."

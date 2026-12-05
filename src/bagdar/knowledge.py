@@ -33,6 +33,10 @@ Verified facts about the site:
   The sign-in email and the role do not change there. Students can be found by name or nickname.
 - Friends: on another student's profile you can send a friend request; the recipient accepts or declines
   it in "Profile and friends". Friendship does not affect access to the chat.
+- "Safety and support" (/safety/, open without signing in; link in the footer and in the "Help" menu) lists
+  the emergency numbers of Kazakhstan checked on gov.kz: 112 unified emergency dispatch service, 102 police,
+  101 firefighting service, 103 emergency medical care, 104 gas emergency service, 150 psychological
+  assistance service. CampusService does not receive emergency calls: in an emergency call these numbers.
 - Interface languages: Kazakh (default), Russian, English.
 - Bagdar cannot create, change, assign or close requests. It can only read the status of the current user's
   own requests when the user gives the request number.

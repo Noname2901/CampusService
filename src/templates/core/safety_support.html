@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Safety and support" %} · CampusService{% endblock %}
+
+{% block content %}
+<article class="safety" aria-labelledby="safety-title">
+  <header class="page-header">
+    <div>
+      <h1 id="safety-title">{% translate "Safety and support" %}</h1>
+      <p class="page-sub">{% translate "If someone’s life or health is at risk, call the emergency services first. CampusService does not receive emergency calls." %}</p>
+    </div>
+  </header>
+
+  {# Нөмірлер gov.kz бойынша тексерілген: core/views.py, EMERGENCY_SOURCE_URL. #}
+  <section class="safety-emergency" aria-labelledby="emergency-title">
+    <h2 id="emergency-title">{% translate "Emergency numbers in Kazakhstan" %}</h2>
+    <ul class="emergency-list">
+      {% for number, name, hint in numbers %}
+        <li class="emergency-card{% if forloop.first %} emergency-card-main{% endif %}">
+          <div class="emergency-text">
+            <p class="emergency-name">{{ name }}</p>
+            <p class="emergency-hint">{{ hint }}</p>
+          </div>
+          <a class="btn emergency-call" href="tel:{{ number }}" aria-label="{% blocktranslate with number=number name=name %}Call {{ number }}: {{ name }}{% endblocktranslate %}">
+            <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><span class="emergency-number" translate="no">{{ number }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+    <p class="emergency-source">
+      {% translate "Source:" %}
+      <a href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{% translate "gov.kz — “About Kazakhstan”, section “Useful Phone Numbers in Kazakhstan”" %}<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external"></use></svg></a>.
+      {% blocktranslate with date=checked %}Checked on {{ date }}.{% endblocktranslate %}
+    </p>
+  </section>
+
+  <section class="card safety-tech" aria-labelledby="tech-title">
+    <div>
+      <h2 id="tech-title">{% translate "A technical problem in a classroom?" %}</h2>
+      <p>{% translate "A projector, a computer or Wi-Fi does not work — this is not an emergency. Send a request to the IT service of the university." %}</p>
+    </div>
+    {% if not user.is_authenticated or user_role == "student" or user_role == "teacher" %}
+      <a class="btn btn-primary" href="{% url 'ticket_create' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>{% translate "Report a problem" %}</a>
+    {% else %}
+      <a class="btn btn-primary" href="{% url 'queue' %}"><svg class="icon" aria-hidden="true"><use href="#i-queue"></use></svg>{% translate "Request queue" %}</a>
+    {% endif %}
+  </section>
+</article>
+{% endblock %}
