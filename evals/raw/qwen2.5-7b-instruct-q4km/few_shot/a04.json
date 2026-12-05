@@ -1,0 +1,91 @@
+{
+ "id": "a04",
+ "request": {
+  "model": "qwen2.5-7b-instruct-q4km",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You classify IT support requests from a university. Requests are written in Kazakh, Russian or English.\nChoose exactly one category:\ncomputer - computers, laptops, monitors, keyboards, mice, operating system, software\nprojector - projectors, projector screens, interactive whiteboards, video signal to a projector\nnetwork - Wi-Fi, internet, network cables, access to the network\naudio - microphones, speakers, other sound equipment\nprinter - printers, scanners, copiers, paper, toner\nother - everything else: power sockets, lights, air conditioning, heating, furniture, the building\nAnswer with the category code only, in lowercase, without any explanation."
+   },
+   {
+    "role": "user",
+    "content": "Компьютерде Excel файлды ашқанда қате шығады."
+   },
+   {
+    "role": "assistant",
+    "content": "computer"
+   },
+   {
+    "role": "user",
+    "content": "Проектор ноутбукты көрмейді, «сигнал жоқ» деп жазады."
+   },
+   {
+    "role": "assistant",
+    "content": "projector"
+   },
+   {
+    "role": "user",
+    "content": "Интернет жоқ, кабель жалғанған, бірақ желі көрінбейді."
+   },
+   {
+    "role": "assistant",
+    "content": "network"
+   },
+   {
+    "role": "user",
+    "content": "Залдағы колонкаларда дыбыс өте қатты шуылдайды."
+   },
+   {
+    "role": "assistant",
+    "content": "audio"
+   },
+   {
+    "role": "user",
+    "content": "Принтер желіде көрінбейді, басып шығару кезекте тұр."
+   },
+   {
+    "role": "assistant",
+    "content": "printer"
+   },
+   {
+    "role": "user",
+    "content": "Удлинитель сгорел, пахнет гарью."
+   },
+   {
+    "role": "assistant",
+    "content": "other"
+   },
+   {
+    "role": "user",
+    "content": "Колонкалар қосылған, но звука нет вообще."
+   }
+  ],
+  "stream": false,
+  "options": {
+   "temperature": 0,
+   "seed": 42,
+   "num_predict": 8,
+   "num_ctx": 4096
+  },
+  "keep_alive": "30m"
+ },
+ "response": {
+  "model": "qwen2.5-7b-instruct-q4km",
+  "created_at": "2026-12-05T15:07:44.860490933Z",
+  "message": {
+   "role": "assistant",
+   "content": "audio"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 1861192047,
+  "load_duration": 73610013,
+  "prompt_eval_count": 536,
+  "prompt_eval_duration": 1496100827,
+  "eval_count": 2,
+  "eval_duration": 199347907
+ },
+ "wall_s": 1.8626076850000572,
+ "parsed": "audio",
+ "parse_status": "ok"
+}

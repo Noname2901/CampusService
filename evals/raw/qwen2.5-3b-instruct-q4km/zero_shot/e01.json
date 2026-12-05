@@ -1,0 +1,43 @@
+{
+ "id": "e01",
+ "request": {
+  "model": "qwen2.5-3b-instruct-q4km",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You classify IT support requests from a university. Requests are written in Kazakh, Russian or English.\nChoose exactly one category:\ncomputer - computers, laptops, monitors, keyboards, mice, operating system, software\nprojector - projectors, projector screens, interactive whiteboards, video signal to a projector\nnetwork - Wi-Fi, internet, network cables, access to the network\naudio - microphones, speakers, other sound equipment\nprinter - printers, scanners, copiers, paper, toner\nother - everything else: power sockets, lights, air conditioning, heating, furniture, the building\nAnswer with the category code only, in lowercase, without any explanation."
+   },
+   {
+    "role": "user",
+    "content": "C-204 аудиториясындағы PC-07 компьютері қосылмайды, индикатор жанбайды."
+   }
+  ],
+  "stream": false,
+  "options": {
+   "temperature": 0,
+   "seed": 42,
+   "num_predict": 8,
+   "num_ctx": 4096
+  },
+  "keep_alive": "30m"
+ },
+ "response": {
+  "model": "qwen2.5-3b-instruct-q4km",
+  "created_at": "2026-12-05T15:02:53.580115013Z",
+  "message": {
+   "role": "assistant",
+   "content": "computer"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 7817874006,
+  "load_duration": 72538954,
+  "prompt_eval_count": 328,
+  "prompt_eval_duration": 7643115473,
+  "eval_count": 2,
+  "eval_duration": 90208790
+ },
+ "wall_s": 7.819050731999937,
+ "parsed": "computer",
+ "parse_status": "ok"
+}

@@ -1,0 +1,96 @@
+{
+ "prices_date": "05.12.2026",
+ "openai_mean_input_tokens": 323.0833333333333,
+ "openai_output_tokens": 2,
+ "qwen_measured_tokens": {
+  "qwen2.5-3b-instruct-q4km": {
+   "input": 578.5833333333334,
+   "output": 2.1944444444444446
+  },
+  "qwen2.5-7b-instruct-q4km": {
+   "input": 578.5833333333334,
+   "output": 2.1944444444444446
+  }
+ },
+ "api_prices": {
+  "gpt-4.1-mini": {
+   "input": 0.4,
+   "output": 1.6,
+   "url": "https://developers.openai.com/api/docs/models/gpt-4.1-mini",
+   "note": "Иесінің есебіндегі модель; бетте «Deprecated» белгісі бар",
+   "per_request_usd": 0.00013243333333333332
+  },
+  "gpt-5-mini": {
+   "input": 0.25,
+   "output": 2.0,
+   "url": "https://developers.openai.com/api/docs/models/gpt-5-mini",
+   "note": "Reasoning-модель: ойлау токендері шығыс ретінде төленеді, сондықтан шығыс бағасы — төменгі шек",
+   "per_request_usd": 8.477083333333333e-05
+  }
+ },
+ "self_hosted": {
+  "HF Spaces, Nvidia T4 small (4 vCPU, 15 GB, 16 GB VRAM)": {
+   "monthly": 292.0,
+   "url": "https://huggingface.co/docs/hub/spaces-gpus",
+   "basis": "$0.40/сағ × 730 сағ (үздіксіз)"
+  },
+  "Render web 2c-4g (2 CPU, 4 GB) — 3B Q4, GPU-сыз": {
+   "monthly": 85.0,
+   "url": "https://render.com/pricing",
+   "basis": "$85/ай; жауап уақыты 2 CPU-да өлшенбеген"
+  },
+  "Render web 2c-8g (2 CPU, 8 GB) — 7B Q4, GPU-сыз": {
+   "monthly": 135.0,
+   "url": "https://render.com/pricing",
+   "basis": "$135/ай; жауап уақыты 2 CPU-да өлшенбеген"
+  }
+ },
+ "api_cost": [
+  {
+   "model": "gpt-4.1-mini",
+   "volume_label": "Ағымдағы (SoW 8: 1 000 өтінім/ай, 1 өтінім = 1 сұрау)",
+   "requests": 1000,
+   "input_tokens": 323083,
+   "output_tokens": 2000,
+   "usd_month": 0.13243333333333332
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "volume_label": "10 есе өсу",
+   "requests": 10000,
+   "input_tokens": 3230833,
+   "output_tokens": 20000,
+   "usd_month": 1.3243333333333331
+  },
+  {
+   "model": "gpt-5-mini",
+   "volume_label": "Ағымдағы (SoW 8: 1 000 өтінім/ай, 1 өтінім = 1 сұрау)",
+   "requests": 1000,
+   "input_tokens": 323083,
+   "output_tokens": 2000,
+   "usd_month": 0.08477083333333334
+  },
+  {
+   "model": "gpt-5-mini",
+   "volume_label": "10 есе өсу",
+   "requests": 10000,
+   "input_tokens": 3230833,
+   "output_tokens": 20000,
+   "usd_month": 0.8477083333333333
+  }
+ ],
+ "breakeven_requests": {
+  "HF Spaces, Nvidia T4 small (4 vCPU, 15 GB, 16 GB VRAM)": {
+   "gpt-4.1-mini": 2204882.9599798643,
+   "gpt-5-mini": 3444580.978127304
+  },
+  "Render web 2c-4g (2 CPU, 4 GB) — 3B Q4, GPU-сыз": {
+   "gpt-4.1-mini": 641832.3684872893,
+   "gpt-5-mini": 1002703.3669206194
+  },
+  "Render web 2c-8g (2 CPU, 8 GB) — 7B Q4, GPU-сыз": {
+   "gpt-4.1-mini": 1019380.820538636,
+   "gpt-5-mini": 1592528.8768739249
+  }
+ }
+}

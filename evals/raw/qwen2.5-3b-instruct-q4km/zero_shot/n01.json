@@ -1,0 +1,43 @@
+{
+ "id": "n01",
+ "request": {
+  "model": "qwen2.5-3b-instruct-q4km",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You classify IT support requests from a university. Requests are written in Kazakh, Russian or English.\nChoose exactly one category:\ncomputer - computers, laptops, monitors, keyboards, mice, operating system, software\nprojector - projectors, projector screens, interactive whiteboards, video signal to a projector\nnetwork - Wi-Fi, internet, network cables, access to the network\naudio - microphones, speakers, other sound equipment\nprinter - printers, scanners, copiers, paper, toner\nother - everything else: power sockets, lights, air conditioning, heating, furniture, the building\nAnswer with the category code only, in lowercase, without any explanation."
+   },
+   {
+    "role": "user",
+    "content": "Үшінші қабатта Wi-Fi мүлдем жоқ."
+   }
+  ],
+  "stream": false,
+  "options": {
+   "temperature": 0,
+   "seed": 42,
+   "num_predict": 8,
+   "num_ctx": 4096
+  },
+  "keep_alive": "30m"
+ },
+ "response": {
+  "model": "qwen2.5-3b-instruct-q4km",
+  "created_at": "2026-12-05T15:03:09.685346288Z",
+  "message": {
+   "role": "assistant",
+   "content": "network"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 894346174,
+  "load_duration": 73393164,
+  "prompt_eval_count": 310,
+  "prompt_eval_duration": 708711108,
+  "eval_count": 2,
+  "eval_duration": 102237612
+ },
+ "wall_s": 0.8959358559999373,
+ "parsed": "network",
+ "parse_status": "ok"
+}

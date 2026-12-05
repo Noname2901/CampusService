@@ -1,0 +1,43 @@
+{
+ "id": "p02",
+ "request": {
+  "model": "qwen2.5-7b-instruct-q4km",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You classify IT support requests from a university. Requests are written in Kazakh, Russian or English.\nChoose exactly one category:\ncomputer - computers, laptops, monitors, keyboards, mice, operating system, software\nprojector - projectors, projector screens, interactive whiteboards, video signal to a projector\nnetwork - Wi-Fi, internet, network cables, access to the network\naudio - microphones, speakers, other sound equipment\nprinter - printers, scanners, copiers, paper, toner\nother - everything else: power sockets, lights, air conditioning, heating, furniture, the building\nAnswer with the category code only, in lowercase, without any explanation."
+   },
+   {
+    "role": "user",
+    "content": "Проектор показывает картинку с синим оттенком, цвета искажены."
+   }
+  ],
+  "stream": false,
+  "options": {
+   "temperature": 0,
+   "seed": 42,
+   "num_predict": 8,
+   "num_ctx": 4096
+  },
+  "keep_alive": "30m"
+ },
+ "response": {
+  "model": "qwen2.5-7b-instruct-q4km",
+  "created_at": "2026-12-05T15:05:45.657123319Z",
+  "message": {
+   "role": "assistant",
+   "content": "projector"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 1930038004,
+  "load_duration": 68681201,
+  "prompt_eval_count": 309,
+  "prompt_eval_duration": 1469039986,
+  "eval_count": 3,
+  "eval_duration": 381455128
+ },
+ "wall_s": 1.9313086480000266,
+ "parsed": "projector",
+ "parse_status": "ok"
+}

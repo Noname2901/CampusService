@@ -6,6 +6,8 @@
 
 Толық сипаттама мен әзірлеу кезеңдері: [docs/product-plan.md](docs/product-plan.md).
 
+> **Оқытушыға: зертханалық жұмыстар (ЛЗ 1–15) — [docs/labs/README.md](docs/labs/README.md).** Әр ЛЗ бойынша не істелгені, нені көрсетуге болатыны, дәлелі (файл, PR, CI) және не қалғаны. Қорғау памяткасы: [docs/labs/defence-notes.md](docs/labs/defence-notes.md). ЛЗ-12 нәтижелері: [evals/results.md](evals/results.md).
+
 | | |
 | --- | --- |
 | Жұмыс істейтін сайт | **https://campusservice.onrender.com** |
@@ -17,7 +19,8 @@
 
 ### Репозиторийде расталғаны
 
-- ЛЗ1–ЛЗ9 құжаттары мен артефакттары; толық тізімі мен олқылықтары — [docs/labs/README.md](docs/labs/README.md).
+- ЛЗ1–ЛЗ11 құжаттары мен артефакттары; толық тізімі мен олқылықтары — [docs/labs/README.md](docs/labs/README.md).
+- ЛЗ-12 «Бағдар» санат ұсынысының бағалауы (05.12.2026 прогоны): eval-жиын, ережелер, TF-IDF, Qwen2.5 3B/7B (Ollama), құн, ADR-0002 — [evals/results.md](evals/results.md), [есеп](docs/ai/bagdar-lz12-report.md). Қабылдау критерийі расталмады; жиынды тәуелсіз адам белгілемеген.
 - 18 User Story (CS-01–CS-18) және 15 функционалдық емес талап.
 - GitHub Issue үлгілері (`.github/ISSUE_TEMPLATE`).
 - ЛЗ6 болжамының деректері, ноутбугы және нәтижелері.
@@ -128,7 +131,7 @@
 ### Жоспарланғаны
 
 1. **`v0.1.0` тегі** — 7.1 хаттамасының дәлелдері толықтырылып, жоба иесі қарағаннан кейін.
-2. **«Бағдар» — өтінім санатын ұсыну (ЛЗ-12):** кілт сөздер ережелерімен салыстырып бағалау жоспарланған, замерлер әлі жүргізілмеген ([bagdar-lz12-plan.md](docs/ai/bagdar-lz12-plan.md)).
+2. **«Бағдар» — өтінім санатын ұсыну (ЛЗ-12):** замер жүргізілді, бірақ функция сайтқа енгізілмейді ([ADR-0002](docs/adr/0002-bagdar-category-suggestion.md), ұсынылған). Келесі қадам — тәуелсіз адам белгілеген жиын және санатты түзету әрекеті (Change Request).
 3. «Бағдар» модель провайдері — иесінің шешімі ([ADR-0005](docs/adr/0005-bagdar-assistant.md)).
 
 **Тілдер (NFR-10):** әдепкі тіл — қазақ тілі. Алты негізгі экран — кіру, өтінім беру, кезек, өтінім карточкасы, хабарлама, есеп — басқару элементтері мен қате мәтіндерін қоса kk, ru, en тілдерінде болады.
@@ -429,6 +432,8 @@ cd src && python ../manage.py compilemessages
 | Шығарылым хаттамасы (7.1) | [docs/release/protocol-7.1.md](docs/release/protocol-7.1.md) |
 | Портфолио: ЛЗ 1–15 | [docs/labs/README.md](docs/labs/README.md) |
 | «Бағдар» ЛЗ-12 бағалау жоспары | [docs/ai/bagdar-lz12-plan.md](docs/ai/bagdar-lz12-plan.md) |
+| «Бағдар» ЛЗ-12 есебі және нәтижелері | [docs/ai/bagdar-lz12-report.md](docs/ai/bagdar-lz12-report.md), [evals/results.md](evals/results.md), [ADR-0002](docs/adr/0002-bagdar-category-suggestion.md) |
+| Қорғау памяткасы | [docs/labs/defence-notes.md](docs/labs/defence-notes.md) |
 | Талаптарға шолу (ЛЗ4) | [docs/requirements/README.md](docs/requirements/README.md) |
 | Backlog және User Story | [docs/requirements/backlog.md](docs/requirements/backlog.md), [issues/](docs/requirements/issues/) |
 | Функционалдық емес талаптар | [docs/requirements/nfr.md](docs/requirements/nfr.md) |

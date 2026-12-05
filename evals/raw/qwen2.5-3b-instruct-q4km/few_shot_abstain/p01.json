@@ -1,0 +1,91 @@
+{
+ "id": "p01",
+ "request": {
+  "model": "qwen2.5-3b-instruct-q4km",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You classify IT support requests from a university. Requests are written in Kazakh, Russian or English.\nChoose exactly one category:\ncomputer - computers, laptops, monitors, keyboards, mice, operating system, software\nprojector - projectors, projector screens, interactive whiteboards, video signal to a projector\nnetwork - Wi-Fi, internet, network cables, access to the network\naudio - microphones, speakers, other sound equipment\nprinter - printers, scanners, copiers, paper, toner\nother - everything else: power sockets, lights, air conditioning, heating, furniture, the building\nAnswer with the category code only, in lowercase, without any explanation.\nIf the request is too vague to choose a category or you are not sure, answer: unknown"
+   },
+   {
+    "role": "user",
+    "content": "Компьютерде Excel файлды ашқанда қате шығады."
+   },
+   {
+    "role": "assistant",
+    "content": "computer"
+   },
+   {
+    "role": "user",
+    "content": "Проектор ноутбукты көрмейді, «сигнал жоқ» деп жазады."
+   },
+   {
+    "role": "assistant",
+    "content": "projector"
+   },
+   {
+    "role": "user",
+    "content": "Интернет жоқ, кабель жалғанған, бірақ желі көрінбейді."
+   },
+   {
+    "role": "assistant",
+    "content": "network"
+   },
+   {
+    "role": "user",
+    "content": "Залдағы колонкаларда дыбыс өте қатты шуылдайды."
+   },
+   {
+    "role": "assistant",
+    "content": "audio"
+   },
+   {
+    "role": "user",
+    "content": "Принтер желіде көрінбейді, басып шығару кезекте тұр."
+   },
+   {
+    "role": "assistant",
+    "content": "printer"
+   },
+   {
+    "role": "user",
+    "content": "Удлинитель сгорел, пахнет гарью."
+   },
+   {
+    "role": "assistant",
+    "content": "other"
+   },
+   {
+    "role": "user",
+    "content": "A-101 дәрісханасында проектор қосылады, бірақ экранда сурет жоқ."
+   }
+  ],
+  "stream": false,
+  "options": {
+   "temperature": 0,
+   "seed": 42,
+   "num_predict": 8,
+   "num_ctx": 4096
+  },
+  "keep_alive": "30m"
+ },
+ "response": {
+  "model": "qwen2.5-3b-instruct-q4km",
+  "created_at": "2026-12-05T15:04:33.899233603Z",
+  "message": {
+   "role": "assistant",
+   "content": "projector"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 1527821453,
+  "load_duration": 75777642,
+  "prompt_eval_count": 591,
+  "prompt_eval_duration": 1141001165,
+  "eval_count": 3,
+  "eval_duration": 214068056
+ },
+ "wall_s": 1.5289982310000596,
+ "parsed": "projector",
+ "parse_status": "ok"
+}
