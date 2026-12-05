@@ -1,26 +1,175 @@
 # Портфолио: ЛЗ 1–15
 
-Күйі: 03.12.2026, `main` `0ffca10`. «Талап» бағаны курстың ресми тақырыптық жоспары бойынша; ЛЗ5–9 және ЛЗ12 — репозиторийдегі чек-листтер мен жоспар бойынша ([lz8_rc1_checklist.md](../rc1/lz8_rc1_checklist.md), [lz9_checklist.md](../sprints/lz9_checklist.md), [bagdar-lz12-plan.md](../ai/bagdar-lz12-plan.md)). Курс методичкасы, эталондар мен басқалардың есептері репозиторийге енгізілмейді.
+Күйі: 05.12.2026, `main` `5c23ed5` (+ осы PR-дағы ЛЗ-12). «Талап» курстың ресми тақырыптық жоспары бойынша жазылған. ЛЗ5–9 және ЛЗ12 үшін репозиторийдегі чек-листтер мен жоспар да қолданылды: [lz8_rc1_checklist.md](../rc1/lz8_rc1_checklist.md), [lz9_checklist.md](../sprints/lz9_checklist.md), [bagdar-lz12-plan.md](../ai/bagdar-lz12-plan.md). Курс методичкасы, эталондар мен басқалардың есептері репозиторийге енгізілмейді.
 
-«Дәлел» бағанында тек тексерілген сілтемелер: файлдар `main`-да бар, коммиттер, Issue, PR және CI GitHub-та бар. Репозиторийде дәлел жоқ болса, «—» қойылып, «Олқылық» бағанында көрсетілген.
+Әр ЛЗ төрт тармақпен сипатталады: **Істелгені** → **Көрсету** (қорғауда не ашу керек) → **Дәлел** (файл, PR, CI) → **Қалғаны**. «Дәлел» тармағына тек тексерілген сілтемелер жазылды: файлдар `main`-да бар, PR, Issue және CI GitHub-та бар. Дәлел жоқ болса, ол «Қалғаны» тармағында көрсетілген.
 
-| ЛЗ | Талап | Дәлел | Олқылық |
-| --- | --- | --- | --- |
-| 1 | 10 вакансияны талдау, құзыреттер картасы, сәтсіз IT жобаны талдау, командалық жоба карточкасы | Жоба сипаттамасы: [README](../../README.md), [product-plan.md](../product-plan.md); Issue [#1](https://github.com/Noname2901/CampusService/issues/1) (жоба шекарасы, жабық) | Вакансиялар талдауы, құзыреттер картасы және сәтсіз жобаны талдау репозиторийде жоқ; командалық жоба карточкасы жеке файл ретінде жоқ |
-| 2 | Жеткізу моделін таңдау, ADR, GitHub Projects жұмыс кеңістігі | [ADR-001 жеткізу моделі](../adr/0001-model-postavki.md), [жеткізу модельдерін салыстыру](../../delivery-model-case-comparison.md); Issue [#2](https://github.com/Noname2901/CampusService/issues/2) (жабық); Issue үлгілері [.github/ISSUE_TEMPLATE](../../.github/ISSUE_TEMPLATE) (PR [#19](https://github.com/Noname2901/CampusService/pull/19)); репозиторий құрылымы PR [#16](https://github.com/Noname2901/CampusService/pull/16), [#17](https://github.com/Noname2901/CampusService/pull/17), [#18](https://github.com/Noname2901/CampusService/pull/18), [#20](https://github.com/Noname2901/CampusService/pull/20); ЛЗ2 тапсырмалары → Issue: [lz2-traceability.md](../requirements/lz2-traceability.md) | GitHub Projects тақтасының сілтемесі [requirements/README.md](../requirements/README.md)-де бар, бірақ қолжетімділігі осы тексеруде расталмады; тақтаның скриншоты репозиторийде жоқ |
-| 3 | Бизнес-кейс, жоба жарғысы, TCO/ROI қаржылық моделі | Қаржылық модель: [docs/finmodel.ods](../finmodel.ods) (PR [#21](https://github.com/Noname2901/CampusService/pull/21)); кейінгі 12 айлық бюджет пен 3 жылдық TCO — [CampusService_budget.xlsx](../finmodel/CampusService_budget.xlsx), [budget_and_unit_economics.md](../finmodel/budget_and_unit_economics.md) (ЛЗ8) | Бизнес-кейс пен жоба жарғысы репозиторийде жоқ; ROI есебі мәтінде сипатталмаған |
-| 4 | Сұхбаттар, story map, backlog, функционалдық емес талаптар | [requirements/README.md](../requirements/README.md), [story map](../requirements/story-map.png), [backlog.md](../requirements/backlog.md), [issues/](../requirements/issues/), [nfr.md](../requirements/nfr.md), [invest.md](../requirements/invest.md), [workflow.md](../requirements/workflow.md); стейкхолдерлер (сұхбат қатысушылары мен талап көздері): [stakeholders.md](../requirements/stakeholders.md), [communications.md](../requirements/communications.md), [sources.md](../requirements/sources.md); PR [#22](https://github.com/Noname2901/CampusService/pull/22), [#31](https://github.com/Noname2901/CampusService/pull/31); Issue [#4](https://github.com/Noname2901/CampusService/issues/4)–[#14](https://github.com/Noname2901/CampusService/issues/14), [#23](https://github.com/Noname2901/CampusService/issues/23)–[#30](https://github.com/Noname2901/CampusService/issues/30) | [interviews.md](../requirements/interviews.md): екі сұхбат өткізілгені расталмаған, жауаптар мен дәйексөздер жоқ |
-| 5 | WBS, релиз жоспары, тәуелділіктер, RACI | [wbs.md](../plan/wbs.md), [wbs-dictionary.md](../plan/wbs-dictionary.md), [increments.md](../plan/increments.md), [dependencies.md](../plan/dependencies.md), [team-raci.md](../plan/team-raci.md), [capacity.md](../plan/capacity.md); PR [#32](https://github.com/Noname2901/CampusService/pull/32) | — |
-| 6 | Ықтимал мерзім бағасы / Monte Carlo | [README_LZ6.txt](../../README_LZ6.txt), [notebook](../../notebooks/CampusService_LZ6.ipynb), [results/](../../results/), [slides](../../slides/CampusService_LZ6_forecast.pptx), [data/](../../data/); PR [#33](https://github.com/Noname2901/CampusService/pull/33) | — |
-| 7 | RAID-log, STRIDE, compliance checklist, Trivy және Gitleaks | [threat_model_stride.md](../security/threat_model_stride.md), [raid_log.md](../security/raid_log.md), [compliance_checklist.md](../security/compliance_checklist.md), [scan_results.md](../security/scan_results.md), [gitleaks-report.json](../security/gitleaks-report.json); коммит [6b607d7](https://github.com/Noname2901/CampusService/commit/6b607d7) | [raid_log.md](../security/raid_log.md) I-01 («ЛЗ7 артефакттары әлі қосылмаған») ескірген |
-| 8 | SoW, SLA/SLO, бюджет және юнит-экономика | [sow.md](../contracts/sow.md), [sla_slo.md](../sla/sla_slo.md), [CampusService_budget.xlsx](../finmodel/CampusService_budget.xlsx), [budget_and_unit_economics.md](../finmodel/budget_and_unit_economics.md); коммит [30ea4a9](https://github.com/Noname2901/CampusService/commit/30ea4a9) | — |
-| 9 | Kanban тақтасы, WIP, DoR/DoD, екі спринт, ағын метрикалары, CFD, ретроспектива | [sprint_plan.md](../sprints/sprint_plan.md), [workflow.md](../sprints/workflow.md), [retrospective.md](../sprints/retrospective.md), [github_projects_export.tsv](../sprints/github_projects_export.tsv), [flow_metrics.csv](../sprints/flow_metrics.csv); коммиттер [9042cfe](https://github.com/Noname2901/CampusService/commit/9042cfe), [16b16f6](https://github.com/Noname2901/CampusService/commit/16b16f6) | [lz9_checklist.md](../sprints/lz9_checklist.md) бірде-бір тармақ белгіленбеген; `flow_metrics.csv`-те күндер мен cycle time бос (16 жолдың 0-інде); CFD мен скриншоттар жоқ |
-| 10 | CI/CD және нақты деректер бойынша төрт DORA метрикасы, релиз және кері қайтару (rollback) жоспары | [docs/dora/README.md](../dora/README.md) — CI/CD талаптарымен салыстыру; [DORA дашборды](../dora/dashboard.md): deployment frequency 5.5/күн (11 бірегей SHA, 2 күн), lead time медианасы 3.5 мин (merge → бірінші Live), CFR және MTTR — N/D; [скрипт](../../scripts/dora_metrics.py); [Render Events скриншоттары](../dora/screenshots/); [релиз жоспары](../release/release-plan.md); [кері қайтару чек-листі](../release/rollback-checklist.md); CI: [ci.yml](../../.github/workflows/ci.yml), `main` run [47165276547](https://github.com/Noname2901/CampusService/actions/runs/47165276547) | CFR мен MTTR — N/D: инциденттер тіркелмеген (журнал енді ғана енгізілді). CI-да линтер, тәуелділіктерді сканерлеу және артефакт жариялау жоқ; `main` қорғалмаған (жеке репозиторий, тегін тариф). Екі жақсарту 17.12.2026-да қайта есептеледі |
-| 11 | Тестілеу жоспары, кемінде 8 UAT сценарийі, басқа командамен қабылдау, postmortem, runbook | [Тестілеу жоспары](../testing/test-plan.md); [11 UAT сценарийі](../testing/uat-scenarios.md) күтілетін нәтижелерімен; [қабылдау хаттамасының үлгісі](../testing/acceptance-protocol-template.md); [runbook](../testing/runbook.md); [postmortem үлгісі](../testing/postmortem-template.md); жүктеме тесті тест стендінде: [есеп](../testing/load/load-test-report.md) (NFR-02 өтті; NFR-01, NFR-03 өтпеді, ықтимал себебі — дерекқордың 0,1 CPU шегі); қолмен тексеру: [protocol-7.1.md](../release/protocol-7.1.md) (NUR-2026-00005 — UAT-01, 03, 04, 05, иесінің растауы); автоматты тесттер: [tests/](../../tests/), CI run [47138446114](https://github.com/Noname2901/CampusService/actions/runs/47138446114) | Басқа команданың UAT-і **өткізілмеді** (хаттама толтырылмаған); UAT-02, 06–11 қолмен өткізілмеді; NFR-01 және NFR-03 шектен асты; production-да жүктеме өлшенбеді; postmortem тек үлгі, толтырылған postmortem жоқ |
-| 12 | «Бағдар»: бір өлшенетін ИИ функциясы — карточка, eval-жиынтық, метрикалар, құн, тәуекелдер, ADR | [bagdar-lz12-plan.md](../ai/bagdar-lz12-plan.md), [product-plan.md 4.2](../product-plan.md) | **Замерлер репозиторийде жоқ:** eval-жиынтық, нәтижелер кестесі, қателерді талдау және ЛЗ-12 ADR енгізілмеген. Жоба иесінің Word есебінде ережелер мен TF-IDF бойынша жеке прогон бар — ол репозиторийге әлі қосылмаған. [ADR-0005](../adr/0005-bagdar-assistant.md) — басқа функция (көмекші), ЛЗ-12 дәлелі емес |
-| 13 | PM процесін автоматтандыру, екі спринт бойынша есептер, дәлдікті тексеру, уақыт үнемдеуін өлшеу | — | Репозиторийде жоқ |
-| 14 | WSJF, дашборд, статус-есеп, енгізу жоспары | — | Репозиторийде жоқ |
-| 15 | Қорғау, қорытынды портфолио, алынған сабақтар, түйіндеме | Осы портфолио мазмұны және [README](../../README.md) | Алынған сабақтар мен түйіндеме жоқ; қорғау материалдары жоқ |
+Қорғауға арналған қысқа памятка (kk): [defence-notes.md](defence-notes.md).
+
+## Жылдам навигация
+
+| ЛЗ | Тақырып | Күйі |
+| --- | --- | --- |
+| [1](#лз-1) | Вакансиялар, құзыреттер, сәтсіз жоба, команда карточкасы | Ішінара |
+| [2](#лз-2) | Жеткізу моделі, ADR, GitHub Projects | Орындалды, Projects скриншоты жоқ |
+| [3](#лз-3) | Бизнес-кейс, жарғы, TCO/ROI | Ішінара |
+| [4](#лз-4) | Сұхбаттар, story map, backlog, NFR | Орындалды, сұхбат дәлелі жоқ |
+| [5](#лз-5) | WBS, релиз жоспары, тәуелділіктер, RACI | Орындалды |
+| [6](#лз-6) | Monte Carlo болжамы | Орындалды |
+| [7](#лз-7) | RAID, STRIDE, compliance, Trivy, Gitleaks | Орындалды |
+| [8](#лз-8) | SoW, SLA/SLO, бюджет | Орындалды |
+| [9](#лз-9) | Kanban, спринттер, ағын метрикалары | Ішінара |
+| [10](#лз-10) | CI/CD, DORA, релиз және rollback | Орындалды, CFR/MTTR — N/D |
+| [11](#лз-11) | Тестілеу жоспары, UAT, runbook, postmortem | Құжаттар дайын, басқа команданың UAT-і өткізілмеді |
+| [12](#лз-12) | «Бағдар»: ИИ функциясы, eval, құн, ADR | Замер жүргізілді, тәуелсіз адам белгілеуі жоқ |
+| [13](#лз-13) | PM процесін автоматтандыру | Репозиторийде жоқ |
+| [14](#лз-14) | WSJF, дашборд, статус-есеп | Репозиторийде жоқ |
+| [15](#лз-15) | Қорғау, қорытынды портфолио | Ішінара |
+
+Барлық ЛЗ-ға ортақ өнім дәлелі — бет соңында, «Өнім және шығарылым» бөлімінде.
+
+## ЛЗ 1
+
+- **Талап:** 10 вакансияны талдау, құзыреттер картасы, сәтсіз IT жобаны талдау, командалық жоба карточкасы.
+- **Істелгені:** жоба сипаттамасы мен шекарасы.
+- **Көрсету:** [README](../../README.md), [product-plan.md](../product-plan.md), Issue [#1](https://github.com/Noname2901/CampusService/issues/1) (жоба шекарасы, жабық).
+- **Қалғаны:** вакансиялар талдауы, құзыреттер картасы және сәтсіз жобаны талдау репозиторийде жоқ; командалық жоба карточкасы жеке файл ретінде жоқ.
+
+## ЛЗ 2
+
+- **Талап:** жеткізу моделін таңдау, ADR, GitHub Projects жұмыс кеңістігі.
+- **Істелгені:** жеткізу моделі таңдалып, ADR-мен бекітілді; Issue үлгілері; репозиторий құрылымы.
+- **Көрсету:** [ADR-001 жеткізу моделі](../adr/0001-model-postavki.md), [жеткізу модельдерін салыстыру](../../delivery-model-case-comparison.md), [Issue үлгілері](../../.github/ISSUE_TEMPLATE), [lz2-traceability.md](../requirements/lz2-traceability.md) (ЛЗ2 тапсырмалары → Issue).
+- **Дәлел:** Issue [#2](https://github.com/Noname2901/CampusService/issues/2) (жабық); PR [#16](https://github.com/Noname2901/CampusService/pull/16), [#17](https://github.com/Noname2901/CampusService/pull/17), [#18](https://github.com/Noname2901/CampusService/pull/18), [#19](https://github.com/Noname2901/CampusService/pull/19), [#20](https://github.com/Noname2901/CampusService/pull/20).
+- **Қалғаны:** GitHub Projects тақтасының сілтемесі [requirements/README.md](../requirements/README.md)-де бар, бірақ қолжетімділігі расталмады; тақтаның скриншоты жоқ.
+
+## ЛЗ 3
+
+- **Талап:** бизнес-кейс, жоба жарғысы, TCO/ROI қаржылық моделі.
+- **Істелгені:** қаржылық модель; кейін (ЛЗ8) 12 айлық бюджет пен 3 жылдық TCO.
+- **Көрсету:** [docs/finmodel.ods](../finmodel.ods), [CampusService_budget.xlsx](../finmodel/CampusService_budget.xlsx), [budget_and_unit_economics.md](../finmodel/budget_and_unit_economics.md).
+- **Дәлел:** PR [#21](https://github.com/Noname2901/CampusService/pull/21).
+- **Қалғаны:** бизнес-кейс пен жоба жарғысы репозиторийде жоқ; ROI есебі мәтінде сипатталмаған.
+
+## ЛЗ 4
+
+- **Талап:** сұхбаттар, story map, backlog, функционалдық емес талаптар.
+- **Істелгені:** стейкхолдерлер, story map, backlog (CS-01…CS-15) GWT критерийлерімен, NFR, мәртебелер ағыны.
+- **Көрсету:** [requirements/README.md](../requirements/README.md), [story map](../requirements/story-map.png), [backlog.md](../requirements/backlog.md), [issues/](../requirements/issues/), [nfr.md](../requirements/nfr.md), [invest.md](../requirements/invest.md), [workflow.md](../requirements/workflow.md), [stakeholders.md](../requirements/stakeholders.md), [communications.md](../requirements/communications.md), [sources.md](../requirements/sources.md).
+- **Дәлел:** PR [#22](https://github.com/Noname2901/CampusService/pull/22), [#31](https://github.com/Noname2901/CampusService/pull/31); Issue [#4](https://github.com/Noname2901/CampusService/issues/4)–[#14](https://github.com/Noname2901/CampusService/issues/14), [#23](https://github.com/Noname2901/CampusService/issues/23)–[#30](https://github.com/Noname2901/CampusService/issues/30).
+- **Қалғаны:** [interviews.md](../requirements/interviews.md) — екі сұхбат өткізілгені расталмаған, жауаптар мен дәйексөздер жоқ.
+
+## ЛЗ 5
+
+- **Талап:** WBS, релиз жоспары, тәуелділіктер, RACI.
+- **Істелгені / Көрсету:** [wbs.md](../plan/wbs.md), [wbs-dictionary.md](../plan/wbs-dictionary.md), [increments.md](../plan/increments.md), [dependencies.md](../plan/dependencies.md), [team-raci.md](../plan/team-raci.md), [capacity.md](../plan/capacity.md).
+- **Дәлел:** PR [#32](https://github.com/Noname2901/CampusService/pull/32).
+- **Қалғаны:** —
+
+## ЛЗ 6
+
+- **Талап:** ықтимал мерзім бағасы / Monte Carlo.
+- **Істелгені / Көрсету:** [notebook](../../notebooks/CampusService_LZ6.ipynb), [results/](../../results/) (гистограмма, CDF, болжам), [slides](../../slides/CampusService_LZ6_forecast.pptx), [data/](../../data/), [README_LZ6.txt](../../README_LZ6.txt).
+- **Дәлел:** PR [#33](https://github.com/Noname2901/CampusService/pull/33).
+- **Қалғаны:** —
+
+## ЛЗ 7
+
+- **Талап:** RAID-log, STRIDE, compliance checklist, Trivy және Gitleaks.
+- **Істелгені / Көрсету:** [threat_model_stride.md](../security/threat_model_stride.md), [raid_log.md](../security/raid_log.md), [compliance_checklist.md](../security/compliance_checklist.md), [scan_results.md](../security/scan_results.md), [gitleaks-report.json](../security/gitleaks-report.json).
+- **Дәлел:** коммит [6b607d7](https://github.com/Noname2901/CampusService/commit/6b607d7).
+- **Қалғаны:** [raid_log.md](../security/raid_log.md) I-01 («ЛЗ7 артефакттары әлі қосылмаған») ескірген.
+
+## ЛЗ 8
+
+- **Талап:** SoW, SLA/SLO, бюджет және юнит-экономика.
+- **Істелгені / Көрсету:** [sow.md](../contracts/sow.md), [sla_slo.md](../sla/sla_slo.md), [CampusService_budget.xlsx](../finmodel/CampusService_budget.xlsx), [budget_and_unit_economics.md](../finmodel/budget_and_unit_economics.md).
+- **Дәлел:** коммит [30ea4a9](https://github.com/Noname2901/CampusService/commit/30ea4a9).
+- **Қалғаны:** —
+
+## ЛЗ 9
+
+- **Талап:** Kanban тақтасы, WIP, DoR/DoD, екі спринт, ағын метрикалары, CFD, ретроспектива.
+- **Істелгені / Көрсету:** [sprint_plan.md](../sprints/sprint_plan.md), [workflow.md](../sprints/workflow.md), [retrospective.md](../sprints/retrospective.md), [github_projects_export.tsv](../sprints/github_projects_export.tsv), [flow_metrics.csv](../sprints/flow_metrics.csv).
+- **Дәлел:** коммиттер [9042cfe](https://github.com/Noname2901/CampusService/commit/9042cfe), [16b16f6](https://github.com/Noname2901/CampusService/commit/16b16f6).
+- **Қалғаны:**
+  - [lz9_checklist.md](../sprints/lz9_checklist.md)-де бірде-бір тармақ белгіленбеген;
+  - `flow_metrics.csv`-те күндер мен cycle time бос (16 жолдың 0-інде);
+  - CFD мен скриншоттар жоқ.
+
+## ЛЗ 10
+
+- **Талап:** CI/CD, нақты деректер бойынша төрт DORA метрикасы, релиз және кері қайтару (rollback) жоспары.
+- **Істелгені:**
+  - DORA метрикалары Render Events бойынша есептелді: deployment frequency 5,5/күн (11 бірегей SHA, 2 күн), lead time медианасы 3,5 мин (merge → бірінші Live);
+  - CI/CD талаптарымен салыстырылды.
+- **Көрсету:** [DORA дашборды](../dora/dashboard.md), [docs/dora/README.md](../dora/README.md), [скрипт](../../scripts/dora_metrics.py) (`python3 scripts/dora_metrics.py --check`), [Render Events скриншоттары](../dora/screenshots/), [релиз жоспары](../release/release-plan.md), [кері қайтару чек-листі](../release/rollback-checklist.md), [ci.yml](../../.github/workflows/ci.yml).
+- **Дәлел:** PR [#49](https://github.com/Noname2901/CampusService/pull/49); `main` CI run [47173603098](https://github.com/Noname2901/CampusService/actions/runs/47173603098).
+- **Қалғаны:**
+  - CFR мен MTTR — N/D: инциденттер тіркелмеген, журнал енді ғана енгізілді;
+  - CI-да линтер, тәуелділіктерді сканерлеу және артефакт жариялау жоқ;
+  - `main` қорғалмаған (жеке репозиторий, тегін тариф);
+  - екі жақсарту 17.12.2026-да қайта есептеледі.
+
+## ЛЗ 11
+
+- **Талап:** тестілеу жоспары, кемінде 8 UAT сценарийі, басқа командамен қабылдау, postmortem, runbook.
+- **Істелгені:**
+  - тестілеу жоспары;
+  - күтілетін нәтижелері бар 11 UAT сценарийі;
+  - қабылдау хаттамасының үлгісі;
+  - runbook, postmortem үлгісі;
+  - тест стендіндегі жүктеме тесті.
+- **Көрсету:** [Тестілеу жоспары](../testing/test-plan.md), [11 UAT сценарийі](../testing/uat-scenarios.md), [қабылдау хаттамасының үлгісі](../testing/acceptance-protocol-template.md), [runbook](../testing/runbook.md), [postmortem үлгісі](../testing/postmortem-template.md), [жүктеме тестінің есебі](../testing/load/load-test-report.md).
+- **Дәлел:**
+  - жүктеме: NFR-02 өтті; NFR-01, NFR-03 өтпеді, ықтимал себебі — дерекқордың 0,1 CPU шегі;
+  - қолмен тексеру: [protocol-7.1.md](../release/protocol-7.1.md) (NUR-2026-00005 — UAT-01, 03, 04, 05, иесінің растауы);
+  - PR [#50](https://github.com/Noname2901/CampusService/pull/50); `main` CI run [47184987694](https://github.com/Noname2901/CampusService/actions/runs/47184987694).
+- **Қалғаны:**
+  - басқа команданың UAT-і **өткізілмеді** (хаттама толтырылмаған);
+  - UAT-02, 06–11 қолмен өткізілмеді;
+  - NFR-01 және NFR-03 шектен асты; production-да жүктеме өлшенбеді;
+  - postmortem тек үлгі, толтырылған postmortem жоқ.
+
+## ЛЗ 12
+
+- **Талап:** «Бағдар»: бір өлшенетін ИИ функциясы — карточка, eval-жиынтық, метрикалар, құн, тәуекелдер, ADR.
+- **Істелгені (05.12.2026, нақты прогон):**
+  - функция карточкасы, тәуекелдер карточкасы, құн есебі;
+  - ADR-0002 (ұсынылған: әзірге енгізбейміз);
+  - иесінің ескі GitHub прогоны (ереже, TF-IDF) архивпен бірдей болып қайта өндірілді, шектеулері жазылды;
+  - жаңа kk/ru/en жиынында (36 мысал, 6 күрделі) ережелер, TF-IDF және Qwen2.5 3B/7B (Ollama, zero-shot, few-shot, few-shot + бас тарту) салыстырылды.
+- **Көрсету:** [ЛЗ-12 есебі](../ai/bagdar-lz12-report.md) → [evals/results.md](../../evals/results.md) (қалай іске қосу және қалай оқу) → [metrics.md](../../evals/results/2026-12-05/metrics.md) (кестелер, confusion matrix, қателер) → [cost.md](../../evals/results/2026-12-05/cost.md) → [ADR-0002](../adr/0002-bagdar-category-suggestion.md) → [ескі GitHub прогоны](../../evals/legacy_github/README.md).
+- **Дәлел:**
+  - [dataset.jsonl](../../evals/dataset.jsonl), [train.jsonl](../../evals/train.jsonl), [rules.py](../../evals/rules.py), [prompts/](../../evals/prompts/README.md), [run.py](../../evals/run.py);
+  - өңделмеген жауаптар [evals/raw/](../../evals/raw/);
+  - CI тесті [tests/test_bagdar_eval.py](../../tests/test_bagdar_eval.py) — жиын, утечка, метрикалар, сақталған нәтижелердің сәйкестігі;
+  - осы PR.
+- **Нәтиже қысқаша:**
+  - Qwen2.5-7B few-shot: accuracy 97,2%, macro-F1 0,98; ережелер v1: 0,96; ескі 24 ереже жаңа жиында: 0,65;
+  - қабылдау критерийі **расталмады** (`computer` санатында ережелерден төмен);
+  - бас тарту ережесі бір рет те іске қосылмады;
+  - құны: API $0,13/ай, өз серверде кемінде $85/ай, бұрылу нүктесі ≈ 0,64–2,2 млн сұрау/ай.
+- **Қалғаны:**
+  - жаңа жиынның мәтіндері мен эталонын Claude Code жазды — **тәуелсіз адам белгілеуі жоқ** (`labels_a.csv`, `labels_b.csv` бос);
+  - бизнес-метриканы өлшеу үшін сайтта санатты түзету әрекеті жоқ (Change Request керек);
+  - функция сайтқа енгізілмеген (ADR бойынша).
+
+## ЛЗ 13
+
+- **Талап:** PM процесін автоматтандыру, екі спринт бойынша есептер, дәлдікті тексеру, уақыт үнемдеуін өлшеу.
+- **Қалғаны:** репозиторийде жоқ. Иесінің архивінде материалдар бар (апталық есеп скрипті, статус-есептер); олар ЛЗ13–14 бойынша бөлек PR-да қосылады.
+
+## ЛЗ 14
+
+- **Талап:** WSJF, дашборд, статус-есеп, енгізу жоспары.
+- **Қалғаны:** репозиторийде жоқ (ЛЗ13 сияқты, архив материалдары бөлек PR-да).
+
+## ЛЗ 15
+
+- **Талап:** қорғау, қорытынды портфолио, алынған сабақтар, түйіндеме.
+- **Істелгені / Көрсету:** осы портфолио, [README](../../README.md), [қорғау памяткасы](defence-notes.md).
+- **Қалғаны:** алынған сабақтар мен түйіндеме жоқ.
 
 ## Өнім және шығарылым (барлық ЛЗ үшін ортақ дәлел)
 
@@ -29,6 +178,6 @@
 | Жұмыс істейтін сайт | https://campusservice.onrender.com |
 | Архитектура | [docs/architecture.md](../architecture.md) |
 | Шығарылым хаттамасы (7.1) | [docs/release/protocol-7.1.md](../release/protocol-7.1.md) — NUR-2026-00005 «Жабылды» (жоба иесінің растауы) |
-| CI (`0ffca10`, main) | [Actions run 47138446114](https://github.com/Noname2901/CampusService/actions/runs/47138446114) — екі job те сәтті |
-| Әзірлеу кезеңдері (PR) | [#34](https://github.com/Noname2901/CampusService/pull/34) құжаттама, [#35](https://github.com/Noname2901/CampusService/pull/35)–[#37](https://github.com/Noname2901/CampusService/pull/37) 1–3-кезеңдер, [#38](https://github.com/Noname2901/CampusService/pull/38) Render, [#39](https://github.com/Noname2901/CampusService/pull/39) UI, [#40](https://github.com/Noname2901/CampusService/pull/40) QR, [#41](https://github.com/Noname2901/CampusService/pull/41) дедлайн/email, [#42](https://github.com/Noname2901/CampusService/pull/42) қауымдастық, [#43](https://github.com/Noname2901/CampusService/pull/43) басты бет, [#44](https://github.com/Noname2901/CampusService/pull/44) профиль, [#45](https://github.com/Noname2901/CampusService/pull/45) «Бағдар», [#46](https://github.com/Noname2901/CampusService/pull/46) аккаунттар, [#47](https://github.com/Noname2901/CampusService/pull/47) релизді тексеру |
-| Шешімдер | [ADR-001](../adr/0001-model-postavki.md), [ADR-0003](../adr/0003-render-hosting.md), [ADR-0004](../adr/0004-email-outbox.md), [ADR-0005](../adr/0005-bagdar-assistant.md), [CR-01](../contracts/cr-01-bagdar-assistant.md) |
+| CI | [ci.yml](../../.github/workflows/ci.yml); соңғы `main`: [Actions run 47184987694](https://github.com/Noname2901/CampusService/actions/runs/47184987694) (`5c23ed5`) — екі job те сәтті |
+| Әзірлеу кезеңдері (PR) | [#34](https://github.com/Noname2901/CampusService/pull/34) құжаттама, [#35](https://github.com/Noname2901/CampusService/pull/35)–[#37](https://github.com/Noname2901/CampusService/pull/37) 1–3-кезеңдер, [#38](https://github.com/Noname2901/CampusService/pull/38) Render, [#39](https://github.com/Noname2901/CampusService/pull/39) UI, [#40](https://github.com/Noname2901/CampusService/pull/40) QR, [#41](https://github.com/Noname2901/CampusService/pull/41) дедлайн/email, [#42](https://github.com/Noname2901/CampusService/pull/42) қауымдастық, [#43](https://github.com/Noname2901/CampusService/pull/43) басты бет, [#44](https://github.com/Noname2901/CampusService/pull/44) профиль, [#45](https://github.com/Noname2901/CampusService/pull/45) «Бағдар», [#46](https://github.com/Noname2901/CampusService/pull/46) аккаунттар, [#47](https://github.com/Noname2901/CampusService/pull/47) релизді тексеру, [#48](https://github.com/Noname2901/CampusService/pull/48) портфолио |
+| Шешімдер | [ADR-001](../adr/0001-model-postavki.md), [ADR-0002](../adr/0002-bagdar-category-suggestion.md), [ADR-0003](../adr/0003-render-hosting.md), [ADR-0004](../adr/0004-email-outbox.md), [ADR-0005](../adr/0005-bagdar-assistant.md), [CR-01](../contracts/cr-01-bagdar-assistant.md) |
