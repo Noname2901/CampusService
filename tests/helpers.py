@@ -25,3 +25,11 @@ def make_user(role=Role.STUDENT, email=None, **extra):
 
 def make_all_roles():
     return {role: make_user(role) for role in Role.values}
+
+
+def latest_code(email):
+    """Тесттерде: outbox-тағы соңғы растау хатының коды (хат әлі жіберілмеген)."""
+    from mailer.models import MessageKind, OutboxMessage
+
+    message = OutboxMessage.objects.filter(kind=MessageKind.EMAIL_CODE, to_email=email).order_by("-id").first()
+    return message.payload["code"]

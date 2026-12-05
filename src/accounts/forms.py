@@ -210,3 +210,29 @@ class CloseAccountForm(forms.Form):
         if not reason:
             raise ValidationError(_("Write the reason for closing the account."))
         return reason
+
+
+class EmailCodeForm(forms.Form):
+    """Email растау коды: 6 цифр. Бос орындар елеусіз қалады (мысалы, «123 456»)."""
+
+    code = forms.CharField(
+        label=_("Confirmation code"),
+        max_length=12,
+        error_messages={"required": _("Enter the code from the email.")},
+        widget=forms.TextInput(
+            attrs={
+                "autocomplete": "one-time-code",
+                "inputmode": "numeric",
+                "pattern": "[0-9 ]*",
+                "autofocus": True,
+                "class": "code-input",
+                "spellcheck": "false",
+            }
+        ),
+    )
+
+    def clean_code(self):
+        code = "".join(self.cleaned_data["code"].split())
+        if not (code.isdigit() and len(code) == 6):
+            raise ValidationError(_("The code consists of 6 digits."))
+        return code

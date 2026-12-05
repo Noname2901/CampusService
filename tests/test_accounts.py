@@ -25,16 +25,18 @@ VALID = {
 
 
 class RegistrationTests(TestCase):
-    def test_registration_creates_logged_in_student(self):
+    def test_registration_creates_student_waiting_for_email_code(self):
         response = self.client.post(reverse("register"), VALID)
 
-        self.assertRedirects(response, reverse("dashboard"))
+        # 3-кезең: жаңа аккаунт email кодпен расталғанша кірмейді.
+        self.assertRedirects(response, reverse("verify_email"))
         user = User.objects.get()
         self.assertEqual(user.username, "aigerim.sarsenova@nur.example")
         self.assertEqual(user.email, "aigerim.sarsenova@nur.example")
         self.assertEqual(user.profile.role, Role.STUDENT)
+        self.assertTrue(user.profile.email_verification_required)
         self.assertFalse(user.is_staff)
-        self.assertEqual(int(self.client.session["_auth_user_id"]), user.pk)
+        self.assertNotIn("_auth_user_id", self.client.session)
 
     def test_password_is_stored_as_argon2_hash(self):
         self.client.post(reverse("register"), VALID)

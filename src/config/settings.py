@@ -265,6 +265,9 @@ DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "CampusService <no-reply@localhos
 IT_DUTY_EMAIL = env("IT_DUTY_EMAIL", "")
 # Outbox өңдеушісі gunicorn ішінде (gunicorn.conf.py → mailer/worker.py).
 OUTBOX_WORKER = env_bool("OUTBOX_WORKER", "0")
+# 3-кезең: жаңа тіркелу email кодымен расталады. SMTP әлі бапталмаған ортада уақытша 0 қоюға болады —
+# онда жаңа аккаунт бұрынғыдай бірден кіреді (растау профильден өз еркімен).
+EMAIL_VERIFICATION_REQUIRED = env_bool("EMAIL_VERIFICATION_REQUIRED", "1")
 OUTBOX_POLL_SECONDS = int(env("OUTBOX_POLL_SECONDS", "30"))
 # Хаттағы сілтемелер үшін: PUBLIC_BASE_URL бос болғанда (жергілікті орта).
 LOCAL_BASE_URL = env("DJANGO_LOCAL_BASE_URL", "http://localhost:8000")

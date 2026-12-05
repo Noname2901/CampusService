@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from .profile import NICKNAME_MAX, avatar_storage, avatar_upload_to, nickname_key
@@ -40,6 +41,17 @@ class Profile(models.Model):
     avatar = models.FileField(
         _("avatar"), upload_to=avatar_upload_to, storage=avatar_storage, blank=True, default="", max_length=200
     )
+    # Email растау (3-кезең). Жаңа тіркелуде required=True: код енгізілгенше кіруге болмайды.
+    # Бұрынғы аккаунттарда required=False — кіру бұрынғыдай, растау профильден өз еркімен.
+    # Тек accounts.verification арқылы өзгереді.
+    email_verification_required = models.BooleanField(default=False, editable=False)
+    email_verified_at = models.DateTimeField(_("email verified at"), null=True, blank=True, editable=False)
+    # Расталған мекенжай: email кейін өзгерсе, растау ескі мекенжайға ғана қатысты болып қалады.
+    verified_email = models.EmailField(max_length=254, blank=True, default="", editable=False)
+
+    @property
+    def email_verified(self):
+        return bool(self.email_verified_at) and self.verified_email == self.user.email
 
     class Meta:
         verbose_name = _("profile")
@@ -139,3 +151,26 @@ class AccountAction(models.Model):
 
     def __str__(self):
         return f"{self.email_snapshot}: {self.action}"
+
+
+class EmailCode(models.Model):
+    """Email растау коды. Кодтың өзі сақталмайды — тек HMAC-SHA256 хэші (accounts/verification.py)."""
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="email_codes")
+    email = models.EmailField(max_length=254)
+    code_hash = models.CharField(max_length=64)
+    created_at = models.DateTimeField(default=timezone.now)
+    expires_at = models.DateTimeField()
+    attempts = models.PositiveSmallIntegerField(default=0)
+    # Пайдаланылған, жаңасымен ауыстырылған не әрекеттері біткен код қайта жарамайды.
+    used_at = models.DateTimeField(null=True, blank=True)
+    revoked_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+        verbose_name = _("email code")
+        verbose_name_plural = _("email codes")
+        indexes = [models.Index(fields=["user", "created_at"])]
+
+    def __str__(self):
+        return f"{self.email} ({self.created_at:%Y-%m-%d %H:%M})"

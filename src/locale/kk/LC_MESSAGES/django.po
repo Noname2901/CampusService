@@ -96,6 +96,15 @@ msgstr "Жабуды қайтаруға болмайтынын түсінемі�
 msgid "Confirm that you want to close the account."
 msgstr "Аккаунтты жабуды растаңыз."
 
+msgid "Confirmation code"
+msgstr "Растау коды"
+
+msgid "Enter the code from the email."
+msgstr "Хаттағы кодты енгізіңіз."
+
+msgid "The code consists of 6 digits."
+msgstr "Код 6 цифрдан тұрады."
+
 msgid "This IT specialist still has open requests. Reassign them to another active specialist first."
 msgstr "Бұл IT маманында әлі жабылмаған өтінімдер бар. Алдымен оларды басқа белсенді маманға тағайындаңыз."
 
@@ -141,6 +150,9 @@ msgstr "никнейм"
 msgid "avatar"
 msgstr "аватар"
 
+msgid "email verified at"
+msgstr "email расталған уақыт"
+
 msgid "profile"
 msgstr "профиль"
 
@@ -170,6 +182,12 @@ msgstr "аккаунт әрекеті"
 
 msgid "account actions"
 msgstr "аккаунт әрекеттері"
+
+msgid "email code"
+msgstr "email коды"
+
+msgid "email codes"
+msgstr "email кодтары"
 
 msgid "The nickname must be 3 to 32 characters long."
 msgstr "Никнейм 3–32 таңбадан тұруы керек."
@@ -202,8 +220,43 @@ msgid_plural "Too many failed attempts. Try again in %(minutes)s minutes."
 msgstr[0] "Сәтсіз әрекеттер тым көп. %(minutes)s минуттан кейін қайталаңыз."
 msgstr[1] "Сәтсіз әрекеттер тым көп. %(minutes)s минуттан кейін қайталаңыз."
 
+msgid "Confirm your email to finish registration."
+msgstr "Тіркелуді аяқтау үшін email-ді растаңыз."
+
+#| msgid "Registration complete. Enter the code we sent to your email."
 msgid "Registration complete. Your role is Student."
 msgstr "Тіркелу аяқталды. Сіздің рөліңіз — студент."
+
+msgid "Registration complete. Enter the code we sent to your email."
+msgstr "Тіркелу аяқталды. Email-ге жіберілген кодты енгізіңіз."
+
+msgid "The code is incorrect. Check the email and try again."
+msgstr "Код қате. Хатты тексеріп, қайталап көріңіз."
+
+msgid "The code has expired. Request a new code."
+msgstr "Кодтың мерзімі өтті. Жаңа код сұраңыз."
+
+msgid "This code can no longer be used. Request a new code."
+msgstr "Бұл кодты енді қолдануға болмайды. Жаңа код сұраңыз."
+
+msgid "Your email is already confirmed."
+msgstr "Email-іңіз бұрыннан расталған."
+
+msgid "Email confirmed. Your account is active, your role is Student."
+msgstr "Email расталды. Аккаунтыңыз белсенді, рөліңіз — студент."
+
+msgid "Email confirmed."
+msgstr "Email расталды."
+
+#, python-format
+msgid "We sent a new code to %(email)s."
+msgstr "%(email)s мекенжайына жаңа код жібердік."
+
+#, python-format
+msgid "You can request a new code in %(seconds)s second."
+msgid_plural "You can request a new code in %(seconds)s seconds."
+msgstr[0] "Жаңа кодты %(seconds)s секундтан кейін сұрауға болады."
+msgstr[1] "Жаңа кодты %(seconds)s секундтан кейін сұрауға болады."
 
 msgid "The account is blocked. Active sessions are ended."
 msgstr "Аккаунт бұғатталды. Белсенді сессиялар аяқталды."
@@ -681,6 +734,9 @@ msgstr "Өтінім маманға тағайындалды"
 msgid "Deadline reminder"
 msgstr "Дедлайн туралы еске салғыш"
 
+msgid "Email confirmation code"
+msgstr "Email растау коды"
+
 msgid "Sending"
 msgstr "Жіберілуде"
 
@@ -713,6 +769,23 @@ msgstr "Сіздің рөліңіз бұл бетті ашуға рұқсат б
 
 msgid "Go to the home page"
 msgstr "Басты бетке өту"
+
+#, python-format
+msgid "We sent a 6-digit code to <strong>%(email)s</strong>."
+msgstr "<strong>%(email)s</strong> мекенжайына 6 цифрлы код жібердік."
+
+#, python-format
+msgid "It is valid for %(minutes)s minutes."
+msgstr "Ол %(minutes)s минут жарамды."
+
+msgid "If there is no email, check the Spam folder. The email may take up to a minute."
+msgstr "Хат келмесе, «Спам» қалтасын тексеріңіз. Хат бір минутқа дейін келуі мүмкін."
+
+msgid "Confirm email"
+msgstr "Email-ді растау"
+
+msgid "Send a new code"
+msgstr "Жаңа код жіберу"
 
 msgid "Nur University · 7 campus buildings"
 msgstr "«Нұр» университеті · 7 корпус"
@@ -847,6 +920,19 @@ msgstr "CampusService жүйесіне кіру"
 
 msgid "No account yet?"
 msgstr "Есептік жазбаңыз жоқ па?"
+
+msgid "Confirmed"
+msgstr "Расталған"
+
+#, python-format
+msgid "on %(date)s"
+msgstr "%(date)s"
+
+msgid "Not confirmed"
+msgstr "Расталмаған"
+
+msgid "Optional: confirm that this address is yours with a code from an email."
+msgstr "Міндетті емес: бұл мекенжай сіздікі екенін хаттағы кодпен растаңыз."
 
 msgid "Avatar"
 msgstr "Аватар"
@@ -1012,6 +1098,21 @@ msgstr "Алдыңғы"
 
 msgid "Next"
 msgstr "Келесі"
+
+msgid "Confirm your email"
+msgstr "Email-ді растаңыз"
+
+msgid "Wrong account?"
+msgstr "Басқа аккаунт па?"
+
+msgid "Log in with another email"
+msgstr "Басқа email-мен кіру"
+
+msgid "Confirmation is optional for your account: sign-in works as before."
+msgstr "Сіздің аккаунтыңыз үшін растау міндетті емес: кіру бұрынғыдай жұмыс істейді."
+
+msgid "Back to the profile"
+msgstr "Профильге оралу"
 
 msgid "Nur University"
 msgstr "«Нұр» университеті"
@@ -1379,7 +1480,6 @@ msgstr "gov.kz — «Қазақстан туралы», «Қазақстанда
 msgid "Checked on %(date)s."
 msgstr "Тексерілген күні: %(date)s."
 
-#| msgid "Report a problem in a classroom"
 msgid "A technical problem in a classroom?"
 msgstr "Аудиторияда техникалық ақау бар ма?"
 
@@ -1532,6 +1632,20 @@ msgstr "Мерзімі"
 #, python-format
 msgid "[CampusService] Reminder: %(title)s"
 msgstr "[CampusService] Еске салу: %(title)s"
+
+msgid "Your CampusService email confirmation code:"
+msgstr "CampusService-тегі email растау кодыңыз:"
+
+#, python-format
+msgid "The code is valid for %(minutes)s minutes. Do not share it with anyone."
+msgstr "Код %(minutes)s минут жарамды. Оны ешкімге айтпаңыз."
+
+msgid "If you did not request this code, ignore this email."
+msgstr "Егер бұл кодты сіз сұрамасаңыз, хатты елемеңіз."
+
+#, python-format
+msgid "[CampusService] Email confirmation code: %(code)s"
+msgstr "[CampusService] Email растау коды: %(code)s"
 
 #, python-format
 msgid "Request %(number)s in classroom %(room)s is assigned to you."

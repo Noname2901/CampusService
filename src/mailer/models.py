@@ -11,6 +11,7 @@ class MessageKind(models.TextChoices):
     TICKET_CREATED = "ticket_created", _("New request for the IT duty service")
     TICKET_ASSIGNED = "ticket_assigned", _("Request assigned to a specialist")
     DEADLINE_REMINDER = "deadline_reminder", _("Deadline reminder")
+    EMAIL_CODE = "email_code", _("Email confirmation code")
 
 
 class MessageStatus(models.TextChoices):

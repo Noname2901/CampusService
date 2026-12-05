@@ -27,6 +27,10 @@ MAX_ATTEMPTS = 4  # бірінші әрекет + 3 қайталау (CS-18)
 RETRY_DELAYS = [timedelta(minutes=1), timedelta(minutes=5), timedelta(minutes=15)]
 LOCK_TIME = timedelta(minutes=5)
 TICKET_LANGUAGES = ("kk", "ru", "en")
+# Жеке хаттар тек алушының тілінде (өтінім хаттары — үш тілде).
+PERSONAL_KINDS = (MessageKind.DEADLINE_REMINDER, MessageKind.EMAIL_CODE)
+# Құпия мәтіні бар хаттар: соңғы күйге жеткенде payload тазаланады (растау коды дерекқорда қалмайды).
+SECRET_KINDS = (MessageKind.EMAIL_CODE,)
 
 
 # ---------- Кезекке қою ----------
@@ -71,7 +75,7 @@ def cancel_pending(**filters):
 
 def render_message(message):
     """(тақырып, мәтін). Өтінім хаттары үш тілде, дедлайн еске салғышы — иесінің тілінде."""
-    if message.kind == MessageKind.DEADLINE_REMINDER:
+    if message.kind in PERSONAL_KINDS:
         languages = [message.language or settings.LANGUAGE_CODE]
     else:
         languages = list(TICKET_LANGUAGES)
@@ -150,6 +154,8 @@ def _still_relevant(message):
 
 def _finish(message, **fields):
     """Нәтижені тек хат әлі осы өңдеушіде болса жазады."""
+    if message.kind in SECRET_KINDS and fields.get("status") in (MessageStatus.SENT, MessageStatus.FAILED, MessageStatus.CANCELLED):
+        fields["payload"] = {}
     fields["locked_until"] = None
     fields["updated_at"] = timezone.now()
     return OutboxMessage.objects.filter(pk=message.pk, status=MessageStatus.SENDING).update(**fields)

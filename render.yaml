@@ -43,6 +43,10 @@ services:
       # EMAIL_HOST бос болса, хаттар кезекте күтеді және ештеңе жоғалмайды.
       - key: OUTBOX_WORKER
         value: "1"
+      # Жаңа тіркелуді email кодымен растау (3-кезең). EMAIL_HOST және т.б. бапталмаса, код жетпейді:
+      # SMTP бапталғанша уақытша "0" қоюға болады (жаңа аккаунттар бұрынғыдай бірден кіреді).
+      - key: EMAIL_VERIFICATION_REQUIRED
+        value: "1"
       - key: DJANGO_EMAIL_BACKEND
         value: django.core.mail.backends.smtp.EmailBackend
       - key: EMAIL_PORT

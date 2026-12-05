@@ -3511,3 +3511,93 @@ a.chat-author {
     background: #2a1416;
   }
 }
+
+/* ---------- Email растау: код енгізу және профильдегі күйі ---------- */
+.code-input {
+  width: 100%;
+  font-size: 1.75rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.35em;
+  text-align: center;
+}
+
+.verify-lead {
+  margin: 0 0 16px;
+  line-height: 1.55;
+}
+
+.verify-form .field-help {
+  margin-top: 6px;
+}
+
+.verify-form .btn-block {
+  margin-top: 12px;
+}
+
+.verify-resend {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.verify-resend .field-help {
+  margin: 0;
+}
+
+.verify-lead strong {
+  color: inherit;
+  font-weight: 700;
+}
+
+.verify-card {
+  max-width: 480px;
+}
+
+.email-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 20px;
+}
+
+.email-status h2 {
+  margin: 0 0 6px;
+  font-size: 1.125rem;
+}
+
+.email-status p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.badge-ok {
+  background: #e3f5e9;
+  color: #17663a;
+}
+
+.badge-muted {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  .badge-ok {
+    background: #143322;
+    color: #8be0ad;
+  }
+}

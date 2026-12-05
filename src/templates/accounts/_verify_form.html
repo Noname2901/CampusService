@@ -1,0 +1,25 @@
+{% load i18n %}{# Код енгізу формасы: тіркелу/кіру бетінде де, профильде де бірдей. #}
+<p class="verify-lead">{% blocktranslate with email=masked_email %}We sent a 6-digit code to <strong>{{ email }}</strong>.{% endblocktranslate %}
+  {% blocktranslate %}It is valid for {{ minutes }} minutes.{% endblocktranslate %}</p>
+<form class="verify-form" method="post" action="{% url 'verify_email' %}" novalidate>
+  {% csrf_token %}
+  {% with f=form.code %}
+  <div class="field{% if f.errors %} field-invalid{% endif %}">
+    <label for="{{ f.id_for_label }}">{{ f.label }}</label>
+    <input type="text" name="{{ f.html_name }}" id="{{ f.auto_id }}" maxlength="12" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9 ]*" spellcheck="false" class="code-input" required autofocus
+           aria-describedby="{{ f.auto_id }}_helptext{% if f.errors %} {{ f.auto_id }}_error{% endif %}"{% if f.errors %} aria-invalid="true"{% endif %}>
+    <p class="field-help" id="{{ f.auto_id }}_helptext">{% translate "If there is no email, check the Spam folder. The email may take up to a minute." %}</p>
+    {% for error in f.errors %}<p class="field-error" id="{{ f.auto_id }}_error">{{ error }}</p>{% endfor %}
+  </div>
+  {% endwith %}
+  <button class="btn btn-primary btn-block" type="submit">{% translate "Confirm email" %}</button>
+</form>
+<form class="verify-resend" method="post" action="{% url 'email_code_send' %}">
+  {% csrf_token %}
+  {% if wait_seconds %}
+    <p class="field-help" data-resend-wait="{{ wait_seconds }}">{% blocktranslate count seconds=wait_seconds %}You can request a new code in {{ seconds }} second.{% plural %}You can request a new code in {{ seconds }} seconds.{% endblocktranslate %}</p>
+    <button class="btn btn-ghost btn-block" type="submit" disabled data-resend-button>{% translate "Send a new code" %}</button>
+  {% else %}
+    <button class="btn btn-ghost btn-block" type="submit" data-resend-button>{% translate "Send a new code" %}</button>
+  {% endif %}
+</form>

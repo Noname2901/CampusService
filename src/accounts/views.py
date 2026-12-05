@@ -1,20 +1,24 @@
 import math
 
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import get_user_model, login
 from django.contrib.auth import views as auth_views
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
+from django.db import transaction
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.translation import get_language
 from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 from django.utils.translation import ngettext
 from django.views.decorators.http import require_http_methods, require_POST
 
-from . import throttle
-from .forms import NICKNAME_TAKEN, AvatarForm, LoginForm, ProfileForm, RegistrationForm, RoleForm
+from . import throttle, verification
+from .forms import NICKNAME_TAKEN, AvatarForm, EmailCodeForm, LoginForm, ProfileForm, RegistrationForm, RoleForm
 from .models import Role
 from .permissions import role_required
 from .services import NicknameTaken, get_role, remove_avatar, set_avatar, set_role, update_profile
@@ -44,6 +48,17 @@ class LoginView(auth_views.LoginView):
             return response
         return super().post(request, *args, **kwargs)
 
+    def form_valid(self, form):
+        user = form.get_user()
+        if verification.needs_verification(user):
+            # Құпиясөз дұрыс, бірақ email әлі расталмаған: кірмейміз, код енгізу бетіне жібереміз.
+            _start_pending(self.request, user, self.get_redirect_url())
+            if verification.active_code(user) is None:
+                verification.send_code(user, get_language())
+            messages.info(self.request, _("Confirm your email to finish registration."))
+            return redirect("verify_email")
+        return super().form_valid(form)
+
 
 @require_http_methods(["GET", "POST"])
 def register(request):
@@ -55,11 +70,110 @@ def register(request):
     if not url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()):
         next_url = ""
     if request.method == "POST" and form.is_valid():
-        user = form.save()
-        login(request, user, backend="accounts.backends.ThrottledModelBackend")
-        messages.success(request, _("Registration complete. Your role is Student."))
-        return redirect(next_url or "dashboard")
+        if not settings.EMAIL_VERIFICATION_REQUIRED:
+            user = form.save()
+            login(request, user, backend="accounts.backends.ThrottledModelBackend")
+            messages.success(request, _("Registration complete. Your role is Student."))
+            return redirect(next_url or "dashboard")
+        # Аккаунт жасалады, бірақ email кодпен расталғанша кіруге болмайды (3-кезең).
+        with transaction.atomic():
+            user = form.save()
+            verification.mark_required(user)
+            verification.send_code(user, get_language())
+        _start_pending(request, user, next_url)
+        messages.success(request, _("Registration complete. Enter the code we sent to your email."))
+        return redirect("verify_email")
     return render(request, "accounts/register.html", {"form": form, "next": next_url})
+
+
+# ---------- Email растау (3-кезең) ----------
+
+PENDING_USER_KEY = "email_verify_user"
+PENDING_NEXT_KEY = "email_verify_next"
+
+
+def _start_pending(request, user, next_url=""):
+    """Кірмеген, бірақ құпиясөзін дұрыс енгізген пайдаланушы: тек код енгізу беті ашылады."""
+    request.session.cycle_key()
+    request.session[PENDING_USER_KEY] = user.pk
+    request.session[PENDING_NEXT_KEY] = next_url or ""
+
+
+def _verification_user(request):
+    """(пайдаланушы, кірмеген_бе). Растайтын ешкім жоқ болса — (None, False)."""
+    if request.user.is_authenticated:
+        return request.user, False
+    user = User.objects.select_related("profile").filter(pk=request.session.get(PENDING_USER_KEY), is_active=True).first()
+    if user is None or not verification.needs_verification(user):
+        request.session.pop(PENDING_USER_KEY, None)
+        return None, False
+    return user, True
+
+
+VERIFY_ERRORS = {
+    verification.VerifyResult.INVALID: gettext_lazy("The code is incorrect. Check the email and try again."),
+    verification.VerifyResult.EXPIRED: gettext_lazy("The code has expired. Request a new code."),
+    verification.VerifyResult.NO_CODE: gettext_lazy("This code can no longer be used. Request a new code."),
+}
+
+
+@require_http_methods(["GET", "POST"])
+def verify_email(request):
+    user, pending = _verification_user(request)
+    if user is None:
+        return redirect("login")
+    if not pending and user.profile.email_verified:
+        messages.info(request, _("Your email is already confirmed."))
+        return redirect("profile_edit")
+    form = EmailCodeForm(request.POST or None)
+    status = 200
+    if request.method == "POST":
+        if form.is_valid():
+            result = verification.verify_code(user, form.cleaned_data["code"])
+            if result == verification.VerifyResult.OK:
+                if pending:
+                    next_url = request.session.get(PENDING_NEXT_KEY) or ""
+                    request.session.pop(PENDING_USER_KEY, None)
+                    request.session.pop(PENDING_NEXT_KEY, None)
+                    login(request, user, backend="accounts.backends.ThrottledModelBackend")
+                    messages.success(request, _("Email confirmed. Your account is active, your role is Student."))
+                    return redirect(next_url or "dashboard")
+                messages.success(request, _("Email confirmed."))
+                return redirect("profile_edit")
+            form.add_error("code", VERIFY_ERRORS[result])
+        status = 400
+    context = {
+        "form": form,
+        "pending": pending,
+        "masked_email": verification.mask_email(user.email),
+        "wait_seconds": verification.resend_wait_seconds(user),
+        "minutes": int(verification.CODE_TTL.total_seconds() // 60),
+        "has_code": verification.active_code(user) is not None,
+    }
+    return render(request, "accounts/verify_email.html", context, status=status)
+
+
+@require_POST
+def email_code_send(request):
+    """Кодты (қайта) жіберу: тіркелу/кіру кезінде де, профильден өз еркімен растағанда да."""
+    user, pending = _verification_user(request)
+    if user is None:
+        return redirect("login")
+    if not pending and user.profile.email_verified:
+        return redirect("profile_edit")
+    result = verification.send_code(user, get_language())
+    if result.sent:
+        messages.success(request, _("We sent a new code to %(email)s.") % {"email": verification.mask_email(user.email)})
+    else:
+        messages.error(
+            request,
+            ngettext(
+                "You can request a new code in %(seconds)s second.",
+                "You can request a new code in %(seconds)s seconds.",
+                result.wait_seconds,
+            ) % {"seconds": result.wait_seconds},
+        )
+    return redirect("verify_email")
 
 
 @role_required()

@@ -8,7 +8,7 @@ from campus.passport import find_room, qr_svg
 from tickets import services
 from tickets.models import Status, Ticket
 
-from .helpers import PASSWORD, make_user
+from .helpers import PASSWORD, latest_code, make_user
 
 PUBLIC = "https://campusservice.onrender.com"
 
@@ -174,6 +174,9 @@ class PassportToRequestFlowTests(TestCase):
                 "next": self.create_url,
             },
         )
+        # 3-кезең: алдымен email коды, содан кейін таңдалған аудиториямен форма.
+        self.assertRedirects(response, reverse("verify_email"))
+        response = self.client.post(reverse("verify_email"), {"code": latest_code("new@nur.example")})
         self.assertRedirects(response, self.create_url, fetch_redirect_response=False)
 
     def test_external_next_is_ignored(self):
@@ -188,6 +191,7 @@ class PassportToRequestFlowTests(TestCase):
                 "next": "https://evil.example/phish",
             },
         )
+        response = self.client.post(reverse("verify_email"), {"code": latest_code("new2@nur.example")})
         self.assertRedirects(response, reverse("dashboard"), fetch_redirect_response=False)
 
     def test_login_tabs_carry_next(self):

@@ -764,6 +764,41 @@ T = {
     'Checked on %(date)s.': ('Тексерілген күні: %(date)s.', 'Проверено %(date)s.'),
     'A technical problem in a classroom?': ('Аудиторияда техникалық ақау бар ма?', 'Техническая неполадка в аудитории?'),
     'A projector, a computer or Wi-Fi does not work — this is not an emergency. Send a request to the IT service of the university.': ('Проектор, компьютер не Wi-Fi істемейді — бұл төтенше жағдай емес. Университеттің IT қызметіне өтінім жіберіңіз.', 'Не работает проектор, компьютер или Wi-Fi — это не экстренная ситуация. Отправьте заявку в IT-службу университета.'),
+    # Email растау (3-кезең)
+    'Back to the profile': ('Профильге оралу', 'Вернуться в профиль'),
+    'Confirm email': ('Email-ді растау', 'Подтвердить email'),
+    'Confirm your email': ('Email-ді растаңыз', 'Подтвердите email'),
+    'Confirm your email to finish registration.': ('Тіркелуді аяқтау үшін email-ді растаңыз.', 'Подтвердите email, чтобы завершить регистрацию.'),
+    'Confirmation code': ('Растау коды', 'Код подтверждения'),
+    'Confirmation is optional for your account: sign-in works as before.': ('Сіздің аккаунтыңыз үшін растау міндетті емес: кіру бұрынғыдай жұмыс істейді.', 'Для вашего аккаунта подтверждение необязательно: вход работает как раньше.'),
+    'Confirmed': ('Расталған', 'Подтверждён'),
+    'Email confirmation code': ('Email растау коды', 'Код подтверждения email'),
+    'Email confirmed.': ('Email расталды.', 'Email подтверждён.'),
+    'Email confirmed. Your account is active, your role is Student.': ('Email расталды. Аккаунтыңыз белсенді, рөліңіз — студент.', 'Email подтверждён. Аккаунт активен, ваша роль — студент.'),
+    'Enter the code from the email.': ('Хаттағы кодты енгізіңіз.', 'Введите код из письма.'),
+    'If there is no email, check the Spam folder. The email may take up to a minute.': ('Хат келмесе, «Спам» қалтасын тексеріңіз. Хат бір минутқа дейін келуі мүмкін.', 'Если письма нет, проверьте папку «Спам». Письмо может прийти в течение минуты.'),
+    'If you did not request this code, ignore this email.': ('Егер бұл кодты сіз сұрамасаңыз, хатты елемеңіз.', 'Если вы не запрашивали этот код, просто проигнорируйте письмо.'),
+    'It is valid for %(minutes)s minutes.': ('Ол %(minutes)s минут жарамды.', 'Он действует %(minutes)s минут.'),
+    'Log in with another email': ('Басқа email-мен кіру', 'Войти с другим email'),
+    'Not confirmed': ('Расталмаған', 'Не подтверждён'),
+    'Optional: confirm that this address is yours with a code from an email.': ('Міндетті емес: бұл мекенжай сіздікі екенін хаттағы кодпен растаңыз.', 'Необязательно: подтвердите, что этот адрес ваш, кодом из письма.'),
+    'Registration complete. Enter the code we sent to your email.': ('Тіркелу аяқталды. Email-ге жіберілген кодты енгізіңіз.', 'Регистрация завершена. Введите код, отправленный на ваш email.'),
+    'Send a new code': ('Жаңа код жіберу', 'Отправить новый код'),
+    'The code consists of 6 digits.': ('Код 6 цифрдан тұрады.', 'Код состоит из 6 цифр.'),
+    'The code has expired. Request a new code.': ('Кодтың мерзімі өтті. Жаңа код сұраңыз.', 'Срок действия кода истёк. Запросите новый код.'),
+    'The code is incorrect. Check the email and try again.': ('Код қате. Хатты тексеріп, қайталап көріңіз.', 'Неверный код. Проверьте письмо и попробуйте ещё раз.'),
+    'The code is valid for %(minutes)s minutes. Do not share it with anyone.': ('Код %(minutes)s минут жарамды. Оны ешкімге айтпаңыз.', 'Код действует %(minutes)s минут. Никому его не сообщайте.'),
+    'This code can no longer be used. Request a new code.': ('Бұл кодты енді қолдануға болмайды. Жаңа код сұраңыз.', 'Этот код больше нельзя использовать. Запросите новый код.'),
+    'We sent a 6-digit code to <strong>%(email)s</strong>.': ('<strong>%(email)s</strong> мекенжайына 6 цифрлы код жібердік.', 'Мы отправили 6-значный код на <strong>%(email)s</strong>.'),
+    'We sent a new code to %(email)s.': ('%(email)s мекенжайына жаңа код жібердік.', 'Мы отправили новый код на %(email)s.'),
+    'Wrong account?': ('Басқа аккаунт па?', 'Не тот аккаунт?'),
+    'Your CampusService email confirmation code:': ('CampusService-тегі email растау кодыңыз:', 'Ваш код подтверждения email в CampusService:'),
+    'Your email is already confirmed.': ('Email-іңіз бұрыннан расталған.', 'Ваш email уже подтверждён.'),
+    '[CampusService] Email confirmation code: %(code)s': ('[CampusService] Email растау коды: %(code)s', '[CampusService] Код подтверждения email: %(code)s'),
+    'email code': ('email коды', 'код email'),
+    'email codes': ('email кодтары', 'коды email'),
+    'email verified at': ('email расталған уақыт', 'email подтверждён'),
+    'on %(date)s': ('%(date)s', '%(date)s'),
 }
 
 # Көпше түрлері: msgid -> (kk [2 түр], ru [4 түр])
@@ -808,6 +843,15 @@ P = {
     "%(seats)s seat": (
         ["%(seats)s орын", "%(seats)s орын"],
         ["%(seats)s место", "%(seats)s места", "%(seats)s мест", "%(seats)s места"],
+    ),
+    "You can request a new code in %(seconds)s second.": (
+        ["Жаңа кодты %(seconds)s секундтан кейін сұрауға болады.", "Жаңа кодты %(seconds)s секундтан кейін сұрауға болады."],
+        [
+            "Новый код можно запросить через %(seconds)s секунду.",
+            "Новый код можно запросить через %(seconds)s секунды.",
+            "Новый код можно запросить через %(seconds)s секунд.",
+            "Новый код можно запросить через %(seconds)s секунды.",
+        ],
     ),
 }
 
