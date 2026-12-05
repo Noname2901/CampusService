@@ -1,0 +1,44 @@
+{
+  "as_of": "2026-12-05",
+  "milestones": [
+    {"name": "1–3-кезеңдер: сайт негізі, рөлдер, өтінімнің толық циклі", "status": "done", "evidence": "PR #35, #36, #37; CI", "source": "docs/product-plan.md#7-әзірлеу-кезеңдері"},
+    {"name": "v0.1 — Git тегі `v0.1.0`", "status": "waiting", "evidence": "GitHub-та тег жоқ (API: tags = {tags})", "source": "docs/product-plan.md#7-әзірлеу-кезеңдері"},
+    {"name": "4-кезең: Render, HTTPS, PostgreSQL; 7.1 шығарылым критерийі", "status": "partial", "evidence": "7.1: 1, 2 — расталды; 3 — дәлел жоқ; 4 — иесінің растауы; 5 — ішінара", "source": "docs/release/protocol-7.1.md"},
+    {"name": "5–7-кезеңдер: QR паспорт, дедлайн/email, қауымдастық", "status": "done", "evidence": "PR #40, #41, #42 (production-да, иесінің растауы)", "source": "README.md#production-render--03122026-расталғаны"},
+    {"name": "8а-кезең: «Бағдар» бағалауы (ЛЗ12)", "status": "partial", "evidence": "PR #51; ADR-0002 Proposed — «ADR қабылданды» шарты орындалмаған", "source": "docs/adr/0002-bagdar-category-suggestion.md"},
+    {"name": "UAT: басқа команданың қабылдауы (ЛЗ11)", "status": "waiting", "evidence": "11 сценарийдің 4-еуі өтті; хаттама толтырылмаған", "source": "docs/testing/uat-scenarios.md"}
+  ],
+  "dora": {
+    "period": "02–03.12.2026",
+    "deployment_frequency": "5,5 / күн (11 бірегей SHA / 2 күн)",
+    "lead_time": "медиана 3,5 мин (merge → Render Live)",
+    "change_failure_rate": "N/D — инциденттер тіркелмеген",
+    "mttr": "N/D — тоқтау мен қалпына келу тіркелмеген",
+    "source": "docs/dora/dashboard.md"
+  },
+  "budget": {
+    "plan_12m_kzt": 2707100,
+    "plan_source": "docs/finmodel/budget_and_unit_economics.md",
+    "hosting_plan": "Render ≈ $14.30/ай (веб + PostgreSQL)",
+    "hosting_source": "docs/adr/0003-render-hosting.md",
+    "fact": null,
+    "fact_reason": "Нақты төлемдер тізілімі (Render шоттары, R2, SMTP) және сағат есебі берілмеген — план/факт ауытқуы есептелмейді",
+    "cod_month_kzt": 22222,
+    "cod_source": "docs/finmodel.ods, 04_Қаржы_метрикалар: жылдық эффект 266 667 ₸ / 12 (ДОПУЩЕНИЕ: 20 өтінім/апта, 12 → 4 мин)"
+  },
+  "risks": [
+    {"id": "R-16", "text": "Жоба білімі бір адамда", "score": "16 (4×4)", "owner": "Нурсейит", "trend": "өзгерген жоқ: коммиттер бір адамнан және Claude Code-тан (git log), екінші әзірлеуші жоқ", "source": "docs/security/raid_log.md"},
+    {"id": "R-20", "text": "Тексеру мен құжаттамаға уақыт жетпеуі", "score": "16 (4×4)", "owner": "Нурсейит", "trend": "өзгерген жоқ: UAT, хронометраж, тәуелсіз белгілеу ашық", "source": "docs/security/raid_log.md"},
+    {"id": "R-13", "text": "Жүктемеде өнімділік төмен", "score": "8 → 12 (3×4) ұсыныс", "owner": "Нурсейит", "trend": "өсті: ЛЗ11-де NFR-01, NFR-03 өтпеді", "source": "docs/testing/load/load-test-report.md"},
+    {"id": "R-04", "text": "Деректердің жоғалуы", "score": "10 (2×5)", "owner": "Нурсейит", "trend": "ішінара төмендеді: күнделікті backup бар, production-да қалпына келтіру тексерілмеген", "source": "docs/adr/0003-render-hosting.md"},
+    {"id": "R-18", "text": "Дербес деректерді (чат) шамадан тыс сақтау", "score": "10 (2×5)", "owner": "Нурсейит", "trend": "өзгерген жоқ: сақтау мерзімі шешілмеген", "source": "docs/product-plan.md#9-ашық-сұрақтар"}
+  ],
+  "dependencies": [
+    {"name": "Render (веб, PostgreSQL)", "status": "confirmed", "note": "`/health/` → postgresql, 03.12.2026", "source": "docs/release/protocol-7.1.md"},
+    {"name": "Cloudflare R2 (аватар, backup)", "status": "partial", "note": "иесінің растауы; bucket дәлелі жоқ", "source": "docs/release/protocol-7.1.md"},
+    {"name": "SMTP провайдері", "status": "partial", "note": "хат келді (иесінің растауы); «Шығыс хаттар» жазбасы жоқ", "source": "README.md#production-render--03122026-расталғаны"},
+    {"name": "Басқа команда (UAT)", "status": "waiting", "note": "қабылдау хаттамасы толтырылмаған", "source": "docs/testing/acceptance-protocol-template.md"},
+    {"name": "IT мамандары: санаттар және eval белгілеуі", "status": "waiting", "note": "`labels_a.csv`, `labels_b.csv` бос", "source": "evals/results.md"},
+    {"name": "Университет өкілі: дербес деректерді сақтау мерзімі", "status": "waiting", "note": "product-plan.md 9-бөлім, 3-сұрақ", "source": "docs/product-plan.md#9-ашық-сұрақтар"}
+  ]
+}

@@ -107,3 +107,29 @@ class PmStatusTests(unittest.TestCase):
             digest, name = line.split()
             with self.subTest(file=name):
                 self.assertEqual(hashlib.sha256((archive / name).read_bytes()).hexdigest(), digest)
+
+
+@unittest.skipUnless(PM.is_dir(), "pm/ жоқ (production образы)")
+class PortfolioTests(unittest.TestCase):
+    """ЛЗ14: WSJF және дашборд репозиторийдегі деректерден қайта жасалады."""
+
+    def test_wsjf_scores_and_generated_files(self):
+        import wsjf
+
+        data = json.loads(wsjf.SRC.read_text(encoding="utf-8"))
+        self.assertEqual(len(data["initiatives"]), 10)
+        self.assertEqual(wsjf.score({"value": 5, "urgency": 13, "risk": 13, "size": 2}), (31, 15.5))
+        with self.assertRaises(ValueError):
+            wsjf.score({"value": 4, "urgency": 1, "risk": 1, "size": 1})
+        ranks = [r[0] for r in wsjf.ranked(data["initiatives"], "now")]
+        self.assertEqual(ranks, list(range(1, 11)))
+        md, csv_text = wsjf.build(data)
+        self.assertEqual(wsjf.OUT_MD.read_text(encoding="utf-8"), md)
+        self.assertEqual(wsjf.OUT_CSV.read_text(encoding="utf-8"), csv_text)
+
+    def test_dashboard_matches_snapshot(self):
+        import dashboard
+
+        for path in sorted((PM / "dashboard").glob("*/github.json")):
+            with self.subTest(data=str(path.relative_to(PM))):
+                self.assertEqual(dashboard.main(["build", "--data", str(path), "--check"]), 0)
