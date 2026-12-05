@@ -13,6 +13,8 @@ GitHub деректерінен жоба жетекшісіне арналған
 | `prompts/v1.txt`, `prompts/v2.txt` | Промпттар: v1 — архивтегі `sprint.py` промпты; v2 — журнал бойынша түзетілген |
 | `sprints.json` | Спринт күндері (ЛЗ9: 14–20.10 және 21–27.10.2026, UTC+5) |
 | `savings.py`, `timing_log.csv`, `timing_protocol.md` | Уақыт үнемі: хронометраж хаттамасы және есептеу |
+| `wsjf.py`, `portfolio/initiatives.json` | ЛЗ14: WSJF кестесі → `docs/pm/wsjf.md`, `wsjf.csv` (`--check`) |
+| `dashboard.py`, `portfolio/dashboard_inputs.json` | ЛЗ14: дашборд → `docs/pm/dashboard.md` (`collect`, `build`, `--check`) |
 | `legacy/archive/` | Иесінің архивіндегі ЛЗ13 файлдары өзгеріссіз (`SHA256SUMS`) |
 | `../.github/workflows/pm-status.yml` | Апта сайын (дүйсенбі 09:17 Алматы) модельсіз фактілер кестесі → Actions артефакты |
 
