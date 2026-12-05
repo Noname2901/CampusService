@@ -1,0 +1,6 @@
+- **Кезең:** Sprint 2, 21–27.10.2026 (UTC+5).
+- **Аяқталған жұмыс:** GitHub бойынша жабылған issue — 0, біріктірілген PR — 0.
+- **Ағымдағы күй:** кезең соңында ашық issue — 21; `main`-ға коммит — 0; тақтадағы мәртебе ауысуы — 0.
+- **Тәуекел:** blocked — дерек жоқ (репозиторийде белгі жоқ); deployment — дерек жоқ.
+- **ЛЗ9 кестесімен салыстыру:** ЛЗ9 симуляция кестесінде бұл спринтте Done — 5 ([#9](https://github.com/Noname2901/CampusService/issues/9), [#10](https://github.com/Noname2901/CampusService/issues/10), [#11](https://github.com/Noname2901/CampusService/issues/11), [#12](https://github.com/Noname2901/CampusService/issues/12), [#14](https://github.com/Noname2901/CampusService/issues/14)), бірақ GitHub-та бесеуі де 28.10.2026 жабылған. Кестедегі орташа цикл 2,8 күн #9 күндеріне қайшы (күндерден — 3,2 күн), WIP 3,6 CFD-ге қайшы (1,7). [#15](https://github.com/Noname2901/CampusService/issues/15) әлі ашық — кестемен сәйкес. Журнал A07, A08, A10, A11.
+- **Дереккөз:** GitHub REST API суреті (05.12.2026), сандарды скрипт есептеді.

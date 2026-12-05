@@ -61,6 +61,14 @@ def check(facts, text):
     if facts["counts"]["prs_merged"] and re.search(r"дерек жоқ\.?\s*$|^дерек жоқ", lower, re.M) and \
             not any(str(r["number"]) in text for r in facts["prs_merged"]):
         flags.append(("meaning", "дерек жоқ", f"{facts['counts']['prs_merged']} PR біріктірілген, бірақ мәтінде жоқ"))
+    zero_fields = [(r"жабыл\w*\s+issue|issue\w*[^\n]{0,20}жабыл|клос\w*", "issues_closed"),
+                   (r"\bpr\b|мерг\w*", "prs_merged"), (r"мәртебе ауысу|тақта", "project_status_changes")]
+    for line in lower.splitlines():
+        if "дерек жоқ" not in line:
+            continue
+        for pattern, key in zero_fields:
+            if re.search(pattern, line) and facts["counts"][key] == 0:
+                flags.append(("meaning", line.strip()[:40], f"{key} = 0 (дерек бар), «дерек жоқ» емес"))
     if facts["deployments"]["value"] is None and re.search(r"deploy\w*\s*[=:—-]\s*\d", lower):
         flags.append(("meaning", "deployments", "deployment мәні null, мәтінде сан"))
     if facts["blocked"]["value"] is None and re.search(r"blocked\s*[=:—-]\s*\d", lower):

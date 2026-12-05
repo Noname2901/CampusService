@@ -352,11 +352,15 @@ def main(argv=None):
         facts = json.loads(Path(args.facts).read_text(encoding="utf-8"))
         if args.text:
             text = Path(args.text).read_text(encoding="utf-8")
-            status = f"Мәтінді модель жазды, адам әр тұжырымды фактілермен тексеріп түзетті ({args.verified})." \
-                if args.verified else "Мәтін адаммен тексерілді."
-            disclosure = (f"Түйіннің черновигін жергілікті модель жазды (Ollama). Сандар мен тізімдер — скрипттен. "
-                          f"Фактілерді тексерген: {args.verified or 'көрсетілмеген'}. Тексеру журналы: "
-                          "`inaccuracy_log.md`.")
+            model = "жергілікті модель (Ollama)"
+            if args.draft:
+                dr = json.loads(Path(args.draft).read_text(encoding="utf-8"))
+                model = f"{dr['model']} (Ollama {dr['ollama_version']}, промпт {dr['prompt_version']})"
+            status = (f"Черновикті {model} жазды; әр тұжырым фактілермен тексеріліп, мәтін түзетілді. "
+                      f"Тексерген: {args.verified or 'көрсетілмеген'}.")
+            disclosure = (f"ЖИ құралы: {model}, тек түйін мәтінінің черновигі үшін. Сандар, тізімдер және сілтемелер — "
+                          f"`pm/status_report.py` скриптінен. Фактілерді тексерген: {args.verified or 'көрсетілмеген'}. "
+                          "Тексеру журналы: `inaccuracy_log.md`.")
         elif args.draft:
             dr = json.loads(Path(args.draft).read_text(encoding="utf-8"))
             text = dr["response"]

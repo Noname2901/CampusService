@@ -1,7 +1,7 @@
 """Архив пен Word-есептің тұжырымдарын тексеру журналы (қолмен толтырылған, 05.12.2026).
 
 Әр жол бір тұжырым. verdict: сәйкес | қате | расталмады | ішінара. error_type: мағыналық | стилистикалық | —.
-Іске қосу: python3 pm/reports/2026-12-05/journal_archive.py  →  journal_archive.csv
+Журналды жинау: build_log.py.
 """
 import csv
 from pathlib import Path

@@ -55,7 +55,7 @@ python3 pm/status_report.py render --facts $D/facts_sprint-1.json --draft $D/raw
 Тексеріп түзеткен соң, түзетілген мәтінді файлға сақтап, соңғы нұсқаны шығарыңыз:
 
 ```bash
-python3 pm/status_report.py render --facts $D/facts_sprint-1.json --text $D/final_text_sprint-1.txt --verified "жоба иесі, 05.12.2026" --out $D/status_sprint-1.md
+python3 pm/status_report.py render --facts $D/facts_sprint-1.json --draft $D/raw/draft_sprint-1_v2.json --text $D/final_text_sprint-1.txt --verified "жоба иесі, 05.12.2026" --out $D/status_sprint-1.md
 ```
 
 Архивтегі ескі есептеуді қайталау (`openpyxl` керек):
