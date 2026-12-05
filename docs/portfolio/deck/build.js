@@ -105,31 +105,33 @@ function stat(s, name, x, y, w, value, label, color) {
   const steps = [
     ["Студент", "Өтінім береді", "C-101 · PC-07 → NUR-… «Жаңа»", "А терезесі"],
     ["Әкімші", "Тағайындайды", "Кезек → сүзгі → IT маманы", "Ә терезесі"],
-    ["IT маманы", "Шешеді", "Жұмысқа алу → «Шешілді»", "Б терезесі"],
+    ["IT маманы", "Шешеді", "Кезек → «Маған тағайындалған» → «Шешілді»", "Б терезесі"],
     ["Студент", "Жабады", "Растау → «Жабылды» → есеп", "А терезесі"],
   ];
   const w = 2.75, gap = 0.37;
   steps.forEach((st, i) => {
     const x = 0.6 + i * (w + gap);
-    card(s, "step" + i, x, 1.7, w, 2.9);
+    card(s, "step" + i, x, 1.7, w, 3.05);
     s.addShape(pres.shapes.OVAL, { objectName: "num" + i, x: x + 0.25, y: 1.95, w: 0.6, h: 0.6, fill: { color: COL.teal }, line: { color: COL.teal } });
     s.addText(String(i + 1), { objectName: "numt" + i, isTextBox: true, x: x + 0.25, y: 1.95, w: 0.6, h: 0.6, fontSize: 20, bold: true, color: COL.white, align: "center", valign: "middle", margin: 0 });
     s.addText(st[0], { objectName: "role" + i, isTextBox: true, x: x + 0.25, y: 2.75, w: w - 0.5, h: 0.45, fontFace: HEAD, fontSize: 20, bold: true, color: COL.ink, margin: 0 });
     s.addText(st[1], { objectName: "act" + i, isTextBox: true, x: x + 0.25, y: 3.2, w: w - 0.5, h: 0.4, fontSize: 16, bold: true, color: COL.teal, margin: 0 });
-    s.addText(st[2], { objectName: "det" + i, isTextBox: true, x: x + 0.25, y: 3.6, w: w - 0.5, h: 0.55, fontSize: 14, color: COL.text, margin: 0, valign: "top" });
-    s.addText(st[3], { objectName: "win" + i, isTextBox: true, x: x + 0.25, y: 4.15, w: w - 0.5, h: 0.3, fontSize: 12, color: COL.muted, margin: 0 });
+    s.addText(st[2], { objectName: "det" + i, isTextBox: true, x: x + 0.25, y: 3.6, w: w - 0.5, h: 0.75, fontSize: 14, color: COL.text, margin: 0, valign: "top" });
+    s.addText(st[3], { objectName: "win" + i, isTextBox: true, x: x + 0.25, y: 4.4, w: w - 0.5, h: 0.3, fontSize: 12, color: COL.muted, margin: 0 });
     if (i < 3) s.addText("→", { objectName: "arr" + i, isTextBox: true, x: x + w, y: 2.85, w: gap, h: 0.5, fontSize: 22, bold: true, color: COL.teal, align: "center", margin: 0 });
   });
   s.addText(
     [
       { text: "Production: ", options: { bold: true } },
-      { text: "Render, HTTPS, PostgreSQL. Цикл CI-да автоматты тестпен тексеріледі; 03.12.2026-да екі құрылғыда өтті (NUR-2026-00005, иесінің растауы)." , options: { breakLine: true } },
+      { text: "Render, HTTPS, PostgreSQL. Цикл CI-да бір сквозной тестпен өтеді; 03.12.2026-да екі құрылғыда өтті (NUR-2026-00005, иесінің растауы).", options: { breakLine: true } },
+      { text: "IT маманы: ", options: { bold: true } },
+      { text: "ортақ кезекті көреді, бірақ жұмысқа алу мен шешу — тек өзіне тағайындалғанда (басқасына 403, NFR-05).", options: { breakLine: true } },
       { text: "Запас: ", options: { bold: true } },
       { text: "Б — жергілікті docker compose; В — алдын ала жазылған видео; Г — 4 скриншот." },
     ],
-    { objectName: "demo-note", isTextBox: true, x: 0.6, y: 5.0, w: 12.1, h: 1.2, fontSize: 15, color: COL.text, margin: 0, paraSpaceAfter: 6 }
+    { objectName: "demo-note", isTextBox: true, x: 0.6, y: 5.15, w: 12.1, h: 1.2, fontSize: 15, color: COL.text, margin: 0, paraSpaceAfter: 6 }
   );
-  s.addNotes("Демо сценарийі мен уақыты: defence.md, 2-бөлім. Сайт 20 секундта ашылмаса, бірден запас нұсқаға өтеміз.");
+  s.addNotes("Демо сценарийі мен уақыты: defence.md, 2-бөлім. IT маманы ортақ кезекті және кез келген карточканы көреді, бірақ жұмысқа алу мен шешу батырмалары тек өзіне тағайындалған өтінімде; тікелей сұрау 403 (test_only_assigned_specialist_works_on_request). Сайт 20 секундта ашылмаса, бірден запас нұсқаға өтеміз.");
 }
 
 // 4. Бизнес-кейс
@@ -165,7 +167,8 @@ function stat(s, name, x, y, w, value, label, color) {
     [H("Көрсеткіш"), H("Жоспар"), H("Факт"), H("Ауытқу")],
     ["I1: өтінім және кезек", "03.11.2026", "01.12.2026", bad("+28 күн")],
     ["Monte Carlo P85 (14 тарих)", "04.11.2026", "01.12.2026", bad("+27 күн")],
-    ["MVP көлемі", "14 тарих", "14 / 14 кодта; 6 Issue ашық", "трекер"],
+    ["MVP көлемі", "14 тарих", "сквозной тест өтеді; әр тарихқа тест бар", nd("GWT аудиті жоқ")],
+    ["R2 (CS-15–CS-18)", "4 тарих", "CS-18 ішінара: авторға хат жоқ", bad("3 жоқ")],
     ["Еңбек / резерв", "100 сағ / 18 сағ", nd("N/D"), nd("N/D")],
     ["Бюджет 12 ай", "2 707 100 ₸", nd("N/D"), nd("N/D")],
     ["UAT", "11 сценарий + сыртқы", "4 / 11, сыртқы жоқ", bad("−7")],
@@ -176,8 +179,8 @@ function stat(s, name, x, y, w, value, label, color) {
   card(s, "why2", 9.15, 3.75, 3.58, 2.05);
   s.addText([{ text: "1. Мерзім", options: { bold: true, breakLine: true } }, { text: "Код 01.12-де басталды. Болжам методичканың шартты деректерімен жасалған." }], { objectName: "why1-t", isTextBox: true, x: 9.4, y: 1.65, w: 3.1, h: 1.8, fontSize: 14, color: COL.text, margin: 0, valign: "top", paraSpaceAfter: 4 });
   s.addText([{ text: "2. Өлшенбегендер", options: { bold: true, breakLine: true } }, { text: "Еңбек, бюджет, CFR, MTTR, бизнес-метрика — N/D. Өлшеу басынан жоспарланбады." }], { objectName: "why2-t", isTextBox: true, x: 9.4, y: 3.9, w: 3.1, h: 1.8, fontSize: 14, color: COL.text, margin: 0, valign: "top", paraSpaceAfter: 4 });
-  s.addText("Толық кесте (23 жол, дереккөздерімен): docs/portfolio/plan-vs-fact.md", { objectName: "pvf-src", isTextBox: true, x: 0.6, y: 5.6, w: 8.2, h: 0.4, fontSize: 12, color: COL.muted, margin: 0 });
-  s.addNotes("Тек екі ауытқуды егжей-тегжейлі айтамыз: мерзім және өлшенбеген көрсеткіштер. GitHub күндері UTC бойынша.");
+  s.addText("Толық кесте (23 жол) және тарихтар бойынша тесттер: docs/portfolio/plan-vs-fact.md", { objectName: "pvf-src", isTextBox: true, x: 0.6, y: 6.1, w: 8.2, h: 0.4, fontSize: 12, color: COL.muted, margin: 0 });
+  s.addNotes("Тек екі ауытқуды егжей-тегжейлі айтамыз: мерзім және өлшенбеген көрсеткіштер. GitHub күндері UTC бойынша. MVP туралы: «14/14 толық орындалды» демейміз — сквозной тест өтеді, әр тарихқа CI тесті бар, бірақ GWT бойынша аудит пен сыртқы UAT жоқ. CS-18 ішінара: outbox пен 3 қайталау бар; өтінім берушіге мәртебе өзгергенде хат және email келісімі жоқ.");
 }
 
 // 6. Ағын және DORA
