@@ -6,7 +6,7 @@
 
 Толық сипаттама мен әзірлеу кезеңдері: [docs/product-plan.md](docs/product-plan.md).
 
-> **Оқытушыға: зертханалық жұмыстар (ЛЗ 1–15) — [docs/labs/README.md](docs/labs/README.md).** Әр ЛЗ бойынша не істелгені, нені көрсетуге болатыны, дәлелі (файл, PR, CI) және не қалғаны. Қорғау памяткасы: [docs/labs/defence-notes.md](docs/labs/defence-notes.md). ЛЗ-12 нәтижелері: [evals/results.md](evals/results.md).
+> **Оқытушыға: зертханалық жұмыстар (ЛЗ 1–15) — [docs/labs/README.md](docs/labs/README.md).** Әр ЛЗ бойынша не істелгені, нені көрсетуге болатыны, дәлелі (файл, PR, CI) және не қалғаны. Қорғау памяткасы: [docs/labs/defence-notes.md](docs/labs/defence-notes.md). ЛЗ-12 нәтижелері: [evals/results.md](evals/results.md). ЛЗ13: [docs/pm/lz13-report.md](docs/pm/lz13-report.md).
 
 | | |
 | --- | --- |
@@ -21,6 +21,7 @@
 
 - ЛЗ1–ЛЗ11 құжаттары мен артефакттары; толық тізімі мен олқылықтары — [docs/labs/README.md](docs/labs/README.md).
 - ЛЗ-12 «Бағдар» санат ұсынысының бағалауы (05.12.2026 прогоны): eval-жиын, ережелер, TF-IDF, Qwen2.5 3B/7B (Ollama), құн, ADR-0002 — [evals/results.md](evals/results.md), [есеп](docs/ai/bagdar-lz12-report.md). Қабылдау критерийі расталмады; жиынды тәуелсіз адам белгілемеген.
+- ЛЗ13 PM статус-есебінің автоматтандыруы (`pm/`): GitHub фактілері → жергілікті модель черновигі → тексеру журналы; екі спринт пен соңғы аптаның есептері — [docs/pm/lz13-report.md](docs/pm/lz13-report.md). Уақыт үнемі өлшенбеген.
 - 18 User Story (CS-01–CS-18) және 15 функционалдық емес талап.
 - GitHub Issue үлгілері (`.github/ISSUE_TEMPLATE`).
 - ЛЗ6 болжамының деректері, ноутбугы және нәтижелері.
@@ -433,6 +434,7 @@ cd src && python ../manage.py compilemessages
 | Портфолио: ЛЗ 1–15 | [docs/labs/README.md](docs/labs/README.md) |
 | «Бағдар» ЛЗ-12 бағалау жоспары | [docs/ai/bagdar-lz12-plan.md](docs/ai/bagdar-lz12-plan.md) |
 | «Бағдар» ЛЗ-12 есебі және нәтижелері | [docs/ai/bagdar-lz12-report.md](docs/ai/bagdar-lz12-report.md), [evals/results.md](evals/results.md), [ADR-0002](docs/adr/0002-bagdar-category-suggestion.md) |
+| PM статус-есебі (ЛЗ13) | [docs/pm/lz13-report.md](docs/pm/lz13-report.md), [pm/README.md](pm/README.md) |
 | Қорғау памяткасы | [docs/labs/defence-notes.md](docs/labs/defence-notes.md) |
 | Талаптарға шолу (ЛЗ4) | [docs/requirements/README.md](docs/requirements/README.md) |
 | Backlog және User Story | [docs/requirements/backlog.md](docs/requirements/backlog.md), [issues/](docs/requirements/issues/) |

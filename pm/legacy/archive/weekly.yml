@@ -1,0 +1,22 @@
+name: CampusService weekly draft
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 4 * * 1'
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  draft:
+    runs-on: [self-hosted, ollama]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python github_week.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weekly-review
+          path: |
+            weekly-facts.json
+            weekly-draft.txt

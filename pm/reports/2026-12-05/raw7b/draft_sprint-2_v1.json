@@ -1,0 +1,20 @@
+{
+ "window": "sprint-2",
+ "prompt_version": "v1",
+ "prompt_sha256": "bb66d206bbbe0e68a3e8a3e8383930e4f132a682c0b04ea76312b132939ed46f",
+ "model": "qwen2.5-7b-instruct-q4km",
+ "model_digest": "62f42b5e19d44c79d1a3d2a635ee6ec0169e732ff032a6498a5a666d0a6fe40e",
+ "ollama_version": "0.13.0",
+ "options": {
+  "temperature": 0,
+  "seed": 42,
+  "num_predict": 400,
+  "num_ctx": 4096
+ },
+ "prompt": "Қазақша қысқа статус-есеп жаз. Адресат — жоба жетекшісі. Жалғыз дерек төмендегі JSON. Дәл сандар мен issue ID сақталсын. Себеп, келісім және мерзім қоспа. Жетіспесе «дерек жоқ» деп жаз. 80 сөзге дейін.\n{\n \"period\": \"Sprint 2: 2026-10-21 — 2026-10-27\",\n \"issues_closed\": [],\n \"issues_opened\": [],\n \"issues_open_at_end_count\": 21,\n \"prs_merged\": [],\n \"commits_to_main\": 0,\n \"board_status_changes\": 0,\n \"deployments\": null,\n \"blocked\": null\n}\n",
+ "response": "Жоба жетекшісі күні,\n\nСпринтің 2-сы (21-27 Октябрь) деректеріне сәйкес:\n\nКлоссқан іс-әрекеттер: дерек жоқ\nНегізделген іс-әрекеттер: дерек жоқ\nТүскен іс-әрекеттер саны: 21\nМергеленген PR: дерек жоқ\nКоддағы бейттер: 0\nБорға айналмалар: дерек жоқ\n\nКелісімімiz: 25 Октябрь, 16:00\n\nЖоба жетекшісі,\n[Имя]",
+ "wall_seconds": 49.096,
+ "eval_count": 196,
+ "prompt_eval_count": 215,
+ "created_at": "2026-12-05T15:58:49+00:00"
+}

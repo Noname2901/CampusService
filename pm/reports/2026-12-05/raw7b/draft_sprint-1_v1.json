@@ -1,0 +1,20 @@
+{
+ "window": "sprint-1",
+ "prompt_version": "v1",
+ "prompt_sha256": "bb66d206bbbe0e68a3e8a3e8383930e4f132a682c0b04ea76312b132939ed46f",
+ "model": "qwen2.5-7b-instruct-q4km",
+ "model_digest": "62f42b5e19d44c79d1a3d2a635ee6ec0169e732ff032a6498a5a666d0a6fe40e",
+ "ollama_version": "0.13.0",
+ "options": {
+  "temperature": 0,
+  "seed": 42,
+  "num_predict": 400,
+  "num_ctx": 4096
+ },
+ "prompt": "Қазақша қысқа статус-есеп жаз. Адресат — жоба жетекшісі. Жалғыз дерек төмендегі JSON. Дәл сандар мен issue ID сақталсын. Себеп, келісім және мерзім қоспа. Жетіспесе «дерек жоқ» деп жаз. 80 сөзге дейін.\n{\n \"period\": \"Sprint 1: 2026-10-14 — 2026-10-20\",\n \"issues_closed\": [],\n \"issues_opened\": [],\n \"issues_open_at_end_count\": 21,\n \"prs_merged\": [],\n \"commits_to_main\": 0,\n \"board_status_changes\": 0,\n \"deployments\": null,\n \"blocked\": null\n}\n",
+ "response": "Жоба жетекшісі күні,\n\nСпринтің қадамына баруға арналған статус-есеп:\n\nСпринт 1 (2026-10-14 — 2026-10-20) деген сәйкесінде дерек жоқ. Жалпысынан 21 тақырып күштейт, бірақ жаңы іс-сөз жасалмаған. Приме жетілдірілген және код құрылымына өтулер де жоқ.\n\nКелесі күндерде табиғатты бақылауға арналған.\n\nЖоба жетекшісі,\n[Ваше имя]",
+ "wall_seconds": 200.599,
+ "eval_count": 214,
+ "prompt_eval_count": 215,
+ "created_at": "2026-12-05T15:57:59+00:00"
+}

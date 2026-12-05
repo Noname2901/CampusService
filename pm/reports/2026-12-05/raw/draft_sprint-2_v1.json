@@ -1,0 +1,20 @@
+{
+ "window": "sprint-2",
+ "prompt_version": "v1",
+ "prompt_sha256": "bb66d206bbbe0e68a3e8a3e8383930e4f132a682c0b04ea76312b132939ed46f",
+ "model": "qwen2.5-3b-instruct-q4km",
+ "model_digest": "8ed62a3468f80f9707ec4e1be77c28fafed2d608705ff7e976a9ac6fca32dc40",
+ "ollama_version": "0.13.0",
+ "options": {
+  "temperature": 0,
+  "seed": 42,
+  "num_predict": 400,
+  "num_ctx": 4096
+ },
+ "prompt": "Қазақша қысқа статус-есеп жаз. Адресат — жоба жетекшісі. Жалғыз дерек төмендегі JSON. Дәл сандар мен issue ID сақталсын. Себеп, келісім және мерзім қоспа. Жетіспесе «дерек жоқ» деп жаз. 80 сөзге дейін.\n{\n \"period\": \"Sprint 2: 2026-10-21 — 2026-10-27\",\n \"issues_closed\": [],\n \"issues_opened\": [],\n \"issues_open_at_end_count\": 21,\n \"prs_merged\": [],\n \"commits_to_main\": 0,\n \"board_status_changes\": 0,\n \"deployments\": null,\n \"blocked\": null\n}\n",
+ "response": "{\n \"period\": \"Sprint 2: 2026-10-21 — 2026-10-27\",\n \"issues_closed\": [],\n \"issues_open_at_end_count\": 21,\n \"prs_merged\": [],\n \"commits_to_main\": 0,\n \"board_status_changes\": 0,\n \"deployments\": null,\n \"blocked\": \"дерек жоқ\"\n}",
+ "wall_seconds": 12.892,
+ "eval_count": 90,
+ "prompt_eval_count": 215,
+ "created_at": "2026-12-05T15:50:14+00:00"
+}

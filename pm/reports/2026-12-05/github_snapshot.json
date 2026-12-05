@@ -1,0 +1,1752 @@
+{
+ "format": 1,
+ "repo": "Noname2901/CampusService",
+ "fetched_at": "2026-12-05T15:48:37+00:00",
+ "endpoints": [
+  "GET /repos/Noname2901/CampusService/issues?state=all",
+  "GET /repos/Noname2901/CampusService/issues/{n}/timeline",
+  "GET /repos/Noname2901/CampusService/commits?sha=main",
+  "GET /repos/Noname2901/CampusService/deployments"
+ ],
+ "issues": [
+  {
+   "number": 1,
+   "title": "Define CampusService project scope",
+   "url": "https://github.com/Noname2901/CampusService/issues/1",
+   "state": "closed",
+   "created_at": "2026-09-23T10:15:26Z",
+   "closed_at": "2026-09-29T08:31:54Z",
+   "labels": [],
+   "events": [
+    {
+     "event": "added_to_project_v2",
+     "at": "2026-09-23T10:15:27Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-09-23T10:15:27Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-09-23T10:53:30Z"
+    },
+    {
+     "event": "added_to_project_v2",
+     "at": "2026-09-23T10:53:30Z"
+    },
+    {
+     "event": "added_to_project_v2",
+     "at": "2026-09-23T10:55:17Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-09-23T10:55:17Z"
+    },
+    {
+     "event": "closed",
+     "at": "2026-09-29T08:31:54Z"
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "title": "Prepare ADR-001 delivery model",
+   "url": "https://github.com/Noname2901/CampusService/issues/2",
+   "state": "closed",
+   "created_at": "2026-09-29T08:29:31Z",
+   "closed_at": "2026-09-29T08:34:00Z",
+   "labels": [],
+   "events": [
+    {
+     "event": "added_to_project_v2",
+     "at": "2026-09-29T08:29:33Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-09-29T08:29:33Z"
+    },
+    {
+     "event": "closed",
+     "at": "2026-09-29T08:34:00Z"
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "title": "Define MVP requirements",
+   "url": "https://github.com/Noname2901/CampusService/issues/3",
+   "state": "open",
+   "created_at": "2026-09-29T08:33:07Z",
+   "closed_at": null,
+   "labels": [],
+   "events": [
+    {
+     "event": "added_to_project_v2",
+     "at": "2026-09-29T08:33:08Z"
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "title": "[CS-01] Жүйеге кіру",
+   "url": "https://github.com/Noname2901/CampusService/issues/4",
+   "state": "closed",
+   "created_at": "2026-09-29T08:33:27Z",
+   "closed_at": "2026-10-28T10:43:22Z",
+   "labels": [
+    "epic:access",
+    "priority:high",
+    "release:mvp",
+    "size:s",
+    "type:user-story"
+   ],
+   "events": [
+    {
+     "event": "added_to_project_v2",
+     "at": "2026-09-29T08:33:30Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-09-29T08:33:30Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:09:54Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:09:54Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:09:54Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:09:54Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:09:54Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-10-28T10:43:21Z"
+    },
+    {
+     "event": "closed",
+     "at": "2026-10-28T10:43:22Z"
+    }
+   ]
+  },
+  {
+   "number": 5,
+   "title": "[CS-04] Техникалық өтінім беру",
+   "url": "https://github.com/Noname2901/CampusService/issues/5",
+   "state": "closed",
+   "created_at": "2026-09-29T08:33:37Z",
+   "closed_at": "2026-10-28T10:43:27Z",
+   "labels": [
+    "epic:intake",
+    "priority:high",
+    "release:mvp",
+    "size:m",
+    "type:user-story"
+   ],
+   "events": [
+    {
+     "event": "added_to_project_v2",
+     "at": "2026-09-29T08:33:40Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-09-29T08:33:40Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:27:44Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:27:44Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:27:45Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:27:45Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:27:45Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-10-28T10:43:26Z"
+    },
+    {
+     "event": "closed",
+     "at": "2026-10-28T10:43:27Z"
+    }
+   ]
+  },
+  {
+   "number": 6,
+   "title": "[CS-08] Өтінім мәртебесін өзгерту",
+   "url": "https://github.com/Noname2901/CampusService/issues/6",
+   "state": "closed",
+   "created_at": "2026-09-29T08:33:47Z",
+   "closed_at": "2026-10-28T10:43:30Z",
+   "labels": [
+    "epic:resolution",
+    "priority:high",
+    "release:mvp",
+    "size:m",
+    "type:user-story"
+   ],
+   "events": [
+    {
+     "event": "added_to_project_v2",
+     "at": "2026-09-29T08:33:48Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:48:57Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:48:57Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:48:57Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:48:57Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:48:58Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-10-28T10:43:30Z"
+    },
+    {
+     "event": "closed",
+     "at": "2026-10-28T10:43:31Z"
+    }
+   ]
+  },
+  {
+   "number": 7,
+   "title": "[CS-02] Рөлді тағайындау",
+   "url": "https://github.com/Noname2901/CampusService/issues/7",
+   "state": "open",
+   "created_at": "2026-09-29T10:14:40Z",
+   "closed_at": null,
+   "labels": [
+    "epic:access",
+    "priority:high",
+    "release:mvp",
+    "size:s",
+    "type:user-story"
+   ],
+   "events": [
+    {
+     "event": "added_to_project_v2",
+     "at": "2026-09-29T10:14:41Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-09-29T10:14:43Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:17:54Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:17:54Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:17:54Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:17:54Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:17:54Z"
+    }
+   ]
+  },
+  {
+   "number": 8,
+   "title": "[CS-03] Анықтамалықтарды жүргізу",
+   "url": "https://github.com/Noname2901/CampusService/issues/8",
+   "state": "open",
+   "created_at": "2026-09-29T10:14:53Z",
+   "closed_at": null,
+   "labels": [
+    "epic:intake",
+    "priority:high",
+    "release:mvp",
+    "size:s",
+    "type:user-story"
+   ],
+   "events": [
+    {
+     "event": "added_to_project_v2",
+     "at": "2026-09-29T10:14:55Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-09-29T10:14:57Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:20:57Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:20:57Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:20:57Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:20:57Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:20:57Z"
+    }
+   ]
+  },
+  {
+   "number": 9,
+   "title": "[CS-06] Жауапты маманды бекіту",
+   "url": "https://github.com/Noname2901/CampusService/issues/9",
+   "state": "closed",
+   "created_at": "2026-09-29T10:15:06Z",
+   "closed_at": "2026-10-28T10:48:41Z",
+   "labels": [
+    "epic:dispatch",
+    "priority:high",
+    "release:mvp",
+    "size:s",
+    "type:user-story"
+   ],
+   "events": [
+    {
+     "event": "added_to_project_v2",
+     "at": "2026-09-29T10:15:07Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-09-29T10:15:09Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:34:51Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:34:51Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:34:51Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:34:51Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:34:51Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-10-28T10:43:46Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-10-28T10:48:41Z"
+    },
+    {
+     "event": "closed",
+     "at": "2026-10-28T10:48:42Z"
+    }
+   ]
+  },
+  {
+   "number": 10,
+   "title": "[CS-09] Өтінімге түсініктеме қосу",
+   "url": "https://github.com/Noname2901/CampusService/issues/10",
+   "state": "closed",
+   "created_at": "2026-09-29T10:15:19Z",
+   "closed_at": "2026-10-28T10:48:48Z",
+   "labels": [
+    "epic:resolution",
+    "priority:high",
+    "release:mvp",
+    "size:s",
+    "type:user-story"
+   ],
+   "events": [
+    {
+     "event": "added_to_project_v2",
+     "at": "2026-09-29T10:15:21Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-09-29T10:15:22Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:57:03Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:57:03Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:57:03Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:57:03Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:57:04Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-10-28T10:48:47Z"
+    },
+    {
+     "event": "closed",
+     "at": "2026-10-28T10:48:48Z"
+    }
+   ]
+  },
+  {
+   "number": 11,
+   "title": "[CS-10] Мәртебе тарихын көру",
+   "url": "https://github.com/Noname2901/CampusService/issues/11",
+   "state": "closed",
+   "created_at": "2026-09-29T10:15:31Z",
+   "closed_at": "2026-10-28T10:48:50Z",
+   "labels": [
+    "epic:resolution",
+    "priority:high",
+    "release:mvp",
+    "size:s",
+    "type:user-story"
+   ],
+   "events": [
+    {
+     "event": "added_to_project_v2",
+     "at": "2026-09-29T10:15:33Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:57:44Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:58:04Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:58:04Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:58:04Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:58:04Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-10-28T10:48:49Z"
+    },
+    {
+     "event": "closed",
+     "at": "2026-10-28T10:48:50Z"
+    }
+   ]
+  },
+  {
+   "number": 12,
+   "title": "[CS-12] Өтінім мәртебесі туралы хабарлама алу",
+   "url": "https://github.com/Noname2901/CampusService/issues/12",
+   "state": "closed",
+   "created_at": "2026-09-29T10:15:41Z",
+   "closed_at": "2026-10-28T10:48:52Z",
+   "labels": [
+    "epic:control",
+    "priority:high",
+    "release:mvp",
+    "size:s",
+    "type:user-story"
+   ],
+   "events": [
+    {
+     "event": "added_to_project_v2",
+     "at": "2026-09-29T10:15:44Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-09-29T10:15:46Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:05:39Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:05:39Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:05:40Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:05:40Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:05:40Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-10-01T20:09:50Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-10-28T10:48:51Z"
+    },
+    {
+     "event": "closed",
+     "at": "2026-10-28T10:48:52Z"
+    }
+   ]
+  },
+  {
+   "number": 13,
+   "title": "[EPIC-CONTROL] Есептілік және экспорт",
+   "url": "https://github.com/Noname2901/CampusService/issues/13",
+   "state": "open",
+   "created_at": "2026-09-29T10:15:55Z",
+   "closed_at": null,
+   "labels": [],
+   "events": [
+    {
+     "event": "added_to_project_v2",
+     "at": "2026-09-29T10:15:56Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-09-29T10:15:57Z"
+    }
+   ]
+  },
+  {
+   "number": 14,
+   "title": "[CS-14] Негізгі есепті қарау",
+   "url": "https://github.com/Noname2901/CampusService/issues/14",
+   "state": "closed",
+   "created_at": "2026-09-29T10:16:07Z",
+   "closed_at": "2026-10-28T10:48:55Z",
+   "labels": [
+    "epic:control",
+    "priority:high",
+    "release:mvp",
+    "size:m",
+    "type:user-story"
+   ],
+   "events": [
+    {
+     "event": "added_to_project_v2",
+     "at": "2026-09-29T10:16:09Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-09-29T10:16:09Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:13:34Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:13:34Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:13:34Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:13:34Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:13:34Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-10-28T10:48:54Z"
+    },
+    {
+     "event": "closed",
+     "at": "2026-10-28T10:48:55Z"
+    }
+   ]
+  },
+  {
+   "number": 15,
+   "title": "Test CampusService MVP workflow",
+   "url": "https://github.com/Noname2901/CampusService/issues/15",
+   "state": "open",
+   "created_at": "2026-09-29T10:16:16Z",
+   "closed_at": null,
+   "labels": [],
+   "events": [
+    {
+     "event": "added_to_project_v2",
+     "at": "2026-09-29T10:16:17Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-09-29T10:16:18Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-10-28T10:49:00Z"
+    }
+   ]
+  },
+  {
+   "number": 23,
+   "title": "[CS-05] Өтінімдер кезегін көру",
+   "url": "https://github.com/Noname2901/CampusService/issues/23",
+   "state": "open",
+   "created_at": "2026-10-01T19:33:04Z",
+   "closed_at": null,
+   "labels": [
+    "epic:dispatch",
+    "priority:high",
+    "release:mvp",
+    "size:s",
+    "type:user-story"
+   ],
+   "events": [
+    {
+     "event": "added_to_project_v2",
+     "at": "2026-10-01T19:33:06Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:35:40Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:35:40Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:35:40Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:35:40Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:35:40Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-10-01T19:40:06Z"
+    }
+   ]
+  },
+  {
+   "number": 24,
+   "title": "[CS-07] Кезекті сүзу",
+   "url": "https://github.com/Noname2901/CampusService/issues/24",
+   "state": "open",
+   "created_at": "2026-10-01T19:46:57Z",
+   "closed_at": null,
+   "labels": [
+    "epic:dispatch",
+    "priority:high",
+    "release:mvp",
+    "size:s",
+    "type:user-story"
+   ],
+   "events": [
+    {
+     "event": "added_to_project_v2",
+     "at": "2026-10-01T19:46:59Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:47:38Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:47:38Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:47:38Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:47:38Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T19:47:38Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-10-01T19:49:50Z"
+    }
+   ]
+  },
+  {
+   "number": 25,
+   "title": "[CS-11] Өз өтінімдерін бақылау",
+   "url": "https://github.com/Noname2901/CampusService/issues/25",
+   "state": "open",
+   "created_at": "2026-10-01T20:03:49Z",
+   "closed_at": null,
+   "labels": [
+    "epic:control",
+    "priority:high",
+    "release:mvp",
+    "size:s",
+    "type:user-story"
+   ],
+   "events": [
+    {
+     "event": "added_to_project_v2",
+     "at": "2026-10-01T20:03:51Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-10-01T20:03:52Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:04:23Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:04:23Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:04:23Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:04:23Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:04:23Z"
+    }
+   ]
+  },
+  {
+   "number": 26,
+   "title": "[CS-13] Өтінімнің шешілуін растау немесе қайтару",
+   "url": "https://github.com/Noname2901/CampusService/issues/26",
+   "state": "open",
+   "created_at": "2026-10-01T20:11:50Z",
+   "closed_at": null,
+   "labels": [
+    "epic:control",
+    "priority:high",
+    "release:mvp",
+    "size:s",
+    "type:user-story"
+   ],
+   "events": [
+    {
+     "event": "added_to_project_v2",
+     "at": "2026-10-01T20:11:52Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:12:31Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:12:31Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:12:31Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:12:31Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:12:31Z"
+    }
+   ]
+  },
+  {
+   "number": 27,
+   "title": "[CS-15] Өтінімге фотосурет тіркеу",
+   "url": "https://github.com/Noname2901/CampusService/issues/27",
+   "state": "open",
+   "created_at": "2026-10-01T20:16:54Z",
+   "closed_at": null,
+   "labels": [
+    "epic:intake",
+    "priority:medium",
+    "release:r2",
+    "size:m",
+    "type:user-story"
+   ],
+   "events": [
+    {
+     "event": "added_to_project_v2",
+     "at": "2026-10-01T20:16:56Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-10-01T20:16:58Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:17:24Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:17:24Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:17:24Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:17:24Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:17:24Z"
+    }
+   ]
+  },
+  {
+   "number": 28,
+   "title": "[CS-16] Тағайындалмай кешіккен өтінімдерді белгілеу",
+   "url": "https://github.com/Noname2901/CampusService/issues/28",
+   "state": "open",
+   "created_at": "2026-10-01T20:17:42Z",
+   "closed_at": null,
+   "labels": [
+    "epic:dispatch",
+    "priority:medium",
+    "release:r2",
+    "size:s",
+    "type:user-story"
+   ],
+   "events": [
+    {
+     "event": "added_to_project_v2",
+     "at": "2026-10-01T20:17:44Z"
+    },
+    {
+     "event": "project_v2_item_status_changed",
+     "at": "2026-10-01T20:17:46Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:18:08Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:18:08Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:18:08Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:18:08Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:18:08Z"
+    }
+   ]
+  },
+  {
+   "number": 29,
+   "title": "[CS-17] Есепті CSV форматына экспорттау",
+   "url": "https://github.com/Noname2901/CampusService/issues/29",
+   "state": "open",
+   "created_at": "2026-10-01T20:22:08Z",
+   "closed_at": null,
+   "labels": [
+    "epic:control",
+    "priority:medium",
+    "release:r2",
+    "size:s",
+    "type:user-story"
+   ],
+   "events": [
+    {
+     "event": "added_to_project_v2",
+     "at": "2026-10-01T20:22:11Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:22:36Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:22:36Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:22:36Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:22:36Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:22:36Z"
+    }
+   ]
+  },
+  {
+   "number": 30,
+   "title": "[CS-18] Email арқылы хабарлама алу",
+   "url": "https://github.com/Noname2901/CampusService/issues/30",
+   "state": "open",
+   "created_at": "2026-10-01T20:22:55Z",
+   "closed_at": null,
+   "labels": [
+    "epic:control",
+    "priority:medium",
+    "release:r2",
+    "size:m",
+    "type:user-story"
+   ],
+   "events": [
+    {
+     "event": "added_to_project_v2",
+     "at": "2026-10-01T20:22:59Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:23:15Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:23:15Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:23:15Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:23:15Z"
+    },
+    {
+     "event": "labeled",
+     "at": "2026-10-01T20:23:15Z"
+    }
+   ]
+  }
+ ],
+ "pulls": [
+  {
+   "number": 16,
+   "title": "chore: create project folder structure",
+   "url": "https://github.com/Noname2901/CampusService/pull/16",
+   "state": "closed",
+   "created_at": "2026-09-29T11:00:50Z",
+   "closed_at": "2026-09-29T11:03:11Z",
+   "labels": [],
+   "merged_at": "2026-09-29T11:03:11Z"
+  },
+  {
+   "number": 17,
+   "title": "chore: complete project folder structureDocs/abc 2 complete folder structure",
+   "url": "https://github.com/Noname2901/CampusService/pull/17",
+   "state": "closed",
+   "created_at": "2026-09-29T11:23:01Z",
+   "closed_at": "2026-09-29T11:25:11Z",
+   "labels": [],
+   "merged_at": "2026-09-29T11:25:11Z"
+  },
+  {
+   "number": 18,
+   "title": "docs: move ADR-001 to required directory",
+   "url": "https://github.com/Noname2901/CampusService/pull/18",
+   "state": "closed",
+   "created_at": "2026-09-29T11:30:05Z",
+   "closed_at": "2026-09-29T11:32:06Z",
+   "labels": [],
+   "merged_at": "2026-09-29T11:32:06Z"
+  },
+  {
+   "number": 19,
+   "title": "docs: add issue templates",
+   "url": "https://github.com/Noname2901/CampusService/pull/19",
+   "state": "closed",
+   "created_at": "2026-09-29T11:57:34Z",
+   "closed_at": "2026-09-29T12:00:20Z",
+   "labels": [],
+   "merged_at": "2026-09-29T12:00:20Z"
+  },
+  {
+   "number": 20,
+   "title": "docs: complete delivery model conclusions",
+   "url": "https://github.com/Noname2901/CampusService/pull/20",
+   "state": "closed",
+   "created_at": "2026-09-29T13:29:12Z",
+   "closed_at": "2026-09-29T13:32:18Z",
+   "labels": [],
+   "merged_at": "2026-09-29T13:32:17Z"
+  },
+  {
+   "number": 21,
+   "title": "docs: add LZ3 financial model",
+   "url": "https://github.com/Noname2901/CampusService/pull/21",
+   "state": "closed",
+   "created_at": "2026-09-29T16:27:01Z",
+   "closed_at": "2026-09-29T16:27:37Z",
+   "labels": [],
+   "merged_at": "2026-09-29T16:27:37Z"
+  },
+  {
+   "number": 22,
+   "title": "docs: add LZ4 requirements",
+   "url": "https://github.com/Noname2901/CampusService/pull/22",
+   "state": "closed",
+   "created_at": "2026-09-30T05:39:57Z",
+   "closed_at": "2026-09-30T05:41:50Z",
+   "labels": [],
+   "merged_at": "2026-09-30T05:41:50Z"
+  },
+  {
+   "number": 31,
+   "title": "docs: synchronize LZ4 requirements with GitHub issues",
+   "url": "https://github.com/Noname2901/CampusService/pull/31",
+   "state": "closed",
+   "created_at": "2026-10-01T21:09:33Z",
+   "closed_at": "2026-10-01T21:12:35Z",
+   "labels": [],
+   "merged_at": "2026-10-01T21:12:35Z"
+  },
+  {
+   "number": 32,
+   "title": "docs: add CampusService LZ5 delivery plan",
+   "url": "https://github.com/Noname2901/CampusService/pull/32",
+   "state": "closed",
+   "created_at": "2026-10-06T20:14:09Z",
+   "closed_at": "2026-10-07T05:59:23Z",
+   "labels": [],
+   "merged_at": "2026-10-07T05:59:23Z"
+  },
+  {
+   "number": 33,
+   "title": "LZ6: add probabilistic MVP forecast",
+   "url": "https://github.com/Noname2901/CampusService/pull/33",
+   "state": "closed",
+   "created_at": "2026-10-12T17:30:59Z",
+   "closed_at": "2026-10-12T17:32:07Z",
+   "labels": [],
+   "merged_at": "2026-10-12T17:32:07Z"
+  },
+  {
+   "number": 34,
+   "title": "docs: CampusService README, өнім жоспары және CLAUDE.md",
+   "url": "https://github.com/Noname2901/CampusService/pull/34",
+   "state": "closed",
+   "created_at": "2026-12-01T19:44:17Z",
+   "closed_at": "2026-12-01T20:12:03Z",
+   "labels": [],
+   "merged_at": "2026-12-01T20:12:03Z"
+  },
+  {
+   "number": 35,
+   "title": "feat: 1-кезең — Django + PostgreSQL сайт негізі, Docker Compose, kk/ru/en",
+   "url": "https://github.com/Noname2901/CampusService/pull/35",
+   "state": "closed",
+   "created_at": "2026-12-01T20:21:02Z",
+   "closed_at": "2026-12-01T20:23:36Z",
+   "labels": [],
+   "merged_at": "2026-12-01T20:23:36Z"
+  },
+  {
+   "number": 36,
+   "title": "feat: 2-кезең — тіркеу, рөлдер, ми силуэті бар кіру беті, «Нұр» анықтамалықтары",
+   "url": "https://github.com/Noname2901/CampusService/pull/36",
+   "state": "closed",
+   "created_at": "2026-12-01T20:44:15Z",
+   "closed_at": "2026-12-01T20:48:08Z",
+   "labels": [],
+   "merged_at": "2026-12-01T20:48:08Z"
+  },
+  {
+   "number": 37,
+   "title": "feat: 3-кезең — өтінімнің толық циклі, хабарламалар және базалық есеп",
+   "url": "https://github.com/Noname2901/CampusService/pull/37",
+   "state": "closed",
+   "created_at": "2026-12-01T21:04:43Z",
+   "closed_at": "2026-12-01T21:08:17Z",
+   "labels": [],
+   "merged_at": "2026-12-01T21:08:17Z"
+  },
+  {
+   "number": 38,
+   "title": "feat: 4-кезең — Render конфигурациясы, HTTPS, кіруді шектеу, күнделікті көшірме",
+   "url": "https://github.com/Noname2901/CampusService/pull/38",
+   "state": "closed",
+   "created_at": "2026-12-01T21:35:09Z",
+   "closed_at": "2026-12-02T02:57:04Z",
+   "labels": [],
+   "merged_at": "2026-12-02T02:57:04Z"
+  },
+  {
+   "number": 39,
+   "title": "feat(ui): кабинет, навигация және кезек редизайны",
+   "url": "https://github.com/Noname2901/CampusService/pull/39",
+   "state": "closed",
+   "created_at": "2026-12-02T04:40:49Z",
+   "closed_at": "2026-12-02T04:44:32Z",
+   "labels": [],
+   "merged_at": "2026-12-02T04:44:32Z"
+  },
+  {
+   "number": 40,
+   "title": "feat: 5-кезең — аудитория паспорты және QR тақтайша",
+   "url": "https://github.com/Noname2901/CampusService/pull/40",
+   "state": "closed",
+   "created_at": "2026-12-02T05:04:29Z",
+   "closed_at": "2026-12-02T05:09:36Z",
+   "labels": [],
+   "merged_at": "2026-12-02T05:09:36Z"
+  },
+  {
+   "number": 41,
+   "title": "Этап 6: личные дедлайны и email-уведомления (outbox)",
+   "url": "https://github.com/Noname2901/CampusService/pull/41",
+   "state": "closed",
+   "created_at": "2026-12-02T05:39:12Z",
+   "closed_at": "2026-12-02T05:46:10Z",
+   "labels": [],
+   "merged_at": "2026-12-02T05:46:10Z"
+  },
+  {
+   "number": 42,
+   "title": "Этап 7: студенческое сообщество — общий чат и друзья",
+   "url": "https://github.com/Noname2901/CampusService/pull/42",
+   "state": "closed",
+   "created_at": "2026-12-02T07:15:34Z",
+   "closed_at": "2026-12-02T07:33:56Z",
+   "labels": [],
+   "merged_at": "2026-12-02T07:33:56Z"
+  },
+  {
+   "number": 43,
+   "title": "Главная страница: цифровой кампус, карта корпусов и «Бағдар»",
+   "url": "https://github.com/Noname2901/CampusService/pull/43",
+   "state": "closed",
+   "created_at": "2026-12-02T10:15:38Z",
+   "closed_at": "2026-12-02T10:45:00Z",
+   "labels": [],
+   "merged_at": "2026-12-02T10:45:00Z"
+  },
+  {
+   "number": 44,
+   "title": "Профиль: редактирование, никнейм (NFKC + casefold) и аватар",
+   "url": "https://github.com/Noname2901/CampusService/pull/44",
+   "state": "closed",
+   "created_at": "2026-12-02T10:28:00Z",
+   "closed_at": "2026-12-02T18:36:32Z",
+   "labels": [],
+   "merged_at": "2026-12-02T18:36:32Z"
+  },
+  {
+   "number": 45,
+   "title": "БАҒДАР: персональный ИИ-помощник (только чтение), модель через переменные Render",
+   "url": "https://github.com/Noname2901/CampusService/pull/45",
+   "state": "closed",
+   "created_at": "2026-12-02T17:09:44Z",
+   "closed_at": "2026-12-02T17:35:28Z",
+   "labels": [],
+   "merged_at": "2026-12-02T17:35:28Z"
+  },
+  {
+   "number": 46,
+   "title": "Пользователи и роли: поиск, фильтры, блокировка, разблокировка и закрытие аккаунтов",
+   "url": "https://github.com/Noname2901/CampusService/pull/46",
+   "state": "closed",
+   "created_at": "2026-12-02T18:56:52Z",
+   "closed_at": "2026-12-03T14:18:04Z",
+   "labels": [],
+   "merged_at": "2026-12-03T14:18:04Z"
+  },
+  {
+   "number": 47,
+   "title": "Проверка релиза: метаданные аватаров в R2, CI-тесты путей SMTP и S3, README и протокол 7.1",
+   "url": "https://github.com/Noname2901/CampusService/pull/47",
+   "state": "closed",
+   "created_at": "2026-12-03T15:15:33Z",
+   "closed_at": "2026-12-03T15:25:48Z",
+   "labels": [],
+   "merged_at": "2026-12-03T15:25:48Z"
+  },
+  {
+   "number": 48,
+   "title": "Документация релиза и портфолио: протокол 7.1, архитектура, ЛЗ 1–15",
+   "url": "https://github.com/Noname2901/CampusService/pull/48",
+   "state": "closed",
+   "created_at": "2026-12-03T17:28:05Z",
+   "closed_at": "2026-12-03T17:41:27Z",
+   "labels": [],
+   "merged_at": "2026-12-03T17:41:27Z"
+  },
+  {
+   "number": 49,
+   "title": "ЛЗ10: DORA-метрики по Render Events, скрипт, план релиза и чек-лист отката",
+   "url": "https://github.com/Noname2901/CampusService/pull/49",
+   "state": "closed",
+   "created_at": "2026-12-03T18:13:06Z",
+   "closed_at": "2026-12-03T18:25:18Z",
+   "labels": [],
+   "merged_at": "2026-12-03T18:25:18Z"
+  },
+  {
+   "number": 50,
+   "title": "ЛЗ11: тестілеу жоспары, UAT, қабылдау хаттамасы, runbook, postmortem, жүктеме тесті",
+   "url": "https://github.com/Noname2901/CampusService/pull/50",
+   "state": "closed",
+   "created_at": "2026-12-03T19:06:27Z",
+   "closed_at": "2026-12-03T19:26:16Z",
+   "labels": [],
+   "merged_at": "2026-12-03T19:26:16Z"
+  },
+  {
+   "number": 51,
+   "title": "ЛЗ-12: «Бағдар» санат ұсынысын бағалау, портфолио, қорғау памяткасы",
+   "url": "https://github.com/Noname2901/CampusService/pull/51",
+   "state": "closed",
+   "created_at": "2026-12-05T15:20:25Z",
+   "closed_at": "2026-12-05T15:40:45Z",
+   "labels": [],
+   "merged_at": "2026-12-05T15:40:44Z"
+  }
+ ],
+ "commits_main": [
+  {
+   "sha": "e09d4da55975bf8636923956865dfd5969422c6f",
+   "date": "2026-12-05T15:40:44Z",
+   "message": "Merge pull request #51 from Noname2901/claude/lz12-bagdar-eval"
+  },
+  {
+   "sha": "ca534cb99f8431236a62dc70c3774f95f62e33ac",
+   "date": "2026-12-05T15:20:06Z",
+   "message": "ЛЗ-12: «Бағдар» санат ұсынысын бағалау, портфолио және қорғау памяткасы"
+  },
+  {
+   "sha": "9e2b2e9bb8be33835491ceb856f47221f9361f41",
+   "date": "2026-12-05T15:02:32Z",
+   "message": "ЛЗ12: eval-жиынтық, ережелер, промпттар және прогон коды (прогонға дейін бекітілді)"
+  },
+  {
+   "sha": "5c23ed59a762eb88360b38c3bc8a9e418c094564",
+   "date": "2026-12-03T19:26:16Z",
+   "message": "Merge pull request #50 from Noname2901/claude/lz11-testing"
+  },
+  {
+   "sha": "87ae8e6454f2038a28adf21341e5008cc169fb02",
+   "date": "2026-12-03T19:19:34Z",
+   "message": "ЛЗ11: дерекқор CPU — ықтимал тар жер; қайталау командалары түзетілді"
+  },
+  {
+   "sha": "38994c4cace89f13a5b833964b5b3117c286c523",
+   "date": "2026-12-03T19:06:10Z",
+   "message": "ЛЗ11: тестілеу жоспары, UAT, қабылдау хаттамасы, runbook, postmortem, жүктеме тесті"
+  },
+  {
+   "sha": "08814fde92a2f65c8c904021689aa69824103c7f",
+   "date": "2026-12-03T18:25:18Z",
+   "message": "Merge pull request #49 from Noname2901/claude/lz10-dora"
+  },
+  {
+   "sha": "a7181a9263ff453a7d55851ea683db20b46fb355",
+   "date": "2026-12-03T18:18:29Z",
+   "message": "ЛЗ10: deploy/CI реті үш күйге бөлінді, жиілік күнтізбелік күндермен, rollback жауаптысы"
+  },
+  {
+   "sha": "5857d7a3068be19cce681058a93e81c623041646",
+   "date": "2026-12-03T18:12:31Z",
+   "message": "ЛЗ10: DORA метрикалары, қайталанатын скрипт, релиз жоспары және кері қайтару чек-листі"
+  },
+  {
+   "sha": "310720158b15b85f5f0d000fdf868d4cb0c48659",
+   "date": "2026-12-03T17:41:26Z",
+   "message": "Merge pull request #48 from Noname2901/claude/release-portfolio"
+  },
+  {
+   "sha": "407702b962930a95de279db073b227a4e50fe158",
+   "date": "2026-12-03T17:36:10Z",
+   "message": "Портфолио: ЛЗ нөмірлері ресми тақырыптық жоспармен сәйкестендірілді, дәлел белгілері нақтыланды"
+  },
+  {
+   "sha": "74ac9a429ce0d1852979924c16c13519e993cc27",
+   "date": "2026-12-03T17:27:41Z",
+   "message": "Релизді тіркеу және портфолио негізі: 7.1 хаттамасы, архитектура, ЛЗ 1–15 мазмұны"
+  },
+  {
+   "sha": "0ffca100eaf81f0624597a2214122da76c0ea42a",
+   "date": "2026-12-03T15:25:47Z",
+   "message": "Merge pull request #47 from Noname2901/claude/release-verification"
+  },
+  {
+   "sha": "64df7c37eebbf9382d6b81be1f50ca3f2c6d2cab",
+   "date": "2026-12-03T15:15:12Z",
+   "message": "Шығарылымды тексеру: R2 аватар метадеректері, SMTP/S3 жолдарының CI тесттері, README, 7.1 хаттамасы"
+  },
+  {
+   "sha": "88bb64a1ca5675c4bf6b85fcf1f21b506f36c9ea",
+   "date": "2026-12-03T14:18:03Z",
+   "message": "Merge pull request #46 from Noname2901/claude/user-account-management"
+  },
+  {
+   "sha": "d080dfa6b24d1f0ce8493ddd41ac46507e5431c2",
+   "date": "2026-12-02T19:16:06Z",
+   "message": "Тест есебі: Asia/Almaty түн ортасынан кейін тұрақты"
+  },
+  {
+   "sha": "e516077581a1b6655bb0a9690b1736d6099c3fdf",
+   "date": "2026-12-02T18:56:21Z",
+   "message": "Пайдаланушылар: іздеу, сүзгілер, бұғаттау, бұғаттан шығару, аккаунтты жабу"
+  },
+  {
+   "sha": "5ebd93f372232fb47c00a3939c82c0adf73418b9",
+   "date": "2026-12-02T18:36:32Z",
+   "message": "Merge pull request #44 from Noname2901/claude/profile-nickname-avatar"
+  },
+  {
+   "sha": "e4d61e16e83d40c4d9cad1521bf1aa0a15079449",
+   "date": "2026-12-02T18:30:02Z",
+   "message": "main-ді біріктіру (#43, #45): профиль + басты бет + Бағдар"
+  },
+  {
+   "sha": "0edc268023a9017674c5839079b92976626dae94",
+   "date": "2026-12-02T17:35:28Z",
+   "message": "Merge pull request #45 from Noname2901/claude/bagdar-assistant"
+  },
+  {
+   "sha": "60a600dc9ac6ba01f2df87eabaf32d34c8ac4c3e",
+   "date": "2026-12-02T17:08:54Z",
+   "message": "Бағдар: кірген пайдаланушының жеке ИИ-көмекшісі (тек оқу)"
+  },
+  {
+   "sha": "52655317cbcc54bf8cd0eb7eac0906d0b41256af",
+   "date": "2026-12-02T10:45:00Z",
+   "message": "Merge pull request #43 from Noname2901/claude/home-digital-campus"
+  },
+  {
+   "sha": "46140b5ceddbb5184ead618d061c5c181e1369e9",
+   "date": "2026-12-02T10:37:51Z",
+   "message": "Бағдар: телефонда облачко бет ағынында, негізгі батырмаларды жаппайды"
+  },
+  {
+   "sha": "7d098a736908031e1c66c128217971c620c0e86d",
+   "date": "2026-12-02T10:27:22Z",
+   "message": "Профиль: аты-жөні, никнейм (NFKC + casefold) және аватар"
+  },
+  {
+   "sha": "f4034c95d4a2be69bba45861926b21a621089b14",
+   "date": "2026-12-02T10:15:05Z",
+   "message": "Басты бет: «цифрлық кампус» — екі баған, корпустар картасы, Бағдар"
+  },
+  {
+   "sha": "dfcd27c6a59dc9f1d3b1e045674626d5869c1719",
+   "date": "2026-12-02T07:33:56Z",
+   "message": "Merge pull request #42 from Noname2901/claude/stage7-community"
+  },
+  {
+   "sha": "a8930e1fdf064ca2fb599c7a2e5f5993f9c42403",
+   "date": "2026-12-02T07:15:08Z",
+   "message": "7-кезең: телефондағы чат, README және тексеру сценарийі"
+  },
+  {
+   "sha": "553373851de607db7bddeab2b3cef4734f72f3bd",
+   "date": "2026-12-02T07:11:00Z",
+   "message": "7-кезең: ортақ студенттер чаты және достыққа сұраулар (жұмыс минимумы)"
+  },
+  {
+   "sha": "5e0c0f298460a5960a6b69040ad0a212ef04ede5",
+   "date": "2026-12-02T05:46:09Z",
+   "message": "Merge pull request #41 from Noname2901/claude/stage6-deadlines-email"
+  },
+  {
+   "sha": "747fc5da7df00686017a37e37b84253ad749bfcf",
+   "date": "2026-12-02T05:38:45Z",
+   "message": "6-кезең: жеке дедлайндар және email хабарламалары (outbox)"
+  },
+  {
+   "sha": "f01a37aaddf35f5fdedf45c2f548705779e48fb5",
+   "date": "2026-12-02T05:09:36Z",
+   "message": "Merge pull request #40 from Noname2901/claude/stage5-room-passport"
+  },
+  {
+   "sha": "00b24cd236b4fe192842ef32e073b1b6b5cf3353",
+   "date": "2026-12-02T05:04:06Z",
+   "message": "feat: stage 5 public classroom passport and QR sign"
+  },
+  {
+   "sha": "e5c9bd317e32e8c1854330363016bf5d66bf328c",
+   "date": "2026-12-02T04:44:32Z",
+   "message": "Merge pull request #39 from Noname2901/claude/ui-redesign"
+  },
+  {
+   "sha": "2b77f476fe1c208b816d764d851633ef12f4e8cd",
+   "date": "2026-12-02T04:40:19Z",
+   "message": "feat(ui): app shell, role dashboards and queue redesign"
+  },
+  {
+   "sha": "66c96089b34c648b8f0be57f1c1cc06f7c66923e",
+   "date": "2026-12-02T02:57:03Z",
+   "message": "Merge pull request #38 from Noname2901/claude/stage4-render"
+  },
+  {
+   "sha": "f7d68820140e27c2be0f75bba16930c5a5c284d2",
+   "date": "2026-12-01T21:34:47Z",
+   "message": "feat: stage 4 Render deployment, HTTPS, login throttling and backups"
+  },
+  {
+   "sha": "f704e64c9a32aedf28289d28652804267989b014",
+   "date": "2026-12-01T21:08:17Z",
+   "message": "Merge pull request #37 from Noname2901/claude/stage3-request-cycle"
+  },
+  {
+   "sha": "d704b272730bac6466e2cdd81287e847d2345dcb",
+   "date": "2026-12-01T21:04:37Z",
+   "message": "feat: stage 3 full request cycle, notifications and basic report"
+  },
+  {
+   "sha": "7ef7b097e76898c9b6245c2db277caee48a61439",
+   "date": "2026-12-01T20:48:08Z",
+   "message": "Merge pull request #36 from Noname2901/claude/stage2-auth-directories"
+  },
+  {
+   "sha": "d42f633daa5078fe8b6b225559ae8af98605b58e",
+   "date": "2026-12-01T20:44:06Z",
+   "message": "feat: stage 2 registration, roles and Nur University directories"
+  },
+  {
+   "sha": "78fcfad87b6bdabc647e4ad89df6a36f44ab69a1",
+   "date": "2026-12-01T20:23:36Z",
+   "message": "Merge pull request #35 from Noname2901/claude/stage1-django-skeleton"
+  },
+  {
+   "sha": "f3ebb801df63322ec9165e065c9e514eee86d473",
+   "date": "2026-12-01T20:20:45Z",
+   "message": "feat: stage 1 site skeleton on Django and PostgreSQL"
+  },
+  {
+   "sha": "80d3c5640cbf0aee7c7a72891f18d086e041484e",
+   "date": "2026-12-01T20:12:02Z",
+   "message": "Merge pull request #34 from Noname2901/claude/friendly-wright-6ayefx"
+  },
+  {
+   "sha": "804dbe7dfc473728e2cf013dff630595011a9a01",
+   "date": "2026-12-01T20:06:51Z",
+   "message": "docs: refine community, languages (NFR-10) and Bagdar LZ-12 eval plan"
+  },
+  {
+   "sha": "3719eba38ff362198f1b6fc98b652a25db5e684f",
+   "date": "2026-12-01T19:44:04Z",
+   "message": "docs: restore CampusService README, add product plan and CLAUDE.md"
+  },
+  {
+   "sha": "36c7461fb4283779be55abb76e8e55ff86187c9c",
+   "date": "2026-11-04T10:04:42Z",
+   "message": "docs: temporarily show QuestPlanner project overview for LZ8-LZ9"
+  },
+  {
+   "sha": "16b16f66c257a56f97bc34b108abcdabbccf95bd",
+   "date": "2026-10-28T11:07:11Z",
+   "message": "docs: add LZ9 GitHub Projects export"
+  },
+  {
+   "sha": "9042cfeb02879ab1d0a9fef7167735bb1534d575",
+   "date": "2026-10-28T09:44:25Z",
+   "message": "docs: add LZ9 sprint simulation artifacts"
+  },
+  {
+   "sha": "30ea4a9efb07339fdf266966b683ef54f20f4b78",
+   "date": "2026-10-28T07:03:02Z",
+   "message": "docs: add LZ8 SoW SLA and project budget"
+  },
+  {
+   "sha": "8a62947a5a830132a01668ec00210cffb8c37a7b",
+   "date": "2026-10-28T06:33:24Z",
+   "message": "docs: add completed Threat Dragon model"
+  },
+  {
+   "sha": "6b607d7b25979d6210c340ef4ae762a6faaabcae",
+   "date": "2026-10-28T05:38:49Z",
+   "message": "docs: add LZ7 security scan results"
+  },
+  {
+   "sha": "a84280f4a0bd98470c5218245f3f44b02426f6b7",
+   "date": "2026-10-28T04:44:12Z",
+   "message": "Update backlog.md"
+  },
+  {
+   "sha": "96db31bb053d454e7463d35bde55346d025d5109",
+   "date": "2026-10-28T04:40:30Z",
+   "message": "Create compliance_checklist.md"
+  },
+  {
+   "sha": "3e76239c48734371481013a76a861f285c74539f",
+   "date": "2026-10-28T04:39:14Z",
+   "message": "Create threat_model_stride.md"
+  },
+  {
+   "sha": "0fc11807691d7e8de8469cf018206d7d77b1f881",
+   "date": "2026-10-28T04:37:48Z",
+   "message": "Create raid_log.md"
+  },
+  {
+   "sha": "5909a22eef52da15fe361def9663fa7dca0af8cf",
+   "date": "2026-10-12T17:32:06Z",
+   "message": "Merge pull request #33 from Noname2901/docs/lz6-forecast"
+  },
+  {
+   "sha": "f34ed8139989ef9e6f1ad4208e98b439f74125bf",
+   "date": "2026-10-12T17:26:39Z",
+   "message": "feat: add LZ6 forecast artifacts"
+  },
+  {
+   "sha": "30438e29030e8b49d2567dbdcd42893e4d9bbfe4",
+   "date": "2026-10-12T15:26:31Z",
+   "message": "docs: document LZ6 throughput source"
+  },
+  {
+   "sha": "e47c81846cc73cda5a14881f864f564d27bac838",
+   "date": "2026-10-12T15:24:21Z",
+   "message": "data: add LZ6 throughput dataset"
+  },
+  {
+   "sha": "70064f07dda72f35af959040193d9fc0c4a77aca",
+   "date": "2026-10-07T05:59:23Z",
+   "message": "Merge pull request #32 from Noname2901/docs/lz5-plan"
+  },
+  {
+   "sha": "6391855e7d4b50a7a4b12a46cfa027ec446e4aaf",
+   "date": "2026-10-07T05:56:56Z",
+   "message": "docs: confirm LZ5 calendar and reminders"
+  },
+  {
+   "sha": "1d6cc2bbbee9f4fda24eb571017c9cb352e4d7f2",
+   "date": "2026-10-07T05:22:53Z",
+   "message": "docs: add LZ5 capacity calculation"
+  },
+  {
+   "sha": "d5826a87af500c569a903b2cc29eceacb8c5c2a9",
+   "date": "2026-10-07T05:19:58Z",
+   "message": "docs: add LZ5 team topology and RACI"
+  },
+  {
+   "sha": "81ef7fe11a4e7134d24202a47ae3838637a6f499",
+   "date": "2026-10-07T05:17:00Z",
+   "message": "docs: add LZ5 dependency plan"
+  },
+  {
+   "sha": "f51855f71252ca2ca579617591c67c97c2a0f912",
+   "date": "2026-10-07T05:14:44Z",
+   "message": "docs: add LZ5 increment plan"
+  },
+  {
+   "sha": "7052c462eb3c69934f894e0c21e29f85edbfa664",
+   "date": "2026-10-07T05:11:47Z",
+   "message": "docs: add LZ5 WBS dictionary"
+  },
+  {
+   "sha": "5b31ce1e0cca42076d8332b886e7bc2d1bf7b725",
+   "date": "2026-10-06T20:12:50Z",
+   "message": "docs: add CampusService LZ5 WBS"
+  },
+  {
+   "sha": "f69209f5021061009e2928dfdb77c501d92165a3",
+   "date": "2026-10-01T21:12:34Z",
+   "message": "Merge pull request #31 from Noname2901/docs/lz4-sync"
+  },
+  {
+   "sha": "9b5ac31edf5ab179b44465a542e64575a45f5c19",
+   "date": "2026-10-01T21:07:39Z",
+   "message": "docs: sync LZ4 requirements with GitHub issues"
+  },
+  {
+   "sha": "eb58f47014f7c42f3e5476cc839636d89523762d",
+   "date": "2026-09-30T05:41:50Z",
+   "message": "Merge pull request #22 from Noname2901/docs/ABC-7-lz4-requirements"
+  },
+  {
+   "sha": "87557b82b8258fcaf743371d509decde836226bd",
+   "date": "2026-09-30T05:37:53Z",
+   "message": "docs: add LZ4 requirements"
+  },
+  {
+   "sha": "8a86795eb34faa21d6140f5e9f361ff2c1c0f78e",
+   "date": "2026-09-29T16:27:36Z",
+   "message": "Merge pull request #21 from Noname2901/docs/ABC-6-financial-model"
+  },
+  {
+   "sha": "2538a2472013c1a19ef74e5c49be601a9349f58b",
+   "date": "2026-09-29T16:24:35Z",
+   "message": "docs: add LZ3 financial model"
+  },
+  {
+   "sha": "472b92effd0664797c56be1560d941f3e7b447f7",
+   "date": "2026-09-29T13:32:17Z",
+   "message": "Merge pull request #20 from Noname2901/docs/ABC-5-delivery-conclusions"
+  },
+  {
+   "sha": "a168ea92e0230cecd9dc217e3587c226af778744",
+   "date": "2026-09-29T13:27:46Z",
+   "message": "docs: complete delivery model conclusions"
+  },
+  {
+   "sha": "a0915c7efa9fce545d9e3fc0fc0ce80e2e5d1cd5",
+   "date": "2026-09-29T12:00:20Z",
+   "message": "Merge pull request #19 from Noname2901/docs/ABC-4-issue-templates"
+  },
+  {
+   "sha": "29d6b311a20290be373391e97949e271d1a52d65",
+   "date": "2026-09-29T11:53:50Z",
+   "message": "docs: add risk issue template"
+  },
+  {
+   "sha": "4ccf4df14f61bc67d9f2f41692d2f31bbed1f0e8",
+   "date": "2026-09-29T11:51:27Z",
+   "message": "docs: add technical issue template"
+  },
+  {
+   "sha": "1a3a8d1ae8d99db81dd229041793c9727f1a3098",
+   "date": "2026-09-29T11:44:19Z",
+   "message": "docs: complete bug issue template"
+  },
+  {
+   "sha": "8cbd53e0c47e9c2cb9f275966a9ef31c8ce216e4",
+   "date": "2026-09-29T11:40:17Z",
+   "message": "Create bug.md"
+  },
+  {
+   "sha": "5847320d8a1c50874f68bd29dbefd6827bc0fa90",
+   "date": "2026-09-29T11:37:40Z",
+   "message": "docs: add user story issue template"
+  },
+  {
+   "sha": "196e4adb1c7c64d582cde7ff2cbff889b696f46c",
+   "date": "2026-09-29T11:32:05Z",
+   "message": "Merge pull request #18 from Noname2901/docs/ABC-3-move-adr"
+  },
+  {
+   "sha": "805ebecc5e59b2fd5a9aeffd97b996b292540874",
+   "date": "2026-09-29T11:29:54Z",
+   "message": "docs: move ADR-001 to required directory"
+  },
+  {
+   "sha": "423be08bb8b89c106a6c28377a06c155f191e92c",
+   "date": "2026-09-29T11:25:10Z",
+   "message": "Merge pull request #17 from Noname2901/docs/ABC-2-complete-folder-structure"
+  },
+  {
+   "sha": "6ac735edb63c935cb7de18476b54a734affe276c",
+   "date": "2026-09-29T11:20:31Z",
+   "message": "chore: add tests directory"
+  },
+  {
+   "sha": "2deb9ba0ba97f7b7c5adbd0ee09ccf2ca6b8293f",
+   "date": "2026-09-29T11:17:08Z",
+   "message": "chore: add source directory"
+  },
+  {
+   "sha": "9ccb599c0d6b4119bac03c3ad18063e8aecb3b09",
+   "date": "2026-09-29T11:13:10Z",
+   "message": "chore: add plan directory"
+  },
+  {
+   "sha": "b132eef6ff71f5fcbb0f0e5a0bd7a255c701026c",
+   "date": "2026-09-29T11:09:54Z",
+   "message": "chore: add remaining project folders"
+  },
+  {
+   "sha": "e26c8d9923aaf89dc920a7c3869d806eb02be92c",
+   "date": "2026-09-29T11:03:11Z",
+   "message": "Merge pull request #16 from Noname2901/docs/ABC-1-folder-structure"
+  },
+  {
+   "sha": "be3e168d216bc35ef68d15b2d53c666a11a1ad28",
+   "date": "2026-09-29T10:58:57Z",
+   "message": "chore: create project folder structure"
+  },
+  {
+   "sha": "79bae1e2274c2f95050884ada5fc338a4a5cbe2f",
+   "date": "2026-09-23T10:38:47Z",
+   "message": "docs: add delivery model case comparison"
+  },
+  {
+   "sha": "474e203f3ee09b40baf3d8579bfbbdb25fba5617",
+   "date": "2026-09-23T10:36:14Z",
+   "message": "docs: add ADR-001 delivery model"
+  },
+  {
+   "sha": "a5135076550df0c6e1f82a286914a026c45a9cf2",
+   "date": "2026-09-23T09:37:34Z",
+   "message": "docs: expand project README"
+  },
+  {
+   "sha": "edfff399c032c985a731ec03c15f829b4877e414",
+   "date": "2026-09-23T09:32:21Z",
+   "message": "Initial commit"
+  }
+ ],
+ "deployments": {
+  "http_status": 403,
+  "items": []
+ }
+}

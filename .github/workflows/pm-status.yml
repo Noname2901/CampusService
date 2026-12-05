@@ -1,0 +1,39 @@
+# ЛЗ13: апталық статус-есептің черновигі (тек оқу, модельсіз).
+# GitHub-тың тегін runner-інде Ollama жоқ, сондықтан мұнда тек скрипт есептеген фактілер кестесі жасалады.
+# Модельмен черновик жергілікті жасалады (pm/README.md). Нәтиже — артефакт, ешқайда жіберілмейді.
+name: PM статус-есебі
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"   # дүйсенбі 04:17 UTC = 09:17 Алматы (UTC+5)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+  deployments: read
+
+jobs:
+  weekly:
+    name: Апталық фактілер
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: GitHub суреті және фактілер
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python pm/status_report.py collect --out out/github_snapshot.json
+          python pm/status_report.py facts --snapshot out/github_snapshot.json --last-days 7 --out out
+          python pm/status_report.py render --facts out/facts_week-*.json --out out/status_week.md
+          cat out/status_week.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pm-status-week
+          path: out/
+          retention-days: 30
