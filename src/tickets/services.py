@@ -171,6 +171,41 @@ def _queue_email(kind, to_email, key, ticket):
     )
 
 
+def _status_email_profile(user):
+    """CS-18: келісім берген және email-і расталған автордың профилі, әйтпесе None."""
+    from accounts.models import Profile
+
+    profile = Profile.objects.filter(user=user).select_related("user").first()
+    return profile if profile and profile.wants_status_emails else None
+
+
+def _notify_author_status(entry):
+    """Мәртебе өзгерісі: авторға жүйе ішіндегі хабарлама (CS-12) және келісім болса — email (CS-18).
+
+    Хат сол транзакцияда кезекке қойылады; dedupe_key оқиғаға (тарих жазбасына) байланған,
+    сондықтан оқиға қайта өңделсе де, екінші хат жасалмайды. Хатты жіберу мәртебені бұғаттамайды.
+    """
+    ticket = entry.ticket
+    _notify([ticket.author], entry, NotificationKind.STATUS)
+    if ticket.author_id == entry.actor_id:
+        return
+    profile = _status_email_profile(ticket.author)
+    if profile is None:
+        return
+    enqueue(
+        MessageKind.TICKET_STATUS,
+        profile.user.email,
+        f"ticket_status:history:{entry.pk}",
+        ticket=ticket,
+        language=profile.status_emails_language,
+        payload={
+            "number": ticket.number,
+            "status": entry.new_status,
+            "url": absolute_url(reverse("ticket_detail", args=[ticket.pk])),
+        },
+    )
+
+
 # ---------- Әрекеттер ----------
 
 
@@ -220,7 +255,7 @@ def assign(ticket, specialist, actor):
         ticket.assigned_at = timezone.now()
     ticket.save()
     entry = _record(ticket, actor, HistoryKind.ASSIGNED, old_status, old_assignee=old_assignee)
-    _notify([ticket.author], entry, NotificationKind.STATUS)
+    _notify_author_status(entry)
     _notify([specialist], entry, NotificationKind.ASSIGNED_TO_YOU)
     # Әр нақты тағайындау — жаңа тарих жазбасы. Сол маманды қайта сақтау қабылданбайды (жоғарыда),
     # сондықтан екінші хат болмайды; қайта тағайындағанда жаңа маман хат алады.
@@ -264,7 +299,7 @@ def start(ticket, actor):
     ticket.started_at = ticket.started_at or timezone.now()
     ticket.save()
     entry = _record(ticket, actor, HistoryKind.STATUS, old_status)
-    _notify([ticket.author], entry, NotificationKind.STATUS)
+    _notify_author_status(entry)
     return ticket
 
 
@@ -282,7 +317,7 @@ def solve(ticket, actor, resolution):
     ticket.solved_at = timezone.now()
     ticket.save()
     entry = _record(ticket, actor, HistoryKind.STATUS, old_status, note=resolution)
-    _notify([ticket.author], entry, NotificationKind.STATUS)
+    _notify_author_status(entry)
     return ticket
 
 

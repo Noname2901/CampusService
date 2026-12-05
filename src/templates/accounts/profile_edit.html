@@ -31,6 +31,25 @@
   {% endif %}
 </section>
 
+{# CS-18: мәртебе туралы email — тек келісіммен (әдепкі өшірулі) және расталған email-ге. #}
+<section class="card status-emails" aria-labelledby="status-emails-title">
+  <h2 id="status-emails-title">{% translate "Email notifications" %}</h2>
+  {% with f=status_emails_form.status_emails %}
+  <form method="post" action="{% url 'status_emails_update' %}" class="status-emails-form">
+    {% csrf_token %}
+    <label class="check-row" for="{{ f.auto_id }}">
+      <input type="checkbox" name="{{ f.html_name }}" id="{{ f.auto_id }}" aria-describedby="status-emails-help"{% if f.value %} checked{% endif %}>
+      <span>{{ f.label }}</span>
+    </label>
+    <p class="field-help" id="status-emails-help">
+      {% translate "Off by default. The email contains the request number, the new status and a link; the request opens only after signing in. Notifications on the site stay as they are." %}
+      {% if not user.profile.email_verified %}<strong>{% translate "Emails are sent only to a confirmed address." %}</strong>{% endif %}
+    </p>
+    <button class="btn btn-secondary" type="submit">{% translate "Save" %}</button>
+  </form>
+  {% endwith %}
+</section>
+
 <div class="profile-edit">
   <section class="card profile-avatar-card" aria-labelledby="avatar-title">
     <h2 id="avatar-title">{% translate "Avatar" %}</h2>

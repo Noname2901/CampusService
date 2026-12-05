@@ -1,0 +1,6 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate with number=p.number status=status_label %}The status of your request {{ number }} has changed: {{ status }}.{% endblocktranslate %}
+
+{% translate "Open the request" %}: {{ p.url }}
+{% translate "The link opens after signing in; CampusService access rules apply." %}
+
+{% translate "You receive this email because you turned on status emails in your profile. You can turn them off there." %}{% endautoescape %}

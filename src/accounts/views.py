@@ -18,10 +18,14 @@ from django.utils.translation import ngettext
 from django.views.decorators.http import require_http_methods, require_POST
 
 from . import throttle, verification
-from .forms import NICKNAME_TAKEN, AvatarForm, EmailCodeForm, LoginForm, ProfileForm, RegistrationForm, RoleForm
+from .forms import (
+    NICKNAME_TAKEN, AvatarForm, EmailCodeForm, LoginForm, ProfileForm, RegistrationForm, RoleForm, StatusEmailsForm,
+)
 from .models import Role
 from .permissions import role_required
-from .services import NicknameTaken, get_role, remove_avatar, set_avatar, set_role, update_profile
+from .services import (
+    NicknameTaken, get_role, remove_avatar, set_avatar, set_role, set_status_emails, update_profile,
+)
 
 User = get_user_model()
 
@@ -373,7 +377,12 @@ def _profile_page(request, form, avatar_form, status=200):
     return render(
         request,
         "accounts/profile_edit.html",
-        {"form": form, "avatar_form": avatar_form, "avatars_enabled": avatars_enabled()},
+        {
+            "form": form,
+            "avatar_form": avatar_form,
+            "avatars_enabled": avatars_enabled(),
+            "status_emails_form": StatusEmailsForm(initial={"status_emails": request.user.profile.status_emails}),
+        },
         status=status,
     )
 
@@ -397,6 +406,22 @@ def profile_edit(request):
             messages.success(request, _("The profile is saved."))
             return redirect("profile_edit")
     return _profile_page(request, form, AvatarForm(), status=400 if form.errors else 200)
+
+
+@role_required()
+@require_POST
+def status_emails_update(request):
+    """CS-18: мәртебе туралы email хабарламаларын қосу/өшіру. Хат тілі — қосқан кездегі интерфейс тілі."""
+    form = StatusEmailsForm(request.POST)
+    enabled = form.is_valid() and form.cleaned_data["status_emails"]
+    profile = set_status_emails(request.user, enabled, get_language() or settings.LANGUAGE_CODE)
+    if not enabled:
+        messages.success(request, _("Status emails are turned off."))
+    elif profile.email_verified:
+        messages.success(request, _("Status emails are turned on."))
+    else:
+        messages.warning(request, _("Status emails are turned on, but they will be sent only after you confirm your email."))
+    return redirect("profile_edit")
 
 
 @role_required()

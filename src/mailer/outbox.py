@@ -28,7 +28,7 @@ RETRY_DELAYS = [timedelta(minutes=1), timedelta(minutes=5), timedelta(minutes=15
 LOCK_TIME = timedelta(minutes=5)
 TICKET_LANGUAGES = ("kk", "ru", "en")
 # Жеке хаттар тек алушының тілінде (өтінім хаттары — үш тілде).
-PERSONAL_KINDS = (MessageKind.DEADLINE_REMINDER, MessageKind.EMAIL_CODE)
+PERSONAL_KINDS = (MessageKind.DEADLINE_REMINDER, MessageKind.EMAIL_CODE, MessageKind.TICKET_STATUS)
 # Құпия мәтіні бар хаттар: соңғы күйге жеткенде payload тазаланады (растау коды дерекқорда қалмайды).
 SECRET_KINDS = (MessageKind.EMAIL_CODE,)
 
@@ -80,6 +80,12 @@ def render_message(message):
     else:
         languages = list(TICKET_LANGUAGES)
     context = {"m": message, "p": message.payload, "ticket": message.ticket, "deadline": message.deadline}
+    if message.kind == MessageKind.TICKET_STATUS:
+        from tickets.models import Status
+
+        # Хаттағы мәртебе — оқиға кезіндегі мәртебе (жалқау мәтін: әр тілде аударылады).
+        status = message.payload.get("status", "")
+        context["status_label"] = Status(status).label if status in Status.values else status
     subject = None
     parts = []
     for lang in languages:
@@ -135,8 +141,21 @@ def claim(batch, now):
     return rows
 
 
+def _status_email_allowed(message):
+    """CS-18: жіберер алдында қайта тексеру — автор келісімін алып тастаса не email өзгерсе, хат жіберілмейді."""
+    from accounts.models import Profile
+
+    ticket = message.ticket
+    if ticket is None:
+        return False
+    profile = Profile.objects.filter(user_id=ticket.author_id).select_related("user").first()
+    return bool(profile and profile.wants_status_emails and profile.user.email == message.to_email)
+
+
 def _still_relevant(message):
     """Дедлайн еске салғышы: дедлайн жойылса немесе ауыстырылса, ескі хат жіберілмейді."""
+    if message.kind == MessageKind.TICKET_STATUS:
+        return _status_email_allowed(message)
     if message.kind != MessageKind.DEADLINE_REMINDER:
         return True
     from deadlines.models import Deadline

@@ -48,10 +48,20 @@ class Profile(models.Model):
     email_verified_at = models.DateTimeField(_("email verified at"), null=True, blank=True, editable=False)
     # Расталған мекенжай: email кейін өзгерсе, растау ескі мекенжайға ғана қатысты болып қалады.
     verified_email = models.EmailField(max_length=254, blank=True, default="", editable=False)
+    # CS-18: өтінім мәртебесі өзгергенде email хабарлама. Әдепкі — өшірулі (келісім жоқ).
+    # Тек accounts.services.set_status_emails арқылы өзгереді; келісім уақыты мен хат тілі сақталады.
+    status_emails = models.BooleanField(_("status emails"), default=False, editable=False)
+    status_emails_changed_at = models.DateTimeField(null=True, blank=True, editable=False)
+    status_emails_language = models.CharField(max_length=10, blank=True, default="", editable=False)
 
     @property
     def email_verified(self):
         return bool(self.email_verified_at) and self.verified_email == self.user.email
+
+    @property
+    def wants_status_emails(self):
+        """CS-18: хат тек келісім берілген және email расталған кезде жіберіледі."""
+        return self.status_emails and self.email_verified
 
     class Meta:
         verbose_name = _("profile")

@@ -132,6 +132,14 @@ class RoleForm(forms.Form):
     )
 
 
+class StatusEmailsForm(forms.Form):
+    """CS-18: мәртебе туралы email хабарламаларына келісім. Белгі қойылмаса — келісім жоқ."""
+
+    status_emails = forms.BooleanField(
+        label=_("Email me when the status of my request changes"), required=False,
+    )
+
+
 class ProfileForm(forms.Form):
     """Өз профилін өңдеу: аты, тегі, міндетті емес никнейм. Email және рөл мұнда өзгермейді."""
 
