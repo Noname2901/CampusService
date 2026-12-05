@@ -1,0 +1,525 @@
+{
+ "repo": "Noname2901/CampusService",
+ "window": {
+  "id": "week-2026-12-05",
+  "name": "7 күн",
+  "start": "2026-11-29",
+  "end": "2026-12-05",
+  "tz": "+05:00",
+  "start_utc": "2026-11-28T19:00:00+00:00",
+  "end_utc": "2026-12-05T19:00:00+00:00",
+  "source": "Соңғы күндер (--last-days)"
+ },
+ "snapshot": {
+  "fetched_at": "2026-12-05T15:48:37+00:00",
+  "endpoints": [
+   "GET /repos/Noname2901/CampusService/issues?state=all",
+   "GET /repos/Noname2901/CampusService/issues/{n}/timeline",
+   "GET /repos/Noname2901/CampusService/commits?sha=main",
+   "GET /repos/Noname2901/CampusService/deployments"
+  ]
+ },
+ "issues_closed": [],
+ "issues_opened": [],
+ "issues_open_at_end": [
+  {
+   "number": 3,
+   "title": "Define MVP requirements",
+   "url": "https://github.com/Noname2901/CampusService/issues/3",
+   "at": "2026-09-29T08:33:07Z"
+  },
+  {
+   "number": 7,
+   "title": "[CS-02] Рөлді тағайындау",
+   "url": "https://github.com/Noname2901/CampusService/issues/7",
+   "at": "2026-09-29T10:14:40Z"
+  },
+  {
+   "number": 8,
+   "title": "[CS-03] Анықтамалықтарды жүргізу",
+   "url": "https://github.com/Noname2901/CampusService/issues/8",
+   "at": "2026-09-29T10:14:53Z"
+  },
+  {
+   "number": 13,
+   "title": "[EPIC-CONTROL] Есептілік және экспорт",
+   "url": "https://github.com/Noname2901/CampusService/issues/13",
+   "at": "2026-09-29T10:15:55Z"
+  },
+  {
+   "number": 15,
+   "title": "Test CampusService MVP workflow",
+   "url": "https://github.com/Noname2901/CampusService/issues/15",
+   "at": "2026-09-29T10:16:16Z"
+  },
+  {
+   "number": 23,
+   "title": "[CS-05] Өтінімдер кезегін көру",
+   "url": "https://github.com/Noname2901/CampusService/issues/23",
+   "at": "2026-10-01T19:33:04Z"
+  },
+  {
+   "number": 24,
+   "title": "[CS-07] Кезекті сүзу",
+   "url": "https://github.com/Noname2901/CampusService/issues/24",
+   "at": "2026-10-01T19:46:57Z"
+  },
+  {
+   "number": 25,
+   "title": "[CS-11] Өз өтінімдерін бақылау",
+   "url": "https://github.com/Noname2901/CampusService/issues/25",
+   "at": "2026-10-01T20:03:49Z"
+  },
+  {
+   "number": 26,
+   "title": "[CS-13] Өтінімнің шешілуін растау немесе қайтару",
+   "url": "https://github.com/Noname2901/CampusService/issues/26",
+   "at": "2026-10-01T20:11:50Z"
+  },
+  {
+   "number": 27,
+   "title": "[CS-15] Өтінімге фотосурет тіркеу",
+   "url": "https://github.com/Noname2901/CampusService/issues/27",
+   "at": "2026-10-01T20:16:54Z"
+  },
+  {
+   "number": 28,
+   "title": "[CS-16] Тағайындалмай кешіккен өтінімдерді белгілеу",
+   "url": "https://github.com/Noname2901/CampusService/issues/28",
+   "at": "2026-10-01T20:17:42Z"
+  },
+  {
+   "number": 29,
+   "title": "[CS-17] Есепті CSV форматына экспорттау",
+   "url": "https://github.com/Noname2901/CampusService/issues/29",
+   "at": "2026-10-01T20:22:08Z"
+  },
+  {
+   "number": 30,
+   "title": "[CS-18] Email арқылы хабарлама алу",
+   "url": "https://github.com/Noname2901/CampusService/issues/30",
+   "at": "2026-10-01T20:22:55Z"
+  }
+ ],
+ "prs_merged": [
+  {
+   "number": 34,
+   "title": "docs: CampusService README, өнім жоспары және CLAUDE.md",
+   "url": "https://github.com/Noname2901/CampusService/pull/34",
+   "at": "2026-12-01T20:12:03Z"
+  },
+  {
+   "number": 35,
+   "title": "feat: 1-кезең — Django + PostgreSQL сайт негізі, Docker Compose, kk/ru/en",
+   "url": "https://github.com/Noname2901/CampusService/pull/35",
+   "at": "2026-12-01T20:23:36Z"
+  },
+  {
+   "number": 36,
+   "title": "feat: 2-кезең — тіркеу, рөлдер, ми силуэті бар кіру беті, «Нұр» анықтамалықтары",
+   "url": "https://github.com/Noname2901/CampusService/pull/36",
+   "at": "2026-12-01T20:48:08Z"
+  },
+  {
+   "number": 37,
+   "title": "feat: 3-кезең — өтінімнің толық циклі, хабарламалар және базалық есеп",
+   "url": "https://github.com/Noname2901/CampusService/pull/37",
+   "at": "2026-12-01T21:08:17Z"
+  },
+  {
+   "number": 38,
+   "title": "feat: 4-кезең — Render конфигурациясы, HTTPS, кіруді шектеу, күнделікті көшірме",
+   "url": "https://github.com/Noname2901/CampusService/pull/38",
+   "at": "2026-12-02T02:57:04Z"
+  },
+  {
+   "number": 39,
+   "title": "feat(ui): кабинет, навигация және кезек редизайны",
+   "url": "https://github.com/Noname2901/CampusService/pull/39",
+   "at": "2026-12-02T04:44:32Z"
+  },
+  {
+   "number": 40,
+   "title": "feat: 5-кезең — аудитория паспорты және QR тақтайша",
+   "url": "https://github.com/Noname2901/CampusService/pull/40",
+   "at": "2026-12-02T05:09:36Z"
+  },
+  {
+   "number": 41,
+   "title": "Этап 6: личные дедлайны и email-уведомления (outbox)",
+   "url": "https://github.com/Noname2901/CampusService/pull/41",
+   "at": "2026-12-02T05:46:10Z"
+  },
+  {
+   "number": 42,
+   "title": "Этап 7: студенческое сообщество — общий чат и друзья",
+   "url": "https://github.com/Noname2901/CampusService/pull/42",
+   "at": "2026-12-02T07:33:56Z"
+  },
+  {
+   "number": 43,
+   "title": "Главная страница: цифровой кампус, карта корпусов и «Бағдар»",
+   "url": "https://github.com/Noname2901/CampusService/pull/43",
+   "at": "2026-12-02T10:45:00Z"
+  },
+  {
+   "number": 44,
+   "title": "Профиль: редактирование, никнейм (NFKC + casefold) и аватар",
+   "url": "https://github.com/Noname2901/CampusService/pull/44",
+   "at": "2026-12-02T18:36:32Z"
+  },
+  {
+   "number": 45,
+   "title": "БАҒДАР: персональный ИИ-помощник (только чтение), модель через переменные Render",
+   "url": "https://github.com/Noname2901/CampusService/pull/45",
+   "at": "2026-12-02T17:35:28Z"
+  },
+  {
+   "number": 46,
+   "title": "Пользователи и роли: поиск, фильтры, блокировка, разблокировка и закрытие аккаунтов",
+   "url": "https://github.com/Noname2901/CampusService/pull/46",
+   "at": "2026-12-03T14:18:04Z"
+  },
+  {
+   "number": 47,
+   "title": "Проверка релиза: метаданные аватаров в R2, CI-тесты путей SMTP и S3, README и протокол 7.1",
+   "url": "https://github.com/Noname2901/CampusService/pull/47",
+   "at": "2026-12-03T15:25:48Z"
+  },
+  {
+   "number": 48,
+   "title": "Документация релиза и портфолио: протокол 7.1, архитектура, ЛЗ 1–15",
+   "url": "https://github.com/Noname2901/CampusService/pull/48",
+   "at": "2026-12-03T17:41:27Z"
+  },
+  {
+   "number": 49,
+   "title": "ЛЗ10: DORA-метрики по Render Events, скрипт, план релиза и чек-лист отката",
+   "url": "https://github.com/Noname2901/CampusService/pull/49",
+   "at": "2026-12-03T18:25:18Z"
+  },
+  {
+   "number": 50,
+   "title": "ЛЗ11: тестілеу жоспары, UAT, қабылдау хаттамасы, runbook, postmortem, жүктеме тесті",
+   "url": "https://github.com/Noname2901/CampusService/pull/50",
+   "at": "2026-12-03T19:26:16Z"
+  },
+  {
+   "number": 51,
+   "title": "ЛЗ-12: «Бағдар» санат ұсынысын бағалау, портфолио, қорғау памяткасы",
+   "url": "https://github.com/Noname2901/CampusService/pull/51",
+   "at": "2026-12-05T15:40:44Z"
+  }
+ ],
+ "prs_opened": [
+  {
+   "number": 34,
+   "title": "docs: CampusService README, өнім жоспары және CLAUDE.md",
+   "url": "https://github.com/Noname2901/CampusService/pull/34",
+   "at": "2026-12-01T19:44:17Z"
+  },
+  {
+   "number": 35,
+   "title": "feat: 1-кезең — Django + PostgreSQL сайт негізі, Docker Compose, kk/ru/en",
+   "url": "https://github.com/Noname2901/CampusService/pull/35",
+   "at": "2026-12-01T20:21:02Z"
+  },
+  {
+   "number": 36,
+   "title": "feat: 2-кезең — тіркеу, рөлдер, ми силуэті бар кіру беті, «Нұр» анықтамалықтары",
+   "url": "https://github.com/Noname2901/CampusService/pull/36",
+   "at": "2026-12-01T20:44:15Z"
+  },
+  {
+   "number": 37,
+   "title": "feat: 3-кезең — өтінімнің толық циклі, хабарламалар және базалық есеп",
+   "url": "https://github.com/Noname2901/CampusService/pull/37",
+   "at": "2026-12-01T21:04:43Z"
+  },
+  {
+   "number": 38,
+   "title": "feat: 4-кезең — Render конфигурациясы, HTTPS, кіруді шектеу, күнделікті көшірме",
+   "url": "https://github.com/Noname2901/CampusService/pull/38",
+   "at": "2026-12-01T21:35:09Z"
+  },
+  {
+   "number": 39,
+   "title": "feat(ui): кабинет, навигация және кезек редизайны",
+   "url": "https://github.com/Noname2901/CampusService/pull/39",
+   "at": "2026-12-02T04:40:49Z"
+  },
+  {
+   "number": 40,
+   "title": "feat: 5-кезең — аудитория паспорты және QR тақтайша",
+   "url": "https://github.com/Noname2901/CampusService/pull/40",
+   "at": "2026-12-02T05:04:29Z"
+  },
+  {
+   "number": 41,
+   "title": "Этап 6: личные дедлайны и email-уведомления (outbox)",
+   "url": "https://github.com/Noname2901/CampusService/pull/41",
+   "at": "2026-12-02T05:39:12Z"
+  },
+  {
+   "number": 42,
+   "title": "Этап 7: студенческое сообщество — общий чат и друзья",
+   "url": "https://github.com/Noname2901/CampusService/pull/42",
+   "at": "2026-12-02T07:15:34Z"
+  },
+  {
+   "number": 43,
+   "title": "Главная страница: цифровой кампус, карта корпусов и «Бағдар»",
+   "url": "https://github.com/Noname2901/CampusService/pull/43",
+   "at": "2026-12-02T10:15:38Z"
+  },
+  {
+   "number": 44,
+   "title": "Профиль: редактирование, никнейм (NFKC + casefold) и аватар",
+   "url": "https://github.com/Noname2901/CampusService/pull/44",
+   "at": "2026-12-02T10:28:00Z"
+  },
+  {
+   "number": 45,
+   "title": "БАҒДАР: персональный ИИ-помощник (только чтение), модель через переменные Render",
+   "url": "https://github.com/Noname2901/CampusService/pull/45",
+   "at": "2026-12-02T17:09:44Z"
+  },
+  {
+   "number": 46,
+   "title": "Пользователи и роли: поиск, фильтры, блокировка, разблокировка и закрытие аккаунтов",
+   "url": "https://github.com/Noname2901/CampusService/pull/46",
+   "at": "2026-12-02T18:56:52Z"
+  },
+  {
+   "number": 47,
+   "title": "Проверка релиза: метаданные аватаров в R2, CI-тесты путей SMTP и S3, README и протокол 7.1",
+   "url": "https://github.com/Noname2901/CampusService/pull/47",
+   "at": "2026-12-03T15:15:33Z"
+  },
+  {
+   "number": 48,
+   "title": "Документация релиза и портфолио: протокол 7.1, архитектура, ЛЗ 1–15",
+   "url": "https://github.com/Noname2901/CampusService/pull/48",
+   "at": "2026-12-03T17:28:05Z"
+  },
+  {
+   "number": 49,
+   "title": "ЛЗ10: DORA-метрики по Render Events, скрипт, план релиза и чек-лист отката",
+   "url": "https://github.com/Noname2901/CampusService/pull/49",
+   "at": "2026-12-03T18:13:06Z"
+  },
+  {
+   "number": 50,
+   "title": "ЛЗ11: тестілеу жоспары, UAT, қабылдау хаттамасы, runbook, postmortem, жүктеме тесті",
+   "url": "https://github.com/Noname2901/CampusService/pull/50",
+   "at": "2026-12-03T19:06:27Z"
+  },
+  {
+   "number": 51,
+   "title": "ЛЗ-12: «Бағдар» санат ұсынысын бағалау, портфолио, қорғау памяткасы",
+   "url": "https://github.com/Noname2901/CampusService/pull/51",
+   "at": "2026-12-05T15:20:25Z"
+  }
+ ],
+ "commits_main": [
+  {
+   "sha": "e09d4da",
+   "at": "2026-12-05T15:40:44Z"
+  },
+  {
+   "sha": "ca534cb",
+   "at": "2026-12-05T15:20:06Z"
+  },
+  {
+   "sha": "9e2b2e9",
+   "at": "2026-12-05T15:02:32Z"
+  },
+  {
+   "sha": "5c23ed5",
+   "at": "2026-12-03T19:26:16Z"
+  },
+  {
+   "sha": "87ae8e6",
+   "at": "2026-12-03T19:19:34Z"
+  },
+  {
+   "sha": "38994c4",
+   "at": "2026-12-03T19:06:10Z"
+  },
+  {
+   "sha": "08814fd",
+   "at": "2026-12-03T18:25:18Z"
+  },
+  {
+   "sha": "a7181a9",
+   "at": "2026-12-03T18:18:29Z"
+  },
+  {
+   "sha": "5857d7a",
+   "at": "2026-12-03T18:12:31Z"
+  },
+  {
+   "sha": "3107201",
+   "at": "2026-12-03T17:41:26Z"
+  },
+  {
+   "sha": "407702b",
+   "at": "2026-12-03T17:36:10Z"
+  },
+  {
+   "sha": "74ac9a4",
+   "at": "2026-12-03T17:27:41Z"
+  },
+  {
+   "sha": "0ffca10",
+   "at": "2026-12-03T15:25:47Z"
+  },
+  {
+   "sha": "64df7c3",
+   "at": "2026-12-03T15:15:12Z"
+  },
+  {
+   "sha": "88bb64a",
+   "at": "2026-12-03T14:18:03Z"
+  },
+  {
+   "sha": "d080dfa",
+   "at": "2026-12-02T19:16:06Z"
+  },
+  {
+   "sha": "e516077",
+   "at": "2026-12-02T18:56:21Z"
+  },
+  {
+   "sha": "5ebd93f",
+   "at": "2026-12-02T18:36:32Z"
+  },
+  {
+   "sha": "e4d61e1",
+   "at": "2026-12-02T18:30:02Z"
+  },
+  {
+   "sha": "0edc268",
+   "at": "2026-12-02T17:35:28Z"
+  },
+  {
+   "sha": "60a600d",
+   "at": "2026-12-02T17:08:54Z"
+  },
+  {
+   "sha": "5265531",
+   "at": "2026-12-02T10:45:00Z"
+  },
+  {
+   "sha": "46140b5",
+   "at": "2026-12-02T10:37:51Z"
+  },
+  {
+   "sha": "7d098a7",
+   "at": "2026-12-02T10:27:22Z"
+  },
+  {
+   "sha": "f4034c9",
+   "at": "2026-12-02T10:15:05Z"
+  },
+  {
+   "sha": "dfcd27c",
+   "at": "2026-12-02T07:33:56Z"
+  },
+  {
+   "sha": "a8930e1",
+   "at": "2026-12-02T07:15:08Z"
+  },
+  {
+   "sha": "5533738",
+   "at": "2026-12-02T07:11:00Z"
+  },
+  {
+   "sha": "5e0c0f2",
+   "at": "2026-12-02T05:46:09Z"
+  },
+  {
+   "sha": "747fc5d",
+   "at": "2026-12-02T05:38:45Z"
+  },
+  {
+   "sha": "f01a37a",
+   "at": "2026-12-02T05:09:36Z"
+  },
+  {
+   "sha": "00b24cd",
+   "at": "2026-12-02T05:04:06Z"
+  },
+  {
+   "sha": "e5c9bd3",
+   "at": "2026-12-02T04:44:32Z"
+  },
+  {
+   "sha": "2b77f47",
+   "at": "2026-12-02T04:40:19Z"
+  },
+  {
+   "sha": "66c9608",
+   "at": "2026-12-02T02:57:03Z"
+  },
+  {
+   "sha": "f7d6882",
+   "at": "2026-12-01T21:34:47Z"
+  },
+  {
+   "sha": "f704e64",
+   "at": "2026-12-01T21:08:17Z"
+  },
+  {
+   "sha": "d704b27",
+   "at": "2026-12-01T21:04:37Z"
+  },
+  {
+   "sha": "7ef7b09",
+   "at": "2026-12-01T20:48:08Z"
+  },
+  {
+   "sha": "d42f633",
+   "at": "2026-12-01T20:44:06Z"
+  },
+  {
+   "sha": "78fcfad",
+   "at": "2026-12-01T20:23:36Z"
+  },
+  {
+   "sha": "f3ebb80",
+   "at": "2026-12-01T20:20:45Z"
+  },
+  {
+   "sha": "80d3c56",
+   "at": "2026-12-01T20:12:02Z"
+  },
+  {
+   "sha": "804dbe7",
+   "at": "2026-12-01T20:06:51Z"
+  },
+  {
+   "sha": "3719eba",
+   "at": "2026-12-01T19:44:04Z"
+  }
+ ],
+ "project_status_changes": [],
+ "deployments": {
+  "value": null,
+  "reason": "GitHub deployments API HTTP 403: рұқсат жоқ"
+ },
+ "blocked": {
+  "value": null,
+  "items": [],
+  "reason": "репозиторийде «blocked» белгісі жоқ"
+ },
+ "counts": {
+  "issues_closed": 0,
+  "issues_opened": 0,
+  "issues_open_at_end": 13,
+  "prs_merged": 18,
+  "prs_opened": 18,
+  "commits_main": 45,
+  "project_status_changes": 0
+ }
+}

@@ -1,0 +1,174 @@
+{
+ "repo": "Noname2901/CampusService",
+ "window": {
+  "id": "sprint-2",
+  "name": "Sprint 2",
+  "start": "2026-10-21",
+  "end": "2026-10-27",
+  "tz": "+05:00",
+  "start_utc": "2026-10-20T19:00:00+00:00",
+  "end_utc": "2026-10-27T19:00:00+00:00",
+  "source": "Спринт күндері: ЛЗ9 метрикалар кестесі (иесінің архиві, metrics.xlsx, Summary: «14–27.10.2026») және docs/sprints/sprint_plan.md. Күндер қоса алынады, уақыт белдеуі UTC+5."
+ },
+ "snapshot": {
+  "fetched_at": "2026-12-05T15:48:37+00:00",
+  "endpoints": [
+   "GET /repos/Noname2901/CampusService/issues?state=all",
+   "GET /repos/Noname2901/CampusService/issues/{n}/timeline",
+   "GET /repos/Noname2901/CampusService/commits?sha=main",
+   "GET /repos/Noname2901/CampusService/deployments"
+  ]
+ },
+ "issues_closed": [],
+ "issues_opened": [],
+ "issues_open_at_end": [
+  {
+   "number": 3,
+   "title": "Define MVP requirements",
+   "url": "https://github.com/Noname2901/CampusService/issues/3",
+   "at": "2026-09-29T08:33:07Z"
+  },
+  {
+   "number": 4,
+   "title": "[CS-01] Жүйеге кіру",
+   "url": "https://github.com/Noname2901/CampusService/issues/4",
+   "at": "2026-09-29T08:33:27Z"
+  },
+  {
+   "number": 5,
+   "title": "[CS-04] Техникалық өтінім беру",
+   "url": "https://github.com/Noname2901/CampusService/issues/5",
+   "at": "2026-09-29T08:33:37Z"
+  },
+  {
+   "number": 6,
+   "title": "[CS-08] Өтінім мәртебесін өзгерту",
+   "url": "https://github.com/Noname2901/CampusService/issues/6",
+   "at": "2026-09-29T08:33:47Z"
+  },
+  {
+   "number": 7,
+   "title": "[CS-02] Рөлді тағайындау",
+   "url": "https://github.com/Noname2901/CampusService/issues/7",
+   "at": "2026-09-29T10:14:40Z"
+  },
+  {
+   "number": 8,
+   "title": "[CS-03] Анықтамалықтарды жүргізу",
+   "url": "https://github.com/Noname2901/CampusService/issues/8",
+   "at": "2026-09-29T10:14:53Z"
+  },
+  {
+   "number": 9,
+   "title": "[CS-06] Жауапты маманды бекіту",
+   "url": "https://github.com/Noname2901/CampusService/issues/9",
+   "at": "2026-09-29T10:15:06Z"
+  },
+  {
+   "number": 10,
+   "title": "[CS-09] Өтінімге түсініктеме қосу",
+   "url": "https://github.com/Noname2901/CampusService/issues/10",
+   "at": "2026-09-29T10:15:19Z"
+  },
+  {
+   "number": 11,
+   "title": "[CS-10] Мәртебе тарихын көру",
+   "url": "https://github.com/Noname2901/CampusService/issues/11",
+   "at": "2026-09-29T10:15:31Z"
+  },
+  {
+   "number": 12,
+   "title": "[CS-12] Өтінім мәртебесі туралы хабарлама алу",
+   "url": "https://github.com/Noname2901/CampusService/issues/12",
+   "at": "2026-09-29T10:15:41Z"
+  },
+  {
+   "number": 13,
+   "title": "[EPIC-CONTROL] Есептілік және экспорт",
+   "url": "https://github.com/Noname2901/CampusService/issues/13",
+   "at": "2026-09-29T10:15:55Z"
+  },
+  {
+   "number": 14,
+   "title": "[CS-14] Негізгі есепті қарау",
+   "url": "https://github.com/Noname2901/CampusService/issues/14",
+   "at": "2026-09-29T10:16:07Z"
+  },
+  {
+   "number": 15,
+   "title": "Test CampusService MVP workflow",
+   "url": "https://github.com/Noname2901/CampusService/issues/15",
+   "at": "2026-09-29T10:16:16Z"
+  },
+  {
+   "number": 23,
+   "title": "[CS-05] Өтінімдер кезегін көру",
+   "url": "https://github.com/Noname2901/CampusService/issues/23",
+   "at": "2026-10-01T19:33:04Z"
+  },
+  {
+   "number": 24,
+   "title": "[CS-07] Кезекті сүзу",
+   "url": "https://github.com/Noname2901/CampusService/issues/24",
+   "at": "2026-10-01T19:46:57Z"
+  },
+  {
+   "number": 25,
+   "title": "[CS-11] Өз өтінімдерін бақылау",
+   "url": "https://github.com/Noname2901/CampusService/issues/25",
+   "at": "2026-10-01T20:03:49Z"
+  },
+  {
+   "number": 26,
+   "title": "[CS-13] Өтінімнің шешілуін растау немесе қайтару",
+   "url": "https://github.com/Noname2901/CampusService/issues/26",
+   "at": "2026-10-01T20:11:50Z"
+  },
+  {
+   "number": 27,
+   "title": "[CS-15] Өтінімге фотосурет тіркеу",
+   "url": "https://github.com/Noname2901/CampusService/issues/27",
+   "at": "2026-10-01T20:16:54Z"
+  },
+  {
+   "number": 28,
+   "title": "[CS-16] Тағайындалмай кешіккен өтінімдерді белгілеу",
+   "url": "https://github.com/Noname2901/CampusService/issues/28",
+   "at": "2026-10-01T20:17:42Z"
+  },
+  {
+   "number": 29,
+   "title": "[CS-17] Есепті CSV форматына экспорттау",
+   "url": "https://github.com/Noname2901/CampusService/issues/29",
+   "at": "2026-10-01T20:22:08Z"
+  },
+  {
+   "number": 30,
+   "title": "[CS-18] Email арқылы хабарлама алу",
+   "url": "https://github.com/Noname2901/CampusService/issues/30",
+   "at": "2026-10-01T20:22:55Z"
+  }
+ ],
+ "prs_merged": [],
+ "prs_opened": [],
+ "commits_main": [],
+ "project_status_changes": [],
+ "deployments": {
+  "value": null,
+  "reason": "GitHub deployments API HTTP 403: рұқсат жоқ"
+ },
+ "blocked": {
+  "value": null,
+  "items": [],
+  "reason": "репозиторийде «blocked» белгісі жоқ"
+ },
+ "counts": {
+  "issues_closed": 0,
+  "issues_opened": 0,
+  "issues_open_at_end": 21,
+  "prs_merged": 0,
+  "prs_opened": 0,
+  "commits_main": 0,
+  "project_status_changes": 0
+ }
+}
