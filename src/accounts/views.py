@@ -67,7 +67,12 @@ def dashboard(request):
     from tickets.dashboard import dashboard_context
 
     role = get_role(request.user)
-    return render(request, "accounts/dashboard.html", {"board": dashboard_context(request.user, role)})
+    return render(
+        request,
+        "accounts/dashboard.html",
+        # IT маманының кабинеті бүйірлік мәзірден кейінгі бүкіл енді пайдаланады.
+        {"board": dashboard_context(request.user, role), "page_wide": role == Role.IT_SPECIALIST},
+    )
 
 
 @role_required(Role.ADMIN)

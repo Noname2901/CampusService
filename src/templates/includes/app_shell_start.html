@@ -93,5 +93,5 @@
         </details>
       </div>
     </header>
-    <main id="main" class="page">
+    <main id="main" class="page{% if page_wide %} page-wide{% endif %}{% if user_role == "it_specialist" %} has-bottom-nav{% endif %}">
 {% endwith %}

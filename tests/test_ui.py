@@ -96,7 +96,27 @@ class SpecialistDashboardTests(Data):
         response, board = self.board(self.it)
         self.assertEqual(board["assigned"], [])
         self.assertContains(response, "Сізге тағайындалған ашық өтінім жоқ.")
-        self.assertContains(response, reverse("queue"))
+        self.assertContains(response, f'class="btn btn-secondary btn-sm" href="{reverse("queue")}"')
+
+    def test_wide_layout_without_duplicate_focus_block(self):
+        response, board = self.board(self.it)
+        self.assertContains(response, 'class="page page-wide has-bottom-nav"')
+        self.assertNotContains(response, 'class="focus')
+        self.assertContains(response, 'class="stat-tile"', count=4)
+        queue = reverse("queue")
+        self.assertContains(response, f'href="{queue}?view=open"')
+        self.assertContains(response, f'href="{queue}?view=mine"')
+        # Кезектегі жаңа өтінімдер: маман барлығын көреді (тек оқу).
+        self.assertEqual({t.pk for t in board["queue_latest"]}, {self.new_own.pk, self.new_other.pk})
+
+    def test_bottom_nav_only_for_it_specialist(self):
+        for user, visible in ((self.it, True), (self.admin, False), (self.student, False)):
+            with self.subTest(user=user.email):
+                self.client.force_login(user)
+                response = self.client.get(reverse("dashboard"))
+                (self.assertContains if visible else self.assertNotContains)(response, 'class="bottom-nav"')
+                if not visible:
+                    self.assertNotContains(response, "page-wide")
 
 
 class ReporterDashboardTests(Data):

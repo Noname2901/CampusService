@@ -66,8 +66,8 @@ msgstr "Role"
 msgid "Nickname (optional)"
 msgstr "Nickname (optional)"
 
-msgid "3–32 characters: Kazakh, Russian or Latin letters, digits, underscore. Case does not matter: Nur_07 and nur_07 are the same nickname."
-msgstr "3–32 characters: Kazakh, Russian or Latin letters, digits, underscore. Case does not matter: Nur_07 and nur_07 are the same nickname."
+msgid "3–32 characters: letters, digits, underscore. Shown in the community instead of your name."
+msgstr "3–32 characters: letters, digits, underscore. Shown in the community instead of your name."
 
 msgid "This nickname is already taken. Choose another one."
 msgstr "This nickname is already taken. Choose another one."
@@ -214,6 +214,7 @@ msgstr "The account is unblocked."
 msgid "The account is closed. Its requests and audit are kept."
 msgstr "The account is closed. Its requests and audit are kept."
 
+#, python-format
 msgid "%(n)s request is reassigned."
 msgid_plural "%(n)s requests are reassigned."
 msgstr[0] "%(n)s request is reassigned."
@@ -700,6 +701,12 @@ msgstr "Hello, %(name)s!"
 msgid "Your role: %(role)s."
 msgstr "Your role: %(role)s."
 
+msgid "Request queue"
+msgstr "Request queue"
+
+msgid "Assigned to me"
+msgstr "Assigned to me"
+
 msgid "Waiting for a specialist"
 msgstr "Waiting for a specialist"
 
@@ -754,18 +761,6 @@ msgstr "Users and roles"
 msgid "Directories"
 msgstr "Directories"
 
-msgid "Assigned to me"
-msgstr "Assigned to me"
-
-#, python-format
-msgid "%(total)s to take into work"
-msgid_plural "%(total)s to take into work"
-msgstr[0] "%(total)s to take into work"
-msgstr[1] "%(total)s to take into work"
-
-msgid "My requests in the queue"
-msgstr "My requests in the queue"
-
 msgid "To take into work"
 msgstr "To take into work"
 
@@ -780,6 +775,10 @@ msgstr "My assigned requests"
 
 msgid "No open requests are assigned to you."
 msgstr "No open requests are assigned to you."
+
+#| msgid "This student has sent you a friend request."
+msgid "The queue has no new requests."
+msgstr "The queue has no new requests."
 
 msgid "Something does not work in a classroom?"
 msgstr "Something does not work in a classroom?"
@@ -814,24 +813,22 @@ msgstr "Log in to CampusService"
 msgid "No account yet?"
 msgstr "No account yet?"
 
-#, python-format
-msgid "You sign in with %(email)s. The email and the role do not change here."
-msgstr "You sign in with %(email)s. The email and the role do not change here."
-
 msgid "Avatar"
 msgstr "Avatar"
 
-msgid "Your avatar is shown in the chat, the student list and your profile."
-msgstr "Your avatar is shown in the chat, the student list and your profile."
+#| msgid "Check the solution"
+msgid "Change the photo"
+msgstr "Change the photo"
 
-msgid "No avatar yet: your initials are shown instead."
-msgstr "No avatar yet: your initials are shown instead."
+msgid "JPEG, PNG or WebP · up to 5 MB"
+msgstr "JPEG, PNG or WebP · up to 5 MB"
 
-msgid "Replace the avatar"
-msgstr "Replace the avatar"
+#| msgid "Save the profile"
+msgid "Save the photo"
+msgstr "Save the photo"
 
-msgid "Upload the avatar"
-msgstr "Upload the avatar"
+msgid "Cancel"
+msgstr "Cancel"
 
 msgid "Delete the avatar? Your initials will be shown instead."
 msgstr "Delete the avatar? Your initials will be shown instead."
@@ -844,9 +841,6 @@ msgstr "Avatar upload is not configured on this server yet."
 
 msgid "Name and nickname"
 msgstr "Name and nickname"
-
-msgid "In the student community others see your nickname. If it is empty, they see your first and last name."
-msgstr "In the student community others see your nickname. If it is empty, they see your first and last name."
 
 msgid "Save the profile"
 msgstr "Save the profile"
@@ -875,6 +869,7 @@ msgstr "Open requests of this specialist"
 msgid "Before blocking, closing or changing the role, reassign these requests to another active IT specialist. Their statuses do not change."
 msgstr "Before blocking, closing or changing the role, reassign these requests to another active IT specialist. Their statuses do not change."
 
+#, python-format
 msgid "New specialist for %(number)s"
 msgstr "New specialist for %(number)s"
 
@@ -1225,36 +1220,54 @@ msgstr "No students found."
 msgid "Open Bagdar assistant"
 msgstr "Open Bagdar assistant"
 
+#| msgid "Choose a building first"
+msgid "The main building of Nur University"
+msgstr "The main building of Nur University"
+
 msgid "Report a problem in a classroom"
 msgstr "Report a problem in a classroom"
 
 msgid "A projector, a computer or Wi-Fi stopped working? Send a request in a minute: the IT service gets it, a specialist is assigned, and you follow every status until the problem is solved."
 msgstr "A projector, a computer or Wi-Fi stopped working? Send a request in a minute: the IT service gets it, a specialist is assigned, and you follow every status until the problem is solved."
 
+msgid "Explore the campus"
+msgstr "Explore the campus"
+
 msgid "Go to the cabinet"
 msgstr "Go to the cabinet"
+
+msgid "Nur campus"
+msgstr "Nur campus"
 
 msgid "Students and teachers send requests. In a classroom, scan the QR code on the door: the form opens with that room already chosen."
 msgstr "Students and teachers send requests. In a classroom, scan the QR code on the door: the form opens with that room already chosen."
 
-msgid "Pause the animation"
-msgstr "Pause the animation"
+msgid "Students in the green courtyard of the campus"
+msgstr "Students in the green courtyard of the campus"
 
-msgid "Play the animation"
-msgstr "Play the animation"
+msgid "Courtyard"
+msgstr "Courtyard"
 
-msgid "Schematic map of the seven Nur University buildings. Building C is highlighted."
-msgstr "Schematic map of the seven Nur University buildings. Building C is highlighted."
+msgid "A green space between the buildings for breaks and meetings."
+msgstr "A green space between the buildings for breaks and meetings."
 
-msgid "Example request"
-msgstr "Example request"
+msgid "Reading hall of the library with tall windows"
+msgstr "Reading hall of the library with tall windows"
 
-msgid "The projector is not working"
-msgstr "The projector is not working"
+msgid "Library"
+msgstr "Library"
 
-#, python-format
-msgid "Status changes from “%(a)s” to “%(b)s” and then “%(c)s”."
-msgstr "Status changes from “%(a)s” to “%(b)s” and then “%(c)s”."
+msgid "Quiet reading halls and places for individual work."
+msgstr "Quiet reading halls and places for individual work."
+
+msgid "Students working at computers in the IT lab"
+msgstr "Students working at computers in the IT lab"
+
+msgid "IT lab"
+msgstr "IT lab"
+
+msgid "Computer classrooms. A broken workstation? Choose the room and send a request."
+msgstr "Computer classrooms. A broken workstation? Choose the room and send a request."
 
 msgid "How a request goes"
 msgstr "How a request goes"
@@ -1276,6 +1289,25 @@ msgstr "Confirm the solution"
 
 msgid "When the specialist marks the request as solved, confirm it or reopen it with a reason."
 msgstr "When the specialist marks the request as solved, confirm it or reopen it with a reason."
+
+msgid "Pause the animation"
+msgstr "Pause the animation"
+
+msgid "Play the animation"
+msgstr "Play the animation"
+
+msgid "Schematic map of the seven Nur University buildings. Building C is highlighted."
+msgstr "Schematic map of the seven Nur University buildings. Building C is highlighted."
+
+msgid "Example request"
+msgstr "Example request"
+
+msgid "The projector is not working"
+msgstr "The projector is not working"
+
+#, python-format
+msgid "Status changes from “%(a)s” to “%(b)s” and then “%(c)s”."
+msgstr "Status changes from “%(a)s” to “%(b)s” and then “%(c)s”."
 
 msgid "Bagdar hint"
 msgstr "Bagdar hint"
@@ -1301,9 +1333,6 @@ msgstr "Delete «%(title)s» (%(time)s)? Its reminder will not be sent."
 
 msgid "Delete"
 msgstr "Delete"
-
-msgid "Cancel"
-msgstr "Cancel"
 
 msgid "Add a deadline"
 msgstr "Add a deadline"
@@ -1344,14 +1373,25 @@ msgstr "No upcoming deadlines."
 msgid "Past"
 msgstr "Past"
 
+msgid "Quick navigation"
+msgstr "Quick navigation"
+
+#| msgid "My cabinet"
+msgid "Cabinet"
+msgstr "Cabinet"
+
+#| msgid "Queues"
+msgid "Queue"
+msgstr "Queue"
+
+msgid "Mine"
+msgstr "Mine"
+
 msgid "Main menu"
 msgstr "Main menu"
 
 msgid "Close menu"
 msgstr "Close menu"
-
-msgid "Request queue"
-msgstr "Request queue"
 
 msgid "CampusService is a student project. Nur University is fictional."
 msgstr "CampusService is a student project. Nur University is fictional."

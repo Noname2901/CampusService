@@ -49,6 +49,8 @@ def _specialist(tickets, user):
         "assigned": list(
             mine.filter(status__in=[Status.ASSIGNED, Status.IN_PROGRESS]).order_by("status", "created_at")[:8]
         ),
+        # Кезектегі соңғы жаңа өтінімдер (маман кез келген карточканы көре алады, әрекет — тек тағайындалғанға).
+        "queue_latest": list(tickets.filter(status=Status.NEW).order_by("-created_at")[:5]),
     }
 
 

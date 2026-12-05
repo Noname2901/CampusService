@@ -235,6 +235,18 @@ class AvatarTests(TestCase):
                 self.assertContains(response, 'class="field-error"', status_code=400)
                 self.assertFalse(self.profile().avatar)
 
+    def test_change_photo_button_with_preview_hooks(self):
+        page = self.client.get(reverse("profile_edit"))
+        # Стандартты өріс жасырылған, оның орнына «Суретті өзгерту» батырмасы (label).
+        self.assertContains(page, 'class="visually-hidden avatar-input" type="file" name="avatar" id="id_avatar"')
+        self.assertContains(page, 'class="btn btn-secondary avatar-pick" for="id_avatar"')
+        self.assertContains(page, "Суретті өзгерту")
+        self.assertContains(page, "data-avatar-preview")
+        self.assertContains(page, "JPEG, PNG не WebP · 5 МБ дейін")
+        response = self.upload(image_file("GIF"))
+        self.assertContains(response, 'id="id_avatar_error"', status_code=400)
+        self.assertContains(response, 'aria-invalid="true"', status_code=400)
+
     def test_avatar_shown_to_signed_in_users_only(self):
         self.upload(image_file("PNG"))
         url = reverse("avatar", args=[self.user.pk])

@@ -112,13 +112,51 @@ class InfrastructureTests(TestCase):
         self.assertEqual(response.json(), {"status": "ok", "database": "postgresql"})
 
 
+class CampusPhotoHomeTests(TestCase):
+    """Басты бет: фото-hero (desktop — кең, телефон — тік кадр) және «Нұр кампусы» карточкалары."""
+
+    def test_hero_photo_has_wide_and_tall_frames(self):
+        html = self.client.get(reverse("home")).content.decode()
+        # Статика хэшпен беріледі (ManifestStaticFilesStorage), сондықтан атаудың басы тексеріледі.
+        self.assertRegex(html, r'media="\(max-width: 719px\)" srcset="/static/img/campus/main-building-tall-780\.[\w.]*webp"')
+        self.assertRegex(html, r'<img src="/static/img/campus/main-building-wide-1600\.[\w.]*webp"')
+        self.assertIn('alt="«Нұр» университетінің бас корпусы"', html)
+        # Тақырып пен батырмалар — суреттің үстіндегі HTML.
+        hero = html[html.index('class="home-hero"'):html.index('id="campus"')]
+        self.assertIn("<h1", hero)
+        self.assertIn('href="#campus">Кампусты ашу</a>', hero)
+        self.assertIn('href="/accounts/login/">Кіру</a>', hero)
+
+    def test_campus_cards_use_existing_routes_only(self):
+        html = self.client.get(reverse("home")).content.decode()
+        campus = html[html.index('id="campus"'):html.index('class="home-steps"')]
+        self.assertIn("«Нұр» кампусы", campus)
+        for image in ("courtyard-800", "library-800", "it-lab-800"):
+            with self.subTest(image=image):
+                self.assertRegex(campus, rf"img/campus/{image}\.[\w.]*webp")
+        # Тек IT зертханасының бар беті бар (аудиториялар); аула мен кітапхана — батырмасыз.
+        self.assertEqual(campus.count('class="btn'), 1)
+        self.assertIn(f'href="{reverse("room_picker")}"', campus)
+
+    def test_campus_texts_in_three_languages(self):
+        for lang, texts in (
+            ("ru", ("Открыть кампус", "Кампус «Нұр»", "Библиотека")),
+            ("en", ("Explore the campus", "Nur campus", "IT lab")),
+        ):
+            with self.subTest(lang=lang):
+                self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = lang
+                response = self.client.get(reverse("home"))
+                for text in texts:
+                    self.assertContains(response, text)
+
+
 class DigitalCampusHomeTests(TestCase):
     """Басты бет: екі баған, кампус картасы, өтінім үлгісі, үш қадам және «Бағдар»."""
 
     def test_guest_sees_login_and_register(self):
         response = self.client.get(reverse("home"))
         self.assertContains(response, 'class="btn btn-lg home-btn-ghost" href="/accounts/login/"')
-        self.assertContains(response, 'class="btn btn-lg home-btn-accent" href="/accounts/register/"')
+        self.assertContains(response, 'class="btn home-btn-accent" href="/accounts/register/"')  # тақырыпта
         self.assertNotContains(response, "Өтінім беру келесі кезеңде қосылады")
         self.assertNotContains(response, 'role="status"')
 

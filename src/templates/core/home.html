@@ -36,24 +36,84 @@
 
 <main id="main" class="home-main">
   <section class="home-hero" aria-labelledby="hero-title">
-    <div class="container home-hero-grid">
+    {# Desktop — кең кадр, телефон — сол корпустың тік кадры. Мәтін мен батырмалар — HTML, суретте емес. #}
+    <picture class="home-hero-media">
+      <source media="(max-width: 719px)" srcset="{% static 'img/campus/main-building-tall-780.webp' %}" width="780" height="975">
+      <img src="{% static 'img/campus/main-building-wide-1600.webp' %}"
+           srcset="{% static 'img/campus/main-building-wide-960.webp' %} 960w, {% static 'img/campus/main-building-wide-1600.webp' %} 1600w"
+           sizes="100vw" width="1600" height="900" alt="{% translate 'The main building of Nur University' %}" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="home-hero-inner">
       <div class="home-copy">
         {% include "includes/messages.html" %}
         <h1 id="hero-title">{% translate "Report a problem in a classroom" %}</h1>
         <p class="home-lead">{% translate "A projector, a computer or Wi-Fi stopped working? Send a request in a minute: the IT service gets it, a specialist is assigned, and you follow every status until the problem is solved." %}</p>
         <div class="home-actions">
+          <a class="btn btn-lg home-btn-accent" href="#campus">{% translate "Explore the campus" %}</a>
           {% if user.is_authenticated %}
-            <a class="btn btn-lg home-btn-accent" href="{% url 'dashboard' %}">{% translate "Go to the cabinet" %}</a>
+            <a class="btn btn-lg home-btn-ghost" href="{% url 'dashboard' %}">{% translate "Go to the cabinet" %}</a>
           {% else %}
             <a class="btn btn-lg home-btn-ghost" href="{% url 'login' %}">{% translate "Log in" %}</a>
-            <a class="btn btn-lg home-btn-accent" href="{% url 'register' %}">{% translate "Register" %}</a>
           {% endif %}
         </div>
         {# Телефонда «Бағдар» облачкосы осында, батырмалардың астында ашылады (bagdar.js). #}
         <div class="bagdar-slot" data-bagdar-slot></div>
-        <p class="home-note">{% translate "Students and teachers send requests. In a classroom, scan the QR code on the door: the form opens with that room already chosen." %}</p>
       </div>
+    </div>
+  </section>
 
+  <section class="home-campus" id="campus" aria-labelledby="campus-title" tabindex="-1">
+    <div class="home-wide">
+      <div class="home-section-head">
+        <h2 id="campus-title">{% translate "Nur campus" %}</h2>
+        <p>{% translate "Students and teachers send requests. In a classroom, scan the QR code on the door: the form opens with that room already chosen." %}</p>
+      </div>
+      <ul class="campus-cards">
+        <li class="campus-card">
+          <img src="{% static 'img/campus/courtyard-800.webp' %}" width="800" height="533" alt="{% translate 'Students in the green courtyard of the campus' %}" loading="lazy" decoding="async">
+          <div class="campus-card-body">
+            <h3>{% translate "Courtyard" %}</h3>
+            <p>{% translate "A green space between the buildings for breaks and meetings." %}</p>
+          </div>
+        </li>
+        <li class="campus-card">
+          <img src="{% static 'img/campus/library-800.webp' %}" width="800" height="533" alt="{% translate 'Reading hall of the library with tall windows' %}" loading="lazy" decoding="async">
+          <div class="campus-card-body">
+            <h3>{% translate "Library" %}</h3>
+            <p>{% translate "Quiet reading halls and places for individual work." %}</p>
+          </div>
+        </li>
+        <li class="campus-card">
+          <img src="{% static 'img/campus/it-lab-800.webp' %}" width="800" height="533" alt="{% translate 'Students working at computers in the IT lab' %}" loading="lazy" decoding="async">
+          <div class="campus-card-body">
+            <h3>{% translate "IT lab" %}</h3>
+            <p>{% translate "Computer classrooms. A broken workstation? Choose the room and send a request." %}</p>
+            <a class="btn btn-primary campus-card-btn" href="{% url 'room_picker' %}">{% translate "View classrooms" %}</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="home-steps" aria-labelledby="steps-title">
+    <div class="home-wide home-steps-grid">
+      <div>
+        <h2 id="steps-title">{% translate "How a request goes" %}</h2>
+        <ol class="home-step-list">
+          <li>
+            <h3>{% translate "Report the problem" %}</h3>
+            <p>{% translate "Choose the building, the classroom and the problem type, then describe in a few words what happened." %}</p>
+          </li>
+          <li>
+            <h3>{% translate "Follow the work" %}</h3>
+            <p>{% translate "The administrator assigns an IT specialist. Each status change comes as a notification on the site." %}</p>
+          </li>
+          <li>
+            <h3>{% translate "Confirm the solution" %}</h3>
+            <p>{% translate "When the specialist marks the request as solved, confirm it or reopen it with a reason." %}</p>
+          </li>
+        </ol>
+      </div>
       <figure class="home-map" aria-labelledby="map-caption" data-campus-map>
         <div class="map-stage" data-map-stage>
           <canvas class="campus-canvas" aria-hidden="true"></canvas>
@@ -76,26 +136,6 @@
         </div>
 
       </figure>
-    </div>
-  </section>
-
-  <section class="home-steps" aria-labelledby="steps-title">
-    <div class="container">
-      <h2 id="steps-title">{% translate "How a request goes" %}</h2>
-      <ol class="home-step-list">
-        <li>
-          <h3>{% translate "Report the problem" %}</h3>
-          <p>{% translate "Choose the building, the classroom and the problem type, then describe in a few words what happened." %}</p>
-        </li>
-        <li>
-          <h3>{% translate "Follow the work" %}</h3>
-          <p>{% translate "The administrator assigns an IT specialist. Each status change comes as a notification on the site." %}</p>
-        </li>
-        <li>
-          <h3>{% translate "Confirm the solution" %}</h3>
-          <p>{% translate "When the specialist marks the request as solved, confirm it or reopen it with a reason." %}</p>
-        </li>
-      </ol>
     </div>
   </section>
 </main>

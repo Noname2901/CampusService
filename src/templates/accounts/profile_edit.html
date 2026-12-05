@@ -7,32 +7,45 @@
 <header class="page-header">
   <div>
     <h1>{% translate "Edit profile" %}</h1>
-    <p class="page-sub">{% blocktranslate with email=user.email %}You sign in with {{ email }}. The email and the role do not change here.{% endblocktranslate %}</p>
+    <p class="page-sub">{{ user.email }}</p>
   </div>
 </header>
 
 <div class="profile-edit">
   <section class="card profile-avatar-card" aria-labelledby="avatar-title">
     <h2 id="avatar-title">{% translate "Avatar" %}</h2>
-    <div class="profile-avatar-row">
-      {% avatar user 'xl' %}
-      <p class="field-help">{% if user.profile.avatar %}{% translate "Your avatar is shown in the chat, the student list and your profile." %}{% else %}{% translate "No avatar yet: your initials are shown instead." %}{% endif %}</p>
-    </div>
     {% if avatars_enabled %}
-      <form method="post" action="{% url 'avatar_upload' %}" enctype="multipart/form-data" novalidate>
+      {% with f=avatar_form.avatar %}
+      <form class="avatar-form{% if f.errors %} field-invalid{% endif %}" method="post" action="{% url 'avatar_upload' %}" enctype="multipart/form-data" novalidate data-avatar-form>
         {% csrf_token %}
-        {% include "includes/field.html" with field=avatar_form.avatar %}
-        <div class="picker-actions">
-          <button class="btn btn-primary" type="submit">{% if user.profile.avatar %}{% translate "Replace the avatar" %}{% else %}{% translate "Upload the avatar" %}{% endif %}</button>
+        <div class="profile-avatar-row">
+          <span class="avatar-preview" data-avatar-preview>{% avatar user 'xl' %}</span>
+          <div class="avatar-controls">
+            {# Стандартты өріс көрінбейді, бірақ пернетақта мен экран оқу құралдары үшін қолжетімді. #}
+            <input class="visually-hidden avatar-input" type="file" name="{{ f.html_name }}" id="{{ f.auto_id }}" accept="image/jpeg,image/png,image/webp"
+                   aria-describedby="{{ f.auto_id }}_helptext{% if f.errors %} {{ f.auto_id }}_error{% endif %}"{% if f.errors %} aria-invalid="true"{% endif %} data-avatar-input>
+            <label class="btn btn-secondary avatar-pick" for="{{ f.auto_id }}"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>{% translate "Change the photo" %}</label>
+            <p class="field-help" id="{{ f.auto_id }}_helptext">{% translate "JPEG, PNG or WebP · up to 5 MB" %}</p>
+          </div>
+        </div>
+        {% for error in f.errors %}<p class="field-error" id="{{ f.auto_id }}_error">{{ error }}</p>{% endfor %}
+        <div class="avatar-confirm" data-avatar-confirm>
+          <p class="avatar-file" data-avatar-name aria-live="polite"></p>
+          <div class="picker-actions">
+            <button class="btn btn-primary" type="submit">{% translate "Save the photo" %}</button>
+            <button class="btn btn-ghost" type="button" data-avatar-cancel hidden>{% translate "Cancel" %}</button>
+          </div>
         </div>
       </form>
+      {% endwith %}
       {% if user.profile.avatar %}
         <form method="post" action="{% url 'avatar_delete' %}" class="profile-avatar-delete" data-confirm="{% translate 'Delete the avatar? Your initials will be shown instead.' %}">
           {% csrf_token %}
-          <button class="btn btn-ghost" type="submit">{% translate "Delete the avatar" %}</button>
+          <button class="btn btn-ghost btn-sm" type="submit">{% translate "Delete the avatar" %}</button>
         </form>
       {% endif %}
     {% else %}
+      <div class="profile-avatar-row">{% avatar user 'xl' %}</div>
       <p class="notice">{% translate "Avatar upload is not configured on this server yet." %}</p>
     {% endif %}
   </section>
@@ -45,7 +58,6 @@
       {% include "includes/field.html" with field=form.last_name %}
     </div>
     {% include "includes/field.html" with field=form.nickname %}
-    <p class="field-help">{% translate "In the student community others see your nickname. If it is empty, they see your first and last name." %}</p>
     <div class="picker-actions">
       <button class="btn btn-primary" type="submit">{% translate "Save the profile" %}</button>
     </div>

@@ -1788,11 +1788,44 @@ a.chat-author {
   margin-top: 16px;
 }
 
-.profile-edit input[type="file"] {
-  width: 100%;
-  max-width: 100%;
-  min-height: 44px;
-  font: inherit;
+.avatar-controls {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+}
+
+.avatar-controls .field-help {
+  margin: 0;
+}
+
+.avatar-pick {
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Көрінбейтін файл өрісі фокуста болса, батырманың өзі белгіленеді. */
+.avatar-input:focus-visible + .avatar-pick {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.avatar-form .field-error {
+  margin: 0 0 8px;
+}
+
+.avatar-confirm[hidden] {
+  display: none;
+}
+
+.avatar-file {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  overflow-wrap: break-word;
+}
+
+.avatar-confirm .picker-actions {
+  margin-top: 0;
 }
 
 .profile-menu .btn-block + form {
@@ -1825,6 +1858,14 @@ a.chat-author {
 
 .home-main {
   flex: 1;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Тақырып пен футер кең бөлімдермен («Нұр кампусы») бір сызықта. */
+.home-page .site-header .container,
+.home-page .site-footer .container {
+  max-width: 1600px;
 }
 
 .home-btn-accent {
@@ -1849,11 +1890,191 @@ a.chat-author {
   border-color: rgba(255, 255, 255, 0.5);
 }
 
-.home-hero-grid {
+/* Hero: кең фото толық енге, мәтін мен батырмалар — HTML. */
+.home-hero {
+  position: relative;
   display: grid;
-  gap: 24px;
-  padding-top: 28px;
-  padding-bottom: 32px;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--night);
+}
+
+.home-hero-media,
+.home-hero-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.home-hero-media img {
+  object-fit: cover;
+  object-position: 50% 70%;
+}
+
+/* Мәтін оқылуы үшін: телефонда жоғарыдан, desktop-та сол жақтан күңгірттеу. */
+.home-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(6, 15, 43, 0.9) 0%, rgba(6, 15, 43, 0.78) 45%, rgba(6, 15, 43, 0.35) 75%, rgba(6, 15, 43, 0.55) 100%);
+  pointer-events: none;
+}
+
+.home-hero-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 32px var(--gutter) 240px;
+}
+
+.home-hero .home-copy {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.home-hero .home-lead {
+  color: #dbe5f8;
+}
+
+.home-hero .home-btn-ghost {
+  background: rgba(6, 15, 43, 0.45);
+  border-color: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.home-hero .home-btn-ghost:hover {
+  background: rgba(6, 15, 43, 0.65);
+}
+
+/* Кең бөлімдер: экран енін пайдаланады (1600px-ге дейін). */
+.home-wide {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.home-section-head {
+  max-width: 62ch;
+  margin-bottom: 24px;
+}
+
+.home-section-head h2 {
+  margin: 0 0 8px;
+}
+
+.home-section-head p {
+  margin: 0;
+  color: var(--night-muted);
+}
+
+.home-campus {
+  padding: 48px 0 40px;
+  scroll-margin-top: 8px;
+}
+
+.home-campus:focus {
+  outline: none;
+}
+
+.campus-cards {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.campus-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(143, 211, 255, 0.18);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.campus-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.campus-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 16px 18px 20px;
+}
+
+.campus-card h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.campus-card p {
+  margin: 0;
+  color: var(--night-muted);
+}
+
+.campus-card-btn {
+  margin-top: auto;
+}
+
+.campus-card-body p:has(+ .campus-card-btn) {
+  margin-bottom: 10px;
+}
+
+.home-steps-grid {
+  display: grid;
+  gap: 32px;
+}
+
+@media (min-width: 720px) {
+  .home-hero {
+    min-height: min(calc(100vh - 72px), 900px);
+    align-items: center;
+  }
+
+  .home-hero::after {
+    background: linear-gradient(90deg, rgba(6, 15, 43, 0.9) 0%, rgba(6, 15, 43, 0.72) 38%, rgba(6, 15, 43, 0.2) 66%, rgba(6, 15, 43, 0) 100%);
+  }
+
+  .home-hero-media img {
+    object-position: 70% 50%;
+  }
+
+  .home-hero-inner {
+    padding: 56px clamp(24px, 4vw, 64px);
+  }
+
+  .home-wide,
+  .home-page .site-header .container,
+  .home-page .site-footer .container {
+    padding: 0 clamp(24px, 4vw, 64px);
+  }
+
+  .campus-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 32px);
+  }
+
+  .home-campus {
+    padding: 72px 0 56px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.home-page) {
+    scroll-behavior: smooth;
+  }
 }
 
 .home-copy h1 {
@@ -2229,13 +2450,10 @@ a.chat-author {
 }
 
 @media (min-width: 960px) {
-  .home-hero-grid {
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  .home-steps-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
-    gap: 48px;
-    min-height: calc(100vh - 180px);
-    padding-top: 40px;
-    padding-bottom: 56px;
+    gap: clamp(32px, 4vw, 72px);
   }
 
   .home-map {
@@ -2256,19 +2474,6 @@ a.chat-author {
     backdrop-filter: blur(6px);
   }
 
-  .home-step-list {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-
-  .home-step-list li {
-    padding: 72px 8px 8px 0;
-  }
-
-  .home-step-list li::before {
-    left: 0;
-    top: 20px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3014,4 +3219,130 @@ a.chat-author {
 .user-manage .panel > .assign-list {
   margin-left: 18px;
   margin-right: 18px;
+}
+
+/* ---------- IT маманының кабинеті: кең бет, бір санауыштар жолы, төменгі навигация ---------- */
+.page.page-wide {
+  max-width: none;
+}
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stat-row-compact {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 0;
+}
+
+.board-grid-it {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+}
+
+.empty-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px 12px;
+  color: var(--muted);
+}
+
+.empty-inline p {
+  margin: 0;
+}
+
+.bottom-nav {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .board-grid-it {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1023px) {
+  .bottom-nav {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 4px 4px max(4px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: 0 -6px 20px rgba(10, 24, 60, 0.08);
+  }
+
+  .bottom-nav a {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    min-height: 52px;
+    padding: 6px 2px;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .bottom-nav a[aria-current="page"] {
+    color: var(--primary);
+    background: var(--primary-soft, rgba(31, 79, 216, 0.08));
+  }
+
+  .bottom-nav-count {
+    position: absolute;
+    top: 2px;
+    left: calc(50% + 6px);
+    min-width: 18px;
+    padding: 1px 5px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.6875rem;
+    line-height: 16px;
+  }
+
+  .page.has-bottom-nav {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+
+  /* Төменгі навигация бар кезде тақырыптағы батырмалар қайталанбайды. */
+  .it-actions {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .stat-row-compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .stat-row-compact .stat-tile {
+    padding: 10px 12px;
+  }
+
+  .stat-row-compact .stat-tile-value {
+    font-size: 1.375rem;
+  }
+
+  .empty-inline {
+    padding: 14px 16px 10px;
+  }
+
+  /* Телефонда кезектен тек үш жаңа өтінім: толығы «Барлығы» сілтемесінде. */
+  .board-grid-it .panel:last-child .ticket-item:nth-child(n + 4) {
+    display: none;
+  }
 }
