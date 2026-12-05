@@ -6,7 +6,7 @@
 
 Толық сипаттама мен әзірлеу кезеңдері: [docs/product-plan.md](docs/product-plan.md).
 
-> **Оқытушыға: зертханалық жұмыстар (ЛЗ 1–15) — [docs/labs/README.md](docs/labs/README.md).** Әр ЛЗ бойынша не істелгені, нені көрсетуге болатыны, дәлелі (файл, PR, CI) және не қалғаны. Қорғау памяткасы: [docs/labs/defence-notes.md](docs/labs/defence-notes.md). ЛЗ-12 нәтижелері: [evals/results.md](evals/results.md). ЛЗ13: [docs/pm/lz13-report.md](docs/pm/lz13-report.md). ЛЗ14: [docs/pm/lz14-report.md](docs/pm/lz14-report.md).
+> **Оқытушыға: портфолиоға кіру нүктесі — осы README.** Төмендегі «5 минутта не көрсету керек» маршрутынан бастаңыз. Барлық ЛЗ 1–15: [docs/labs/README.md](docs/labs/README.md); курстың 15 позициясы бойынша тексеру: [docs/portfolio/README.md](docs/portfolio/README.md); қорғау памяткасы: [docs/labs/defence-notes.md](docs/labs/defence-notes.md). Репозиторий жеке — қолжетімділікті оқытушы өз аккаунтынан тексеруі керек.
 
 | | |
 | --- | --- |
@@ -14,6 +14,17 @@
 | Архитектура | [docs/architecture.md](docs/architecture.md) |
 | Шығарылым хаттамасы (7.1) | [docs/release/protocol-7.1.md](docs/release/protocol-7.1.md) |
 | Портфолио: ЛЗ 1–15 | [docs/labs/README.md](docs/labs/README.md) |
+| Қорғау және қорытынды портфолио (ЛЗ15) | [docs/portfolio/README.md](docs/portfolio/README.md) |
+
+## 5 минутта не көрсету керек
+
+| Минут | Не ашу | Не айту |
+| --- | --- | --- |
+| 0:00–1:30 | https://campusservice.onrender.com | Жұмыс істейтін сервис: студент → әкімші → IT маманы → студент. Production 03.12.2026-дан бері, HTTPS және PostgreSQL. |
+| 1:30–2:30 | [Жоспар → факт](docs/portfolio/plan-vs-fact.md) | I1 бақылау нүктесі +28 күн кешікті. Еңбек, бюджет, CFR және MTTR — N/D. Бизнес-кейс допущениеге негізделген (ROI +79,6% немесе ≈ −90%). |
+| 2:30–3:30 | [CI](.github/workflows/ci.yml) және [DORA](docs/dora/dashboard.md) | 333 тест; deploy 5,5/күн; lead time 3,5 мин. 3 deploy CI аяқталмай басталды. |
+| 3:30–4:15 | [ADR-0002](docs/adr/0002-bagdar-category-suggestion.md) | ИИ функциясы өлшенді (macro-F1 0,979), бірақ критерийден өтпеді — енгізілмеді. |
+| 4:15–5:00 | [Алынған сабақтар](docs/portfolio/lessons-learned.md) | Үш сабақ және келесі жобада өзгертетін әрекеттер. |
 
 ## Жобаның күйі
 
@@ -23,6 +34,7 @@
 - ЛЗ-12 «Бағдар» санат ұсынысының бағалауы (05.12.2026 прогоны): eval-жиын, ережелер, TF-IDF, Qwen2.5 3B/7B (Ollama), құн, ADR-0002 — [evals/results.md](evals/results.md), [есеп](docs/ai/bagdar-lz12-report.md). Қабылдау критерийі расталмады; жиынды тәуелсіз адам белгілемеген.
 - ЛЗ13 PM статус-есебінің автоматтандыруы (`pm/`): GitHub фактілері → жергілікті модель черновигі → тексеру журналы; екі спринт пен соңғы аптаның есептері — [docs/pm/lz13-report.md](docs/pm/lz13-report.md). Уақыт үнемі өлшенбеген.
 - ЛЗ14 портфель: WSJF кестесі, GitHub деректерінен дашборд, демеушіге бір беттік статус-есеп, өзгерістерді енгізу жоспары — [docs/pm/lz14-report.md](docs/pm/lz14-report.md). WSJF бағалары мен кешігу сценарийі — допущение.
+- ЛЗ15 қорғау материалдары: 15 минуттық сөз және демо сценарийі, слайдтар, жоспар → факт кестесі, алынған сабақтардың черновигі, сұхбат жиынтығы — [docs/portfolio/README.md](docs/portfolio/README.md). Финалдық ретроспектива, демо репетициясы және сұхбат симуляциясы әлі өткізілмеген.
 - 18 User Story (CS-01–CS-18) және 15 функционалдық емес талап.
 - GitHub Issue үлгілері (`.github/ISSUE_TEMPLATE`).
 - ЛЗ6 болжамының деректері, ноутбугы және нәтижелері.
@@ -438,6 +450,7 @@ cd src && python ../manage.py compilemessages
 | PM статус-есебі (ЛЗ13) | [docs/pm/lz13-report.md](docs/pm/lz13-report.md), [pm/README.md](pm/README.md) |
 | Портфель, WSJF, дашборд (ЛЗ14) | [docs/pm/lz14-report.md](docs/pm/lz14-report.md), [wsjf.md](docs/pm/wsjf.md), [dashboard.md](docs/pm/dashboard.md) |
 | Қорғау памяткасы | [docs/labs/defence-notes.md](docs/labs/defence-notes.md) |
+| ЛЗ15: қорғау, жоспар → факт, сабақтар, сұхбат | [docs/portfolio/](docs/portfolio/README.md) |
 | Талаптарға шолу (ЛЗ4) | [docs/requirements/README.md](docs/requirements/README.md) |
 | Backlog және User Story | [docs/requirements/backlog.md](docs/requirements/backlog.md), [issues/](docs/requirements/issues/) |
 | Функционалдық емес талаптар | [docs/requirements/nfr.md](docs/requirements/nfr.md) |
