@@ -561,6 +561,42 @@ msgstr "The friend request is accepted."
 msgid "The friend request is declined."
 msgstr "The friend request is declined."
 
+msgid "Unified emergency dispatch service"
+msgstr "Unified emergency dispatch service"
+
+msgid "Any emergency: fire, accident, threat to life."
+msgstr "Any emergency: fire, accident, threat to life."
+
+msgid "Police"
+msgstr "Police"
+
+msgid "Crime, violence, public order."
+msgstr "Crime, violence, public order."
+
+msgid "Firefighting service"
+msgstr "Firefighting service"
+
+msgid "Fire, smoke, the smell of burning."
+msgstr "Fire, smoke, the smell of burning."
+
+msgid "Emergency medical care"
+msgstr "Emergency medical care"
+
+msgid "Injury, loss of consciousness, a sudden illness."
+msgstr "Injury, loss of consciousness, a sudden illness."
+
+msgid "Gas emergency service"
+msgstr "Gas emergency service"
+
+msgid "The smell of gas or a gas leak."
+msgstr "The smell of gas or a gas leak."
+
+msgid "Psychological assistance service"
+msgstr "Psychological assistance service"
+
+msgid "When you need to talk to a psychologist."
+msgstr "When you need to talk to a psychologist."
+
 msgid "Personal deadlines"
 msgstr "Personal deadlines"
 
@@ -776,7 +812,6 @@ msgstr "My assigned requests"
 msgid "No open requests are assigned to you."
 msgstr "No open requests are assigned to you."
 
-#| msgid "This student has sent you a friend request."
 msgid "The queue has no new requests."
 msgstr "The queue has no new requests."
 
@@ -816,14 +851,12 @@ msgstr "No account yet?"
 msgid "Avatar"
 msgstr "Avatar"
 
-#| msgid "Check the solution"
 msgid "Change the photo"
 msgstr "Change the photo"
 
 msgid "JPEG, PNG or WebP · up to 5 MB"
 msgstr "JPEG, PNG or WebP · up to 5 MB"
 
-#| msgid "Save the profile"
 msgid "Save the photo"
 msgstr "Save the photo"
 
@@ -1220,7 +1253,6 @@ msgstr "No students found."
 msgid "Open Bagdar assistant"
 msgstr "Open Bagdar assistant"
 
-#| msgid "Choose a building first"
 msgid "The main building of Nur University"
 msgstr "The main building of Nur University"
 
@@ -1324,6 +1356,36 @@ msgstr "Log in and send a request"
 msgid "Close the hint"
 msgstr "Close the hint"
 
+msgid "Safety and support"
+msgstr "Safety and support"
+
+msgid "If someone’s life or health is at risk, call the emergency services first. CampusService does not receive emergency calls."
+msgstr "If someone’s life or health is at risk, call the emergency services first. CampusService does not receive emergency calls."
+
+msgid "Emergency numbers in Kazakhstan"
+msgstr "Emergency numbers in Kazakhstan"
+
+#, python-format
+msgid "Call %(number)s: %(name)s"
+msgstr "Call %(number)s: %(name)s"
+
+msgid "Source:"
+msgstr "Source:"
+
+msgid "gov.kz — “About Kazakhstan”, section “Useful Phone Numbers in Kazakhstan”"
+msgstr "gov.kz — “About Kazakhstan”, section “Useful Phone Numbers in Kazakhstan”"
+
+#, python-format
+msgid "Checked on %(date)s."
+msgstr "Checked on %(date)s."
+
+#| msgid "Report a problem in a classroom"
+msgid "A technical problem in a classroom?"
+msgstr "A technical problem in a classroom?"
+
+msgid "A projector, a computer or Wi-Fi does not work — this is not an emergency. Send a request to the IT service of the university."
+msgstr "A projector, a computer or Wi-Fi does not work — this is not an emergency. Send a request to the IT service of the university."
+
 msgid "Delete the deadline"
 msgstr "Delete the deadline"
 
@@ -1376,11 +1438,9 @@ msgstr "Past"
 msgid "Quick navigation"
 msgstr "Quick navigation"
 
-#| msgid "My cabinet"
 msgid "Cabinet"
 msgstr "Cabinet"
 
-#| msgid "Queues"
 msgid "Queue"
 msgstr "Queue"
 
@@ -1392,6 +1452,9 @@ msgstr "Main menu"
 
 msgid "Close menu"
 msgstr "Close menu"
+
+msgid "Help"
+msgstr "Help"
 
 msgid "CampusService is a student project. Nur University is fictional."
 msgstr "CampusService is a student project. Nur University is fictional."

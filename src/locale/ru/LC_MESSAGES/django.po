@@ -565,6 +565,42 @@ msgstr "Запрос в друзья принят."
 msgid "The friend request is declined."
 msgstr "Запрос в друзья отклонён."
 
+msgid "Unified emergency dispatch service"
+msgstr "Единая дежурно-диспетчерская служба ЧС"
+
+msgid "Any emergency: fire, accident, threat to life."
+msgstr "Любая чрезвычайная ситуация: пожар, авария, угроза жизни."
+
+msgid "Police"
+msgstr "Полиция"
+
+msgid "Crime, violence, public order."
+msgstr "Правонарушение, насилие, общественный порядок."
+
+msgid "Firefighting service"
+msgstr "Служба пожаротушения"
+
+msgid "Fire, smoke, the smell of burning."
+msgstr "Пожар, дым, запах гари."
+
+msgid "Emergency medical care"
+msgstr "Скорая медицинская помощь"
+
+msgid "Injury, loss of consciousness, a sudden illness."
+msgstr "Травма, потеря сознания, внезапное недомогание."
+
+msgid "Gas emergency service"
+msgstr "Аварийная служба газа"
+
+msgid "The smell of gas or a gas leak."
+msgstr "Запах газа или утечка газа."
+
+msgid "Psychological assistance service"
+msgstr "Служба психологической помощи"
+
+msgid "When you need to talk to a psychologist."
+msgstr "Когда нужно поговорить с психологом."
+
 msgid "Personal deadlines"
 msgstr "Личные дедлайны"
 
@@ -782,7 +818,6 @@ msgstr "Назначенные мне заявки"
 msgid "No open requests are assigned to you."
 msgstr "Открытых заявок, назначенных вам, нет."
 
-#| msgid "This student has sent you a friend request."
 msgid "The queue has no new requests."
 msgstr "В очереди нет новых заявок."
 
@@ -822,14 +857,12 @@ msgstr "Ещё нет учётной записи?"
 msgid "Avatar"
 msgstr "Аватар"
 
-#| msgid "Check the solution"
 msgid "Change the photo"
 msgstr "Изменить фото"
 
 msgid "JPEG, PNG or WebP · up to 5 MB"
 msgstr "JPEG, PNG или WebP · до 5 МБ"
 
-#| msgid "Save the profile"
 msgid "Save the photo"
 msgstr "Сохранить фото"
 
@@ -1232,7 +1265,6 @@ msgstr "Студенты не найдены."
 msgid "Open Bagdar assistant"
 msgstr "Открыть помощника Бағдар"
 
-#| msgid "Choose a building first"
 msgid "The main building of Nur University"
 msgstr "Главный корпус университета «Нұр»"
 
@@ -1336,6 +1368,36 @@ msgstr "Войти и отправить заявку"
 msgid "Close the hint"
 msgstr "Закрыть подсказку"
 
+msgid "Safety and support"
+msgstr "Безопасность и поддержка"
+
+msgid "If someone’s life or health is at risk, call the emergency services first. CampusService does not receive emergency calls."
+msgstr "Если есть угроза жизни или здоровью, сначала звоните в экстренные службы. CampusService не принимает экстренные вызовы."
+
+msgid "Emergency numbers in Kazakhstan"
+msgstr "Экстренные номера Казахстана"
+
+#, python-format
+msgid "Call %(number)s: %(name)s"
+msgstr "Позвонить %(number)s: %(name)s"
+
+msgid "Source:"
+msgstr "Источник:"
+
+msgid "gov.kz — “About Kazakhstan”, section “Useful Phone Numbers in Kazakhstan”"
+msgstr "gov.kz — «О Казахстане», раздел «Полезные телефоны в Казахстане»"
+
+#, python-format
+msgid "Checked on %(date)s."
+msgstr "Проверено %(date)s."
+
+#| msgid "Report a problem in a classroom"
+msgid "A technical problem in a classroom?"
+msgstr "Техническая неполадка в аудитории?"
+
+msgid "A projector, a computer or Wi-Fi does not work — this is not an emergency. Send a request to the IT service of the university."
+msgstr "Не работает проектор, компьютер или Wi-Fi — это не экстренная ситуация. Отправьте заявку в IT-службу университета."
+
 msgid "Delete the deadline"
 msgstr "Удаление дедлайна"
 
@@ -1388,11 +1450,9 @@ msgstr "Прошедшие"
 msgid "Quick navigation"
 msgstr "Быстрая навигация"
 
-#| msgid "My cabinet"
 msgid "Cabinet"
 msgstr "Кабинет"
 
-#| msgid "Queues"
 msgid "Queue"
 msgstr "Очередь"
 
@@ -1404,6 +1464,9 @@ msgstr "Главное меню"
 
 msgid "Close menu"
 msgstr "Закрыть меню"
+
+msgid "Help"
+msgstr "Помощь"
 
 msgid "CampusService is a student project. Nur University is fictional."
 msgstr "CampusService — учебный проект. Университет «Нұр» вымышленный."

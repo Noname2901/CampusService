@@ -8,6 +8,7 @@ from core import views
 urlpatterns = [
     path("", views.home, name="home"),
     path("health/", views.health, name="health"),
+    path("safety/", views.safety_support, name="safety_support"),
     path("i18n/setlang/", set_language, name="set_language"),
     path("accounts/", include("accounts.urls")),
     path("rooms/", include("campus.urls")),
