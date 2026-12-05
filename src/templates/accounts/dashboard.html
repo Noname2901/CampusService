@@ -9,6 +9,12 @@
     <h1>{% blocktranslate with name=user.first_name|default:user.email %}Hello, {{ name }}!{% endblocktranslate %}</h1>
     <p class="page-sub">{% blocktranslate with role=user_role_label %}Your role: {{ role }}.{% endblocktranslate %}</p>
   </div>
+  {% if user_role == "it_specialist" %}
+    <div class="page-actions it-actions">
+      <a class="btn btn-secondary" href="{% url 'queue' %}?view=open"><svg class="icon" aria-hidden="true"><use href="#i-queue"></use></svg>{% translate "Request queue" %}</a>
+      <a class="btn btn-primary" href="{% url 'queue' %}?view=mine"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg>{% translate "Assigned to me" %}</a>
+    </div>
+  {% endif %}
 </header>
 
 {% if user_role == "admin" %}
@@ -72,40 +78,42 @@
   </nav>
 
 {% elif user_role == "it_specialist" %}
-  {# ---------- IT маманы: маған тағайындалғандар бірінші ---------- #}
-  <section class="focus reveal" style="--i:1" aria-labelledby="focus-title">
-    <div class="focus-main">
-      <p class="focus-label" id="focus-title">{% translate "Assigned to me" %}</p>
-      <p class="focus-value" data-metric="assigned">{{ board.counts.to_start|add:board.counts.in_progress }}</p>
-      <p class="focus-text">{% blocktranslate count total=board.counts.to_start %}{{ total }} to take into work{% plural %}{{ total }} to take into work{% endblocktranslate %}</p>
-    </div>
-    <a class="btn btn-accent btn-lg focus-cta" href="{% url 'queue' %}?view=mine">
-      {% translate "My requests in the queue" %}<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
-    </a>
-  </section>
-
-  <div class="stat-row reveal" style="--i:2">
-    <a class="stat-tile" href="{% url 'queue' %}?view=mine"><span class="stat-tile-label">{% translate "To take into work" %}</span><strong class="stat-tile-value">{{ board.counts.to_start }}</strong></a>
+  {# ---------- IT маманы: бір санауыштар жолы, тағайындалғандар және кезектегі жаңалар ---------- #}
+  <div class="stat-row stat-row-compact reveal" style="--i:1">
+    <a class="stat-tile" href="{% url 'queue' %}?view=mine"><span class="stat-tile-label">{% translate "To take into work" %}</span><strong class="stat-tile-value" data-metric="to-start">{{ board.counts.to_start }}</strong></a>
     <a class="stat-tile" href="{% url 'queue' %}?view=mine"><span class="stat-tile-label">{% translate "In progress" %}</span><strong class="stat-tile-value">{{ board.counts.in_progress }}</strong></a>
     <a class="stat-tile" href="{% url 'queue' %}?view=solved"><span class="stat-tile-label">{% translate "Waiting for the author" %}</span><strong class="stat-tile-value">{{ board.counts.awaiting }}</strong></a>
     <a class="stat-tile" href="{% url 'queue' %}?view=unassigned"><span class="stat-tile-label">{% translate "New in the queue" %}</span><strong class="stat-tile-value">{{ board.counts.queue_new }}</strong></a>
   </div>
 
-  <section class="panel reveal" style="--i:3" aria-labelledby="assigned-title">
-    <header class="panel-head">
-      <h2 id="assigned-title">{% translate "My assigned requests" %}</h2>
-      <a class="panel-link" href="{% url 'queue' %}?view=mine">{% translate "All" %}<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron"></use></svg></a>
-    </header>
-    {% if board.assigned %}
-      <ul class="ticket-list">{% for t in board.assigned %}{% include "tickets/ticket_item.html" with show_assignee=False %}{% endfor %}</ul>
-    {% else %}
-      <div class="empty-state">
-        <svg class="icon icon-lg" aria-hidden="true"><use href="#i-check"></use></svg>
-        <p>{% translate "No open requests are assigned to you." %}</p>
-        <a class="btn btn-secondary" href="{% url 'queue' %}">{% translate "Open the request queue" %}</a>
-      </div>
-    {% endif %}
-  </section>
+  <div class="board-grid board-grid-it">
+    <section class="panel reveal" style="--i:2" aria-labelledby="assigned-title">
+      <header class="panel-head">
+        <h2 id="assigned-title">{% translate "My assigned requests" %}</h2>
+        <a class="panel-link" href="{% url 'queue' %}?view=mine">{% translate "All" %}<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron"></use></svg></a>
+      </header>
+      {% if board.assigned %}
+        <ul class="ticket-list">{% for t in board.assigned %}{% include "tickets/ticket_item.html" with show_assignee=False %}{% endfor %}</ul>
+      {% else %}
+        <div class="empty-inline">
+          <p>{% translate "No open requests are assigned to you." %}</p>
+          <a class="btn btn-secondary btn-sm" href="{% url 'queue' %}">{% translate "Open the request queue" %}</a>
+        </div>
+      {% endif %}
+    </section>
+
+    <section class="panel reveal" style="--i:3" aria-labelledby="queue-new-title">
+      <header class="panel-head">
+        <h2 id="queue-new-title">{% translate "New in the queue" %}</h2>
+        <a class="panel-link" href="{% url 'queue' %}?view=unassigned">{% translate "All" %}<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron"></use></svg></a>
+      </header>
+      {% if board.queue_latest %}
+        <ul class="ticket-list">{% for t in board.queue_latest %}{% include "tickets/ticket_item.html" with show_assignee=False %}{% endfor %}</ul>
+      {% else %}
+        <div class="empty-inline"><p>{% translate "The queue has no new requests." %}</p></div>
+      {% endif %}
+    </section>
+  </div>
 
 {% else %}
   {# ---------- Студент / оқытушы: хабарлау және өз өтінімдерінің мәртебесі ---------- #}

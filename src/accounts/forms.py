@@ -145,7 +145,7 @@ class ProfileForm(forms.Form):
     )
     nickname = forms.CharField(
         label=_("Nickname (optional)"), required=False, max_length=64,
-        help_text=_("3–32 characters: Kazakh, Russian or Latin letters, digits, underscore. Case does not matter: Nur_07 and nur_07 are the same nickname."),
+        help_text=_("3–32 characters: letters, digits, underscore. Shown in the community instead of your name."),
         widget=forms.TextInput(attrs={"autocomplete": "off", "spellcheck": "false", "autocapitalize": "off", "placeholder": "nur_07…"}),
     )
 

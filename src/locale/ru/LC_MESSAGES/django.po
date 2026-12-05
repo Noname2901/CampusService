@@ -66,8 +66,8 @@ msgstr "Роль"
 msgid "Nickname (optional)"
 msgstr "Никнейм (необязательно)"
 
-msgid "3–32 characters: Kazakh, Russian or Latin letters, digits, underscore. Case does not matter: Nur_07 and nur_07 are the same nickname."
-msgstr "3–32 символа: казахские, русские или латинские буквы, цифры, подчёркивание. Регистр не важен: Nur_07 и nur_07 — один никнейм."
+msgid "3–32 characters: letters, digits, underscore. Shown in the community instead of your name."
+msgstr "3–32 символа: буквы, цифры, подчёркивание. В сообществе показывается вместо имени."
 
 msgid "This nickname is already taken. Choose another one."
 msgstr "Этот никнейм уже занят. Выберите другой."
@@ -216,6 +216,7 @@ msgstr "Аккаунт разблокирован."
 msgid "The account is closed. Its requests and audit are kept."
 msgstr "Аккаунт закрыт. Его заявки и аудит сохранены."
 
+#, python-format
 msgid "%(n)s request is reassigned."
 msgid_plural "%(n)s requests are reassigned."
 msgstr[0] "%(n)s заявка переназначена"
@@ -704,6 +705,12 @@ msgstr "Здравствуйте, %(name)s!"
 msgid "Your role: %(role)s."
 msgstr "Ваша роль: %(role)s."
 
+msgid "Request queue"
+msgstr "Очередь заявок"
+
+msgid "Assigned to me"
+msgstr "Назначены мне"
+
 msgid "Waiting for a specialist"
 msgstr "Ждут назначения специалиста"
 
@@ -760,20 +767,6 @@ msgstr "Пользователи и роли"
 msgid "Directories"
 msgstr "Справочники"
 
-msgid "Assigned to me"
-msgstr "Назначены мне"
-
-#, python-format
-msgid "%(total)s to take into work"
-msgid_plural "%(total)s to take into work"
-msgstr[0] "Взять в работу: %(total)s"
-msgstr[1] "Взять в работу: %(total)s"
-msgstr[2] "Взять в работу: %(total)s"
-msgstr[3] "Взять в работу: %(total)s"
-
-msgid "My requests in the queue"
-msgstr "Мои заявки в очереди"
-
 msgid "To take into work"
 msgstr "Взять в работу"
 
@@ -788,6 +781,10 @@ msgstr "Назначенные мне заявки"
 
 msgid "No open requests are assigned to you."
 msgstr "Открытых заявок, назначенных вам, нет."
+
+#| msgid "This student has sent you a friend request."
+msgid "The queue has no new requests."
+msgstr "В очереди нет новых заявок."
 
 msgid "Something does not work in a classroom?"
 msgstr "В аудитории что-то не работает?"
@@ -822,24 +819,22 @@ msgstr "Вход в CampusService"
 msgid "No account yet?"
 msgstr "Ещё нет учётной записи?"
 
-#, python-format
-msgid "You sign in with %(email)s. The email and the role do not change here."
-msgstr "Вы входите с %(email)s. Email и роль здесь не меняются."
-
 msgid "Avatar"
 msgstr "Аватар"
 
-msgid "Your avatar is shown in the chat, the student list and your profile."
-msgstr "Аватар показывается в чате, списке студентов и вашем профиле."
+#| msgid "Check the solution"
+msgid "Change the photo"
+msgstr "Изменить фото"
 
-msgid "No avatar yet: your initials are shown instead."
-msgstr "Аватара пока нет: вместо него показываются ваши инициалы."
+msgid "JPEG, PNG or WebP · up to 5 MB"
+msgstr "JPEG, PNG или WebP · до 5 МБ"
 
-msgid "Replace the avatar"
-msgstr "Заменить аватар"
+#| msgid "Save the profile"
+msgid "Save the photo"
+msgstr "Сохранить фото"
 
-msgid "Upload the avatar"
-msgstr "Загрузить аватар"
+msgid "Cancel"
+msgstr "Отмена"
 
 msgid "Delete the avatar? Your initials will be shown instead."
 msgstr "Удалить аватар? Вместо него будут показаны ваши инициалы."
@@ -852,9 +847,6 @@ msgstr "Загрузка аватаров на этом сервере ещё н
 
 msgid "Name and nickname"
 msgstr "Имя и никнейм"
-
-msgid "In the student community others see your nickname. If it is empty, they see your first and last name."
-msgstr "В студенческом сообществе другие видят ваш никнейм. Если он пуст — ваши имя и фамилию."
 
 msgid "Save the profile"
 msgstr "Сохранить профиль"
@@ -883,6 +875,7 @@ msgstr "Незакрытые заявки этого специалиста"
 msgid "Before blocking, closing or changing the role, reassign these requests to another active IT specialist. Their statuses do not change."
 msgstr "Перед блокировкой, закрытием или сменой роли переназначьте эти заявки другому активному IT-специалисту. Их статусы не изменятся."
 
+#, python-format
 msgid "New specialist for %(number)s"
 msgstr "Новый специалист для %(number)s"
 
@@ -1239,36 +1232,54 @@ msgstr "Студенты не найдены."
 msgid "Open Bagdar assistant"
 msgstr "Открыть помощника Бағдар"
 
+#| msgid "Choose a building first"
+msgid "The main building of Nur University"
+msgstr "Главный корпус университета «Нұр»"
+
 msgid "Report a problem in a classroom"
 msgstr "Сообщите о неисправности в аудитории"
 
 msgid "A projector, a computer or Wi-Fi stopped working? Send a request in a minute: the IT service gets it, a specialist is assigned, and you follow every status until the problem is solved."
 msgstr "Не работает проектор, компьютер или Wi-Fi? Отправьте заявку за минуту: её получит IT-служба, назначит специалиста, а вы будете видеть каждый статус до решения проблемы."
 
+msgid "Explore the campus"
+msgstr "Открыть кампус"
+
 msgid "Go to the cabinet"
 msgstr "Перейти в кабинет"
+
+msgid "Nur campus"
+msgstr "Кампус «Нұр»"
 
 msgid "Students and teachers send requests. In a classroom, scan the QR code on the door: the form opens with that room already chosen."
 msgstr "Заявки отправляют студенты и преподаватели. В аудитории отсканируйте QR-код на двери: форма откроется с уже выбранной аудиторией."
 
-msgid "Pause the animation"
-msgstr "Остановить анимацию"
+msgid "Students in the green courtyard of the campus"
+msgstr "Студенты в зелёном дворе кампуса"
 
-msgid "Play the animation"
-msgstr "Включить анимацию"
+msgid "Courtyard"
+msgstr "Двор"
 
-msgid "Schematic map of the seven Nur University buildings. Building C is highlighted."
-msgstr "Условная карта семи корпусов университета «Нұр». Корпус C выделен."
+msgid "A green space between the buildings for breaks and meetings."
+msgstr "Зелёная зона между корпусами для перерывов и встреч."
 
-msgid "Example request"
-msgstr "Пример заявки"
+msgid "Reading hall of the library with tall windows"
+msgstr "Читальный зал библиотеки с высокими окнами"
 
-msgid "The projector is not working"
-msgstr "Не работает проектор"
+msgid "Library"
+msgstr "Библиотека"
 
-#, python-format
-msgid "Status changes from “%(a)s” to “%(b)s” and then “%(c)s”."
-msgstr "Статус меняется: «%(a)s» → «%(b)s» → «%(c)s»."
+msgid "Quiet reading halls and places for individual work."
+msgstr "Тихие читальные залы и места для самостоятельной работы."
+
+msgid "Students working at computers in the IT lab"
+msgstr "Студенты работают за компьютерами в IT-лаборатории"
+
+msgid "IT lab"
+msgstr "IT-лаборатория"
+
+msgid "Computer classrooms. A broken workstation? Choose the room and send a request."
+msgstr "Компьютерные классы. Не работает рабочее место? Выберите аудиторию и отправьте заявку."
 
 msgid "How a request goes"
 msgstr "Как проходит заявка"
@@ -1290,6 +1301,25 @@ msgstr "Подтвердите решение"
 
 msgid "When the specialist marks the request as solved, confirm it or reopen it with a reason."
 msgstr "Когда специалист отметит заявку как решённую, подтвердите решение или откройте заявку снова, указав причину."
+
+msgid "Pause the animation"
+msgstr "Остановить анимацию"
+
+msgid "Play the animation"
+msgstr "Включить анимацию"
+
+msgid "Schematic map of the seven Nur University buildings. Building C is highlighted."
+msgstr "Условная карта семи корпусов университета «Нұр». Корпус C выделен."
+
+msgid "Example request"
+msgstr "Пример заявки"
+
+msgid "The projector is not working"
+msgstr "Не работает проектор"
+
+#, python-format
+msgid "Status changes from “%(a)s” to “%(b)s” and then “%(c)s”."
+msgstr "Статус меняется: «%(a)s» → «%(b)s» → «%(c)s»."
 
 msgid "Bagdar hint"
 msgstr "Подсказка Бағдар"
@@ -1315,9 +1345,6 @@ msgstr "Удалить «%(title)s» (%(time)s)? Напоминание по н�
 
 msgid "Delete"
 msgstr "Удалить"
-
-msgid "Cancel"
-msgstr "Отмена"
 
 msgid "Add a deadline"
 msgstr "Добавить дедлайн"
@@ -1358,14 +1385,25 @@ msgstr "Предстоящих дедлайнов нет."
 msgid "Past"
 msgstr "Прошедшие"
 
+msgid "Quick navigation"
+msgstr "Быстрая навигация"
+
+#| msgid "My cabinet"
+msgid "Cabinet"
+msgstr "Кабинет"
+
+#| msgid "Queues"
+msgid "Queue"
+msgstr "Очередь"
+
+msgid "Mine"
+msgstr "Мои"
+
 msgid "Main menu"
 msgstr "Главное меню"
 
 msgid "Close menu"
 msgstr "Закрыть меню"
-
-msgid "Request queue"
-msgstr "Очередь заявок"
 
 msgid "CampusService is a student project. Nur University is fictional."
 msgstr "CampusService — учебный проект. Университет «Нұр» вымышленный."

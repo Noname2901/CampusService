@@ -112,3 +112,57 @@ document.addEventListener("submit", function (event) {
   var question = form && form.getAttribute && form.getAttribute("data-confirm");
   if (question && !window.confirm(question)) event.preventDefault();
 });
+
+// ---------- Профиль: аватарды сақтағанға дейін алдын ала көру ----------
+// JavaScript-сіз форма әдеттегідей жұмыс істейді: «Сақтау» батырмасы әрқашан көрінеді.
+(function () {
+  "use strict";
+  var form = document.querySelector("[data-avatar-form]");
+  if (!form) return;
+  var input = form.querySelector("[data-avatar-input]");
+  var preview = form.querySelector("[data-avatar-preview]");
+  var confirmBox = form.querySelector("[data-avatar-confirm]");
+  var nameLine = form.querySelector("[data-avatar-name]");
+  var cancel = form.querySelector("[data-avatar-cancel]");
+  var original = preview.innerHTML;
+  var objectUrl = null;
+
+  function reset() {
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    objectUrl = null;
+    input.value = "";
+    preview.innerHTML = original;
+    nameLine.textContent = "";
+    confirmBox.hidden = true;
+    cancel.hidden = true;
+  }
+
+  confirmBox.hidden = true;
+
+  input.addEventListener("change", function () {
+    var file = input.files && input.files[0];
+    if (!file) {
+      reset();
+      return;
+    }
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    objectUrl = URL.createObjectURL(file);
+    var img = document.createElement("img");
+    img.src = objectUrl;
+    img.alt = "";
+    img.width = img.height = 96;
+    var circle = document.createElement("span");
+    circle.className = "avatar avatar-xl";
+    circle.setAttribute("aria-hidden", "true");
+    circle.appendChild(img);
+    preview.replaceChildren(circle);
+    nameLine.textContent = file.name;
+    confirmBox.hidden = false;
+    cancel.hidden = false;
+  });
+
+  cancel.addEventListener("click", function () {
+    reset();
+    form.querySelector(".avatar-pick").focus();
+  });
+})();

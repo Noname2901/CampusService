@@ -1,4 +1,13 @@
-    </main>
+{% load i18n %}    </main>
   </div>
 </div>
+{% if user_role == "it_specialist" %}{% with name=request.resolver_match.url_name view=request.GET.view %}
+  {# Телефонда IT маманына төменгі навигация: кабинет, кезек, тағайындалғандар, хабарламалар. #}
+  <nav class="bottom-nav" aria-label="{% translate 'Quick navigation' %}">
+    <a href="{% url 'dashboard' %}" {% if name == 'dashboard' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg><span>{% translate "Cabinet" %}</span></a>
+    <a href="{% url 'queue' %}?view=open" {% if name == 'queue' and view != 'mine' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-queue"></use></svg><span>{% translate "Queue" %}</span></a>
+    <a href="{% url 'queue' %}?view=mine" {% if name == 'queue' and view == 'mine' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg><span>{% translate "Mine" %}</span>{% if nav_counts.queue %}<span class="bottom-nav-count">{{ nav_counts.queue }}</span>{% endif %}</a>
+    <a href="{% url 'notifications' %}" {% if name == 'notifications' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg><span>{% translate "Notifications" %}</span>{% if unread_notifications %}<span class="bottom-nav-count">{{ unread_notifications }}</span>{% endif %}</a>
+  </nav>
+{% endwith %}{% endif %}
 {% if bagdar_enabled %}{% include "includes/bagdar_assistant.html" with placement="shell" %}{% endif %}
