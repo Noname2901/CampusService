@@ -1,0 +1,36 @@
+{"title": "[Keyboard Manager] Disable on touch keyboard popup", "url": "https://github.com/microsoft/PowerToys/issues/16013", "group": "computer"}
+{"title": "mapping keyboard", "url": "https://github.com/microsoft/PowerToys/issues/36628", "group": "computer"}
+{"title": "Keyboard Manager", "url": "https://github.com/microsoft/PowerToys/issues/32022", "group": "computer"}
+{"title": "Keyboard settings", "url": "https://github.com/microsoft/PowerToys/issues/33595", "group": "computer"}
+{"title": "keyboard shortcuts", "url": "https://github.com/microsoft/PowerToys/issues/28886", "group": "computer"}
+{"title": "Microsft Mouse and Keyboard Center breaks Keyboard Manager", "url": "https://github.com/microsoft/PowerToys/issues/36157", "group": "computer"}
+{"title": "App may crash on wake from sleep or display connect/disconnect", "url": "https://github.com/MonitorControl/MonitorControl/issues/1648", "group": "projector"}
+{"title": "Disable MacBook built-in display", "url": "https://github.com/MonitorControl/MonitorControl/issues/1105", "group": "projector"}
+{"title": "App becomes stuck at 0% (but allow zero unchecked) and volume display does not go away V4.3.3", "url": "https://github.com/MonitorControl/MonitorControl/issues/1713", "group": "projector"}
+{"title": "App quits when changing main display's (Mac) brightness", "url": "https://github.com/MonitorControl/MonitorControl/issues/1699", "group": "projector"}
+{"title": "Differentiated control scheme: [ Keyboard | Mouse] controls [ individual | int | ext | all ] displays) + Differentiated menu item visibility", "url": "https://github.com/MonitorControl/MonitorControl/issues/1696", "group": "projector"}
+{"title": "App Crash when multiple displays and change brightness with cursor on MacBookPro display", "url": "https://github.com/MonitorControl/MonitorControl/issues/1660", "group": "projector"}
+{"title": "WiFi 5G Broadcom BCM43460 not work", "url": "https://github.com/openwrt/openwrt/issues/16444", "group": "network"}
+{"title": "Tuya IoT setup crashes Xiaomi AX3600 WiFi", "url": "https://github.com/openwrt/openwrt/issues/14181", "group": "network"}
+{"title": "DIR-853 A3 wifi signal strength", "url": "https://github.com/openwrt/openwrt/issues/10385", "group": "network"}
+{"title": "FS#2709 - Unable to connect wifi on mvebu platform with esp8266", "url": "https://github.com/openwrt/openwrt/issues/7493", "group": "network"}
+{"title": "wifi crash", "url": "https://github.com/openwrt/openwrt/issues/14693", "group": "network"}
+{"title": "ARP requests are not forwarded to Wifi Client after some time --> devices unreachable", "url": "https://github.com/openwrt/openwrt/issues/9555", "group": "network"}
+{"title": "Exported audio is only positive", "url": "https://github.com/audacity/audacity/issues/6379", "group": "audio"}
+{"title": "Audio upload should be resumable", "url": "https://github.com/audacity/audacity/issues/3555", "group": "audio"}
+{"title": "Export Apple Lossless Audio (ALAC)", "url": "https://github.com/audacity/audacity/issues/5827", "group": "audio"}
+{"title": "After having linked/unlinked audio.com account, the Share Audio dialog size won't update", "url": "https://github.com/audacity/audacity/issues/6672", "group": "audio"}
+{"title": "You must first select some audio", "url": "https://github.com/audacity/audacity/issues/7645", "group": "audio"}
+{"title": "In macros, confusion between Silence (the Generator) and Silence Audio (the edit command)", "url": "https://github.com/audacity/audacity/issues/4111", "group": "audio"}
+{"title": "RFE: Support discovery of printer applications on domain sockets", "url": "https://github.com/OpenPrinting/cups/issues/76", "group": "printer"}
+{"title": "Can't add Canon ipp printer after cups version 2.4.6", "url": "https://github.com/OpenPrinting/cups/issues/1033", "group": "printer"}
+{"title": "Unable to enable Sharing when modifying a printer from the CUPS web UI ", "url": "https://github.com/OpenPrinting/cups/issues/1008", "group": "printer"}
+{"title": "CUPS 2.4.2 creates new printers with \"Option print-color-mode monochrome\" as default", "url": "https://github.com/OpenPrinting/cups/issues/421", "group": "printer"}
+{"title": "Cups attempts to probe, configure unsupported Canon CAPT USB printers", "url": "https://github.com/OpenPrinting/cups/issues/80", "group": "printer"}
+{"title": "Zing label printer driver", "url": "https://github.com/OpenPrinting/cups/issues/780", "group": "printer"}
+{"title": "Climate - Thermostat not updating mode or action", "url": "https://github.com/esphome/issues/issues/2780", "group": "other"}
+{"title": "tuya beca thermostat - stuck after climate configure", "url": "https://github.com/esphome/issues/issues/2919", "group": "other"}
+{"title": "MQTT Discovery Topic Repeatedly Published for Thermostat Climate Controller", "url": "https://github.com/esphome/issues/issues/1906", "group": "other"}
+{"title": "Please move thermostat::default_mode to climate so that it is available in all derived components", "url": "https://github.com/esphome/issues/issues/2270", "group": "other"}
+{"title": "wb3s and cb3s with tuya MCU thermostats stopping to respond", "url": "https://github.com/esphome/issues/issues/6382", "group": "other"}
+{"title": "ESPHome Thermostat should have a single setpoint  for when auto is not used. ", "url": "https://github.com/esphome/issues/issues/5352", "group": "other"}
