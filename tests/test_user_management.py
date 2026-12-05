@@ -9,7 +9,7 @@ from campus.models import IssueCategory, Room
 from tickets import services as ticket_services
 from tickets.models import HistoryKind, Status, Ticket
 
-from .helpers import PASSWORD, make_user
+from .helpers import PASSWORD, latest_code, make_user
 
 User = get_user_model()
 
@@ -162,6 +162,7 @@ class CloseTests(Base):
         })
         self.assertEqual(response.status_code, 302)
         new = User.objects.get(username="aru@nur.example")
+        client.post(reverse("verify_email"), {"code": latest_code("aru@nur.example")})
         self.assertNotEqual(new.pk, self.student.pk)
         self.assertEqual((new.profile.role, new.profile.status), (Role.STUDENT, AccountStatus.ACTIVE))
         # Ескі өтінім сақталған, бірақ жаңа аккаунтқа көрінбейді.

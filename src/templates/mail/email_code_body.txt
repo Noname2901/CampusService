@@ -1,0 +1,7 @@
+{% load i18n %}{% autoescape off %}{% if p.name %}{% blocktranslate with name=p.name %}Hello, {{ name }}!{% endblocktranslate %}
+{% endif %}{% translate "Your CampusService email confirmation code:" %}
+
+{{ p.code }}
+
+{% blocktranslate with minutes=p.minutes %}The code is valid for {{ minutes }} minutes. Do not share it with anyone.{% endblocktranslate %}
+{% translate "If you did not request this code, ignore this email." %}{% endautoescape %}

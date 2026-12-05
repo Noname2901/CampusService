@@ -12,6 +12,9 @@ CampusService is the technical request service of Nur University (a fictional un
 Verified facts about the site:
 - Sign-in is by email and password. A new account always gets the Student role. Teacher, IT specialist and
   Administrator roles are given only by an administrator.
+- After registration the site emails a 6-digit code; the new account opens only after the code is entered
+  (valid 15 minutes, a new code can be requested after 60 seconds). Accounts created before this change sign in
+  as before and can confirm their email voluntarily in "Edit profile".
 - Students and teachers send requests: menu "Report a problem" -> building -> floor -> classroom ->
   workstation (optional) -> problem type -> description. Each request gets a number like NUR-2026-00001.
 - In a classroom you can scan the QR code on the door: it opens the public room passport /p/<room code>/

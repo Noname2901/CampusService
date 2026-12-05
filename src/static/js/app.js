@@ -166,3 +166,20 @@ document.addEventListener("submit", function (event) {
     form.querySelector(".avatar-pick").focus();
   });
 })();
+
+// ---------- Email растау: «Жаңа код жіберу» батырмасы күту уақыты біткенде қосылады ----------
+(function () {
+  "use strict";
+  var note = document.querySelector("[data-resend-wait]");
+  var button = document.querySelector("[data-resend-button]");
+  if (!note || !button) return;
+  var left = parseInt(note.getAttribute("data-resend-wait"), 10) || 0;
+  var timer = window.setInterval(function () {
+    left -= 1;
+    if (left <= 0) {
+      window.clearInterval(timer);
+      note.hidden = true;
+      button.disabled = false;
+    }
+  }, 1000);
+})();

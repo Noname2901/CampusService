@@ -1,0 +1,26 @@
+{% extends pending|yesno:"accounts/auth_base.html,base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Confirm your email" %} · CampusService{% endblock %}
+{% block auth_title %}{% translate "Confirm your email" %}{% endblock %}
+{% block auth_tabs %}{% endblock %}
+
+{# Тіркелу/кіру: кірмеген пайдаланушы (auth_base). #}
+{% block auth_form %}
+{% include "accounts/_verify_form.html" %}
+<p class="auth-switch">{% translate "Wrong account?" %} <a href="{% url 'login' %}">{% translate "Log in with another email" %}</a></p>
+{% endblock %}
+
+{# Профильден өз еркімен растау: кірген пайдаланушы (base). #}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>{% translate "Confirm your email" %}</h1>
+    <p class="page-sub">{% translate "Confirmation is optional for your account: sign-in works as before." %}</p>
+  </div>
+</header>
+<section class="card verify-card">
+  {% include "accounts/_verify_form.html" %}
+  <p class="auth-switch"><a href="{% url 'profile_edit' %}">{% translate "Back to the profile" %}</a></p>
+</section>
+{% endblock %}

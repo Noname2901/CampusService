@@ -1,0 +1,1 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate with code=p.code %}[CampusService] Email confirmation code: {{ code }}{% endblocktranslate %}{% endautoescape %}

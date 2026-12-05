@@ -11,6 +11,26 @@
   </div>
 </header>
 
+{# Email растау: бұрынғы аккаунттарға міндетті емес, кіру бұрынғыдай. #}
+<section class="card email-status" aria-labelledby="email-status-title">
+  <div class="email-status-text">
+    <h2 id="email-status-title">{% translate "Email" %}</h2>
+    {% if user.profile.email_verified %}
+      <p><span class="badge badge-ok"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"></use></svg>{% translate "Confirmed" %}</span>
+        {% blocktranslate with date=user.profile.email_verified_at|date:"d.m.Y" %}on {{ date }}{% endblocktranslate %}</p>
+    {% else %}
+      <p><span class="badge badge-muted">{% translate "Not confirmed" %}</span>
+        {% translate "Optional: confirm that this address is yours with a code from an email." %}</p>
+    {% endif %}
+  </div>
+  {% if not user.profile.email_verified %}
+    <form method="post" action="{% url 'email_code_send' %}">
+      {% csrf_token %}
+      <button class="btn btn-secondary" type="submit">{% translate "Confirm email" %}</button>
+    </form>
+  {% endif %}
+</section>
+
 <div class="profile-edit">
   <section class="card profile-avatar-card" aria-labelledby="avatar-title">
     <h2 id="avatar-title">{% translate "Avatar" %}</h2>

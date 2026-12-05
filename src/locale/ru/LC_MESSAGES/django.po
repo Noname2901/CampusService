@@ -96,6 +96,15 @@ msgstr "Я понимаю, что закрытие необратимо: чел�
 msgid "Confirm that you want to close the account."
 msgstr "Подтвердите закрытие аккаунта."
 
+msgid "Confirmation code"
+msgstr "Код подтверждения"
+
+msgid "Enter the code from the email."
+msgstr "Введите код из письма."
+
+msgid "The code consists of 6 digits."
+msgstr "Код состоит из 6 цифр."
+
 msgid "This IT specialist still has open requests. Reassign them to another active specialist first."
 msgstr "У этого IT-специалиста есть незакрытые заявки. Сначала переназначьте их другому активному специалисту."
 
@@ -141,6 +150,9 @@ msgstr "никнейм"
 msgid "avatar"
 msgstr "аватар"
 
+msgid "email verified at"
+msgstr "email подтверждён"
+
 msgid "profile"
 msgstr "профиль"
 
@@ -170,6 +182,12 @@ msgstr "действие с аккаунтом"
 
 msgid "account actions"
 msgstr "действия с аккаунтами"
+
+msgid "email code"
+msgstr "код email"
+
+msgid "email codes"
+msgstr "коды email"
 
 msgid "The nickname must be 3 to 32 characters long."
 msgstr "Никнейм должен содержать от 3 до 32 символов."
@@ -204,8 +222,45 @@ msgstr[1] "Слишком много неудачных попыток. Повт
 msgstr[2] "Слишком много неудачных попыток. Повторите через %(minutes)s минут."
 msgstr[3] "Слишком много неудачных попыток. Повторите через %(minutes)s минуты."
 
+msgid "Confirm your email to finish registration."
+msgstr "Подтвердите email, чтобы завершить регистрацию."
+
+#| msgid "Registration complete. Enter the code we sent to your email."
 msgid "Registration complete. Your role is Student."
 msgstr "Регистрация завершена. Ваша роль — студент."
+
+msgid "Registration complete. Enter the code we sent to your email."
+msgstr "Регистрация завершена. Введите код, отправленный на ваш email."
+
+msgid "The code is incorrect. Check the email and try again."
+msgstr "Неверный код. Проверьте письмо и попробуйте ещё раз."
+
+msgid "The code has expired. Request a new code."
+msgstr "Срок действия кода истёк. Запросите новый код."
+
+msgid "This code can no longer be used. Request a new code."
+msgstr "Этот код больше нельзя использовать. Запросите новый код."
+
+msgid "Your email is already confirmed."
+msgstr "Ваш email уже подтверждён."
+
+msgid "Email confirmed. Your account is active, your role is Student."
+msgstr "Email подтверждён. Аккаунт активен, ваша роль — студент."
+
+msgid "Email confirmed."
+msgstr "Email подтверждён."
+
+#, python-format
+msgid "We sent a new code to %(email)s."
+msgstr "Мы отправили новый код на %(email)s."
+
+#, python-format
+msgid "You can request a new code in %(seconds)s second."
+msgid_plural "You can request a new code in %(seconds)s seconds."
+msgstr[0] "Новый код можно запросить через %(seconds)s секунду."
+msgstr[1] "Новый код можно запросить через %(seconds)s секунды."
+msgstr[2] "Новый код можно запросить через %(seconds)s секунд."
+msgstr[3] "Новый код можно запросить через %(seconds)s секунды."
 
 msgid "The account is blocked. Active sessions are ended."
 msgstr "Аккаунт заблокирован. Активные сессии завершены."
@@ -685,6 +740,9 @@ msgstr "Заявка назначена специалисту"
 msgid "Deadline reminder"
 msgstr "Напоминание о дедлайне"
 
+msgid "Email confirmation code"
+msgstr "Код подтверждения email"
+
 msgid "Sending"
 msgstr "Отправляется"
 
@@ -717,6 +775,23 @@ msgstr "Ваша роль не позволяет открыть эту стра
 
 msgid "Go to the home page"
 msgstr "На главную страницу"
+
+#, python-format
+msgid "We sent a 6-digit code to <strong>%(email)s</strong>."
+msgstr "Мы отправили 6-значный код на <strong>%(email)s</strong>."
+
+#, python-format
+msgid "It is valid for %(minutes)s minutes."
+msgstr "Он действует %(minutes)s минут."
+
+msgid "If there is no email, check the Spam folder. The email may take up to a minute."
+msgstr "Если письма нет, проверьте папку «Спам». Письмо может прийти в течение минуты."
+
+msgid "Confirm email"
+msgstr "Подтвердить email"
+
+msgid "Send a new code"
+msgstr "Отправить новый код"
 
 msgid "Nur University · 7 campus buildings"
 msgstr "Университет «Нұр» · 7 корпусов"
@@ -853,6 +928,19 @@ msgstr "Вход в CampusService"
 
 msgid "No account yet?"
 msgstr "Ещё нет учётной записи?"
+
+msgid "Confirmed"
+msgstr "Подтверждён"
+
+#, python-format
+msgid "on %(date)s"
+msgstr "%(date)s"
+
+msgid "Not confirmed"
+msgstr "Не подтверждён"
+
+msgid "Optional: confirm that this address is yours with a code from an email."
+msgstr "Необязательно: подтвердите, что этот адрес ваш, кодом из письма."
 
 msgid "Avatar"
 msgstr "Аватар"
@@ -1018,6 +1106,21 @@ msgstr "Назад"
 
 msgid "Next"
 msgstr "Далее"
+
+msgid "Confirm your email"
+msgstr "Подтвердите email"
+
+msgid "Wrong account?"
+msgstr "Не тот аккаунт?"
+
+msgid "Log in with another email"
+msgstr "Войти с другим email"
+
+msgid "Confirmation is optional for your account: sign-in works as before."
+msgstr "Для вашего аккаунта подтверждение необязательно: вход работает как раньше."
+
+msgid "Back to the profile"
+msgstr "Вернуться в профиль"
 
 msgid "Nur University"
 msgstr "Университет «Нұр»"
@@ -1391,7 +1494,6 @@ msgstr "gov.kz — «О Казахстане», раздел «Полезные 
 msgid "Checked on %(date)s."
 msgstr "Проверено %(date)s."
 
-#| msgid "Report a problem in a classroom"
 msgid "A technical problem in a classroom?"
 msgstr "Техническая неполадка в аудитории?"
 
@@ -1546,6 +1648,20 @@ msgstr "Срок"
 #, python-format
 msgid "[CampusService] Reminder: %(title)s"
 msgstr "[CampusService] Напоминание: %(title)s"
+
+msgid "Your CampusService email confirmation code:"
+msgstr "Ваш код подтверждения email в CampusService:"
+
+#, python-format
+msgid "The code is valid for %(minutes)s minutes. Do not share it with anyone."
+msgstr "Код действует %(minutes)s минут. Никому его не сообщайте."
+
+msgid "If you did not request this code, ignore this email."
+msgstr "Если вы не запрашивали этот код, просто проигнорируйте письмо."
+
+#, python-format
+msgid "[CampusService] Email confirmation code: %(code)s"
+msgstr "[CampusService] Код подтверждения email: %(code)s"
 
 #, python-format
 msgid "Request %(number)s in classroom %(room)s is assigned to you."
