@@ -1862,8 +1862,9 @@ a.chat-author {
   padding-bottom: 0;
 }
 
-/* Тақырып жолағы кең бөлімдермен бір сызықта. */
-.home-page .site-header .container {
+/* Тақырып пен футер кең бөлімдермен («Нұр кампусы») бір сызықта. */
+.home-page .site-header .container,
+.home-page .site-footer .container {
   max-width: 1600px;
 }
 
@@ -2055,7 +2056,8 @@ a.chat-author {
   }
 
   .home-wide,
-  .home-page .site-header .container {
+  .home-page .site-header .container,
+  .home-page .site-footer .container {
     padding: 0 clamp(24px, 4vw, 64px);
   }
 
