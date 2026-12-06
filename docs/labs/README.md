@@ -127,7 +127,7 @@
   - PR [#50](https://github.com/Noname2901/CampusService/pull/50); `main` CI run [47184987694](https://github.com/Noname2901/CampusService/actions/runs/47184987694).
 - **Қалғаны:**
   - басқа команданың UAT-і **өткізілмеді** (хаттама толтырылмаған);
-  - UAT-02, 06–11 қолмен өткізілмеді;
+  - UAT-02, 06–11 тек тест стендінде AI өткізді, 06.12.2026, барлығы «Өтті» ([есеп](../testing/uat-run-2026-12-06-stand.md)); production-да және адам қолмен өткізілмеді;
   - NFR-01 және NFR-03 шектен асты; production-да жүктеме өлшенбеді;
   - postmortem тек үлгі, толтырылған postmortem жоқ.
 

@@ -2,11 +2,14 @@
 
 Күйі: 03.12.2026, `main` `08814fd`. Сценарийлерді жобаға қатыспаған команда [хаттама үлгісі](acceptance-protocol-template.md) бойынша өткізеді.
 
+**06.12.2026 тест стенді прогоны:** UAT-02, 06–11 жергілікті Docker Compose стендінде (`ef1726e`) AI өткізді, барлығы «Өтті», ақау жоқ. Бұл басқа команданың қабылдауы емес. Есеп және скриншоттар: [uat-run-2026-12-06-stand.md](uat-run-2026-12-06-stand.md).
+
 ## Күй белгілері
 
 | Белгі | Мағынасы |
 | --- | --- |
 | **Өтті — иесінің растауы** | Жоба иесі production-да қолмен өткізді (NUR-2026-00005, [protocol-7.1](../release/protocol-7.1.md)); скриншоттар қоса берілмеген |
+| **Өтті — тест стенді** | AI жергілікті стендте браузер сценарийімен өткізді ([есеп](uat-run-2026-12-06-stand.md)); production емес, адам қолмен өткізбеген |
 | **Өткізілмеді** | Бұл сценарий қолмен әлі өткізілмеген |
 | Автоматты тест | CI-да әр PR-да орындалатын тест; бұл — қолмен UAT-тің орнын баспайды, тек сол ереженің кодта тексерілетінін көрсетеді |
 
@@ -20,19 +23,19 @@
 
 ## Жиынтық
 
-| ID | Сценарий | Рөл | Қолмен (жоба иесі) | Басқа команда | Автоматты тест |
-| --- | --- | --- | --- | --- | --- |
-| UAT-01 | Өтінім құру | S1 | **Өтті — иесінің растауы** (NUR-2026-00005, 1-қадам) | Өткізілмеді | `test_ticket_flow.FullRequestCycleTests.test_defence_scenario` |
-| UAT-02 | Өз өтінімдерін көру | S1, S2 | Өткізілмеді | Өткізілмеді | `test_ticket_rules.ForeignTicketAccessTests.test_my_requests_lists_only_own` |
-| UAT-03 | IT маманын тағайындау | A1 | **Өтті — иесінің растауы** (NUR-2026-00005, 2-қадам) | Өткізілмеді | `test_defence_scenario`, `ForeignTicketAccessTests.test_only_admin_assigns` |
-| UAT-04 | Жұмысқа алу және шешу | IT1 | **Өтті — иесінің растауы** (NUR-2026-00005, 3-қадам) | Өткізілмеді | `test_defence_scenario`, `ForeignTicketAccessTests.test_only_assigned_specialist_works_on_request` |
-| UAT-05 | Шешімді растау және жабу | S1 | **Өтті — иесінің растауы** (NUR-2026-00005, 4-қадам) | Өткізілмеді | `test_defence_scenario` |
-| UAT-06 | Қайта ашу (себебімен) | S1 | Өткізілмеді | Өткізілмеді | `test_defence_scenario` (қайта ашу қадамы) |
-| UAT-07 | Қайта ашу себепсіз — қате | S1 | Өткізілмеді | Өткізілмеді | `ForbiddenTransitionTests.test_reopen_requires_reason` |
-| UAT-08 | Өтінім формасындағы қателер | S1 | Өткізілмеді | Өткізілмеді | `CreateTicketTests.test_missing_room_or_description_keeps_entered_text`, `test_workstation_from_another_room_is_rejected` |
-| UAT-09 | Бөтен өтінімді ашу — тыйым | S2, T1 | Өткізілмеді | Өткізілмеді | `ForeignTicketAccessTests.test_other_reporters_cannot_open_the_card` |
-| UAT-10 | Бөтен өтінімге әрекет — тыйым | S2, IT2, A1 | Өткізілмеді | Өткізілмеді | `ForeignTicketAccessTests.test_foreign_actions_are_forbidden_and_change_nothing` |
-| UAT-11 | Жабық өтінім өзгермейді | S1, A1 | Өткізілмеді | Өткізілмеді | `ForbiddenTransitionTests.test_closed_request_is_final` |
+| ID | Сценарий | Рөл | Қолмен (жоба иесі) | Тест стенді (06.12.2026) | Басқа команда | Автоматты тест |
+| --- | --- | --- | --- | --- | --- | --- |
+| UAT-01 | Өтінім құру | S1 | **Өтті — иесінің растауы** (NUR-2026-00005, 1-қадам) | — | Өткізілмеді | `test_ticket_flow.FullRequestCycleTests.test_defence_scenario` |
+| UAT-02 | Өз өтінімдерін көру | S1, S2 | Өткізілмеді | **Өтті — тест стенді** | Өткізілмеді | `test_ticket_rules.ForeignTicketAccessTests.test_my_requests_lists_only_own` |
+| UAT-03 | IT маманын тағайындау | A1 | **Өтті — иесінің растауы** (NUR-2026-00005, 2-қадам) | — | Өткізілмеді | `test_defence_scenario`, `ForeignTicketAccessTests.test_only_admin_assigns` |
+| UAT-04 | Жұмысқа алу және шешу | IT1 | **Өтті — иесінің растауы** (NUR-2026-00005, 3-қадам) | — | Өткізілмеді | `test_defence_scenario`, `ForeignTicketAccessTests.test_only_assigned_specialist_works_on_request` |
+| UAT-05 | Шешімді растау және жабу | S1 | **Өтті — иесінің растауы** (NUR-2026-00005, 4-қадам) | — | Өткізілмеді | `test_defence_scenario` |
+| UAT-06 | Қайта ашу (себебімен) | S1 | Өткізілмеді | **Өтті — тест стенді** | Өткізілмеді | `test_defence_scenario` (қайта ашу қадамы) |
+| UAT-07 | Қайта ашу себепсіз — қате | S1 | Өткізілмеді | **Өтті — тест стенді** | Өткізілмеді | `ForbiddenTransitionTests.test_reopen_requires_reason` |
+| UAT-08 | Өтінім формасындағы қателер | S1 | Өткізілмеді | **Өтті — тест стенді** | Өткізілмеді | `CreateTicketTests.test_missing_room_or_description_keeps_entered_text`, `test_workstation_from_another_room_is_rejected` |
+| UAT-09 | Бөтен өтінімді ашу — тыйым | S2, T1 | Өткізілмеді | **Өтті — тест стенді** | Өткізілмеді | `ForeignTicketAccessTests.test_other_reporters_cannot_open_the_card` |
+| UAT-10 | Бөтен өтінімге әрекет — тыйым | S2, IT2, A1 | Өткізілмеді | **Өтті — тест стенді** | Өткізілмеді | `ForeignTicketAccessTests.test_foreign_actions_are_forbidden_and_change_nothing` |
+| UAT-11 | Жабық өтінім өзгермейді | S1, A1 | Өткізілмеді | **Өтті — тест стенді** | Өткізілмеді | `ForbiddenTransitionTests.test_closed_request_is_final` |
 
 Автоматты тесттер `tests/test_ticket_flow.py` және `tests/test_ticket_rules.py` файлдарында.
 
