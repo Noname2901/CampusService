@@ -13,6 +13,7 @@
 | Жұмыс істейтін сайт | **https://campusservice.onrender.com** |
 | Архитектура | [docs/architecture.md](docs/architecture.md) |
 | Шығарылым хаттамасы (7.1) | [docs/release/protocol-7.1.md](docs/release/protocol-7.1.md) |
+| **Дәлелдер: CI, Render, фото, restore_check** | [docs/release/evidence.md](docs/release/evidence.md) |
 | Портфолио: ЛЗ 1–15 | [docs/labs/README.md](docs/labs/README.md) |
 | Қорғау және қорытынды портфолио (ЛЗ15) | [docs/portfolio/README.md](docs/portfolio/README.md) |
 
@@ -162,7 +163,7 @@
     - 2027 — «Мерекелер туралы» заң (2–3-баптар), 5-бап бойынша ауыстырулар (4 қаңтар, 24 наурыз, 3 және 10 мамыр), 7 қаңтар (ЕК 84-бап), Құрбан айт 16 мамыр (ҚМДБ күнтізбесі, жексенбі, ауыстырылмайды);
     - кейінгі жылдар мен Үкімет қаулысымен қосымша ауыстыруларды әкімші қолмен енгізеді.
 
-- **Өтінімге фотосурет (CS-15, #27)** — репозиторийде және CI-да расталған, production-да әлі тексерілмеген:
+- **Өтінімге фотосурет (CS-15, #27)** — репозиторийде және CI-да расталған; production-да 06.12.2026 тексерілді, өтінім №7 ([скриншот](docs/release/evidence.md#3-тестілік-өтінімнің-карточкасы-фотомен-cs-15)):
   - өтінім карточкасында автор бір JPEG не PNG фотосурет тіркейді (≤ 5 MB); жаңасы бұрынғысын ауыстырады, жабылған өтінімге тіркелмейді;
   - сервер көлемін, нақты форматын және бүтіндігін Pillow арқылы тексереді (кеңейтімге сенбейді), фотоны қайта салады: EXIF/GPS жойылады, ең үлкен жағы 2560 px;
   - фото тек өтінімді көре алатындарға (автор, IT маманы, әкімші) `requests/<id>/photo/` арқылы беріледі; қойма жабық, тікелей сілтеме жоқ;
@@ -177,6 +178,14 @@
 - Аватар R2 арқылы жұмыс істейді және SMTP арқылы дедлайн еске салғышы келді (жоба иесінің растауы; R2 объектісі мен «Шығыс хаттар» жазбасы қоса берілмеген).
 - CI-да: өтінім циклі рөлдер бойынша (`tests.test_ticket_flow`), аватардың S3/R2 жолы (S3 эмуляторы) және еске салғыштың SMTP жолы (`tests.test_release_paths`).
 - Толығырақ және дәлелдердің күйі: [docs/release/protocol-7.1.md](docs/release/protocol-7.1.md).
+
+### Production (Render) — 06.12.2026 тексерілгені
+
+- `/health/` HTTPS арқылы → `{"status": "ok", "database": "postgresql"}` (20:55, Asia/Almaty).
+- `main` `ca9695a` CI-да сәтті: [Actions run 47664839889](https://github.com/Noname2901/CampusService/actions/runs/47664839889), 497 тест. Осы коммиттің Render-де Live екені скриншотпен расталмаған.
+- Көшірмеден бөлек дерекқорға қалпына келтіру: `restore_check: ok`, 32 кесте, 584 жол, айырмашылық жоқ, 3,04 с. Дерек көзі — жоба иесінің Render Shell нәтижесі ([скриншот](docs/release/evidence.md#4-көшірмеден-қалпына-келтіру-restore_check)), [ADR-0003](docs/adr/0003-render-hosting.md)-ке PR #67 арқылы енгізілген.
+- Өтінімге фото production-да жүктелді және көрсетілді: өтінім №7, R2 қоймасы.
+- Скриншоттар және жетіспейтін дәлелдер: [docs/release/evidence.md](docs/release/evidence.md).
 
 ### Әзірге жоқ
 
@@ -492,6 +501,7 @@ cd src && python ../manage.py compilemessages
 | Өнім жоспары және кезеңдер | [docs/product-plan.md](docs/product-plan.md) |
 | Архитектура | [docs/architecture.md](docs/architecture.md) |
 | Шығарылым хаттамасы (7.1) | [docs/release/protocol-7.1.md](docs/release/protocol-7.1.md) |
+| Техникалық витрина: дәлелдер мен скриншоттар | [docs/release/evidence.md](docs/release/evidence.md) |
 | Портфолио: ЛЗ 1–15 | [docs/labs/README.md](docs/labs/README.md) |
 | «Бағдар» ЛЗ-12 бағалау жоспары | [docs/ai/bagdar-lz12-plan.md](docs/ai/bagdar-lz12-plan.md) |
 | «Бағдар» ЛЗ-12 есебі және нәтижелері | [docs/ai/bagdar-lz12-report.md](docs/ai/bagdar-lz12-report.md), [evals/results.md](evals/results.md), [ADR-0002](docs/adr/0002-bagdar-category-suggestion.md) |
