@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Campus news" %} · CampusService{% endblock %}
+
+{% block content %}
+<header class="page-header reveal">
+  <div>
+    <h1>{% translate "Campus news" %}</h1>
+    <p class="page-sub">{% translate "Announcements and upcoming events of Nur University." %}</p>
+  </div>
+</header>
+
+<div class="news-feed">
+  <section class="panel reveal" style="--i:1" aria-labelledby="feed-events-title">
+    <header class="panel-head"><h2 id="feed-events-title">{% translate "Upcoming events" %}</h2></header>
+    {% if events %}
+      <ul class="news-compact-list">
+        {% for e in events %}
+          <li>
+            <span class="news-date-chip" aria-hidden="true"><strong>{{ e.starts_at|date:"d" }}</strong>{{ e.starts_at|date:"M" }}</span>
+            <div class="news-compact-main">
+              <a class="news-compact-title" href="{% url 'news_detail' e.pk %}">{{ e.localized_title }}</a>
+              <p class="news-meta">{% include "news/_event_meta.html" %}</p>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="empty-state empty-state-compact">
+        <svg class="icon icon-lg" aria-hidden="true"><use href="#i-clock"></use></svg>
+        <p>{% translate "No upcoming events yet. New events will appear here." %}</p>
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="panel reveal" style="--i:2" aria-labelledby="feed-announcements-title">
+    <header class="panel-head"><h2 id="feed-announcements-title">{% translate "Announcements" %}</h2></header>
+    {% if page.object_list %}
+      <ul class="news-feed-list">
+        {% for a in page.object_list %}
+          <li>
+            <time class="news-meta" datetime="{{ a.published_at|date:'c' }}">{{ a.published_at|date:"d.m.Y" }}</time>
+            <a class="news-compact-title" href="{% url 'news_detail' a.pk %}">{{ a.localized_title }}</a>
+            <p class="news-feed-text">{{ a.localized_body|truncatechars:240 }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+      {% if page.has_other_pages %}{% include "tickets/pager.html" %}{% endif %}
+    {% else %}
+      <div class="empty-state empty-state-compact">
+        <svg class="icon icon-lg" aria-hidden="true"><use href="#i-bell"></use></svg>
+        <p>{% translate "No announcements yet." %}</p>
+      </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

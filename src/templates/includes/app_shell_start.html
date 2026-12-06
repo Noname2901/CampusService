@@ -30,6 +30,7 @@
         {% endif %}
         <li><a href="{% url 'room_picker' %}" {% if name == 'room_picker' or name == 'room_detail' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-building"></use></svg><span>{% translate "Classrooms" %}</span></a></li>
         {% if user_role == "student" %}
+          <li><a href="{% url 'news_feed' %}" {% if name == 'news_feed' or name == 'news_detail' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg><span>{% translate "Campus news" %}</span></a></li>
           <li><a href="{% url 'community_chat' %}" {% if name == 'community_chat' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg><span>{% translate "Student chat" %}</span></a></li>
           <li><a href="{% url 'my_profile' %}" {% if name == 'my_profile' or name == 'student_profile' or name == 'student_list' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg><span>{% translate "Profile and friends" %}</span>{% if nav_counts.friend_requests %}<span class="nav-count nav-count-accent" title="{% translate 'Incoming friend requests' %}">{{ nav_counts.friend_requests }}</span>{% endif %}</a></li>
         {% endif %}

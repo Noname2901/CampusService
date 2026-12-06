@@ -9,6 +9,7 @@ from accounts.services import get_role
 from .models import NewsItem, NewsKind, NewsStatus
 
 HOME_LIMIT = 3
+FEED_PAGE_SIZE = 20
 
 
 def can_manage(user):
@@ -78,14 +79,21 @@ def published():
     return NewsItem.objects.filter(status=NewsStatus.PUBLISHED)
 
 
+def announcements():
+    """Жарияланған хабарландырулар — ең жаңасы бірінші (лента мен кабинет үшін)."""
+    return published().filter(kind=NewsKind.ANNOUNCEMENT).order_by("-published_at", "-id")
+
+
 def latest_announcements(limit=HOME_LIMIT):
-    return list(published().filter(kind=NewsKind.ANNOUNCEMENT).order_by("-published_at", "-id")[:limit])
+    return list(announcements()[:limit])
 
 
 def upcoming_events(limit=HOME_LIMIT, now=None):
-    """Жарияланған, әлі басталмаған іс-шаралар — ең жақыны бірінші. Өткендері тізімге кірмейді."""
+    """Жарияланған, әлі басталмаған іс-шаралар — ең жақыны бірінші. Өткендері тізімге кірмейді.
+    limit=None — барлығы (лента)."""
     now = now or timezone.now()
-    return list(published().filter(kind=NewsKind.EVENT, starts_at__gte=now).order_by("starts_at", "id")[:limit])
+    events = published().filter(kind=NewsKind.EVENT, starts_at__gte=now).order_by("starts_at", "id")
+    return list(events if limit is None else events[:limit])
 
 
 def visible_item(user, pk):

@@ -16,8 +16,9 @@ Verified facts about the site:
   (valid 15 minutes, a new code can be requested after 60 seconds). Accounts created before this change sign in
   as before and can confirm their email voluntarily in "Edit profile".
 - "Campus news": the public home page shows up to three latest announcements and up to three upcoming events
-  (date, time in Asia/Almaty, place); past events are not listed. Students also see "Upcoming events" in their
-  cabinet. Only administrators create, publish and unpublish entries (menu "Administration" -> "Campus news");
+  (date, time in Asia/Almaty, place); past events are not listed. Students have the menu item "Campus news"
+  (/news/): all published announcements (newest first) and all upcoming events (nearest first). The student cabinet
+  shows a compact "Campus news" block with three latest announcements, three nearest events and a link to the feed. Only administrators create, publish and unpublish entries (menu "Administration" -> "Campus news");
   drafts and unpublished entries are not visible to anyone else.
 - Photo of the problem: the author of a request can attach one JPEG or PNG photo (up to 5 MB) on the request
   card ("Attach a photo"); a new photo replaces the current one. The photo is visible only to those who can see

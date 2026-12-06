@@ -3,6 +3,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: CampusService\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 21:53+0500\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1991,11 +1993,17 @@ msgstr "Вы получили это письмо, потому что вклю�
 msgid "[CampusService] Request %(number)s: %(status)s"
 msgstr "[CampusService] Заявка %(number)s: %(status)s"
 
-msgid "Upcoming events"
-msgstr "Ближайшие мероприятия"
-
 msgid "All news"
 msgstr "Все новости"
+
+msgid "Announcements"
+msgstr "Объявления"
+
+msgid "No announcements yet."
+msgstr "Объявлений пока нет."
+
+msgid "Upcoming events"
+msgstr "Ближайшие мероприятия"
 
 msgid "No upcoming events yet. New events will appear here."
 msgstr "Ближайших мероприятий пока нет. Новые появятся здесь."
@@ -2008,12 +2016,6 @@ msgstr "Это мероприятие уже прошло."
 
 msgid "Announcements and upcoming events of Nur University."
 msgstr "Объявления и ближайшие мероприятия университета «Нұр»."
-
-msgid "Announcements"
-msgstr "Объявления"
-
-msgid "No announcements yet."
-msgstr "Объявлений пока нет."
 
 msgid "No upcoming events yet."
 msgstr "Ближайших мероприятий пока нет."
