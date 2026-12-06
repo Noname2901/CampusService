@@ -2092,6 +2092,36 @@ msgstr "Тіркелген уақыты"
 msgid "Solution"
 msgstr "Шешім"
 
+msgid "Photo of the problem"
+msgstr "Ақаудың фотосуреті"
+
+#, python-format
+msgid "Photo of the problem in request %(number)s"
+msgstr "%(number)s өтініміндегі ақаудың фотосуреті"
+
+#, python-format
+msgid "Attached %(date)s"
+msgstr "Тіркелген уақыты: %(date)s"
+
+msgid "Replace the photo"
+msgstr "Фотосуретті ауыстыру"
+
+msgid "Attach a photo"
+msgstr "Фотосурет тіркеу"
+
+msgid "Choose a photo"
+msgstr "Фотосуретті таңдау"
+
+msgid "No file chosen"
+msgstr "Файл таңдалмады"
+
+#, python-format
+msgid "JPEG or PNG, up to %(mb)s MB. One photo per request: a new one replaces the current one."
+msgstr "JPEG не PNG, %(mb)s МБ-қа дейін. Бір өтінімге бір фотосурет: жаңасы бұрынғысын ауыстырады."
+
+msgid "Upload"
+msgstr "Жүктеу"
+
 msgid "Actions"
 msgstr "Әрекеттер"
 
@@ -2297,6 +2327,12 @@ msgstr "Аяқталуы"
 msgid "The end date cannot be earlier than the start date."
 msgstr "Аяқталу күні басталу күнінен бұрын болмауы керек."
 
+msgid "Choose a JPEG or PNG photo."
+msgstr "JPEG не PNG фотосуретін таңдаңыз."
+
+msgid "The file is empty."
+msgstr "Файл бос."
+
 msgid "New"
 msgstr "Жаңа"
 
@@ -2375,6 +2411,33 @@ msgstr "хабарлама"
 msgid "notifications"
 msgstr "хабарламалар"
 
+msgid "photo"
+msgstr "фотосурет"
+
+msgid "request photo"
+msgstr "өтінім фотосуреті"
+
+msgid "request photos"
+msgstr "өтінім фотосуреттері"
+
+msgid "The photo is larger than 5 MB."
+msgstr "Фотосурет 5 МБ-тан үлкен."
+
+msgid "The file is not a JPEG or PNG photo, or it is damaged."
+msgstr "Файл JPEG не PNG фотосуреті емес немесе бүлінген."
+
+msgid "Only JPEG and PNG photos are accepted."
+msgstr "Тек JPEG және PNG фотосуреттері қабылданады."
+
+msgid "The photo resolution is too high (more than 50 megapixels)."
+msgstr "Фотосуреттің ажыратымдылығы тым жоғары (50 мегапиксельден астам)."
+
+msgid "The photo could not be saved. Try again later."
+msgstr "Фотосуретті сақтау мүмкін болмады. Кейінірек қайталап көріңіз."
+
+msgid "A photo cannot be added to a closed request."
+msgstr "Жабылған өтінімге фотосурет тіркеуге болмайды."
+
 msgid "Choose an active classroom and category."
 msgstr "Белсенді аудитория мен санатты таңдаңыз."
 
@@ -2422,6 +2485,12 @@ msgstr "%(n)s сағ"
 #, python-format
 msgid "%(n)s d"
 msgstr "%(n)s күн"
+
+msgid "The photo is attached."
+msgstr "Фотосурет тіркелді."
+
+msgid "The photo was not attached. The request and the current photo have not changed."
+msgstr "Фотосурет тіркелмеді. Өтінім мен бұрынғы фотосурет өзгерген жоқ."
 
 msgid "The specialist is assigned."
 msgstr "Маман тағайындалды."

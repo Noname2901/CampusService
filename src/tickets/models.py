@@ -151,3 +151,35 @@ class Notification(models.Model):
         constraints = [
             models.UniqueConstraint(fields=["recipient", "event_id"], name="unique_notification_per_event"),
         ]
+
+
+def _photo_storage():
+    from .photos import photo_storage
+
+    return photo_storage()
+
+
+def _photo_upload_to(instance, filename):
+    from .photos import photo_upload_to
+
+    return photo_upload_to(instance, filename)
+
+
+class TicketPhoto(models.Model):
+    """CS-15: өтінімнің бір фотосуреті. Файл жабық қоймада, тікелей сілтемесі жоқ."""
+
+    ticket = models.OneToOneField(Ticket, on_delete=models.CASCADE, related_name="photo")
+    image = models.FileField(_("photo"), upload_to=_photo_upload_to, storage=_photo_storage, max_length=200)
+    content_type = models.CharField(max_length=20)
+    width = models.PositiveIntegerField()
+    height = models.PositiveIntegerField()
+    size = models.PositiveIntegerField()
+    uploaded_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+")
+    uploaded_at = models.DateTimeField()
+
+    class Meta:
+        verbose_name = _("request photo")
+        verbose_name_plural = _("request photos")
+
+    def __str__(self):
+        return f"{self.ticket.number}: {self.image.name}"

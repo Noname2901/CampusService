@@ -205,3 +205,13 @@ class ReportForm(forms.Form):
         if start and end and end < start:
             raise forms.ValidationError(_("The end date cannot be earlier than the start date."))
         return cleaned
+
+
+class PhotoForm(forms.Form):
+    """CS-15: бір фотосурет. Көлемі мен нақты форматы серверде тексеріледі (tickets.photos)."""
+
+    photo = forms.FileField(
+        label=_("Photo of the problem"),
+        error_messages={"required": _("Choose a JPEG or PNG photo."), "empty": _("The file is empty.")},
+        widget=forms.FileInput(attrs={"accept": "image/jpeg,image/png"}),
+    )

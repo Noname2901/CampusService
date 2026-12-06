@@ -4035,3 +4035,61 @@ a.chat-author {
 .ticket-table .overdue-badge {
   margin-top: 4px;
 }
+
+/* CS-15: өтінім фотосы */
+.ticket-photo {
+  margin: 0 0 16px;
+}
+
+.ticket-photo a {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.ticket-photo img {
+  display: block;
+  max-width: 100%;
+  max-height: 480px;
+  width: auto;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2, #f3f5fa);
+  object-fit: contain;
+}
+
+.ticket-photo figcaption {
+  margin-top: 6px;
+  font-size: 0.875rem;
+}
+
+.photo-form input[type="file"] {
+  max-width: 100%;
+}
+
+.photo-form-title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.photo-pick-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.photo-pick {
+  cursor: pointer;
+}
+
+.photo-input:focus-visible + .photo-pick-row .photo-pick {
+  outline: 3px solid var(--focus, #2563eb);
+  outline-offset: 2px;
+}
+
+.photo-file-name {
+  min-width: 0;
+  overflow-wrap: break-word;
+}

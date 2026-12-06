@@ -19,6 +19,9 @@ Verified facts about the site:
   (date, time in Asia/Almaty, place); past events are not listed. Students also see "Upcoming events" in their
   cabinet. Only administrators create, publish and unpublish entries (menu "Administration" -> "Campus news");
   drafts and unpublished entries are not visible to anyone else.
+- Photo of the problem: the author of a request can attach one JPEG or PNG photo (up to 5 MB) on the request
+  card ("Attach a photo"); a new photo replaces the current one. The photo is visible only to those who can see
+  the request (the author, IT specialists and administrators). A closed request cannot get a new photo.
 - Forgot your password: on the login page press "Forgot your password?" and enter the email. If the account has a
   confirmed email, a one-time link valid for 60 minutes is sent; the answer on the screen is the same for any
   email, and requests are limited. After the new password is saved, all old sessions end. An administrator can

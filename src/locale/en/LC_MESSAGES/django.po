@@ -2092,6 +2092,36 @@ msgstr "Created"
 msgid "Solution"
 msgstr "Solution"
 
+msgid "Photo of the problem"
+msgstr "Photo of the problem"
+
+#, python-format
+msgid "Photo of the problem in request %(number)s"
+msgstr "Photo of the problem in request %(number)s"
+
+#, python-format
+msgid "Attached %(date)s"
+msgstr "Attached %(date)s"
+
+msgid "Replace the photo"
+msgstr "Replace the photo"
+
+msgid "Attach a photo"
+msgstr "Attach a photo"
+
+msgid "Choose a photo"
+msgstr "Choose a photo"
+
+msgid "No file chosen"
+msgstr "No file chosen"
+
+#, python-format
+msgid "JPEG or PNG, up to %(mb)s MB. One photo per request: a new one replaces the current one."
+msgstr "JPEG or PNG, up to %(mb)s MB. One photo per request: a new one replaces the current one."
+
+msgid "Upload"
+msgstr "Upload"
+
 msgid "Actions"
 msgstr "Actions"
 
@@ -2297,6 +2327,12 @@ msgstr "To"
 msgid "The end date cannot be earlier than the start date."
 msgstr "The end date cannot be earlier than the start date."
 
+msgid "Choose a JPEG or PNG photo."
+msgstr "Choose a JPEG or PNG photo."
+
+msgid "The file is empty."
+msgstr "The file is empty."
+
 msgid "New"
 msgstr "New"
 
@@ -2375,6 +2411,33 @@ msgstr "notification"
 msgid "notifications"
 msgstr "notifications"
 
+msgid "photo"
+msgstr "photo"
+
+msgid "request photo"
+msgstr "request photo"
+
+msgid "request photos"
+msgstr "request photos"
+
+msgid "The photo is larger than 5 MB."
+msgstr "The photo is larger than 5 MB."
+
+msgid "The file is not a JPEG or PNG photo, or it is damaged."
+msgstr "The file is not a JPEG or PNG photo, or it is damaged."
+
+msgid "Only JPEG and PNG photos are accepted."
+msgstr "Only JPEG and PNG photos are accepted."
+
+msgid "The photo resolution is too high (more than 50 megapixels)."
+msgstr "The photo resolution is too high (more than 50 megapixels)."
+
+msgid "The photo could not be saved. Try again later."
+msgstr "The photo could not be saved. Try again later."
+
+msgid "A photo cannot be added to a closed request."
+msgstr "A photo cannot be added to a closed request."
+
 msgid "Choose an active classroom and category."
 msgstr "Choose an active classroom and category."
 
@@ -2422,6 +2485,12 @@ msgstr "%(n)s h"
 #, python-format
 msgid "%(n)s d"
 msgstr "%(n)s d"
+
+msgid "The photo is attached."
+msgstr "The photo is attached."
+
+msgid "The photo was not attached. The request and the current photo have not changed."
+msgstr "The photo was not attached. The request and the current photo have not changed."
 
 msgid "The specialist is assigned."
 msgstr "The specialist is assigned."

@@ -200,6 +200,28 @@ else:
 # Render-де диск уақытша: R2 бапталмаса, аватар жүктеу өшіріледі (файлдар келесі deploy-да жоғалмауы үшін).
 AVATARS_ENABLED = bool(AVATAR_S3_BUCKET) or not os.environ.get("RENDER")
 
+# ---------- Өтінім фотосуреттері (CS-15) ----------
+# Аватарлармен бір жабық R2 bucket, бөлек префикс (TICKET_PHOTO_S3_PREFIX). Файлға тікелей
+# сілтеме жоқ: сурет тек tickets.views.photo арқылы, өтінімді көру құқығы тексерілгеннен кейін беріледі.
+TICKET_PHOTO_S3_PREFIX = env("TICKET_PHOTO_S3_PREFIX", "ticket-photos")
+if AVATAR_S3_BUCKET:
+    STORAGES["ticket_photos"] = {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            **{k: v for k, v in STORAGES["avatars"]["OPTIONS"].items() if k != "object_parameters"},
+            "location": TICKET_PHOTO_S3_PREFIX,
+            # ContentType файл атауынан (.jpg / .png) анықталады.
+            "object_parameters": {"CacheControl": "private, max-age=0"},
+        },
+    }
+else:
+    STORAGES["ticket_photos"] = {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+        "OPTIONS": {"location": str(MEDIA_ROOT / "ticket-photos")},
+    }
+# Render-де R2 бапталмаса, жүктеу өшірулі (уақытша дискідегі файлдар deploy-да жоғалады).
+TICKET_PHOTOS_ENABLED = bool(AVATAR_S3_BUCKET) or not os.environ.get("RENDER")
+
 # ---------- «Бағдар» ИИ-көмекшісі (docs/adr/0005-bagdar-assistant.md) ----------
 # OpenAI-үйлесімді Chat Completions API: Ollama (…/v1), Groq, Gemini OpenAI endpoint т.б.
 # Кілт тек серверде. Модель бапталмаса не қолжетімсіз болса — кірістірілген кеңестер.
