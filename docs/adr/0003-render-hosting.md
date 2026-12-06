@@ -108,6 +108,20 @@ CI-да `manage.py check --deploy --fail-level WARNING` осы баптаула�
 | Әр PR мен `main` | GitHub Actions | `scripts/restore_drill.sh` (Docker Compose) және `tests/test_backup.py` |
 | Ай сайын, 1-жұмыс күні | Render | Уақытша `campusservice-restore-check` дерекқоры (Frankfurt, `0.1c-256mb`, 1 GB) → web service **Shell**: `python manage.py restore_check --target-url "<уақытша дерекқордың Internal Database URL>"` → нәтиже хаттамаға → уақытша дерекқор жойылады |
 
+### 06.12.2026: Render-де қалпына келтіру нәтижесі
+
+`campusservice-db-backup` 06.12.2026 күні Астана уақытымен 02:32-де `campusservice-20261205T213202Z.dump` көшірмесін R2-ге жазды (`backup: ok`). Сол күні көшірме Frankfurt аймағындағы бөлек `campusservice-restore-check` дерекқорына (PostgreSQL 16, Free) қалпына келтірілді.
+
+| Тексеру | Нәтиже |
+| --- | --- |
+| `restore_check` | `ok` |
+| Манифестпен салыстырылған кестелер | 32 |
+| Манифестпен салыстырылған жолдар | 584 |
+| Айырмашылықтар | `{}` |
+| Команданың өлшеген уақыты (`restore_seconds`) | 3,04 с |
+
+Уақытқа көшірмені сақтау орнынан алу, бақылау сомасын тексеру, қалпына келтіру және жол сандарын салыстыру кіреді. Сервисті басқа дерекқорға ауыстыру осы жаттығудың аясынан тыс.
+
 Web service-те R2-нің **тек оқуға** арналған кілті (Object Read only) бар: сайт бұзылса да, көшірмелерді өзгерту не жою мүмкін емес. Жазу кілті тек cron тапсырмасында.
 
 **Нұсқалар туралы ескерту.** Образдағы клиент — PostgreSQL 17 (Debian trixie), сервер — 16. `pg_restore` 17 скриптке `SET transaction_timeout` қосады; PostgreSQL 16 бұл параметрді білмейді. Сондықтан `restore_check` ескі серверге қалпына келтіргенде SQL скриптін `psql` арқылы орындайды және тек осы жолды тақырыптан алып тастайды. Бұл тексерілді.
