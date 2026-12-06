@@ -1,4 +1,4 @@
-"""CS-16: «Тағайындау кешікті» — 24 жұмыс сағаты, бекітілген жұмыс күнтізбесі бойынша.
+"""CS-16: «Тағайындау кешікті» — 8 жұмыс сағаты, бекітілген жұмыс күнтізбесі бойынша.
 
 Кесте: дс–жм 09:00–18:00, түскі үзіліс 13:00–14:00, Asia/Almaty. Ерекшеліктер — WorkCalendarDay.
 """
@@ -37,41 +37,40 @@ class WorkCalendarTests(TestCase):
         self.assertEqual(settings.TIME_ZONE, "Asia/Almaty")
         self.assertEqual(at(2026, 12, 7).utcoffset(), timedelta(hours=5))
 
-    def test_three_full_working_days(self):
-        # Дс 09:00 → Ср 18:00 (8 сағат × 3 күн).
-        self.assertEqual(self.deadline(at(2026, 12, 7, 9)), at(2026, 12, 9, 18))
+    def test_one_full_working_day(self):
+        self.assertEqual(self.deadline(at(2026, 12, 7, 9)), at(2026, 12, 7, 18))
 
     def test_lunch_break_is_not_counted(self):
         self.assertEqual(add_working_time(at(2026, 12, 7, 12), timedelta(hours=2)), at(2026, 12, 7, 15))
         self.assertEqual(working_time_between(at(2026, 12, 7, 12, 30), at(2026, 12, 7, 14, 30)), timedelta(hours=1))
 
-    def test_friday_evening_to_wednesday(self):
-        # Жм 17:00 → 1 сағ (жм) + 8 (дс) + 8 (сс) + 7 (ср) → Ср 17:00; сенбі мен жексенбі есепке кірмейді.
-        self.assertEqual(self.deadline(at(2026, 12, 4, 17)), at(2026, 12, 9, 17))
+    def test_friday_evening_to_monday(self):
+        # Жм 17:00 → 1 сағат (жм) + 7 сағат (дс); сенбі мен жексенбі есепке кірмейді.
+        self.assertEqual(self.deadline(at(2026, 12, 4, 17)), at(2026, 12, 7, 17))
 
     def test_night_and_weekend_submission_starts_on_monday_morning(self):
         for created in (at(2026, 12, 5, 22), at(2026, 12, 6, 3), at(2026, 12, 7, 7, 30)):
             with self.subTest(created=created):
-                self.assertEqual(self.deadline(created), at(2026, 12, 9, 18))
+                self.assertEqual(self.deadline(created), at(2026, 12, 7, 18))
 
     def test_submission_after_hours_starts_next_morning(self):
-        self.assertEqual(self.deadline(at(2026, 12, 7, 19)), at(2026, 12, 10, 18))
+        self.assertEqual(self.deadline(at(2026, 12, 7, 19)), at(2026, 12, 8, 18))
 
     def test_holiday_is_skipped(self):
         # 16 желтоқсан (ср) — Тәуелсіздік күні.
-        self.assertEqual(self.deadline(at(2026, 12, 14, 9)), at(2026, 12, 17, 18))
+        self.assertEqual(self.deadline(at(2026, 12, 15, 10)), at(2026, 12, 17, 10))
 
     def test_nauryz_and_transferred_days_off_2026(self):
         # 23 наурыз — мереке, 24 және 25 наурыз — ауыстырылған демалыс (ресми күнтізбе 2026).
-        self.assertEqual(self.deadline(at(2026, 3, 20, 9)), at(2026, 3, 27, 18))
+        self.assertEqual(self.deadline(at(2026, 3, 20, 10)), at(2026, 3, 26, 10))
 
     def test_working_saturday_counts(self):
         WorkCalendarDay.objects.create(date=date(2026, 12, 12), kind=CalendarDayKind.WORKDAY, name="Жұмыс сенбісі")
-        self.assertEqual(self.deadline(at(2026, 12, 11, 9)), at(2026, 12, 14, 18))
+        self.assertEqual(self.deadline(at(2026, 12, 11, 10)), at(2026, 12, 12, 10))
 
     def test_manual_day_off_counts(self):
         WorkCalendarDay.objects.create(date=date(2026, 12, 8), name="Қолмен енгізілген демалыс")
-        self.assertEqual(self.deadline(at(2026, 12, 7, 9)), at(2026, 12, 10, 18))
+        self.assertEqual(self.deadline(at(2026, 12, 7, 10)), at(2026, 12, 9, 10))
 
     def test_between_matches_deadline(self):
         for start in (at(2026, 12, 4, 17), at(2026, 3, 20, 11, 15), at(2026, 12, 14, 13, 30)):
@@ -80,7 +79,7 @@ class WorkCalendarTests(TestCase):
 
 
 class SeededCalendarTests(TestCase):
-    """Миграциядағы күндер: 2026 — ресми күнтізбе, 2027 — тек заңдағы күндер."""
+    """Миграцияда бекітілген 2026 және 2027 жылдардағы ерекше күндер."""
 
     def days(self, year):
         return set(WorkCalendarDay.objects.filter(date__year=year).values_list("date", flat=True))
@@ -108,17 +107,23 @@ class SeededCalendarTests(TestCase):
         self.assertFalse(WorkCalendarDay.objects.exclude(kind=CalendarDayKind.DAY_OFF).exists())
 
     def test_2027_calendar_in_working_hours(self):
-        deadline = lambda start: add_working_time(start, ASSIGNMENT_LIMIT)
-        # 7 қаңтар (бс) — Рождество: ср 8 + жм 8 + дс 8.
-        self.assertEqual(deadline(at(2027, 1, 6, 9)), at(2027, 1, 11, 18))
-        # 1 қаңтар (жм) мереке, 4 қаңтар (дс) — ауыстырылған демалыс.
-        self.assertEqual(deadline(at(2026, 12, 31, 9)), at(2027, 1, 6, 18))
-        # 3 мамыр (дс) — ауыстырылған демалыс, 7 мамыр (жм) — мереке.
-        self.assertEqual(deadline(at(2027, 4, 30, 9)), at(2027, 5, 5, 18))
-        # 10 мамыр (дс) — ауыстырылған демалыс.
-        self.assertEqual(deadline(at(2027, 5, 6, 9)), at(2027, 5, 12, 18))
-        # Құрбан айт жексенбіге түседі, ауыстыру жоқ: 17 мамыр (дс) жұмыс күні.
-        self.assertEqual(deadline(at(2027, 5, 14, 9)), at(2027, 5, 18, 18))
+        cases = (
+            # 7 қаңтар (бс) — Рождество.
+            (at(2027, 1, 6, 10), at(2027, 1, 8, 10)),
+            # 1 қаңтар (жм) — мереке, 4 қаңтар (дс) — ауыстырылған демалыс.
+            (at(2026, 12, 31, 10), at(2027, 1, 5, 10)),
+            # 24 наурыз (ср) — ауыстырылған демалыс.
+            (at(2027, 3, 19, 10), at(2027, 3, 25, 10)),
+            # 3 мамыр (дс) — ауыстырылған демалыс.
+            (at(2027, 4, 30, 10), at(2027, 5, 4, 10)),
+            # 7 мамыр (жм) — мереке, 10 мамыр (дс) — ауыстырылған демалыс.
+            (at(2027, 5, 6, 10), at(2027, 5, 11, 10)),
+            # Құрбан айт жексенбіге түседі, 17 мамыр (дс) жұмыс күні.
+            (at(2027, 5, 14, 10), at(2027, 5, 17, 10)),
+        )
+        for created, expected in cases:
+            with self.subTest(created=created):
+                self.assertEqual(add_working_time(created, ASSIGNMENT_LIMIT), expected)
 
     def test_admin_group_can_edit_calendar(self):
         admin = make_user(Role.ADMIN, email="cal-admin@nur.example")
@@ -136,7 +141,7 @@ class SeededCalendarTests(TestCase):
 
 class QueueBadgeTests(TestCase):
     CREATED = at(2026, 12, 7, 9)       # дүйсенбі
-    BOUNDARY = at(2026, 12, 9, 18)     # дәл 24 жұмыс сағаты
+    BOUNDARY = at(2026, 12, 7, 18)     # дәл 8 жұмыс сағаты
 
     def setUp(self):
         self.admin = make_user(Role.ADMIN)
@@ -154,25 +159,24 @@ class QueueBadgeTests(TestCase):
         with mock.patch("tickets.overdue.timezone.now", return_value=now):
             return self.client.get(url or reverse("queue"))
 
-    def test_boundary_exactly_24_working_hours(self):
+    def test_boundary_exactly_8_working_hours(self):
         self.assertEqual(assignment_deadline(self.ticket), self.BOUNDARY)
         self.assertNotContains(self.queue(self.BOUNDARY - timedelta(seconds=1)), BADGE)
         self.assertContains(self.queue(self.BOUNDARY), BADGE)
         self.assertContains(self.queue(self.BOUNDARY + timedelta(days=1)), BADGE)
 
     def test_nights_and_weekend_do_not_count(self):
-        # Жм 17:00 тіркелген өтінім: дс кешке әлі 17 жұмыс сағаты ғана.
         Ticket.objects.filter(pk=self.ticket.pk).update(created_at=at(2026, 12, 4, 17))
-        self.assertNotContains(self.queue(at(2026, 12, 8, 23, 59)), BADGE)
-        self.assertNotContains(self.queue(at(2026, 12, 9, 16, 59)), BADGE)
-        self.assertContains(self.queue(at(2026, 12, 9, 17)), BADGE)
+        self.assertNotContains(self.queue(at(2026, 12, 6, 23, 59)), BADGE)
+        self.assertNotContains(self.queue(at(2026, 12, 7, 16, 59)), BADGE)
+        self.assertContains(self.queue(at(2026, 12, 7, 17)), BADGE)
 
     def test_holiday_does_not_count(self):
-        Ticket.objects.filter(pk=self.ticket.pk).update(created_at=at(2026, 12, 14, 9))
-        # 16 желтоқсан — мереке: ср кешке әлі 16 сағат.
+        Ticket.objects.filter(pk=self.ticket.pk).update(created_at=at(2026, 12, 15, 10))
+        # 16 желтоқсан — мереке, сейсенбіден кейін 1 жұмыс сағаты қалады.
         self.assertNotContains(self.queue(at(2026, 12, 16, 18)), BADGE)
-        self.assertNotContains(self.queue(at(2026, 12, 17, 17, 59)), BADGE)
-        self.assertContains(self.queue(at(2026, 12, 17, 18)), BADGE)
+        self.assertNotContains(self.queue(at(2026, 12, 17, 9, 59)), BADGE)
+        self.assertContains(self.queue(at(2026, 12, 17, 10)), BADGE)
 
     def test_badge_disappears_after_assignment_and_returns_if_removed(self):
         late = self.BOUNDARY + timedelta(hours=1)
