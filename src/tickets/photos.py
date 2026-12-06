@@ -13,7 +13,7 @@ from django.conf import settings
 from django.core.exceptions import PermissionDenied
 from django.core.files.base import ContentFile
 from django.core.files.storage import storages
-from django.db import transaction
+from django.db import DatabaseError, transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -148,7 +148,10 @@ def attach_photo(ticket, user, upload):
         raise PhotoError(NOT_SAVED) from None
     try:
         with transaction.atomic():
-            Ticket.objects.select_for_update().get(pk=ticket.pk)
+            # Файл жүктелген кезде өтінімді жауып үлгеруі мүмкін: мәртебені құлыпталған жаңа жазбадан қайта тексереміз.
+            locked = Ticket.objects.select_for_update().only("status").get(pk=ticket.pk)
+            if locked.status == Status.CLOSED:
+                raise PhotoError(CLOSED)
             old = TicketPhoto.objects.filter(ticket=ticket).first()
             old_name = old.image.name if old else None
             TicketPhoto.objects.update_or_create(ticket=ticket, defaults={
@@ -157,7 +160,15 @@ def attach_photo(ticket, user, upload):
             })
             if old_name:
                 transaction.on_commit(lambda: _delete_quietly(old_name))
-    except Exception:
+    except PhotoError:
+        _delete_quietly(name)
+        raise
+    except DatabaseError:
+        # Транзакция кері қайтарылды: бұрынғы фото жазбасы мен файлы орнында, жаңа файл жойылады.
+        logger.exception("Ticket photo record failed for ticket %s", ticket.pk)
+        _delete_quietly(name)
+        raise PhotoError(NOT_SAVED) from None
+    except BaseException:
         _delete_quietly(name)
         raise
     return get_photo(ticket)

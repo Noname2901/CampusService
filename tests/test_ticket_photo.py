@@ -11,6 +11,7 @@ from unittest import mock
 
 from django.conf import settings
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.db import DatabaseError
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from PIL import Image
@@ -234,12 +235,44 @@ class FailureKeepsDataTests(PhotoTestCase):
         self.assertIn(str(photos.NOT_SAVED), response.context["photo_form"].errors["photo"])
         self.assert_unchanged(before)
 
-    def test_database_failure_removes_new_file(self):
+    def test_database_failure_shows_error_on_card(self):
         before = self.snapshot()
-        with mock.patch.object(TicketPhoto.objects, "update_or_create", side_effect=RuntimeError("db")):
-            with self.assertRaises(RuntimeError):
-                photos.attach_photo(self.ticket, self.author, upload("x.jpg", image_bytes("JPEG")))
-        self.assert_unchanged(before)
+        for lang, summary, error in (
+            ("kk", "Фотосурет тіркелмеді. Өтінім мен бұрынғы фотосурет өзгерген жоқ.",
+             "Фотосуретті сақтау мүмкін болмады. Кейінірек қайталап көріңіз."),
+            ("ru", "Фото не прикреплено. Заявка и текущее фото не изменились.", "Не удалось сохранить фото. Попробуйте позже."),
+            ("en", "The photo was not attached. The request and the current photo have not changed.",
+             "The photo could not be saved. Try again later."),
+        ):
+            with self.subTest(lang=lang):
+                with mock.patch.object(TicketPhoto.objects, "update_or_create", side_effect=DatabaseError("db")):
+                    response = self.post(upload("new.jpg", image_bytes("JPEG", color=(200, 10, 10))), lang=lang)
+                self.assertEqual(response.status_code, 400)
+                self.assertTemplateUsed(response, "tickets/detail.html")
+                self.assertContains(response, summary, status_code=400)
+                self.assertContains(response, error, status_code=400)
+                self.assertContains(response, self.photo_url(), status_code=400)  # бұрынғы фото карточкада
+                self.assert_unchanged(before)  # жаңа файл қоймадан жойылды
+
+    def test_request_closed_during_upload_is_rejected(self):
+        """Мәртебе файлды өңдеу кезінде өзгерді: құлыптан кейінгі тексеру жүктеуді тоқтатады."""
+        before = self.snapshot()
+        process = photos.process_photo
+
+        def close_meanwhile(file):
+            result = process(file)
+            Ticket.objects.filter(pk=self.ticket.pk).update(status=Status.CLOSED)
+            return result
+
+        with mock.patch.object(photos, "process_photo", side_effect=close_meanwhile):
+            response = self.post(upload("late.jpg", image_bytes("JPEG", color=(200, 10, 10))))
+        self.assertEqual(response.status_code, 400)
+        self.assertIn(str(photos.CLOSED), response.context["photo_form"].errors["photo"])
+        self.assertNotContains(response, f'action="{reverse("ticket_photo_upload", args=[self.ticket.pk])}"', status_code=400)
+        self.assertEqual(self.snapshot(), (Status.CLOSED,) + before[1:])
+        photo = TicketPhoto.objects.get(ticket=self.ticket)
+        self.assertEqual((photo.pk, photo.image.name), (self.saved.pk, self.saved.image.name))
+        self.assertEqual(self.stored_files(), [self.saved.image.name])  # жаңа файл жойылды
 
     def test_errors_in_three_languages(self):
         for lang, summary, error in (

@@ -198,6 +198,7 @@ def photo_upload(request, pk):
             photos.attach_photo(ticket, request.user, form.cleaned_data["photo"])
         except photos.PhotoError as error:
             form.add_error("photo", str(error))
+            ticket.refresh_from_db()  # өтінімді осы аралықта жауып үлгеруі мүмкін
         else:
             messages.success(request, _("The photo is attached."))
             return redirect(f"{reverse('ticket_detail', args=[ticket.pk])}#photo")
