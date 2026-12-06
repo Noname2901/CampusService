@@ -102,6 +102,21 @@
     {% endif %}
   </section>
 
+  {% if target.profile.status == "active" %}
+  <section class="panel" aria-labelledby="reset-title">
+    <header class="panel-head"><h2 id="reset-title">{% translate "Password" %}</h2></header>
+    {% if target.profile.email_verified %}
+      <form method="post" action="{% url 'account_password_reset' target.pk %}" class="user-action-form">
+        {% csrf_token %}
+        <p class="field-help">{% blocktranslate with minutes=reset_minutes %}A one-time link to set a new password is sent to the owner's confirmed email. It is valid for {{ minutes }} minutes; you do not see the link. The action is recorded in the audit log.{% endblocktranslate %}</p>
+        <button class="btn btn-secondary" type="submit">{% translate "Send a password reset link" %}</button>
+      </form>
+    {% else %}
+      <p class="field-help">{% translate "The owner's email is not confirmed, so a reset link cannot be sent. The owner can confirm the email in the profile." %}</p>
+    {% endif %}
+  </section>
+  {% endif %}
+
   {% if target.profile.status != "closed" %}
   <section class="panel panel-danger" aria-labelledby="close-title">
     <header class="panel-head"><h2 id="close-title">{% translate "Close the account" %}</h2></header>

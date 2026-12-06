@@ -136,6 +136,7 @@ class AccountActionKind(models.TextChoices):
     BLOCK = "block", _("Blocked")
     UNBLOCK = "unblock", _("Unblocked")
     CLOSE = "close", _("Closed")
+    PASSWORD_RESET = "pwd_reset", _("Password reset link sent")
 
 
 class AccountAction(models.Model):

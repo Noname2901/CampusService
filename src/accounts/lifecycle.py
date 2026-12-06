@@ -183,3 +183,19 @@ def reassign_all(target, new_specialist, actor):
         moved += 1
     return moved
 
+
+
+@transaction.atomic
+def send_password_reset(target, actor, language=""):
+    """Әкімші иесіне құпиясөзді қалпына келтіру сілтемесін жібереді (тек расталған email-ге) және аудитке жазады.
+
+    Әкімші сілтемені көрмейді: ол тек outbox арқылы иесінің поштасына кетеді.
+    """
+    from .password_reset import eligible, queue_link
+
+    check_manageable(actor, target)
+    if not eligible(target):
+        raise AccountActionError(_("A reset link can be sent only to an active account with a confirmed email."))
+    queue_link(target, language, by_admin=True)
+    _audit(target, actor, AccountActionKind.PASSWORD_RESET)
+    return target

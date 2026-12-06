@@ -126,6 +126,68 @@ class RegistrationForm(forms.Form):
         )
 
 
+def _password_messages(error):
+    messages = []
+    for item in error.error_list:
+        message = PASSWORD_MESSAGES.get(item.code)
+        if message is not None and message not in messages:
+            messages.append(message)
+    return messages or [_("This password is not allowed.")]
+
+
+class PasswordResetRequestForm(forms.Form):
+    """«Құпиясөзді ұмыттыңыз ба?»: тек email. Аккаунттың бар-жоғы ашылмайды."""
+
+    email = forms.EmailField(
+        label=_("Email"),
+        max_length=254,
+        error_messages={"required": REQUIRED, "invalid": _("Enter a valid email address.")},
+        widget=forms.EmailInput(attrs={"autocomplete": "email", "inputmode": "email", "autofocus": True}),
+    )
+
+
+class NewPasswordForm(forms.Form):
+    """Жаңа құпиясөз (сілтеме арқылы). PasswordResetConfirmView form_class(user, data) интерфейсі."""
+
+    new_password1 = forms.CharField(
+        label=_("New password"),
+        strip=False,
+        error_messages={"required": REQUIRED},
+        help_text=_("At least 8 characters, not only digits."),
+        widget=forms.PasswordInput(attrs={"autocomplete": "new-password", "autofocus": True}),
+    )
+    new_password2 = forms.CharField(
+        label=_("Repeat the password"),
+        strip=False,
+        error_messages={"required": REQUIRED},
+        widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}),
+    )
+
+    def __init__(self, user, *args, **kwargs):
+        self.user = user
+        super().__init__(*args, **kwargs)
+
+    def clean(self):
+        cleaned = super().clean()
+        password1 = cleaned.get("new_password1")
+        password2 = cleaned.get("new_password2")
+        if password1 and password2 and password1 != password2:
+            self.add_error("new_password2", ValidationError(_("The passwords do not match.")))
+            return cleaned
+        if password1:
+            try:
+                password_validation.validate_password(password1, self.user)
+            except ValidationError as error:
+                self.add_error("new_password1", ValidationError(_password_messages(error)))
+        return cleaned
+
+    def save(self, commit=True):
+        self.user.set_password(self.cleaned_data["new_password1"])
+        if commit:
+            self.user.save(update_fields=["password"])
+        return self.user
+
+
 class RoleForm(forms.Form):
     role = forms.ChoiceField(
         label=_("Role"), choices=Role.choices, error_messages={"required": REQUIRED}

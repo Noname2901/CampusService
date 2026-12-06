@@ -249,6 +249,7 @@ def user_detail(request, user_id, close_form=None, block_form=None, status=200):
             "close_form": close_form or CloseAccountForm(),
             "account_actions": AccountAction.objects.filter(user=target).select_related("actor")[:50],
             "role_changes": RoleChange.objects.filter(user=target).select_related("changed_by")[:50],
+            "reset_minutes": settings.PASSWORD_RESET_TIMEOUT // 60,
         },
         status=status,
     )
@@ -476,3 +477,83 @@ def avatar(request, user_id):
     response["X-Content-Type-Options"] = "nosniff"
     response["Content-Security-Policy"] = "default-src 'none'"
     return response
+
+
+# ---------- Құпиясөзді қалпына келтіру ----------
+
+RESET_SENT = gettext_lazy(
+    "If an account with a confirmed email exists for this address, we have sent a link to set a new password. "
+    "Check your inbox and the Spam folder."
+)
+
+
+@require_http_methods(["GET", "POST"])
+def password_reset_request(request):
+    """«Құпиясөзді ұмыттыңыз ба?». Кез келген email үшін жауап бірдей; жиілігі шектеулі."""
+    from . import password_reset
+    from .forms import PasswordResetRequestForm
+
+    form = PasswordResetRequestForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        password_reset.request_link(
+            form.cleaned_data["email"], throttle.client_ip(request), get_language() or settings.LANGUAGE_CODE
+        )
+        return redirect("password_reset_sent")
+    return render(request, "accounts/password_reset_request.html", {"form": form}, status=400 if form.errors else 200)
+
+
+def password_reset_sent(request):
+    return render(
+        request,
+        "accounts/password_reset_sent.html",
+        {"message": RESET_SENT, "minutes": settings.PASSWORD_RESET_TIMEOUT // 60},
+    )
+
+
+class PasswordResetConfirmView(auth_views.PasswordResetConfirmView):
+    """Сілтеме бойынша жаңа құпиясөз. Токен URL-ден сессияға ауыстырылады (Referer арқылы ағып кетпейді)."""
+
+    template_name = "accounts/password_reset_confirm.html"
+    post_reset_login = False
+
+    def get_form_class(self):
+        from .forms import NewPasswordForm
+
+        return NewPasswordForm
+
+    def get_success_url(self):
+        return reverse("password_reset_complete")
+
+    def get_user(self, uidb64):
+        from .password_reset import eligible
+
+        user = super().get_user(uidb64)
+        # Бұғатталған, жабылған не email-і расталмаған аккаунттың ескі сілтемесі жарамсыз.
+        return user if eligible(user) else None
+
+    def form_valid(self, form):
+        from . import lifecycle
+
+        response = super().form_valid(form)
+        # Барлық ескі сессиялар аяқталады (құпиясөз хэші де ауысқандықтан, қалғандары да жарамсыз).
+        lifecycle.revoke_sessions(form.user)
+        throttle.register_success(form.user.email, throttle.client_ip(self.request))
+        return response
+
+
+def password_reset_complete(request):
+    return render(request, "accounts/password_reset_complete.html")
+
+
+@require_POST
+@role_required(Role.ADMIN)
+def account_password_reset(request, user_id):
+    """«Басқару» → пайдаланушы: иесіне сілтеме жіберу (аудитке жазылады)."""
+    from . import lifecycle
+
+    return _manage(
+        request,
+        user_id,
+        lambda t: lifecycle.send_password_reset(t, request.user),
+        _("A link to set a new password is sent to the owner's confirmed email."),
+    )

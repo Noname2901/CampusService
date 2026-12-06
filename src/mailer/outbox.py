@@ -28,9 +28,9 @@ RETRY_DELAYS = [timedelta(minutes=1), timedelta(minutes=5), timedelta(minutes=15
 LOCK_TIME = timedelta(minutes=5)
 TICKET_LANGUAGES = ("kk", "ru", "en")
 # Жеке хаттар тек алушының тілінде (өтінім хаттары — үш тілде).
-PERSONAL_KINDS = (MessageKind.DEADLINE_REMINDER, MessageKind.EMAIL_CODE, MessageKind.TICKET_STATUS)
+PERSONAL_KINDS = (MessageKind.DEADLINE_REMINDER, MessageKind.EMAIL_CODE, MessageKind.TICKET_STATUS, MessageKind.PASSWORD_RESET)
 # Құпия мәтіні бар хаттар: соңғы күйге жеткенде payload тазаланады (растау коды дерекқорда қалмайды).
-SECRET_KINDS = (MessageKind.EMAIL_CODE,)
+SECRET_KINDS = (MessageKind.EMAIL_CODE, MessageKind.PASSWORD_RESET)
 
 
 # ---------- Кезекке қою ----------
@@ -75,7 +75,10 @@ def cancel_pending(**filters):
 
 def render_message(message):
     """(тақырып, мәтін). Өтінім хаттары үш тілде, дедлайн еске салғышы — иесінің тілінде."""
-    if message.kind in PERSONAL_KINDS:
+    if message.kind == MessageKind.PASSWORD_RESET and not message.language:
+        # Әкімші жіберген сілтеме: иесінің тілі белгісіз — хат үш тілде.
+        languages = list(TICKET_LANGUAGES)
+    elif message.kind in PERSONAL_KINDS:
         languages = [message.language or settings.LANGUAGE_CODE]
     else:
         languages = list(TICKET_LANGUAGES)
