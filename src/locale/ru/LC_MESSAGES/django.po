@@ -156,7 +156,6 @@ msgstr "аватар"
 msgid "email verified at"
 msgstr "email подтверждён"
 
-#| msgid "All statuses"
 msgid "status emails"
 msgstr "письма о статусе"
 
@@ -569,6 +568,19 @@ msgstr "сообщение чата"
 msgid "chat messages"
 msgstr "сообщения чата"
 
+msgid "rules version"
+msgstr "версия правил"
+
+#| msgid "Accepted"
+msgid "accepted at"
+msgstr "время принятия"
+
+msgid "rules acceptance"
+msgstr "принятие правил"
+
+msgid "rules acceptances"
+msgstr "принятия правил"
+
 msgid "message report"
 msgstr "жалоба на сообщение"
 
@@ -591,7 +603,7 @@ msgid "Pending"
 msgstr "В очереди"
 
 msgid "Accepted"
-msgstr "Принята"
+msgstr "Приняты"
 
 msgid "Declined"
 msgstr "Отклонена"
@@ -601,6 +613,37 @@ msgstr "запрос в друзья"
 
 msgid "friend requests"
 msgstr "запросы в друзья"
+
+msgid "Be respectful"
+msgstr "Общайтесь уважительно"
+
+msgid "Write politely to everyone. Criticise ideas, not people. No insults, threats or hate speech."
+msgstr "Пишите всем вежливо. Критикуйте идеи, а не людей. Оскорбления, угрозы и язык вражды запрещены."
+
+msgid "No spam"
+msgstr "Без спама"
+
+msgid "Do not post advertising, repeated or meaningless messages, chain letters or links to suspicious sites."
+msgstr "Не публикуйте рекламу, повторяющиеся или бессмысленные сообщения, «письма счастья» и ссылки на подозрительные сайты."
+
+msgid "No bullying"
+msgstr "Без травли"
+
+msgid "Do not mock, humiliate or pressure other students, and do not encourage others to do so."
+msgstr "Не высмеивайте, не унижайте и не давите на других студентов и не подталкивайте к этому других."
+
+msgid "No personal data of others"
+msgstr "Без чужих личных данных"
+
+msgid "Do not publish other people's phone numbers, addresses, photos, documents or passwords without their consent."
+msgstr "Не публикуйте чужие телефоны, адреса, фото, документы или пароли без согласия их владельцев."
+
+#| msgid "Reported messages"
+msgid "Report a message"
+msgstr "Пожаловаться на сообщение"
+
+msgid "If a message breaks these rules, use “Complain” under it. The administrator reviews reports and can hide the message."
+msgstr "Если сообщение нарушает правила, нажмите «Пожаловаться» под ним. Администратор рассматривает жалобы и может скрыть сообщение."
 
 msgid "You cannot report your own message."
 msgstr "Нельзя пожаловаться на своё сообщение."
@@ -616,6 +659,9 @@ msgstr "Между вами уже есть открытый запрос в д�
 
 msgid "This friend request has already been answered."
 msgstr "На этот запрос уже ответили."
+
+msgid "Accept the community rules to write in the chat."
+msgstr "Чтобы писать в чат, примите правила сообщества."
 
 msgid "Thank you. The administrator will review the message."
 msgstr "Спасибо. Администратор проверит сообщение."
@@ -758,7 +804,6 @@ msgstr "Напоминание о дедлайне"
 msgid "Email confirmation code"
 msgstr "Код подтверждения email"
 
-#| msgid "Status changed"
 msgid "Request status changed"
 msgstr "Статус заявки изменён"
 
@@ -961,7 +1006,6 @@ msgstr "Не подтверждён"
 msgid "Optional: confirm that this address is yours with a code from an email."
 msgstr "Необязательно: подтвердите, что этот адрес ваш, кодом из письма."
 
-#| msgid "notifications"
 msgid "Email notifications"
 msgstr "Уведомления по email"
 
@@ -1280,6 +1324,10 @@ msgstr "Корпус %(code)s, этаж %(number)s"
 msgid "One room for all Nur University students. Only nicknames or first and last names are shown. Be respectful: any message can be reported to the administrator."
 msgstr "Одна комната для всех студентов университета «Нұр». Показываются только никнейм или имя и фамилия. Будьте вежливы: на любое сообщение можно пожаловаться администратору."
 
+#| msgid "Comments"
+msgid "Community rules"
+msgstr "Правила сообщества"
+
 msgid "Students"
 msgstr "Студенты"
 
@@ -1384,6 +1432,27 @@ msgstr "Добавить в друзья"
 
 msgid "Friendship does not affect access to the student chat."
 msgstr "Дружба не влияет на доступ к студенческому чату."
+
+msgid "The student chat is a shared space for all Nur University students. Please read the rules before you join."
+msgstr "Чат студентов — общее пространство для всех студентов университета «Нұр». Прочитайте правила, прежде чем присоединиться."
+
+msgid "Rules"
+msgstr "Правила"
+
+msgid "The administrator can hide messages that break the rules."
+msgstr "Администратор может скрыть сообщения, нарушающие правила."
+
+#, python-format
+msgid "Rules version %(version)s."
+msgstr "Версия правил: %(version)s."
+
+#| msgid "Open the request"
+msgid "Open the chat"
+msgstr "Открыть чат"
+
+#| msgid "Report the problem"
+msgid "Accept the rules"
+msgstr "Принять правила"
 
 msgid "Find a student by name or nickname and open their profile to send a friend request."
 msgstr "Найдите студента по имени или никнейму и откройте профиль, чтобы отправить запрос в друзья."
@@ -1717,14 +1786,14 @@ msgstr "Описание"
 msgid "[CampusService] New request %(number)s — %(room)s"
 msgstr "[CampusService] Новая заявка %(number)s — %(room)s"
 
-#| msgid "Request %(number)s is registered. Status: %(status)s."
+#, python-format
 msgid "The status of your request %(number)s has changed: %(status)s."
 msgstr "Статус вашей заявки %(number)s изменился: %(status)s."
 
 msgid "You receive this email because you turned on status emails in your profile. You can turn them off there."
 msgstr "Вы получили это письмо, потому что включили письма о статусе в профиле. Отключить их можно там же."
 
-#| msgid "[CampusService] New request %(number)s — %(room)s"
+#, python-format
 msgid "[CampusService] Request %(number)s: %(status)s"
 msgstr "[CampusService] Заявка %(number)s: %(status)s"
 

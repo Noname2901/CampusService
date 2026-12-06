@@ -40,6 +40,10 @@ Verified facts about the site:
   The sign-in email and the role do not change there. Students can be found by name or nickname.
 - Friends: on another student's profile you can send a friend request; the recipient accepts or declines
   it in "Profile and friends". Friendship does not affect access to the chat.
+- Before the first entry to the student chat, a student reads the "Community rules" page (respectful
+  communication, no spam, no bullying, no publishing other people's personal data, how to report a message)
+  and presses "Accept the rules"; then the chat opens. The rules version and time of acceptance are saved.
+  When the rules change, students accept the new version at their next entry.
 - "Safety and support" (/safety/, open without signing in; link in the footer and in the "Help" menu) lists
   the emergency numbers of Kazakhstan checked on gov.kz: 112 unified emergency dispatch service, 102 police,
   101 firefighting service, 103 emergency medical care, 104 gas emergency service, 150 psychological
