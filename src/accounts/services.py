@@ -13,6 +13,9 @@ DIRECTORY_PERMISSIONS = [
     ("campus", action, model)
     for model in ("building", "room", "workstation", "equipment", "issuecategory")
     for action in ("add", "change", "view")
+] + [
+    # CS-16: мерекелер мен ауыстырулар жыл сайын енгізіледі, қате жазба жойылады.
+    ("campus", action, "workcalendarday") for action in ("add", "change", "view", "delete")
 ] + [("accounts", "view", "rolechange"), ("mailer", "view", "outboxmessage"), ("mailer", "view", "deliveryattempt"), ("community", "view", "moderationlog"), ("accounts", "view", "accountaction")]
 
 

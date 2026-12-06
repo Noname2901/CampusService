@@ -560,6 +560,27 @@ msgstr "ақау санаты"
 msgid "issue categories"
 msgstr "ақау санаттары"
 
+msgid "Day off (holiday or transferred day off)"
+msgstr "Демалыс күні (мереке не ауыстырылған демалыс)"
+
+msgid "Working day (transferred working day)"
+msgstr "Жұмыс күні (ауыстырылған жұмыс күні)"
+
+msgid "date"
+msgstr "күні"
+
+msgid "name"
+msgstr "атауы"
+
+msgid "source"
+msgstr "дереккөзі"
+
+msgid "work calendar exception"
+msgstr "жұмыс күнтізбесінің ерекше күні"
+
+msgid "work calendar exceptions"
+msgstr "жұмыс күнтізбесінің ерекше күндері"
+
 msgid "Scan to report a problem in this classroom"
 msgstr "Осы аудиториядағы ақау туралы хабарлау үшін сканерлеңіз"
 
@@ -857,6 +878,9 @@ msgstr "жіберу әрекеттері"
 msgid "Campus news"
 msgstr "Кампус жаңалықтары"
 
+msgid "Original language"
+msgstr "Түпнұсқа тілі"
+
 msgid "Text"
 msgstr "Мәтін"
 
@@ -910,6 +934,9 @@ msgstr "жаңалық"
 
 msgid "news items"
 msgstr "жаңалықтар"
+
+msgid "Automatic translation is unavailable. The original text is visible on the site."
+msgstr "Автоматты аударма қолжетімсіз. Сайтта түпнұсқа мәтін көрсетіледі."
 
 msgid "The entry is published."
 msgstr "Жазба жарияланды."
@@ -1582,7 +1609,6 @@ msgstr "Ережені бұзған хабарламаларды әкімші ж
 msgid "Rules version %(version)s."
 msgstr "Ережелер нұсқасы: %(version)s."
 
-#| msgid "rules acceptance"
 msgid "Rules accepted"
 msgstr "Ережелер қабылданған"
 
@@ -2150,6 +2176,12 @@ msgstr "Оқылмаған"
 msgid "No notifications yet."
 msgstr "Хабарлама әлі жоқ."
 
+msgid "No specialist has been assigned within 24 working hours."
+msgstr "24 жұмыс сағаты ішінде маман тағайындалмады."
+
+msgid "Assignment overdue"
+msgstr "Тағайындау кешікті"
+
 msgid "The oldest new requests are shown first."
 msgstr "Алдымен ең ескі жаңа өтінімдер көрсетіледі."
 
@@ -2408,11 +2440,3 @@ msgstr "Өтінім қайта жұмысқа қайтарылды."
 
 msgid "The comment is added."
 msgstr "Түсініктеме қосылды."
-
-#: src/news/forms.py:20
-msgid "Original language"
-msgstr "Түпнұсқа тілі"
-
-#: src/news/views.py:41
-msgid "Automatic translation is unavailable. The original text is visible on the site."
-msgstr "Автоматты аударма қолжетімсіз. Сайтта түпнұсқа мәтін көрсетіледі."

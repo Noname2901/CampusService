@@ -5,6 +5,7 @@ from django.utils import timezone
 from accounts.models import Role
 
 from .models import Status
+from .overdue import mark_assignment_overdue
 from .services import visible_tickets
 
 OPEN = [Status.NEW, Status.ASSIGNED, Status.IN_PROGRESS, Status.SOLVED]
@@ -30,8 +31,9 @@ def _admin(tickets):
     return {
         "counts": counts,
         # Ең ұзақ күтіп тұрған тағайындалмаған өтінімдер — бірінші.
-        "unassigned": list(tickets.filter(status=Status.NEW).order_by("created_at")[:5]),
-        "recent": list(tickets.order_by("-created_at")[:6]),
+        # CS-16: «Тағайындау кешікті» белгісі.
+        "unassigned": mark_assignment_overdue(tickets.filter(status=Status.NEW).order_by("created_at")[:5]),
+        "recent": mark_assignment_overdue(tickets.order_by("-created_at")[:6]),
     }
 
 

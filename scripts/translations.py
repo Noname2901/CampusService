@@ -923,6 +923,16 @@ T = {
     '[CampusService] Request %(number)s: %(status)s': ('[CampusService] %(number)s өтінімі: %(status)s', '[CampusService] Заявка %(number)s: %(status)s'),
     'The status of your request %(number)s has changed: %(status)s.': ('%(number)s өтініміңіздің мәртебесі өзгерді: %(status)s.', 'Статус вашей заявки %(number)s изменился: %(status)s.'),
     'You receive this email because you turned on status emails in your profile. You can turn them off there.': ('Бұл хат профильде мәртебе туралы хаттарды қосқаныңыз үшін келді. Оларды сол жерде өшіруге болады.', 'Вы получили это письмо, потому что включили письма о статусе в профиле. Отключить их можно там же.'),
+    # CS-16: «Тағайындау кешікті» және жұмыс күнтізбесі
+    'Assignment overdue': ('Тағайындау кешікті', 'Назначение просрочено'),
+    'No specialist has been assigned within 24 working hours.': ('24 жұмыс сағаты ішінде маман тағайындалмады.', 'Специалист не назначен в течение 24 рабочих часов.'),
+    'Day off (holiday or transferred day off)': ('Демалыс күні (мереке не ауыстырылған демалыс)', 'Выходной (праздник или перенесённый выходной)'),
+    'Working day (transferred working day)': ('Жұмыс күні (ауыстырылған жұмыс күні)', 'Рабочий день (перенесённый рабочий день)'),
+    'work calendar exception': ('жұмыс күнтізбесінің ерекше күні', 'исключение рабочего календаря'),
+    'date': ('күні', 'дата'),
+    'name': ('атауы', 'название'),
+    'source': ('дереккөзі', 'источник'),
+    'work calendar exceptions': ('жұмыс күнтізбесінің ерекше күндері', 'исключения рабочего календаря'),
 }
 
 # Көпше түрлері: msgid -> (kk [2 түр], ru [4 түр])

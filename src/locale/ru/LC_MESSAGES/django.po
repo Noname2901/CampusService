@@ -566,6 +566,27 @@ msgstr "категория неисправности"
 msgid "issue categories"
 msgstr "категории неисправностей"
 
+msgid "Day off (holiday or transferred day off)"
+msgstr "Выходной (праздник или перенесённый выходной)"
+
+msgid "Working day (transferred working day)"
+msgstr "Рабочий день (перенесённый рабочий день)"
+
+msgid "date"
+msgstr "дата"
+
+msgid "name"
+msgstr "название"
+
+msgid "source"
+msgstr "источник"
+
+msgid "work calendar exception"
+msgstr "исключение рабочего календаря"
+
+msgid "work calendar exceptions"
+msgstr "исключения рабочего календаря"
+
 msgid "Scan to report a problem in this classroom"
 msgstr "Отсканируйте, чтобы сообщить о проблеме в этой аудитории"
 
@@ -863,6 +884,9 @@ msgstr "попытки отправки"
 msgid "Campus news"
 msgstr "Новости кампуса"
 
+msgid "Original language"
+msgstr "Язык оригинала"
+
 msgid "Text"
 msgstr "Текст"
 
@@ -916,6 +940,9 @@ msgstr "новость"
 
 msgid "news items"
 msgstr "новости"
+
+msgid "Automatic translation is unavailable. The original text is visible on the site."
+msgstr "Автоперевод недоступен. На сайте отображается оригинальный текст."
 
 msgid "The entry is published."
 msgstr "Запись опубликована."
@@ -1596,7 +1623,6 @@ msgstr "Администратор может скрыть сообщения, �
 msgid "Rules version %(version)s."
 msgstr "Версия правил: %(version)s."
 
-#| msgid "rules acceptance"
 msgid "Rules accepted"
 msgstr "Правила приняты"
 
@@ -2166,6 +2192,12 @@ msgstr "Непрочитано"
 msgid "No notifications yet."
 msgstr "Уведомлений пока нет."
 
+msgid "No specialist has been assigned within 24 working hours."
+msgstr "Специалист не назначен в течение 24 рабочих часов."
+
+msgid "Assignment overdue"
+msgstr "Назначение просрочено"
+
 msgid "The oldest new requests are shown first."
 msgstr "Сначала показаны самые старые новые заявки."
 
@@ -2426,11 +2458,3 @@ msgstr "Заявка возвращена в работу."
 
 msgid "The comment is added."
 msgstr "Комментарий добавлен."
-
-#: src/news/forms.py:20
-msgid "Original language"
-msgstr "Язык оригинала"
-
-#: src/news/views.py:41
-msgid "Automatic translation is unavailable. The original text is visible on the site."
-msgstr "Автоперевод недоступен. На сайте отображается оригинальный текст."

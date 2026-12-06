@@ -4015,3 +4015,23 @@ a.chat-author {
 .news-body p {
   margin: 0 0 12px;
 }
+
+/* CS-16: «Тағайындау кешікті» */
+.overdue-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  padding: 1px 8px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ticket-table .overdue-badge {
+  margin-top: 4px;
+}

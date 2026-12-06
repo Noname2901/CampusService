@@ -171,3 +171,30 @@ class IssueCategory(TranslatedNameMixin):
 
     def __str__(self):
         return self.name
+
+
+class CalendarDayKind(models.TextChoices):
+    DAY_OFF = "day_off", _("Day off (holiday or transferred day off)")
+    WORKDAY = "workday", _("Working day (transferred working day)")
+
+
+class WorkCalendarDay(models.Model):
+    """Жұмыс күнтізбесінің ерекше күні (CS-16).
+
+    Әдепкі кесте: дс–жм 09:00–18:00, түскі үзіліс 13:00–14:00, Asia/Almaty (Астана уақыты).
+    Мұнда тек ерекшеліктер: мереке және ауыстырылған демалыс (day_off) не жұмыс күніне
+    ауыстырылған сенбі/жексенбі (workday).
+    """
+
+    date = models.DateField(_("date"), unique=True)
+    kind = models.CharField(_("type"), max_length=10, choices=CalendarDayKind.choices, default=CalendarDayKind.DAY_OFF)
+    name = models.CharField(_("name"), max_length=200)
+    source = models.CharField(_("source"), max_length=300, blank=True)
+
+    class Meta:
+        ordering = ["date"]
+        verbose_name = _("work calendar exception")
+        verbose_name_plural = _("work calendar exceptions")
+
+    def __str__(self):
+        return f"{self.date:%d.%m.%Y} — {self.name}"

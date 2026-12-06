@@ -20,6 +20,7 @@
         <td data-label="{% translate 'Request' %}">
           <a class="ticket-link" href="{% url 'ticket_detail' t.pk %}">{{ t.number }}</a>
           <span class="cell-sub">{{ t.category.name }}</span>
+          {% if t.assignment_overdue %}{% include "tickets/overdue_badge.html" %}{% endif %}
         </td>
         <td data-label="{% translate 'Classroom' %}"><span class="code">{{ t.room.code }}{% if t.workstation %} / {{ t.workstation.label }}{% endif %}</span></td>
         <td data-label="{% translate 'Status' %}">{% include "tickets/status_badge.html" with status=t.status label=t.get_status_display %}</td>
