@@ -32,6 +32,8 @@
     {% else %}
       <form method="post" action="{% url 'community_rules' %}" class="rules-accept">
         {% csrf_token %}
+        {# Студент көрген нұсқа: сервер оны ағымдағы нұсқамен салыстырады. #}
+        <input type="hidden" name="version" value="{{ version }}">
         <button class="btn btn-primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>{% translate "Accept the rules" %}</button>
       </form>
     {% endif %}

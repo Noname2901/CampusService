@@ -565,7 +565,6 @@ msgstr "chat messages"
 msgid "rules version"
 msgstr "rules version"
 
-#| msgid "Accepted"
 msgid "accepted at"
 msgstr "accepted at"
 
@@ -632,7 +631,6 @@ msgstr "No personal data of others"
 msgid "Do not publish other people's phone numbers, addresses, photos, documents or passwords without their consent."
 msgstr "Do not publish other people's phone numbers, addresses, photos, documents or passwords without their consent."
 
-#| msgid "Reported messages"
 msgid "Report a message"
 msgstr "Report a message"
 
@@ -653,6 +651,9 @@ msgstr "There is already an open friend request between you."
 
 msgid "This friend request has already been answered."
 msgstr "This friend request has already been answered."
+
+msgid "The community rules have been updated. Please read the current version and accept it again."
+msgstr "The community rules have been updated. Please read the current version and accept it again."
 
 msgid "Accept the community rules to write in the chat."
 msgstr "Accept the community rules to write in the chat."
@@ -1310,7 +1311,6 @@ msgstr "Building %(code)s, floor %(number)s"
 msgid "One room for all Nur University students. Only nicknames or first and last names are shown. Be respectful: any message can be reported to the administrator."
 msgstr "One room for all Nur University students. Only nicknames or first and last names are shown. Be respectful: any message can be reported to the administrator."
 
-#| msgid "Comments"
 msgid "Community rules"
 msgstr "Community rules"
 
@@ -1432,11 +1432,9 @@ msgstr "The administrator can hide messages that break the rules."
 msgid "Rules version %(version)s."
 msgstr "Rules version %(version)s."
 
-#| msgid "Open the request"
 msgid "Open the chat"
 msgstr "Open the chat"
 
-#| msgid "Report the problem"
 msgid "Accept the rules"
 msgstr "Accept the rules"
 

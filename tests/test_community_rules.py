@@ -15,6 +15,11 @@ CHAT = "community_chat"
 RULES = "community_rules"
 
 
+def seen():
+    """Формадағы жасырын өріс: студент көрген (ағымдағы) нұсқа."""
+    return {"version": rules.RULES_VERSION}
+
+
 def student(email, first="Аружан", last="Серікова"):
     return make_user(Role.STUDENT, email=email, first_name=first, last_name=last)
 
@@ -46,7 +51,7 @@ class FirstEntryTests(TestCase):
 
     def test_accepting_opens_the_chat_and_saves_version_and_time(self):
         ChatMessage.objects.create(author=student("dan@nur.example", "Данияр", "Ахметов"), text="Сәлем бәріне")
-        response = self.client.post(reverse(RULES), follow=True)
+        response = self.client.post(reverse(RULES), seen(), follow=True)
         self.assertRedirects(response, reverse(CHAT))
         self.assertContains(response, "Сәлем бәріне")
         record = RulesAcceptance.objects.get(user=self.aru)
@@ -54,7 +59,7 @@ class FirstEntryTests(TestCase):
         self.assertIsNotNone(record.accepted_at)
 
     def test_next_entry_opens_the_chat_directly(self):
-        self.client.post(reverse(RULES))
+        self.client.post(reverse(RULES), seen())
         self.client.logout()
         self.client.force_login(self.aru)
         self.assertEqual(self.client.get(reverse(CHAT)).status_code, 200)
@@ -63,12 +68,12 @@ class FirstEntryTests(TestCase):
         self.assertContains(page, reverse(CHAT))
         self.assertNotContains(page, f'action="{reverse(RULES)}"')
         first = RulesAcceptance.objects.get(user=self.aru).accepted_at
-        self.client.post(reverse(RULES))
+        self.client.post(reverse(RULES), seen())
         self.assertEqual(RulesAcceptance.objects.filter(user=self.aru).count(), 1)
         self.assertEqual(RulesAcceptance.objects.get(user=self.aru).accepted_at, first)
 
     def test_sending_a_message_after_accepting(self):
-        self.client.post(reverse(RULES))
+        self.client.post(reverse(RULES), seen())
         response = self.client.post(reverse(CHAT), {"text": "Ережелерді оқыдым, сәлем!"})
         self.assertRedirects(response, reverse(CHAT) + "#chat-end", fetch_redirect_response=False)
         self.assertTrue(ChatMessage.objects.filter(author=self.aru, text="Ережелерді оқыдым, сәлем!").exists())
@@ -110,7 +115,7 @@ class ServerCheckTests(TestCase):
         # Ережелерге дейін чатқа жазған студент (ескі хабарламасы бар), бірақ қабылдау жазбасы жоқ.
         old = ChatMessage.objects.create(author=self.aru, text="Ескі хабарлама")
         self.assertRedirects(self.client.get(reverse(CHAT)), reverse(RULES))
-        self.client.post(reverse(RULES))
+        self.client.post(reverse(RULES), seen())
         page = self.client.get(reverse(CHAT))
         self.assertContains(page, "Ескі хабарлама")  # тарих сақталған
         self.assertTrue(ChatMessage.objects.filter(pk=old.pk).exists())
@@ -120,10 +125,36 @@ class ServerCheckTests(TestCase):
         self.assertEqual(self.client.get(reverse(CHAT)).status_code, 200)
         with mock.patch.object(rules, "RULES_VERSION", rules.RULES_VERSION + 1):
             self.assertRedirects(self.client.get(reverse(CHAT)), reverse(RULES))
-            self.client.post(reverse(RULES))
+            self.client.post(reverse(RULES), seen())
             self.assertEqual(self.client.get(reverse(CHAT)).status_code, 200)
         versions = sorted(RulesAcceptance.objects.filter(user=self.aru).values_list("version", flat=True))
         self.assertEqual(versions, [rules.RULES_VERSION, rules.RULES_VERSION + 1])
+
+    def test_rules_updated_while_page_was_open(self):
+        self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = "en"
+        # Студент бетті v1 кезінде ашты: формада version=1.
+        page = self.client.get(reverse(RULES))
+        self.assertContains(page, f'name="version" value="{rules.RULES_VERSION}"')
+        old = rules.RULES_VERSION
+        with mock.patch.object(rules, "RULES_VERSION", old + 1):
+            # «Қабылдау» басылғанда v2 әрекет етеді: қабылдау жазылмайды, v2 көрсетіледі.
+            response = self.client.post(reverse(RULES), {"version": old})
+            self.assertEqual(response.status_code, 409)
+            self.assertContains(response, f'name="version" value="{old + 1}"', status_code=409)
+            self.assertContains(response, f"Rules version {old + 1}.", status_code=409)
+            self.assertContains(response, "The community rules have been updated", status_code=409)
+            self.assertFalse(RulesAcceptance.objects.filter(user=self.aru).exists())
+            self.assertRedirects(self.client.get(reverse(CHAT)), reverse(RULES))
+            # Жаңа нұсқаны қайта растау → чат ашылады, v2 жазылады.
+            self.assertRedirects(self.client.post(reverse(RULES), {"version": old + 1}), reverse(CHAT))
+            self.assertEqual(self.client.get(reverse(CHAT)).status_code, 200)
+        self.assertEqual(list(RulesAcceptance.objects.filter(user=self.aru).values_list("version", flat=True)), [old + 1])
+
+    def test_missing_or_bad_version_is_not_accepted(self):
+        for data in ({}, {"version": ""}, {"version": "abc"}, {"version": rules.RULES_VERSION + 5}):
+            with self.subTest(data=data):
+                self.assertEqual(self.client.post(reverse(RULES), data).status_code, 409)
+        self.assertFalse(RulesAcceptance.objects.filter(user=self.aru).exists())
 
     def test_only_students_see_the_rules_page(self):
         for role in (Role.TEACHER, Role.IT_SPECIALIST, Role.ADMIN):

@@ -296,7 +296,7 @@ class OldAccountTests(TestCase):
         ChatMessage.objects.create(author=old, text="Мен бұрыннан бармын")
         # 5-кезең: бұрынғы чат қолданушысы келесі кіргенде алдымен ережелерді қабылдайды.
         self.assertRedirects(self.client.get(reverse("community_chat")), reverse("community_rules"))
-        self.client.post(reverse("community_rules"))
+        self.client.post(reverse("community_rules"), {"version": community_rules.RULES_VERSION})
         self.assertContains(self.client.get(reverse("community_chat")), "Ескі Аккаунт")
         self.assertContains(self.client.get(reverse("profile_edit")), 'value="Ескі"')
         self.assertRedirects(

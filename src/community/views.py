@@ -35,14 +35,25 @@ def _chat_messages(user):
 @role_required(Role.STUDENT)
 @require_http_methods(["GET", "POST"])
 def community_rules(request):
-    """Қауымдастық ережелері. Қабылдағаннан кейін бірден чат ашылады."""
+    """Қауымдастық ережелері. Қабылдағаннан кейін бірден чат ашылады.
+
+    Форма студент көрген нұсқаны жібереді. Ол сервердегі ағымдағы нұсқамен сәйкес келмесе
+    (мысалы, бет v1 кезінде ашылып, батырма v2 кезінде басылса), қабылдау жазылмайды:
+    жаңа нұсқа көрсетіліп, растау қайта сұралады.
+    """
+    status = 200
     if request.method == "POST":
-        rules.accept(request.user)
-        return redirect("community_chat")
+        seen = request.POST.get("version", "")
+        if seen == str(rules.RULES_VERSION):
+            rules.accept(request.user)
+            return redirect("community_chat")
+        messages.warning(request, _("The community rules have been updated. Please read the current version and accept it again."))
+        status = 409
     return render(
         request,
         "community/rules.html",
         {"rules": rules.RULES, "version": rules.RULES_VERSION, "acceptance": rules.acceptance(request.user)},
+        status=status,
     )
 
 

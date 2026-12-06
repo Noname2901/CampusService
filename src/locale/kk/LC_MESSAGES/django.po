@@ -565,7 +565,6 @@ msgstr "чат хабарламалары"
 msgid "rules version"
 msgstr "ережелер нұсқасы"
 
-#| msgid "Accepted"
 msgid "accepted at"
 msgstr "қабылданған уақыт"
 
@@ -632,7 +631,6 @@ msgstr "Бөтен адамның жеке деректерін жариялам
 msgid "Do not publish other people's phone numbers, addresses, photos, documents or passwords without their consent."
 msgstr "Басқа адамдардың телефон нөмірін, мекенжайын, фотосын, құжаттарын не құпиясөзін олардың келісімінсіз жарияламаңыз."
 
-#| msgid "Reported messages"
 msgid "Report a message"
 msgstr "Хабарламаға шағымдану"
 
@@ -653,6 +651,9 @@ msgstr "Сіздердің араңызда ашық сұрау бар."
 
 msgid "This friend request has already been answered."
 msgstr "Бұл сұрауға жауап берілген."
+
+msgid "The community rules have been updated. Please read the current version and accept it again."
+msgstr "Қауымдастық ережелері жаңартылды. Ағымдағы нұсқасын оқып, қайта қабылдаңыз."
 
 msgid "Accept the community rules to write in the chat."
 msgstr "Чатқа жазу үшін қауымдастық ережелерін қабылдаңыз."
@@ -1310,7 +1311,6 @@ msgstr "%(code)s корпусы, %(number)s-қабат"
 msgid "One room for all Nur University students. Only nicknames or first and last names are shown. Be respectful: any message can be reported to the administrator."
 msgstr "«Нұр» университетінің барлық студенттеріне ортақ бір бөлме. Тек никнейм не аты-жөні көрсетіледі. Сыпайы болыңыз: кез келген хабарламаға әкімшіге шағымдануға болады."
 
-#| msgid "Comments"
 msgid "Community rules"
 msgstr "Қауымдастық ережелері"
 
@@ -1432,11 +1432,9 @@ msgstr "Ережені бұзған хабарламаларды әкімші ж
 msgid "Rules version %(version)s."
 msgstr "Ережелер нұсқасы: %(version)s."
 
-#| msgid "Open the request"
 msgid "Open the chat"
 msgstr "Чатты ашу"
 
-#| msgid "Report the problem"
 msgid "Accept the rules"
 msgstr "Ережелерді қабылдау"
 
