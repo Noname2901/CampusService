@@ -20,7 +20,7 @@ RUN pip install -r requirements.txt
 
 # gunicorn.conf.py — email outbox өңдеушісін әр жұмыс процесінде іске қосады (docs/adr/0004).
 COPY manage.py render.yaml gunicorn.conf.py ./
-COPY docker/entrypoint.sh ./docker/entrypoint.sh
+COPY docker/entrypoint.sh docker/predeploy.sh ./docker/
 COPY src ./src
 COPY tests ./tests
 
@@ -28,7 +28,7 @@ COPY tests ./tests
 # олар тек collectstatic командасы үшін қажет.
 RUN DJANGO_SECRET_KEY=build-only POSTGRES_PASSWORD=build-only \
     python manage.py collectstatic --noinput \
-    && chmod +x docker/entrypoint.sh \
+    && chmod +x docker/entrypoint.sh docker/predeploy.sh \
     && mkdir -p /app/media/avatars && chown -R app:app /app/media
 
 USER app
