@@ -255,6 +255,85 @@ class AdminSendsLinkTests(TestCase):
         self.assertEqual(self.client.get(reverse("user_list")).status_code, 200)
 
 
+@override_settings(PUBLIC_BASE_URL=PUBLIC)
+class AdminSecrecyAndLimitTests(TestCase):
+    def setUp(self):
+        self.admin = make_user(Role.ADMIN, email="admin@nur.example")
+        self.owner = make_user(Role.STUDENT, email="owner@nur.example")
+        confirm_email(self.owner)
+        self.url = reverse("account_password_reset", args=[self.owner.pk])
+
+    def test_pending_reset_link_is_hidden_in_django_admin(self):
+        self.client.post(reverse("password_reset"), {"email": "owner@nur.example"})
+        message = reset_messages().get()
+        self.assertEqual(message.status, MessageStatus.PENDING)  # әлі кезекте
+        token = message.payload["url"].rstrip("/").rsplit("/", 1)[-1]
+        uid = message.payload["url"].rstrip("/").rsplit("/", 2)[-2]
+        root = get_user_model().objects.create_superuser("root@nur.example", "root@nur.example", PASSWORD)
+        self.client.force_login(root)
+        pages = {
+            "list": self.client.get(reverse("admin:mailer_outboxmessage_changelist")),
+            "change": self.client.get(reverse("admin:mailer_outboxmessage_change", args=[message.pk])),
+            "kind filter": self.client.get(reverse("admin:mailer_outboxmessage_changelist") + "?kind=password_reset"),
+        }
+        for name, page in pages.items():
+            with self.subTest(page=name):
+                self.assertEqual(page.status_code, 200)
+                html = page.content.decode()
+                self.assertNotIn(token, html)
+                self.assertNotIn(f"password-reset/{uid}/", html)
+        self.assertContains(pages["change"], "payload_display")
+        self.assertNotContains(pages["change"], '"url"')
+
+    def test_email_code_is_hidden_in_django_admin_too(self):
+        verification.send_code(self.admin, "kk")
+        code = latest_code(self.admin.email)
+        message = OutboxMessage.objects.get(kind=MessageKind.EMAIL_CODE)
+        root = get_user_model().objects.create_superuser("root@nur.example", "root@nur.example", PASSWORD)
+        self.client.force_login(root)
+        page = self.client.get(reverse("admin:mailer_outboxmessage_change", args=[message.pk]))
+        self.assertEqual(page.status_code, 200)
+        self.assertNotContains(page, code)
+
+    def test_other_payloads_stay_visible(self):
+        from mailer.outbox import enqueue
+
+        message = enqueue(MessageKind.TICKET_CREATED, "duty@nur.example", "k1", payload={"number": "NUR-2026-00042"})
+        root = get_user_model().objects.create_superuser("root@nur.example", "root@nur.example", PASSWORD)
+        self.client.force_login(root)
+        self.assertContains(self.client.get(reverse("admin:mailer_outboxmessage_change", args=[message.pk])), "NUR-2026-00042")
+
+    def test_admin_sends_are_limited_per_recipient(self):
+        second_admin = make_user(Role.ADMIN, email="admin2@nur.example")
+        for admin in (self.admin, second_admin, self.admin):
+            self.client.force_login(admin)
+            self.assertRedirects(self.client.post(self.url), reverse("user_detail", args=[self.owner.pk]))
+        self.assertEqual(reset_messages().count(), lifecycle.ADMIN_RESET_LIMIT)
+
+        # Шекке жетті: жаңа хат кезекке қойылмайды, аудит жазылмайды (басқа әкімші үшін де).
+        for admin in (second_admin, self.admin):
+            self.client.force_login(admin)
+            response = self.client.post(self.url)
+            self.assertEqual(response.status_code, 422)
+        self.assertEqual(reset_messages().count(), lifecycle.ADMIN_RESET_LIMIT)
+        self.assertEqual(
+            AccountAction.objects.filter(user=self.owner, action=AccountActionKind.PASSWORD_RESET).count(),
+            lifecycle.ADMIN_RESET_LIMIT,
+        )
+
+        # Басқа аккаунтқа шек бөлек.
+        other = make_user(Role.STUDENT, email="other@nur.example")
+        confirm_email(other)
+        self.client.post(reverse("account_password_reset", args=[other.pk]))
+        self.assertEqual(reset_messages().filter(to_email="other@nur.example").count(), 1)
+
+        # 24 сағаттан кейін қайта рұқсат.
+        later = timezone.now() + lifecycle.ADMIN_RESET_WINDOW + timedelta(minutes=1)
+        with mock.patch("accounts.lifecycle.timezone.now", return_value=later):
+            self.assertEqual(self.client.post(self.url).status_code, 302)
+        self.assertEqual(reset_messages().filter(to_email="owner@nur.example").count(), lifecycle.ADMIN_RESET_LIMIT + 1)
+
+
 class ScreensTests(TestCase):
     def test_reset_screens_in_three_languages(self):
         for lang, title in (("kk", "Құпиясөзді қалпына келтіру"), ("ru", "Восстановление пароля"), ("en", "Password recovery")):

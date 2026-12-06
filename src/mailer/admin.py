@@ -1,6 +1,11 @@
 from django.contrib import admin
+from django.utils.translation import gettext_lazy as _
 
 from .models import DeliveryAttempt, OutboxMessage
+from .outbox import SECRET_KINDS
+
+# payload өрісі тікелей көрсетілмейді: оның орнына payload_display (құпия хаттарда — жасырын).
+FIELDS = [f.name if f.name != "payload" else "payload_display" for f in OutboxMessage._meta.fields]
 
 
 class AttemptInline(admin.TabularInline):
@@ -21,7 +26,15 @@ class OutboxMessageAdmin(admin.ModelAdmin):
     list_filter = ("status", "kind")
     search_fields = ("to_email", "dedupe_key")
     inlines = [AttemptInline]
-    readonly_fields = [f.name for f in OutboxMessage._meta.fields]
+    fields = FIELDS
+    readonly_fields = FIELDS
+
+    @admin.display(description=_("Content"))
+    def payload_display(self, obj):
+        """Растау коды мен құпиясөз сілтемесі әкімшіде ешқашан көрсетілмейді — кезекте тұрғанда да."""
+        if obj.kind in SECRET_KINDS:
+            return _("Hidden: the email contains a one-time secret.")
+        return obj.payload
 
     def has_add_permission(self, request):
         return False

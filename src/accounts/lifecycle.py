@@ -7,6 +7,8 @@
   чат хабарламалары және аудит сақталады. Сол email-мен қайта тіркелу — жаңа студент аккаунты.
 - Әр әрекет AccountAction аудитіне жазылады (кім, кімге, қашан, не, себебі).
 """
+from datetime import timedelta
+
 from django.contrib.sessions.models import Session
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
@@ -185,17 +187,32 @@ def reassign_all(target, new_specialist, actor):
 
 
 
+# Әкімшіден бір аккаунтқа жіберілетін сілтемелер шегі (барлық әкімшілер бойынша ортақ).
+ADMIN_RESET_LIMIT = 3
+ADMIN_RESET_WINDOW = timedelta(hours=24)
+
+
 @transaction.atomic
 def send_password_reset(target, actor, language=""):
     """Әкімші иесіне құпиясөзді қалпына келтіру сілтемесін жібереді (тек расталған email-ге) және аудитке жазады.
 
     Әкімші сілтемені көрмейді: ол тек outbox арқылы иесінің поштасына кетеді.
+    Алушы аккаунтқа 24 сағатта ең көбі ADMIN_RESET_LIMIT сілтеме (аудит бойынша есептеледі).
     """
     from .password_reset import eligible, queue_link
 
     check_manageable(actor, target)
+    _locked_profile(target)  # бір аккаунтқа қатар жіберулер шекті айналып өтпейді
     if not eligible(target):
         raise AccountActionError(_("A reset link can be sent only to an active account with a confirmed email."))
+    recent = AccountAction.objects.filter(
+        user=target, action=AccountActionKind.PASSWORD_RESET, created_at__gte=timezone.now() - ADMIN_RESET_WINDOW
+    ).count()
+    if recent >= ADMIN_RESET_LIMIT:
+        raise AccountActionError(
+            _("Too many reset links were sent to this account. Try again later: at most %(limit)s links in 24 hours.")
+            % {"limit": ADMIN_RESET_LIMIT}
+        )
     queue_link(target, language, by_admin=True)
     _audit(target, actor, AccountActionKind.PASSWORD_RESET)
     return target
