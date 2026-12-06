@@ -615,7 +615,7 @@ msgid "Pending"
 msgstr "Кезекте"
 
 msgid "Accepted"
-msgstr "Қабылданған"
+msgstr "Қабылданды"
 
 msgid "Declined"
 msgstr "Қабылданбады"
@@ -853,6 +853,75 @@ msgstr "жіберу әрекеті"
 
 msgid "delivery attempts"
 msgstr "жіберу әрекеттері"
+
+msgid "Campus news"
+msgstr "Кампус жаңалықтары"
+
+msgid "Text"
+msgstr "Мәтін"
+
+msgid "Start date and time"
+msgstr "Басталу күні мен уақыты"
+
+msgid "Location"
+msgstr "Өтетін орны"
+
+msgid "For example: Main building, assembly hall"
+msgstr "Мысалы: Бас ғимарат, мәжіліс залы"
+
+msgid "Description"
+msgstr "Сипаттама"
+
+msgid "The event cannot start in the past."
+msgstr "Іс-шараның басталу уақыты өткен шақта болмауы керек."
+
+msgid "Announcement"
+msgstr "Хабарландыру"
+
+msgid "Event"
+msgstr "Іс-шара"
+
+msgid "Draft"
+msgstr "Жоба"
+
+msgid "Published"
+msgstr "Жарияланған"
+
+msgid "Unpublished"
+msgstr "Жариялаудан алынған"
+
+msgid "text"
+msgstr "мәтін"
+
+msgid "starts at"
+msgstr "басталу уақыты"
+
+msgid "location"
+msgstr "орны"
+
+msgid "status"
+msgstr "мәртебе"
+
+msgid "published at"
+msgstr "жарияланған уақыты"
+
+msgid "news item"
+msgstr "жаңалық"
+
+msgid "news items"
+msgstr "жаңалықтар"
+
+msgid "The entry is published."
+msgstr "Жазба жарияланды."
+
+msgid "The changes are saved and visible on the site."
+msgstr "Өзгерістер сақталды және сайтта көрінеді."
+
+msgid "The draft is saved. Guests and students do not see it."
+msgstr "Жоба сақталды. Қонақтар мен студенттер оны көрмейді."
+
+msgid "The entry is unpublished. Guests and students no longer see it."
+msgstr "Жазба жариялаудан алынды. Қонақтар мен студенттер оны енді көрмейді."
 
 msgid "Access denied"
 msgstr "Қолжетімділік жоқ"
@@ -1513,6 +1582,10 @@ msgstr "Ережені бұзған хабарламаларды әкімші ж
 msgid "Rules version %(version)s."
 msgstr "Ережелер нұсқасы: %(version)s."
 
+#| msgid "rules acceptance"
+msgid "Rules accepted"
+msgstr "Ережелер қабылданған"
+
 msgid "Open the chat"
 msgstr "Чатты ашу"
 
@@ -1861,9 +1934,6 @@ msgstr "[CampusService] %(number)s өтінімі сізге тағайында�
 msgid "A new request %(number)s was sent for classroom %(room)s."
 msgstr "%(room)s аудиториясы бойынша жаңа %(number)s өтінімі жіберілді."
 
-msgid "Description"
-msgstr "Сипаттама"
-
 #, python-format
 msgid "[CampusService] New request %(number)s — %(room)s"
 msgstr "[CampusService] Жаңа өтінім %(number)s — %(room)s"
@@ -1878,6 +1948,85 @@ msgstr "Бұл хат профильде мәртебе туралы хатта�
 #, python-format
 msgid "[CampusService] Request %(number)s: %(status)s"
 msgstr "[CampusService] %(number)s өтінімі: %(status)s"
+
+msgid "Upcoming events"
+msgstr "Алдағы іс-шаралар"
+
+msgid "All news"
+msgstr "Барлық жаңалықтар"
+
+msgid "No upcoming events yet. New events will appear here."
+msgstr "Әзірге алдағы іс-шаралар жоқ. Жаңа іс-шаралар осында пайда болады."
+
+msgid "Preview: this entry is not published. Guests and students do not see it."
+msgstr "Алдын ала қарау: жазба жарияланбаған. Қонақтар мен студенттер оны көрмейді."
+
+msgid "This event has already taken place."
+msgstr "Бұл іс-шара өтіп кетті."
+
+msgid "Announcements and upcoming events of Nur University."
+msgstr "«Нұр» университетінің хабарландырулары мен алдағы іс-шаралары."
+
+msgid "Announcements"
+msgstr "Хабарландырулар"
+
+msgid "No announcements yet."
+msgstr "Әзірге хабарландыру жоқ."
+
+msgid "No upcoming events yet."
+msgstr "Әзірге алдағы іс-шаралар жоқ."
+
+msgid "Edit the entry"
+msgstr "Жазбаны өңдеу"
+
+msgid "New event"
+msgstr "Жаңа іс-шара"
+
+msgid "New announcement"
+msgstr "Жаңа хабарландыру"
+
+msgid "Open on the site"
+msgstr "Сайтта ашу"
+
+msgid "Preview"
+msgstr "Алдын ала қарау"
+
+msgid "Save changes"
+msgstr "Өзгерістерді сақтау"
+
+msgid "Publish"
+msgstr "Жариялау"
+
+msgid "Save as draft"
+msgstr "Жоба ретінде сақтау"
+
+msgid "Unpublish"
+msgstr "Жариялаудан алу"
+
+msgid "The entry disappears from the home page and the cabinet, and its page returns “not found”. You can publish it again later."
+msgstr "Жазба басты беттен және кабинеттен жоғалады, оның беті «табылмады» деп жауап береді. Кейін қайта жариялауға болады."
+
+msgid "Announcements and events for the public home page and the student cabinet. Only published entries are visible. Times are in Asia/Almaty."
+msgstr "Жалпыға ашық басты бет пен студент кабинетіне арналған хабарландырулар мен іс-шаралар. Тек жарияланғандары көрінеді. Уақыт — Asia/Almaty."
+
+msgid "Filter by status"
+msgstr "Мәртебе бойынша сүзу"
+
+msgid "Entries"
+msgstr "Жазбалар"
+
+msgid "Already took place"
+msgstr "Өтіп кетті"
+
+#, python-format
+msgid "Updated %(date)s"
+msgstr "Жаңартылды: %(date)s"
+
+msgid "No entries with this status."
+msgstr "Бұл мәртебедегі жазба жоқ."
+
+msgid "No entries yet. Create the first announcement or event."
+msgstr "Әзірге жазба жоқ. Алғашқы хабарландыруды не іс-шараны жасаңыз."
 
 msgid "Choose the place, the problem type and describe what happened. You will get a request number right away."
 msgstr "Орынды, ақау түрін таңдап, не болғанын сипаттаңыз. Өтінім нөмірі бірден беріледі."
@@ -2133,9 +2282,6 @@ msgstr "санат"
 
 msgid "description"
 msgstr "сипаттама"
-
-msgid "status"
-msgstr "мәртебе"
 
 msgid "assignee"
 msgstr "жауапты"

@@ -15,6 +15,10 @@ Verified facts about the site:
 - After registration the site emails a 6-digit code; the new account opens only after the code is entered
   (valid 15 minutes, a new code can be requested after 60 seconds). Accounts created before this change sign in
   as before and can confirm their email voluntarily in "Edit profile".
+- "Campus news": the public home page shows up to three latest announcements and up to three upcoming events
+  (date, time in Asia/Almaty, place); past events are not listed. Students also see "Upcoming events" in their
+  cabinet. Only administrators create, publish and unpublish entries (menu "Administration" -> "Campus news");
+  drafts and unpublished entries are not visible to anyone else.
 - Forgot your password: on the login page press "Forgot your password?" and enter the email. If the account has a
   confirmed email, a one-time link valid for 60 minutes is sent; the answer on the screen is the same for any
   email, and requests are limited. After the new password is saved, all old sessions end. An administrator can

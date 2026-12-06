@@ -185,12 +185,12 @@ def dashboard(request):
     from tickets.dashboard import dashboard_context
 
     role = get_role(request.user)
-    return render(
-        request,
-        "accounts/dashboard.html",
-        # IT маманының кабинеті бүйірлік мәзірден кейінгі бүкіл енді пайдаланады.
-        {"board": dashboard_context(request.user, role), "page_wide": role == Role.IT_SPECIALIST},
-    )
+    context = {"board": dashboard_context(request.user, role), "page_wide": role == Role.IT_SPECIALIST}
+    if role == Role.STUDENT:
+        from news.services import upcoming_events
+
+        context["upcoming_events"] = upcoming_events()
+    return render(request, "accounts/dashboard.html", context)
 
 
 @role_required(Role.ADMIN)

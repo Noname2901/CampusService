@@ -26,7 +26,7 @@
       {% blocktranslate with version=version %}Rules version {{ version }}.{% endblocktranslate %}</p>
 
     {% if acceptance %}
-      <p class="rules-accepted"><span class="badge badge-ok"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"></use></svg>{% translate "Accepted" %}</span>
+      <p class="rules-accepted"><span class="badge badge-ok"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"></use></svg>{% translate "Rules accepted" %}</span>
         {% blocktranslate with date=acceptance.accepted_at|date:"d.m.Y H:i" %}on {{ date }}{% endblocktranslate %}</p>
       <a class="btn btn-primary" href="{% url 'community_chat' %}"><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg>{% translate "Open the chat" %}</a>
     {% else %}

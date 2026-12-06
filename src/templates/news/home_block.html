@@ -1,0 +1,45 @@
+{% load i18n %}
+<section class="home-news" id="news" aria-labelledby="news-title">
+  <div class="home-wide">
+    <div class="home-section-head">
+      <h2 id="news-title">{% translate "Campus news" %}</h2>
+      <p>{% translate "Announcements and upcoming events of Nur University." %}</p>
+    </div>
+    <div class="home-news-grid">
+      <section class="home-news-col" aria-labelledby="ann-title">
+        <h3 id="ann-title">{% translate "Announcements" %}</h3>
+        {% if news_announcements %}
+          <ul class="news-cards">
+            {% for a in news_announcements %}
+              <li class="news-card">
+                <time class="news-card-date" datetime="{{ a.published_at|date:'c' }}">{{ a.published_at|date:"d.m.Y" }}</time>
+                <a class="news-card-title" href="{% url 'news_detail' a.pk %}">{{ a.title }}</a>
+                <p class="news-card-text">{{ a.body|truncatechars:140 }}</p>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="home-news-empty">{% translate "No announcements yet." %}</p>
+        {% endif %}
+      </section>
+      <section class="home-news-col" aria-labelledby="events-title">
+        <h3 id="events-title">{% translate "Upcoming events" %}</h3>
+        {% if news_events %}
+          <ul class="news-cards">
+            {% for e in news_events %}
+              <li class="news-card news-card-event">
+                <span class="news-date-chip" aria-hidden="true"><strong>{{ e.starts_at|date:"d" }}</strong>{{ e.starts_at|date:"M" }}</span>
+                <div>
+                  <a class="news-card-title" href="{% url 'news_detail' e.pk %}">{{ e.title }}</a>
+                  <p class="news-meta">{% include "news/_event_meta.html" %}</p>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="home-news-empty">{% translate "No upcoming events yet." %}</p>
+        {% endif %}
+      </section>
+    </div>
+  </div>
+</section>

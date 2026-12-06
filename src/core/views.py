@@ -9,12 +9,20 @@ from django.views.decorators.http import require_GET
 
 @require_GET
 def home(request):
+    from news import services as news
     from tickets.models import Status
 
     return render(
         request,
         "core/home.html",
-        {"status_new": Status.NEW.label, "status_progress": Status.IN_PROGRESS.label, "status_solved": Status.SOLVED.label},
+        {
+            "status_new": Status.NEW.label,
+            "status_progress": Status.IN_PROGRESS.label,
+            "status_solved": Status.SOLVED.label,
+            # «Кампус жаңалықтары»: тек жарияланғандар; өткен іс-шаралар тізімге кірмейді.
+            "news_announcements": news.latest_announcements(),
+            "news_events": news.upcoming_events(),
+        },
     )
 
 

@@ -57,6 +57,7 @@ INSTALLED_APPS = [
     "deadlines",
     "community",
     "bagdar",
+    "news",
 ]
 
 MIDDLEWARE = [
