@@ -15,6 +15,7 @@ from PIL import Image
 from accounts.models import Profile, Role
 from accounts.profile import nickname_key
 from accounts.services import NicknameTaken, update_profile
+from community import rules as community_rules
 from community.models import ChatMessage
 
 from .helpers import PASSWORD, make_user
@@ -50,6 +51,8 @@ class ProfileEditTests(TestCase):
     def setUp(self):
         self.user = make_user(Role.STUDENT, email="aru@nur.example", first_name="Аружан", last_name="Серікова")
         self.other = make_user(Role.STUDENT, email="dan@nur.example", first_name="Данияр", last_name="Ахметов")
+        community_rules.accept(self.user)
+        community_rules.accept(self.other)
         self.client.force_login(self.user)
 
     def save(self, **data):
@@ -182,6 +185,8 @@ class AvatarTests(TestCase):
     def setUp(self):
         self.user = make_user(Role.STUDENT, email="aru@nur.example", first_name="Аружан", last_name="Серікова")
         self.other = make_user(Role.STUDENT, email="dan@nur.example", first_name="Данияр", last_name="Ахметов")
+        community_rules.accept(self.user)
+        community_rules.accept(self.other)
         self.client.force_login(self.user)
 
     def upload(self, file):
@@ -289,6 +294,9 @@ class OldAccountTests(TestCase):
         self.assertEqual((profile.role, profile.nickname, profile.nickname_key, bool(profile.avatar)), (Role.STUDENT, "", None, False))
 
         ChatMessage.objects.create(author=old, text="Мен бұрыннан бармын")
+        # 5-кезең: бұрынғы чат қолданушысы келесі кіргенде алдымен ережелерді қабылдайды.
+        self.assertRedirects(self.client.get(reverse("community_chat")), reverse("community_rules"))
+        self.client.post(reverse("community_rules"), {"version": community_rules.RULES_VERSION})
         self.assertContains(self.client.get(reverse("community_chat")), "Ескі Аккаунт")
         self.assertContains(self.client.get(reverse("profile_edit")), 'value="Ескі"')
         self.assertRedirects(

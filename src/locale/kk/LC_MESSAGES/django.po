@@ -156,7 +156,6 @@ msgstr "аватар"
 msgid "email verified at"
 msgstr "email расталған уақыт"
 
-#| msgid "All statuses"
 msgid "status emails"
 msgstr "мәртебе туралы хаттар"
 
@@ -563,6 +562,18 @@ msgstr "чат хабарламасы"
 msgid "chat messages"
 msgstr "чат хабарламалары"
 
+msgid "rules version"
+msgstr "ережелер нұсқасы"
+
+msgid "accepted at"
+msgstr "қабылданған уақыт"
+
+msgid "rules acceptance"
+msgstr "ережелерді қабылдау"
+
+msgid "rules acceptances"
+msgstr "ережелерді қабылдаулар"
+
 msgid "message report"
 msgstr "хабарламаға шағым"
 
@@ -585,7 +596,7 @@ msgid "Pending"
 msgstr "Кезекте"
 
 msgid "Accepted"
-msgstr "Қабылданды"
+msgstr "Қабылданған"
 
 msgid "Declined"
 msgstr "Қабылданбады"
@@ -595,6 +606,36 @@ msgstr "достыққа сұрау"
 
 msgid "friend requests"
 msgstr "достыққа сұраулар"
+
+msgid "Be respectful"
+msgstr "Құрметпен сөйлесіңіз"
+
+msgid "Write politely to everyone. Criticise ideas, not people. No insults, threats or hate speech."
+msgstr "Барлығына сыпайы жазыңыз. Адамды емес, ойды сынаңыз. Қорлау, қорқыту және өшпенділік тудыратын сөздерге тыйым салынады."
+
+msgid "No spam"
+msgstr "Спамға тыйым"
+
+msgid "Do not post advertising, repeated or meaningless messages, chain letters or links to suspicious sites."
+msgstr "Жарнама, қайталанатын не мағынасыз хабарламалар, «тізбек хаттар» және күмәнді сайттарға сілтемелер жарияламаңыз."
+
+msgid "No bullying"
+msgstr "Қудалауға тыйым"
+
+msgid "Do not mock, humiliate or pressure other students, and do not encourage others to do so."
+msgstr "Басқа студенттерді мазақтамаңыз, кемсітпеңіз, қысым жасамаңыз және басқаларды бұған итермелемеңіз."
+
+msgid "No personal data of others"
+msgstr "Бөтен адамның жеке деректерін жарияламау"
+
+msgid "Do not publish other people's phone numbers, addresses, photos, documents or passwords without their consent."
+msgstr "Басқа адамдардың телефон нөмірін, мекенжайын, фотосын, құжаттарын не құпиясөзін олардың келісімінсіз жарияламаңыз."
+
+msgid "Report a message"
+msgstr "Хабарламаға шағымдану"
+
+msgid "If a message breaks these rules, use “Complain” under it. The administrator reviews reports and can hide the message."
+msgstr "Хабарлама ережені бұзса, оның астындағы «Шағымдану» батырмасын басыңыз. Әкімші шағымдарды қарап, хабарламаны жасыра алады."
 
 msgid "You cannot report your own message."
 msgstr "Өз хабарламаңызға шағымдануға болмайды."
@@ -610,6 +651,12 @@ msgstr "Сіздердің араңызда ашық сұрау бар."
 
 msgid "This friend request has already been answered."
 msgstr "Бұл сұрауға жауап берілген."
+
+msgid "The community rules have been updated. Please read the current version and accept it again."
+msgstr "Қауымдастық ережелері жаңартылды. Ағымдағы нұсқасын оқып, қайта қабылдаңыз."
+
+msgid "Accept the community rules to write in the chat."
+msgstr "Чатқа жазу үшін қауымдастық ережелерін қабылдаңыз."
 
 msgid "Thank you. The administrator will review the message."
 msgstr "Рақмет. Әкімші хабарламаны қарайды."
@@ -752,7 +799,6 @@ msgstr "Дедлайн туралы еске салғыш"
 msgid "Email confirmation code"
 msgstr "Email растау коды"
 
-#| msgid "Status changed"
 msgid "Request status changed"
 msgstr "Өтінім мәртебесі өзгерді"
 
@@ -953,7 +999,6 @@ msgstr "Расталмаған"
 msgid "Optional: confirm that this address is yours with a code from an email."
 msgstr "Міндетті емес: бұл мекенжай сіздікі екенін хаттағы кодпен растаңыз."
 
-#| msgid "notifications"
 msgid "Email notifications"
 msgstr "Email хабарламалары"
 
@@ -1266,6 +1311,9 @@ msgstr "%(code)s корпусы, %(number)s-қабат"
 msgid "One room for all Nur University students. Only nicknames or first and last names are shown. Be respectful: any message can be reported to the administrator."
 msgstr "«Нұр» университетінің барлық студенттеріне ортақ бір бөлме. Тек никнейм не аты-жөні көрсетіледі. Сыпайы болыңыз: кез келген хабарламаға әкімшіге шағымдануға болады."
 
+msgid "Community rules"
+msgstr "Қауымдастық ережелері"
+
 msgid "Students"
 msgstr "Студенттер"
 
@@ -1370,6 +1418,25 @@ msgstr "Досқа қосу"
 
 msgid "Friendship does not affect access to the student chat."
 msgstr "Достық студенттер чатына қатынауға әсер етпейді."
+
+msgid "The student chat is a shared space for all Nur University students. Please read the rules before you join."
+msgstr "Студенттер чаты — «Нұр» университетінің барлық студенттеріне ортақ кеңістік. Қосылмас бұрын ережелерді оқып шығыңыз."
+
+msgid "Rules"
+msgstr "Ережелер"
+
+msgid "The administrator can hide messages that break the rules."
+msgstr "Ережені бұзған хабарламаларды әкімші жасыра алады."
+
+#, python-format
+msgid "Rules version %(version)s."
+msgstr "Ережелер нұсқасы: %(version)s."
+
+msgid "Open the chat"
+msgstr "Чатты ашу"
+
+msgid "Accept the rules"
+msgstr "Ережелерді қабылдау"
 
 msgid "Find a student by name or nickname and open their profile to send a friend request."
 msgstr "Студентті аты-жөні не никнеймі бойынша тауып, достыққа сұрау жіберу үшін профилін ашыңыз."
@@ -1701,14 +1768,14 @@ msgstr "Сипаттама"
 msgid "[CampusService] New request %(number)s — %(room)s"
 msgstr "[CampusService] Жаңа өтінім %(number)s — %(room)s"
 
-#| msgid "Request %(number)s is registered. Status: %(status)s."
+#, python-format
 msgid "The status of your request %(number)s has changed: %(status)s."
 msgstr "%(number)s өтініміңіздің мәртебесі өзгерді: %(status)s."
 
 msgid "You receive this email because you turned on status emails in your profile. You can turn them off there."
 msgstr "Бұл хат профильде мәртебе туралы хаттарды қосқаныңыз үшін келді. Оларды сол жерде өшіруге болады."
 
-#| msgid "[CampusService] New request %(number)s — %(room)s"
+#, python-format
 msgid "[CampusService] Request %(number)s: %(status)s"
 msgstr "[CampusService] %(number)s өтінімі: %(status)s"
 

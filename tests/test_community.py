@@ -8,7 +8,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from accounts.models import Role
-from community import services
+from community import rules, services
 from community.models import ChatMessage, FriendRequest, FriendStatus, MessageReport, ModerationLog
 from community.services import FriendshipError
 
@@ -23,6 +23,9 @@ class Base(TestCase):
     def setUp(self):
         self.aru = student("aru@nur.example", "Аружан", "Серікова")
         self.dan = student("dan@nur.example", "Данияр", "Ахметов")
+        # 5-кезең: чатты қолданатын студенттер ережелерді қабылдаған (тексеру — test_community_rules.py).
+        rules.accept(self.aru)
+        rules.accept(self.dan)
 
 
 class ChatAccessTests(Base):

@@ -10,7 +10,7 @@ from django.views.decorators.http import require_http_methods, require_POST
 from accounts.models import Role
 from accounts.permissions import role_required
 
-from . import services
+from . import rules, services
 from .forms import MessageForm, ReportForm
 from .models import ChatMessage, FriendRequest, FriendStatus, ModerationLog
 from .services import FriendshipError
@@ -34,7 +34,47 @@ def _chat_messages(user):
 
 @role_required(Role.STUDENT)
 @require_http_methods(["GET", "POST"])
+def community_rules(request):
+    """Қауымдастық ережелері. Қабылдағаннан кейін бірден чат ашылады.
+
+    Форма студент көрген нұсқаны жібереді. Ол сервердегі ағымдағы нұсқамен сәйкес келмесе
+    (мысалы, бет v1 кезінде ашылып, батырма v2 кезінде басылса), қабылдау жазылмайды:
+    жаңа нұсқа көрсетіліп, растау қайта сұралады.
+    """
+    status = 200
+    if request.method == "POST":
+        seen = request.POST.get("version", "")
+        if seen == str(rules.RULES_VERSION):
+            rules.accept(request.user)
+            return redirect("community_chat")
+        messages.warning(request, _("The community rules have been updated. Please read the current version and accept it again."))
+        status = 409
+    return render(
+        request,
+        "community/rules.html",
+        {"rules": rules.RULES, "version": rules.RULES_VERSION, "acceptance": rules.acceptance(request.user)},
+        status=status,
+    )
+
+
+def _rules_gate(request):
+    """Чатты оқу мен жазу алдындағы серверлік тексеру. Ережелер қабылданбаса — ережелер беті."""
+    if rules.has_accepted(request.user):
+        return None
+    if request.GET.get("partial") == "1":
+        # Фондық жаңарту: HTML-ді журналға салмау үшін 403 (chat.js оны елемейді).
+        raise services.RulesNotAccepted
+    if request.method == "POST":
+        messages.warning(request, _("Accept the community rules to write in the chat."))
+    return redirect("community_rules")
+
+
+@role_required(Role.STUDENT)
+@require_http_methods(["GET", "POST"])
 def chat(request):
+    gate = _rules_gate(request)
+    if gate is not None:
+        return gate
     form = MessageForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         services.post_message(request.user, form.cleaned_data["text"])
@@ -49,6 +89,9 @@ def chat(request):
 @role_required(Role.STUDENT)
 @require_POST
 def report(request, pk):
+    gate = _rules_gate(request)
+    if gate is not None:
+        return gate
     message = get_object_or_404(ChatMessage, pk=pk, is_hidden=False)
     form = ReportForm(request.POST)
     reason = form.cleaned_data["reason"] if form.is_valid() else ""

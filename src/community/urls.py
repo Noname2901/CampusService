@@ -4,6 +4,7 @@ from . import views
 
 urlpatterns = [
     path("", views.chat, name="community_chat"),
+    path("rules/", views.community_rules, name="community_rules"),
     path("messages/<int:pk>/report/", views.report, name="chat_report"),
     path("messages/<int:pk>/hide/", views.hide, name="chat_hide"),
     path("messages/<int:pk>/restore/", views.restore, name="chat_restore"),

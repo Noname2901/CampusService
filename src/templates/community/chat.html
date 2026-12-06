@@ -7,7 +7,8 @@
 <header class="page-header chat-page">
   <div>
     <h1>{% translate "Student chat" %}</h1>
-    <p class="page-sub">{% translate "One room for all Nur University students. Only nicknames or first and last names are shown. Be respectful: any message can be reported to the administrator." %}</p>
+    <p class="page-sub">{% translate "One room for all Nur University students. Only nicknames or first and last names are shown. Be respectful: any message can be reported to the administrator." %}
+      <a class="chat-rules-link" href="{% url 'community_rules' %}">{% translate "Community rules" %}</a></p>
   </div>
   <a class="btn btn-secondary" href="{% url 'student_list' %}"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>{% translate "Students" %}</a>
 </header>

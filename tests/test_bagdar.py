@@ -11,6 +11,7 @@ from django.urls import reverse
 from accounts.models import Role
 from bagdar.models import BagdarCall
 from campus.models import IssueCategory, Room
+from community import rules as community_rules
 from tickets import services as ticket_services
 
 from .helpers import make_user
@@ -58,6 +59,7 @@ class Base(TestCase):
         category = IssueCategory.objects.get(code="computer")
         self.mine = ticket_services.create_ticket(self.student, room, category, "Проектор істемейді, құпия сипаттама")
         self.foreign = ticket_services.create_ticket(self.other, room, category, "Бөтен өтінім")
+        community_rules.accept(self.student)  # чат беті ережелерді қабылдағаннан кейін ашылады
         self.client.force_login(self.student)
 
     def ask(self, message, **extra):

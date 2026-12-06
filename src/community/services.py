@@ -23,6 +23,17 @@ class FriendshipError(Exception):
     pass
 
 
+class RulesNotAccepted(PermissionDenied):
+    """Студент қауымдастық ережелерінің ағымдағы нұсқасын әлі қабылдамаған (5-кезең)."""
+
+
+def require_rules(user):
+    from .rules import has_accepted
+
+    if not has_accepted(user):
+        raise RulesNotAccepted
+
+
 def is_student(user):
     return get_role(user) == Role.STUDENT
 
@@ -37,6 +48,7 @@ def _require(user, role):
 
 def post_message(author, text):
     _require(author, Role.STUDENT)
+    require_rules(author)
     text = (text or "").strip()
     if not text or len(text) > MESSAGE_MAX_LENGTH:
         raise ValueError("invalid message")
@@ -46,6 +58,7 @@ def post_message(author, text):
 def report_message(message, reporter, reason=""):
     """Шағым. Қайталанған шағым жаңа жазба жасамайды. Өз хабарламасына шағымданбайды."""
     _require(reporter, Role.STUDENT)
+    require_rules(reporter)
     if message.author_id == reporter.pk:
         raise FriendshipError(_("You cannot report your own message."))
     report, created = MessageReport.objects.get_or_create(

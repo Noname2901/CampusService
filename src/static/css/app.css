@@ -3641,3 +3641,77 @@ a.chat-author {
 .status-emails .field-help strong {
   color: inherit;
 }
+
+/* 5-кезең: қауымдастық ережелері */
+.rules-card {
+  max-width: 720px;
+}
+
+.rules-list {
+  display: grid;
+  gap: 14px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  counter-reset: rule;
+}
+
+.rules-list li {
+  position: relative;
+  padding-left: 40px;
+  counter-increment: rule;
+}
+
+.rules-list li::before {
+  content: counter(rule);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.rules-list h3 {
+  margin: 2px 0 4px;
+  font-size: 1rem;
+}
+
+.rules-list p,
+.rules-note {
+  margin: 0;
+  color: var(--muted);
+}
+
+.rules-note {
+  margin-bottom: 18px;
+  font-size: 0.875rem;
+}
+
+.rules-accepted {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+.rules-accept .btn,
+.rules-card > .btn {
+  min-width: 220px;
+}
+
+@media (max-width: 520px) {
+  .rules-accept .btn,
+  .rules-card > .btn {
+    width: 100%;
+  }
+}
+
+.chat-rules-link {
+  font-weight: 600;
+  white-space: nowrap;
+}

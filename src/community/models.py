@@ -31,6 +31,23 @@ class ChatMessage(models.Model):
         return f"#{self.pk} {self.author_id}: {self.text[:40]}"
 
 
+class RulesAcceptance(models.Model):
+    """Студенттің қауымдастық ережелерін қабылдауы: нұсқа және уақыт. Тек community.rules.accept арқылы."""
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="community_rules")
+    version = models.PositiveSmallIntegerField(_("rules version"))
+    accepted_at = models.DateTimeField(_("accepted at"), auto_now_add=True)
+
+    class Meta:
+        ordering = ["-accepted_at", "-id"]
+        verbose_name = _("rules acceptance")
+        verbose_name_plural = _("rules acceptances")
+        constraints = [models.UniqueConstraint(fields=["user", "version"], name="one_acceptance_per_rules_version")]
+
+    def __str__(self):
+        return f"{self.user_id} v{self.version}"
+
+
 class MessageReport(models.Model):
     """Студенттің хабарламаға шағымы. Бір студент бір хабарламаға бір рет шағымданады."""
 
