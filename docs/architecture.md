@@ -1,24 +1,40 @@
 # CampusService архитектурасы
 
-Күйі: `main` `0ffca10` бойынша, 03.12.2026. Мұнда тек кодта, [`render.yaml`](../render.yaml) пен [CI](../.github/workflows/ci.yml) ішінде бар нәрсе сипатталған.
+Күйі: `main` `ca9695a` бойынша, 06.12.2026. Мұнда тек кодта, [`render.yaml`](../render.yaml) пен [CI](../.github/workflows/ci.yml) ішінде бар нәрсе сипатталған.
 
 ## Жалпы сурет
 
 ```mermaid
 flowchart LR
+  Dev["PR → main"] --> GA
+  subgraph GH["GitHub"]
+    GA["GitHub Actions (ci.yml)<br/>Django тесттері (PostgreSQL)<br/>Docker Compose + restore_drill"]
+  end
+  GA -->|"checks pass → autoDeployTrigger: checksPass"| W
   U["Браузер<br/>(телефон, ноутбук)"] -->|HTTPS| W
-  subgraph Render["Render, Frankfurt"]
-    W["Web: campusservice<br/>Docker, Django + gunicorn<br/>+ outbox ағыны"]
+  subgraph Render["Render Blueprint (render.yaml), Frankfurt"]
+    W["Web: campusservice<br/>Docker, Django + gunicorn<br/>+ outbox ағыны<br/>preDeploy: migrate, translate_news"]
     C["Cron: campusservice-db-backup<br/>02:30 Asia/Almaty"]
     DB[("PostgreSQL 16<br/>campusservice-db")]
   end
   W --> DB
   C --> DB
-  C -->|pg_dump| B1[("Cloudflare R2<br/>көшірмелер bucket")]
-  W -->|аватарлар| B2[("Cloudflare R2<br/>campusservice-avatars")]
-  W -->|SMTP 587| M["Пошта провайдері"]
-  W -.->|BAGDAR_LLM_* берілсе| L["LLM API<br/>(«Бағдар», ADR-0005)"]
+  C -->|"pg_dump + манифест"| B1[("Cloudflare R2<br/>көшірмелер bucket")]
+  W -.->|"restore_check (оқу кілті)"| B1
+  W -->|"avatars/, ticket-photos/"| B2[("Cloudflare R2<br/>жабық bucket")]
+  W -->|"SMTP 587 / 465"| M["Пошта провайдері"]
+  W -.->|"BAGDAR_LLM_* берілсе"| L["LLM API<br/>(«Бағдар», ADR-0005)"]
+  W -.->|"GEMINI_API_KEY берілсе"| T["Gemini API<br/>(жаңалық аудармасы)"]
 ```
+
+Тұтас сызық — әрқашан қолданылатын байланыс. Үзік сызық — баптауға байланысты не қолмен іске қосылатын байланыс.
+
+## Сұраудан deploy-ға дейін
+
+1. PR → GitHub Actions: екі job ([ci.yml](../.github/workflows/ci.yml)).
+2. `main`-ға merge → CI сәтті болса, Render Blueprint web service-ті шығарады (`autoDeployTrigger: checksPass`).
+3. Жаңа нұсқа іске қосылар алдында `preDeployCommand: docker/predeploy.sh` орындалады: `migrate`, содан кейін `translate_news`. Аударма сәтсіз болса, deploy тоқтамайды, жаңалықтар түпнұсқа мәтінмен шығады.
+4. Пайдаланушы HTTPS арқылы кіреді. Сайт деректерді PostgreSQL-ден оқиды, файлдарды R2-ден Django арқылы береді, хаттарды outbox арқылы SMTP-ге жібереді.
 
 ## Қосымшалар (`src/`)
 
@@ -27,11 +43,12 @@ flowchart LR
 | `config` | Баптаулар, URL | Production баптаулары тек орта айнымалыларынан |
 | `core` | Басты бет, `/health/`, тіл, көшірме (`backup_db`, `restore_check`) | [ADR-0003](adr/0003-render-hosting.md) |
 | `accounts` | Тіркелу, кіру (шектеумен), рөлдер, профиль, аватар, аккаунттарды басқару, аудит | Рөл тек `accounts.services.set_role`; бұғаттау/жабу тек `accounts.lifecycle` |
-| `campus` | Корпус → қабат → аудитория → жұмыс орны, жабдық, ақау түрлері, аудитория паспорты мен QR | Паспортта өтінімдер бойынша тек жалпы сан |
-| `tickets` | Өтінім, мәртебелер, тарих, түсініктемелер, хабарламалар, есеп | Мәртебе мен жауапты тек `tickets.services` (403 / 422) |
+| `campus` | Корпус → қабат → аудитория → жұмыс орны, жабдық, ақау түрлері, аудитория паспорты мен QR, жұмыс күнтізбесі (CS-16) | Паспортта өтінімдер бойынша тек жалпы сан |
+| `tickets` | Өтінім, мәртебелер, тарих, түсініктемелер, хабарламалар, есеп, өтінім фотосы (CS-15), тағайындау мерзімі (CS-16) | Мәртебе мен жауапты тек `tickets.services` (403 / 422) |
 | `mailer` | Email outbox: кезек, қайталау (≤ 3), журнал, көшірмеден қорғау | Хат өзгеріспен бір транзакцияда кезекке қойылады ([ADR-0004](adr/0004-email-outbox.md)) |
 | `deadlines` | Жеке дедлайндар және email еске салғыш | Тек иесіне; ауыстырылса ескі еске салғыш болдырылмайды |
 | `community` | Студенттер чаты, шағым, модерация, достар | Email көрсетілмейді; никнейм не аты-жөні |
+| `news` | Кампус жаңалықтары (CR-02): жариялау, басты бет пен кабинетте көрсету, kk/ru/en аудармасы (`translate_news`) | Аударма сәтсіз болса, түпнұсқа мәтін көрсетіледі |
 | `bagdar` | «Бағдар» көмекшісі: кеңестер, өтінім мәртебесі (тек оқу), модель бапталса — жауап | Өтінім деректері модельге жіберілмейді ([ADR-0005](adr/0005-bagdar-assistant.md)) |
 
 ## Деректер мен сыртқы қызметтер
@@ -39,8 +56,10 @@ flowchart LR
 | Не | Қайда | Баптау (тек орта айнымалылары) |
 | --- | --- | --- |
 | Негізгі деректер | Render PostgreSQL 16 (`0.1c-256mb`, 1 GB) | `DATABASE_URL` (Render береді) |
-| Күнделікті көшірме | Cloudflare R2, 30 күн | `BACKUP_S3_*` |
+| Күнделікті көшірме | Cloudflare R2, 30 күн. 06.12.2026 Render-де бөлек дерекқорға қалпына келтірілді: `restore_check: ok`, 32 кесте, 584 жол, айырмашылық жоқ ([PR #67](https://github.com/Noname2901/CampusService/pull/67), біріктірілмеген) | `BACKUP_S3_*` |
 | Аватарлар | Бөлек R2 bucket, жабық; сайт арқылы тек кірген пайдаланушыларға | `AVATAR_S3_*` |
+| Өтінім фотолары (CS-15) | Аватарлармен бір жабық R2 bucket, `ticket-photos/` префиксі. Фото тек `requests/<id>/photo/` арқылы беріледі, алдымен өтінімге қол жеткізу құқығы тексеріледі. Production-да жүктеу әлі тексерілмеген | `AVATAR_S3_*`, `TICKET_PHOTO_S3_PREFIX` |
+| Жаңалық аудармасы | Gemini API, `translate_news` командасы (deploy кезінде `preDeployCommand` іске қосады) | `GEMINI_API_KEY` |
 | Email | SMTP (587 STARTTLS не 465 SSL) | `EMAIL_*`, `DEFAULT_FROM_EMAIL`, `IT_DUTY_EMAIL` |
 | «Бағдар» моделі | OpenAI-үйлесімді API. Production-да модель бапталғаны бөлек расталмаған: `BAGDAR_LLM_*` мәндерін Render Environment-те тексеру керек; бос болса — модельсіз режим (кеңестер + өтінім мәртебесі) | `BAGDAR_LLM_*` |
 
@@ -51,5 +70,5 @@ flowchart LR
 - **CI** ([ci.yml](../.github/workflows/ci.yml)), әр PR мен `main`-ға push-та:
   - «Django тесттері (PostgreSQL)»: аударма каталогтары, `check`, миграциялар, `collectstatic`, барлық тесттер (S3 эмуляторы `moto`-мен);
   - «Docker Compose және деректердің сақталуы»: образ, қайта іске қосудан кейін деректер сақталуы, көшірмеден қалпына келтіру жаттығуы, контейнердегі тесттер.
-- **Deploy:** Render `main`-ды CI сәтті өткенде ғана шығарады (`autoDeployTrigger: checksPass`), миграциялар — `preDeployCommand`.
-- **Шығарылым дәлелі:** [docs/release/protocol-7.1.md](release/protocol-7.1.md).
+- **Deploy:** Render Blueprint ([render.yaml](../render.yaml)) `main`-ды CI сәтті өткенде ғана шығарады (`autoDeployTrigger: checksPass`). Миграциялар мен аударма `preDeployCommand: docker/predeploy.sh` арқылы орындалады.
+- **Шығарылым дәлелі:** [docs/release/protocol-7.1.md](release/protocol-7.1.md), скриншоттар: [docs/release/evidence.md](release/evidence.md).
