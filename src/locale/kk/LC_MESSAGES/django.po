@@ -3,8 +3,6 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: CampusService\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 21:53+0500\n"
 "Language: kk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -586,6 +584,108 @@ msgstr "жұмыс күнтізбесінің ерекше күндері"
 msgid "Scan to report a problem in this classroom"
 msgstr "Осы аудиториядағы ақау туралы хабарлау үшін сканерлеңіз"
 
+msgid "Career"
+msgstr "Мансап"
+
+msgid "The text is too long."
+msgstr "Мәтін тым ұзын."
+
+msgid "Enter a full link that starts with https:// or http://."
+msgstr "https:// немесе http:// басталатын толық сілтеме енгізіңіз."
+
+msgid "Type"
+msgstr "Түрі"
+
+msgid "Position"
+msgstr "Лауазым"
+
+msgid "Company"
+msgstr "Компания"
+
+msgid "City or work format"
+msgstr "Қала немесе жұмыс форматы"
+
+msgid "For example: Astana, office or Remote"
+msgstr "Мысалы: Астана, кеңсе немесе Қашықтан"
+
+msgid "Short description"
+msgstr "Қысқаша сипаттама"
+
+msgid "Application deadline"
+msgstr "Өтінім беру мерзімі"
+
+msgid "Optional. The card is hidden after this day ends (Astana time)."
+msgstr "Міндетті емес. Карточка осы күн аяқталғаннан кейін жасырылады (Астана уақыты)."
+
+msgid "Enter a valid date."
+msgstr "Дұрыс күнді енгізіңіз."
+
+msgid "Source link"
+msgstr "Дереккөз сілтемесі"
+
+msgid "Students apply on the employer's site using this link."
+msgstr "Студенттер осы сілтеме арқылы жұмыс берушінің сайтында өтінім береді."
+
+msgid "Internship"
+msgstr "Практика"
+
+msgid "Vacancy"
+msgstr "Вакансия"
+
+msgid "Draft"
+msgstr "Жоба"
+
+msgid "Published"
+msgstr "Жарияланған"
+
+msgid "Unpublished"
+msgstr "Жариялаудан алынған"
+
+msgid "title"
+msgstr "атауы"
+
+msgid "company"
+msgstr "компания"
+
+msgid "city or work format"
+msgstr "қала немесе жұмыс форматы"
+
+msgid "short description"
+msgstr "қысқаша сипаттама"
+
+msgid "application deadline"
+msgstr "өтінім беру мерзімі"
+
+msgid "source link"
+msgstr "дереккөз сілтемесі"
+
+msgid "status"
+msgstr "мәртебе"
+
+msgid "published at"
+msgstr "жарияланған уақыты"
+
+msgid "career offer"
+msgstr "мансап ұсынысы"
+
+msgid "career offers"
+msgstr "мансап ұсыныстары"
+
+msgid "The card is published."
+msgstr "Карточка жарияланды."
+
+msgid "The changes are saved and visible to students."
+msgstr "Өзгерістер сақталды, студенттерге көрінеді."
+
+msgid "The draft is saved. Students do not see it."
+msgstr "Жоба сақталды. Студенттер оны көрмейді."
+
+msgid "The application deadline has passed, so students do not see this card."
+msgstr "Өтінім беру мерзімі өтіп кетті, сондықтан студенттер бұл карточканы көрмейді."
+
+msgid "The card is unpublished. Students no longer see it."
+msgstr "Карточка жариялаудан алынды. Студенттер оны енді көрмейді."
+
 msgid "Student community"
 msgstr "Студенттер қауымдастығы"
 
@@ -775,9 +875,6 @@ msgstr "Еске салғышсыз"
 msgid "Title"
 msgstr "Атауы"
 
-msgid "The text is too long."
-msgstr "Мәтін тым ұзын."
-
 msgid "Choose a time in the future."
 msgstr "Болашақтағы уақытты таңдаңыз."
 
@@ -801,9 +898,6 @@ msgstr "1 күн бұрын"
 
 msgid "2 days before"
 msgstr "2 күн бұрын"
-
-msgid "title"
-msgstr "атауы"
 
 msgid "due"
 msgstr "мерзімі"
@@ -907,15 +1001,6 @@ msgstr "Хабарландыру"
 msgid "Event"
 msgstr "Іс-шара"
 
-msgid "Draft"
-msgstr "Жоба"
-
-msgid "Published"
-msgstr "Жарияланған"
-
-msgid "Unpublished"
-msgstr "Жариялаудан алынған"
-
 msgid "text"
 msgstr "мәтін"
 
@@ -924,12 +1009,6 @@ msgstr "басталу уақыты"
 
 msgid "location"
 msgstr "орны"
-
-msgid "status"
-msgstr "мәртебе"
-
-msgid "published at"
-msgstr "жарияланған уақыты"
 
 msgid "news item"
 msgstr "жаңалық"
@@ -1429,9 +1508,6 @@ msgstr "Басып шығару"
 msgid "QR code to the classroom passport"
 msgstr "Аудитория паспортына апаратын QR код"
 
-msgid "Type"
-msgstr "Түрі"
-
 msgid "Report a problem in this classroom"
 msgstr "Осы аудиториядағы ақау туралы хабарлау"
 
@@ -1486,6 +1562,88 @@ msgstr "Басынан бастау"
 #, python-format
 msgid "Building %(code)s, floor %(number)s"
 msgstr "%(code)s корпусы, %(number)s-қабат"
+
+msgid "Apply by %(date)s"
+msgstr "Өтінім беру: %(date)s дейін"
+
+msgid "No deadline"
+msgstr "Мерзімсіз"
+
+msgid "Open the source"
+msgstr "Дереккөзді ашу"
+
+msgid "(opens in a new tab)"
+msgstr "(жаңа қойындыда ашылады)"
+
+msgid "Deadline passed"
+msgstr "Мерзімі өтті"
+
+msgid "Internships and vacancies selected by the university. You apply on the employer's site."
+msgstr "Университет іріктеген практика мен вакансиялар. Өтінім жұмыс берушінің сайтында беріледі."
+
+msgid "Filter by type"
+msgstr "Түрі бойынша сүзу"
+
+msgid "Offers"
+msgstr "Ұсыныстар"
+
+msgid "No internships right now. New offers will appear here."
+msgstr "Қазір практика жоқ. Жаңа ұсыныстар осында пайда болады."
+
+msgid "No vacancies right now. New offers will appear here."
+msgstr "Қазір вакансия жоқ. Жаңа ұсыныстар осында пайда болады."
+
+msgid "No offers right now. New internships and vacancies will appear here."
+msgstr "Қазір ұсыныс жоқ. Жаңа практика мен вакансиялар осында пайда болады."
+
+msgid "Show all offers"
+msgstr "Барлық ұсыныстарды көрсету"
+
+msgid "Edit the card"
+msgstr "Карточканы өңдеу"
+
+msgid "New card"
+msgstr "Жаңа карточка"
+
+msgid "Save changes"
+msgstr "Өзгерістерді сақтау"
+
+msgid "Publish"
+msgstr "Жариялау"
+
+msgid "Save as draft"
+msgstr "Жоба ретінде сақтау"
+
+msgid "Unpublish"
+msgstr "Жариялаудан алу"
+
+msgid "The card disappears from the students' Career page. You can publish it again later."
+msgstr "Карточка студенттердің «Мансап» бетінен жоғалады. Кейін қайта жариялауға болады."
+
+msgid "Internship and vacancy cards for students. Students see only published cards whose deadline has not passed (Astana time)."
+msgstr "Студенттерге арналған практика мен вакансия карточкалары. Студенттер тек жарияланған әрі мерзімі өтпеген карточкаларды көреді (Астана уақыты)."
+
+msgid "Student view"
+msgstr "Студент көрінісі"
+
+msgid "Filter by status"
+msgstr "Мәртебе бойынша сүзу"
+
+msgid "Cards"
+msgstr "Карточкалар"
+
+#, python-format
+msgid "Updated %(date)s"
+msgstr "Жаңартылды: %(date)s"
+
+msgid "Edit"
+msgstr "Өзгерту"
+
+msgid "No cards with this status."
+msgstr "Бұл мәртебедегі карточкалар жоқ."
+
+msgid "No cards yet. Add the first internship or vacancy."
+msgstr "Әзірге карточка жоқ. Алғашқы практиканы немесе вакансияны қосыңыз."
 
 msgid "One room for all Nur University students. Only nicknames or first and last names are shown. Be respectful: any message can be reported to the administrator."
 msgstr "«Нұр» университетінің барлық студенттеріне ортақ бір бөлме. Тек никнейм не аты-жөні көрсетіледі. Сыпайы болыңыз: кез келген хабарламаға әкімшіге шағымдануға болады."
@@ -1798,9 +1956,6 @@ msgstr "Еске салғыш болдырылмады"
 msgid "Email reminder at %(time)s"
 msgstr "Email еске салғыш: %(time)s"
 
-msgid "Edit"
-msgstr "Өзгерту"
-
 msgid "Only you can see your deadlines. Times are shown in Asia/Almaty."
 msgstr "Дедлайндарыңызды тек сіз көресіз. Уақыт Asia/Almaty бойынша көрсетілген."
 
@@ -2019,36 +2174,17 @@ msgstr "Сайтта ашу"
 msgid "Preview"
 msgstr "Алдын ала қарау"
 
-msgid "Save changes"
-msgstr "Өзгерістерді сақтау"
-
-msgid "Publish"
-msgstr "Жариялау"
-
-msgid "Save as draft"
-msgstr "Жоба ретінде сақтау"
-
-msgid "Unpublish"
-msgstr "Жариялаудан алу"
-
 msgid "The entry disappears from the home page and the cabinet, and its page returns “not found”. You can publish it again later."
 msgstr "Жазба басты беттен және кабинеттен жоғалады, оның беті «табылмады» деп жауап береді. Кейін қайта жариялауға болады."
 
 msgid "Announcements and events for the public home page and the student cabinet. Only published entries are visible. Times are in Asia/Almaty."
 msgstr "Жалпыға ашық басты бет пен студент кабинетіне арналған хабарландырулар мен іс-шаралар. Тек жарияланғандары көрінеді. Уақыт — Asia/Almaty."
 
-msgid "Filter by status"
-msgstr "Мәртебе бойынша сүзу"
-
 msgid "Entries"
 msgstr "Жазбалар"
 
 msgid "Already took place"
 msgstr "Өтіп кетті"
-
-#, python-format
-msgid "Updated %(date)s"
-msgstr "Жаңартылды: %(date)s"
 
 msgid "No entries with this status."
 msgstr "Бұл мәртебедегі жазба жоқ."
@@ -2319,9 +2455,6 @@ msgstr "Белсенді IT маманын таңдаңыз."
 
 msgid "From"
 msgstr "Басталуы"
-
-msgid "Enter a valid date."
-msgstr "Дұрыс күнді енгізіңіз."
 
 msgid "To"
 msgstr "Аяқталуы"

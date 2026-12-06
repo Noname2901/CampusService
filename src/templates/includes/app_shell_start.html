@@ -31,6 +31,7 @@
         <li><a href="{% url 'room_picker' %}" {% if name == 'room_picker' or name == 'room_detail' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-building"></use></svg><span>{% translate "Classrooms" %}</span></a></li>
         {% if user_role == "student" %}
           <li><a href="{% url 'news_feed' %}" {% if name == 'news_feed' or name == 'news_detail' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg><span>{% translate "Campus news" %}</span></a></li>
+          <li><a href="{% url 'career_list' %}" {% if name == 'career_list' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-briefcase"></use></svg><span>{% translate "Career" %}</span></a></li>
           <li><a href="{% url 'community_chat' %}" {% if name == 'community_chat' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg><span>{% translate "Student chat" %}</span></a></li>
           <li><a href="{% url 'my_profile' %}" {% if name == 'my_profile' or name == 'student_profile' or name == 'student_list' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg><span>{% translate "Profile and friends" %}</span>{% if nav_counts.friend_requests %}<span class="nav-count nav-count-accent" title="{% translate 'Incoming friend requests' %}">{{ nav_counts.friend_requests }}</span>{% endif %}</a></li>
         {% endif %}
@@ -43,6 +44,7 @@
           <li><a href="{% url 'report' %}" {% if name == 'report' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg><span>{% translate "Report" %}</span></a></li>
           <li><a href="{% url 'user_list' %}" {% if name == 'user_list' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg><span>{% translate "Users and roles" %}</span></a></li>
           <li><a href="{% url 'news_manage' %}" {% if name == 'news_manage' or name == 'news_create' or name == 'news_edit' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg><span>{% translate "Campus news" %}</span></a></li>
+          <li><a href="{% url 'career_manage' %}" {% if name == 'career_manage' or name == 'career_create' or name == 'career_edit' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-briefcase"></use></svg><span>{% translate "Career" %}</span></a></li>
           <li><a href="{% url 'chat_moderation' %}" {% if name == 'chat_moderation' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg><span>{% translate "Chat moderation" %}</span></a></li>
           <li><a href="{% url 'admin:index' %}"><svg class="icon" aria-hidden="true"><use href="#i-database"></use></svg><span>{% translate "Directories" %}</span></a></li>
         </ul>

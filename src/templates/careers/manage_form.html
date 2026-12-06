@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% if offer %}{% translate "Edit the card" %}{% else %}{% translate "New card" %}{% endif %} · CampusService{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs" aria-label="{% translate 'Breadcrumbs' %}">
+  <a href="{% url 'career_manage' %}">{% translate "Career" %}</a>
+</nav>
+<header class="page-header reveal">
+  <div>
+    <h1>{% if offer %}{% translate "Edit the card" %}{% else %}{% translate "New card" %}{% endif %}</h1>
+    {% if offer %}<p class="page-sub">{{ offer.get_kind_display }} · {% include "careers/_status.html" %}</p>{% endif %}
+  </div>
+</header>
+
+<form class="card news-form reveal" style="--i:1" method="post" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="form-error" role="alert">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+  <div class="field-row">
+    {% include "includes/field.html" with field=form.kind %}
+    {% include "includes/field.html" with field=form.deadline %}
+  </div>
+  {% include "includes/field.html" with field=form.title %}
+  <div class="field-row">
+    {% include "includes/field.html" with field=form.company %}
+    {% include "includes/field.html" with field=form.location %}
+  </div>
+  {% include "includes/field.html" with field=form.summary %}
+  {% include "includes/field.html" with field=form.source_url %}
+  <div class="picker-actions news-form-actions">
+    {% if offer.is_published %}
+      <button class="btn btn-primary" type="submit" name="action" value="save">{% translate "Save changes" %}</button>
+    {% else %}
+      <button class="btn btn-primary" type="submit" name="action" value="publish">{% translate "Publish" %}</button>
+      <button class="btn btn-secondary" type="submit" name="action" value="draft">{% translate "Save as draft" %}</button>
+    {% endif %}
+    <a class="btn btn-ghost" href="{% url 'career_manage' %}">{% translate "Cancel" %}</a>
+  </div>
+</form>
+
+{% if offer.is_published %}
+<section class="panel reveal" style="--i:2" aria-labelledby="unpublish-title">
+  <header class="panel-head"><h2 id="unpublish-title">{% translate "Unpublish" %}</h2></header>
+  <p class="panel-note">{% translate "The card disappears from the students' Career page. You can publish it again later." %}</p>
+  <form method="post" action="{% url 'career_unpublish' offer.pk %}">{% csrf_token %}<button class="btn btn-secondary" type="submit">{% translate "Unpublish" %}</button></form>
+</section>
+{% endif %}
+{% endblock %}

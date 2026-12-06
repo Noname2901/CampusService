@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Career" %} · CampusService{% endblock %}
+
+{% block content %}
+<header class="page-header reveal">
+  <div>
+    <h1>{% translate "Career" %}</h1>
+    <p class="page-sub">{% translate "Internship and vacancy cards for students. Students see only published cards whose deadline has not passed (Astana time)." %}</p>
+  </div>
+  <div class="news-create">
+    <a class="btn btn-primary" href="{% url 'career_create' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>{% translate "New card" %}</a>
+    <a class="btn btn-ghost" href="{% url 'career_list' %}">{% translate "Student view" %}</a>
+  </div>
+</header>
+
+<nav class="news-filter reveal" style="--i:1" aria-label="{% translate 'Filter by status' %}">
+  <a href="{% url 'career_manage' %}" {% if not status %}aria-current="page"{% endif %}>{% translate "All" %}</a>
+  {% for value, label in statuses %}<a href="?status={{ value }}" {% if status == value %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+</nav>
+
+<section class="panel reveal" style="--i:2" aria-labelledby="career-list-title">
+  <h2 id="career-list-title" class="visually-hidden">{% translate "Cards" %}</h2>
+  {% if offers %}
+    <ul class="news-admin-list">
+      {% for offer in offers %}
+        <li class="news-admin-item">
+          <div class="news-admin-main">
+            <p class="news-admin-kind">{{ offer.get_kind_display }} {% include "careers/_status.html" %}</p>
+            <a class="news-admin-title" href="{% url 'career_edit' offer.pk %}">{{ offer.title }}</a>
+            <p class="news-meta">
+              <span>{{ offer.company }} · {{ offer.location }}</span>
+              <span class="muted">{% if offer.deadline %}{% blocktranslate with date=offer.deadline|date:"d.m.Y" %}Apply by {{ date }}{% endblocktranslate %}{% else %}{% translate "No deadline" %}{% endif %}</span>
+              <span class="muted">{% blocktranslate with date=offer.updated_at|date:"d.m.Y H:i" %}Updated {{ date }}{% endblocktranslate %}</span>
+            </p>
+          </div>
+          <div class="news-admin-actions">
+            <a class="btn btn-ghost btn-sm" href="{% url 'career_edit' offer.pk %}">{% translate "Edit" %}</a>
+            {% if offer.is_published %}
+              <form method="post" action="{% url 'career_unpublish' offer.pk %}">{% csrf_token %}<input type="hidden" name="back" value="list"><button class="btn btn-ghost btn-sm" type="submit">{% translate "Unpublish" %}</button></form>
+            {% else %}
+              <form method="post" action="{% url 'career_publish' offer.pk %}">{% csrf_token %}<input type="hidden" name="back" value="list"><button class="btn btn-secondary btn-sm" type="submit">{% translate "Publish" %}</button></form>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty-state">
+      <svg class="icon icon-lg" aria-hidden="true"><use href="#i-briefcase"></use></svg>
+      <p>{% if status %}{% translate "No cards with this status." %}{% else %}{% translate "No cards yet. Add the first internship or vacancy." %}{% endif %}</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

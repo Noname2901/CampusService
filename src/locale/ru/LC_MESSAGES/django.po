@@ -3,8 +3,6 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: CampusService\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 21:53+0500\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -592,6 +590,108 @@ msgstr "исключения рабочего календаря"
 msgid "Scan to report a problem in this classroom"
 msgstr "Отсканируйте, чтобы сообщить о проблеме в этой аудитории"
 
+msgid "Career"
+msgstr "Карьера"
+
+msgid "The text is too long."
+msgstr "Текст слишком длинный."
+
+msgid "Enter a full link that starts with https:// or http://."
+msgstr "Введите полную ссылку, начинающуюся с https:// или http://."
+
+msgid "Type"
+msgstr "Тип"
+
+msgid "Position"
+msgstr "Должность"
+
+msgid "Company"
+msgstr "Компания"
+
+msgid "City or work format"
+msgstr "Город или формат работы"
+
+msgid "For example: Astana, office or Remote"
+msgstr "Например: Астана, офис или Удалённо"
+
+msgid "Short description"
+msgstr "Краткое описание"
+
+msgid "Application deadline"
+msgstr "Срок подачи"
+
+msgid "Optional. The card is hidden after this day ends (Astana time)."
+msgstr "Необязательно. Карточка скрывается после окончания этого дня (время Астаны)."
+
+msgid "Enter a valid date."
+msgstr "Введите корректную дату."
+
+msgid "Source link"
+msgstr "Ссылка на источник"
+
+msgid "Students apply on the employer's site using this link."
+msgstr "Студенты откликаются на сайте работодателя по этой ссылке."
+
+msgid "Internship"
+msgstr "Практика"
+
+msgid "Vacancy"
+msgstr "Вакансия"
+
+msgid "Draft"
+msgstr "Черновик"
+
+msgid "Published"
+msgstr "Опубликовано"
+
+msgid "Unpublished"
+msgstr "Снято с публикации"
+
+msgid "title"
+msgstr "название"
+
+msgid "company"
+msgstr "компания"
+
+msgid "city or work format"
+msgstr "город или формат работы"
+
+msgid "short description"
+msgstr "краткое описание"
+
+msgid "application deadline"
+msgstr "срок подачи"
+
+msgid "source link"
+msgstr "ссылка на источник"
+
+msgid "status"
+msgstr "статус"
+
+msgid "published at"
+msgstr "дата публикации"
+
+msgid "career offer"
+msgstr "карьерное предложение"
+
+msgid "career offers"
+msgstr "карьерные предложения"
+
+msgid "The card is published."
+msgstr "Карточка опубликована."
+
+msgid "The changes are saved and visible to students."
+msgstr "Изменения сохранены и видны студентам."
+
+msgid "The draft is saved. Students do not see it."
+msgstr "Черновик сохранён. Студенты его не видят."
+
+msgid "The application deadline has passed, so students do not see this card."
+msgstr "Срок подачи истёк, поэтому студенты не видят эту карточку."
+
+msgid "The card is unpublished. Students no longer see it."
+msgstr "Карточка снята с публикации. Студенты её больше не видят."
+
 msgid "Student community"
 msgstr "Студенческое сообщество"
 
@@ -781,9 +881,6 @@ msgstr "Без напоминания"
 msgid "Title"
 msgstr "Название"
 
-msgid "The text is too long."
-msgstr "Текст слишком длинный."
-
 msgid "Choose a time in the future."
 msgstr "Выберите время в будущем."
 
@@ -807,9 +904,6 @@ msgstr "За 1 день"
 
 msgid "2 days before"
 msgstr "За 2 дня"
-
-msgid "title"
-msgstr "название"
 
 msgid "due"
 msgstr "срок"
@@ -913,15 +1007,6 @@ msgstr "Объявление"
 msgid "Event"
 msgstr "Мероприятие"
 
-msgid "Draft"
-msgstr "Черновик"
-
-msgid "Published"
-msgstr "Опубликовано"
-
-msgid "Unpublished"
-msgstr "Снято с публикации"
-
 msgid "text"
 msgstr "текст"
 
@@ -930,12 +1015,6 @@ msgstr "начало"
 
 msgid "location"
 msgstr "место"
-
-msgid "status"
-msgstr "статус"
-
-msgid "published at"
-msgstr "дата публикации"
 
 msgid "news item"
 msgstr "новость"
@@ -1437,9 +1516,6 @@ msgstr "Печать"
 msgid "QR code to the classroom passport"
 msgstr "QR-код на паспорт аудитории"
 
-msgid "Type"
-msgstr "Тип"
-
 msgid "Report a problem in this classroom"
 msgstr "Сообщить о проблеме в этой аудитории"
 
@@ -1500,6 +1576,88 @@ msgstr "Начать заново"
 #, python-format
 msgid "Building %(code)s, floor %(number)s"
 msgstr "Корпус %(code)s, этаж %(number)s"
+
+msgid "Apply by %(date)s"
+msgstr "Срок подачи: до %(date)s"
+
+msgid "No deadline"
+msgstr "Без срока"
+
+msgid "Open the source"
+msgstr "Открыть источник"
+
+msgid "(opens in a new tab)"
+msgstr "(откроется в новой вкладке)"
+
+msgid "Deadline passed"
+msgstr "Срок истёк"
+
+msgid "Internships and vacancies selected by the university. You apply on the employer's site."
+msgstr "Практики и вакансии, отобранные университетом. Отклик подаётся на сайте работодателя."
+
+msgid "Filter by type"
+msgstr "Фильтр по типу"
+
+msgid "Offers"
+msgstr "Предложения"
+
+msgid "No internships right now. New offers will appear here."
+msgstr "Сейчас практик нет. Новые предложения появятся здесь."
+
+msgid "No vacancies right now. New offers will appear here."
+msgstr "Сейчас вакансий нет. Новые предложения появятся здесь."
+
+msgid "No offers right now. New internships and vacancies will appear here."
+msgstr "Сейчас предложений нет. Новые практики и вакансии появятся здесь."
+
+msgid "Show all offers"
+msgstr "Показать все предложения"
+
+msgid "Edit the card"
+msgstr "Редактирование карточки"
+
+msgid "New card"
+msgstr "Новая карточка"
+
+msgid "Save changes"
+msgstr "Сохранить изменения"
+
+msgid "Publish"
+msgstr "Опубликовать"
+
+msgid "Save as draft"
+msgstr "Сохранить как черновик"
+
+msgid "Unpublish"
+msgstr "Снять с публикации"
+
+msgid "The card disappears from the students' Career page. You can publish it again later."
+msgstr "Карточка исчезнет со страницы «Карьера» у студентов. Позже её можно опубликовать снова."
+
+msgid "Internship and vacancy cards for students. Students see only published cards whose deadline has not passed (Astana time)."
+msgstr "Карточки практик и вакансий для студентов. Студенты видят только опубликованные карточки с неистёкшим сроком (время Астаны)."
+
+msgid "Student view"
+msgstr "Вид студента"
+
+msgid "Filter by status"
+msgstr "Фильтр по статусу"
+
+msgid "Cards"
+msgstr "Карточки"
+
+#, python-format
+msgid "Updated %(date)s"
+msgstr "Обновлено %(date)s"
+
+msgid "Edit"
+msgstr "Изменить"
+
+msgid "No cards with this status."
+msgstr "Карточек с этим статусом нет."
+
+msgid "No cards yet. Add the first internship or vacancy."
+msgstr "Карточек пока нет. Добавьте первую практику или вакансию."
 
 msgid "One room for all Nur University students. Only nicknames or first and last names are shown. Be respectful: any message can be reported to the administrator."
 msgstr "Одна комната для всех студентов университета «Нұр». Показываются только никнейм или имя и фамилия. Будьте вежливы: на любое сообщение можно пожаловаться администратору."
@@ -1812,9 +1970,6 @@ msgstr "Напоминание отменено"
 msgid "Email reminder at %(time)s"
 msgstr "Напоминание на email: %(time)s"
 
-msgid "Edit"
-msgstr "Изменить"
-
 msgid "Only you can see your deadlines. Times are shown in Asia/Almaty."
 msgstr "Ваши дедлайны видите только вы. Время указано по Asia/Almaty."
 
@@ -2035,36 +2190,17 @@ msgstr "Открыть на сайте"
 msgid "Preview"
 msgstr "Предпросмотр"
 
-msgid "Save changes"
-msgstr "Сохранить изменения"
-
-msgid "Publish"
-msgstr "Опубликовать"
-
-msgid "Save as draft"
-msgstr "Сохранить как черновик"
-
-msgid "Unpublish"
-msgstr "Снять с публикации"
-
 msgid "The entry disappears from the home page and the cabinet, and its page returns “not found”. You can publish it again later."
 msgstr "Запись исчезнет с главной и из кабинета, а её страница будет отвечать «не найдено». Позже её можно опубликовать снова."
 
 msgid "Announcements and events for the public home page and the student cabinet. Only published entries are visible. Times are in Asia/Almaty."
 msgstr "Объявления и мероприятия для публичной главной и кабинета студента. Видны только опубликованные записи. Время — Asia/Almaty."
 
-msgid "Filter by status"
-msgstr "Фильтр по статусу"
-
 msgid "Entries"
 msgstr "Записи"
 
 msgid "Already took place"
 msgstr "Уже прошло"
-
-#, python-format
-msgid "Updated %(date)s"
-msgstr "Обновлено %(date)s"
 
 msgid "No entries with this status."
 msgstr "Записей с таким статусом нет."
@@ -2337,9 +2473,6 @@ msgstr "Выберите активного IT-специалиста."
 
 msgid "From"
 msgstr "С"
-
-msgid "Enter a valid date."
-msgstr "Введите корректную дату."
 
 msgid "To"
 msgstr "По"

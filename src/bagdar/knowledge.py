@@ -20,6 +20,11 @@ Verified facts about the site:
   (/news/): all published announcements (newest first) and all upcoming events (nearest first). The student cabinet
   shows a compact "Campus news" block with three latest announcements, three nearest events and a link to the feed. Only administrators create, publish and unpublish entries (menu "Administration" -> "Campus news");
   drafts and unpublished entries are not visible to anyone else.
+- "Career" (Мансап): students have the menu item "Career" (/careers/) with published internship and vacancy
+  cards (filter "All" / "Internship" / "Vacancy"). A card shows the position, company, city or work format, a short
+  description, the application deadline and the button "Open the source"; students apply on the employer's site,
+  not in CampusService. A card with a deadline disappears after that day ends (Astana time). Only administrators
+  add, edit, publish and unpublish cards (menu "Administration" -> "Career").
 - Photo of the problem: the author of a request can attach one JPEG or PNG photo (up to 5 MB) on the request
   card ("Attach a photo"); a new photo replaces the current one. The photo is visible only to those who can see
   the request (the author, IT specialists and administrators). A closed request cannot get a new photo.
