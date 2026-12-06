@@ -74,6 +74,9 @@ services:
         sync: false
       - key: AVATAR_S3_SECRET_ACCESS_KEY
         sync: false
+      # CS-15: өтінім фотосуреттері сол жабық bucket-те, бөлек префикспен (тек Django арқылы беріледі).
+      - key: TICKET_PHOTO_S3_PREFIX
+        value: ticket-photos
       # Кампус жаңалықтарын автоматты аудару (CR-03).
       - key: GEMINI_API_KEY
         sync: false

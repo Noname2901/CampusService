@@ -183,3 +183,13 @@ document.addEventListener("submit", function (event) {
     }
   }, 1000);
 })();
+
+// CS-15: таңдалған файл атауы (стандартты file өрісінің мәтіні браузер тілінде, сондықтан жасырылған).
+document.querySelectorAll("[data-file-input]").forEach(function (input) {
+  var form = input.closest("form");
+  var label = form && form.querySelector("[data-file-name]");
+  if (!label) return;
+  input.addEventListener("change", function () {
+    if (input.files && input.files.length) label.textContent = input.files[0].name;
+  });
+});

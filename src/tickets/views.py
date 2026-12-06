@@ -5,7 +5,9 @@ from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.db.models import Case, Count, IntegerField, Q, Value, When
+from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_http_methods, require_POST
@@ -16,7 +18,8 @@ from accounts.services import get_role
 from campus.models import Room
 
 from . import services
-from .forms import AssignForm, QueueFilterForm, ReportForm, TextForm, TicketForm
+from . import photos
+from .forms import AssignForm, PhotoForm, QueueFilterForm, ReportForm, TextForm, TicketForm
 from .models import Status, Ticket
 from .overdue import mark_assignment_overdue
 from .reports import build_report
@@ -164,6 +167,11 @@ def _render_detail(request, ticket, status=200, **forms):
         "reopen_form": forms.get("reopen_form") or TextForm(),
         "comment_form": forms.get("comment_form") or TextForm(),
         "is_author": services.is_author(request.user, ticket),
+        # CS-15: фото — тек өтінімді көре алатындарға (бұл бет сол тексерістен кейін ғана ашылады).
+        "photo": photos.get_photo(ticket),
+        "photo_form": forms.get("photo_form") or PhotoForm(),
+        "can_attach_photo": photos.can_attach(request.user, ticket),
+        "photo_max_mb": photos.PHOTO_MAX_BYTES // (1024 * 1024),
     }
     return render(request, "tickets/detail.html", context, status=status)
 
@@ -175,6 +183,46 @@ def detail(request, pk):
     if notification and notification.isdigit():
         request.user.notifications.filter(pk=int(notification), ticket=ticket).update(is_read=True)
     return _render_detail(request, ticket)
+
+
+@role_required()
+@require_POST
+def photo_upload(request, pk):
+    """CS-15: автор өз өтініміне бір фото тіркейді. Қате болса — карточка қатемен, өтінім мен фото өзгермейді."""
+    ticket = _get_visible(request, pk)
+    if not services.is_author(request.user, ticket):
+        raise PermissionDenied
+    form = PhotoForm(request.POST, request.FILES)
+    if form.is_valid():
+        try:
+            photos.attach_photo(ticket, request.user, form.cleaned_data["photo"])
+        except photos.PhotoError as error:
+            form.add_error("photo", str(error))
+        else:
+            messages.success(request, _("The photo is attached."))
+            return redirect(f"{reverse('ticket_detail', args=[ticket.pk])}#photo")
+    messages.error(request, _("The photo was not attached. The request and the current photo have not changed."))
+    return _render_detail(request, ticket, status=400, photo_form=form)
+
+
+@role_required()
+@require_http_methods(["GET", "HEAD"])
+def photo(request, pk):
+    """Фото файлы — тек өтінімді көру құқығы бар пайдаланушыға (қойма жабық, тікелей сілтеме жоқ)."""
+    ticket = _get_visible(request, pk)
+    item = photos.get_photo(ticket)
+    if item is None:
+        raise Http404
+    try:
+        handle = item.image.open("rb")
+    except Exception:  # noqa: BLE001 — файл қоймада жоқ не қойма қолжетімсіз
+        raise Http404 from None
+    response = FileResponse(handle, content_type=item.content_type)
+    response["Content-Disposition"] = f'inline; filename="{ticket.number}{photos.FORMATS_BY_TYPE[item.content_type]}"'
+    response["Cache-Control"] = "private, no-store"
+    response["X-Content-Type-Options"] = "nosniff"
+    response["Content-Security-Policy"] = "default-src 'none'"
+    return response
 
 
 def _action(request, pk, perform, form_name=None, success_message=None):

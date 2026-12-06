@@ -35,6 +35,38 @@
       {% endif %}
     </section>
 
+    {% if photo or can_attach_photo %}
+    <section class="card ticket-photo-card" id="photo" aria-labelledby="photo-title">
+      <h2 id="photo-title">{% translate "Photo of the problem" %}</h2>
+      {% if photo %}
+        <figure class="ticket-photo">
+          <a href="{% url 'ticket_photo' ticket.pk %}?v={{ photo.pk }}-{{ photo.uploaded_at|date:'U' }}" target="_blank" rel="noopener">
+            <img src="{% url 'ticket_photo' ticket.pk %}?v={{ photo.pk }}-{{ photo.uploaded_at|date:'U' }}" width="{{ photo.width }}" height="{{ photo.height }}" alt="{% blocktranslate with number=ticket.number %}Photo of the problem in request {{ number }}{% endblocktranslate %}" loading="lazy">
+          </a>
+          <figcaption class="muted">{% blocktranslate with date=photo.uploaded_at|date:"d.m.Y H:i" %}Attached {{ date }}{% endblocktranslate %} · {{ photo.size|filesizeformat }}</figcaption>
+        </figure>
+      {% endif %}
+      {% if can_attach_photo %}
+        <form method="post" action="{% url 'ticket_photo_upload' ticket.pk %}" enctype="multipart/form-data" class="action-form photo-form" novalidate>
+          {% csrf_token %}
+          {% with f=photo_form.photo %}
+          <p class="photo-form-title">{% if photo %}{% translate "Replace the photo" %}{% else %}{% translate "Attach a photo" %}{% endif %}</p>
+          {# Стандартты өріс көрінбейді (браузер мәтіні аударылмайды), бірақ пернетақта мен экран оқу құралдары үшін қолжетімді. #}
+          <input class="visually-hidden photo-input" type="file" name="{{ f.html_name }}" id="{{ f.auto_id }}" accept="image/jpeg,image/png"
+                 aria-describedby="photo-help{% if f.errors %} photo-error{% endif %}"{% if f.errors %} aria-invalid="true"{% endif %} data-file-input>
+          <div class="photo-pick-row">
+            <label class="btn btn-secondary photo-pick" for="{{ f.auto_id }}"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>{% translate "Choose a photo" %}</label>
+            <span class="photo-file-name muted" data-file-name aria-live="polite">{% translate "No file chosen" %}</span>
+          </div>
+          <p class="field-help" id="photo-help">{% blocktranslate with mb=photo_max_mb %}JPEG or PNG, up to {{ mb }} MB. One photo per request: a new one replaces the current one.{% endblocktranslate %}</p>
+          {% for error in f.errors %}<p class="field-error" id="photo-error" role="alert">{{ error }}</p>{% endfor %}
+          {% endwith %}
+          <button class="btn btn-primary" type="submit">{% translate "Upload" %}</button>
+        </form>
+      {% endif %}
+    </section>
+    {% endif %}
+
     {% if actions %}
     <section class="card actions" aria-labelledby="actions-title">
       <h2 id="actions-title">{% translate "Actions" %}</h2>
