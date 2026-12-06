@@ -3877,6 +3877,82 @@ a.chat-author {
   padding: 18px 20px;
 }
 
+.news-compact-grid {
+  display: grid;
+  gap: 4px;
+}
+
+.news-compact-subtitle {
+  margin: 8px 18px 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.news-compact-list-text li {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+
+.news-compact-empty {
+  margin: 6px 18px 14px;
+  color: var(--muted);
+}
+
+@media (min-width: 900px) {
+  .news-compact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 8px;
+  }
+}
+
+/* Толық лента (/news/) */
+.news-feed {
+  display: grid;
+  gap: 18px;
+  align-items: start;
+}
+
+.news-feed > .panel {
+  margin: 0;
+}
+
+.news-feed-list {
+  display: grid;
+  margin: 0;
+  padding: 0 18px 8px;
+  list-style: none;
+}
+
+.news-feed-list li {
+  display: grid;
+  gap: 4px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.news-feed-list li:last-child {
+  border-bottom: 0;
+}
+
+.news-feed-text {
+  margin: 0;
+  color: var(--muted);
+}
+
+@media (min-width: 1024px) {
+  .news-feed {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+
+  .news-feed > section:last-child {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
 /* Басқару */
 .news-create {
   display: flex;

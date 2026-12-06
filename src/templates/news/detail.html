@@ -6,7 +6,11 @@
 {% block content %}
 <article class="news-article" aria-labelledby="news-title">
   <nav class="breadcrumbs" aria-label="{% translate 'Breadcrumbs' %}">
-    <a href="{% url 'home' %}#news">{% translate "Campus news" %}</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'news_feed' %}">{% translate "Campus news" %}</a>
+    {% else %}
+      <a href="{% url 'home' %}#news">{% translate "Campus news" %}</a>
+    {% endif %}
   </nav>
   {% if not item.is_published %}
     <div class="form-error" role="status"><p>{% translate "Preview: this entry is not published. Guests and students do not see it." %}</p></div>

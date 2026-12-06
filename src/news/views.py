@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.core.paginator import Paginator
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -13,6 +14,15 @@ from .forms import NewsForm
 from .models import NewsItem, NewsKind, NewsStatus
 
 PUBLISH = "publish"
+
+
+@role_required()
+@require_GET
+def feed(request):
+    """Кірген пайдаланушыға арналған толық лента: тек жарияланған жазбалар.
+    Хабарландырулар — ең жаңасы бірінші, іс-шаралар — ең жақыны бірінші."""
+    page = Paginator(services.announcements(), services.FEED_PAGE_SIZE).get_page(request.GET.get("page"))
+    return render(request, "news/feed.html", {"page": page, "events": services.upcoming_events(limit=None)})
 
 
 @require_GET

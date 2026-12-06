@@ -187,8 +187,9 @@ def dashboard(request):
     role = get_role(request.user)
     context = {"board": dashboard_context(request.user, role), "page_wide": role == Role.IT_SPECIALIST}
     if role == Role.STUDENT:
-        from news.services import upcoming_events
+        from news.services import latest_announcements, upcoming_events
 
+        context["latest_announcements"] = latest_announcements()
         context["upcoming_events"] = upcoming_events()
     return render(request, "accounts/dashboard.html", context)
 
