@@ -3,8 +3,6 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: CampusService\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 21:53+0500\n"
 "Language: en\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -586,6 +584,108 @@ msgstr "work calendar exceptions"
 msgid "Scan to report a problem in this classroom"
 msgstr "Scan to report a problem in this classroom"
 
+msgid "Career"
+msgstr "Career"
+
+msgid "The text is too long."
+msgstr "The text is too long."
+
+msgid "Enter a full link that starts with https:// or http://."
+msgstr "Enter a full link that starts with https:// or http://."
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Position"
+msgstr "Position"
+
+msgid "Company"
+msgstr "Company"
+
+msgid "City or work format"
+msgstr "City or work format"
+
+msgid "For example: Astana, office or Remote"
+msgstr "For example: Astana, office or Remote"
+
+msgid "Short description"
+msgstr "Short description"
+
+msgid "Application deadline"
+msgstr "Application deadline"
+
+msgid "Optional. The card is hidden after this day ends (Astana time)."
+msgstr "Optional. The card is hidden after this day ends (Astana time)."
+
+msgid "Enter a valid date."
+msgstr "Enter a valid date."
+
+msgid "Source link"
+msgstr "Source link"
+
+msgid "Students apply on the employer's site using this link."
+msgstr "Students apply on the employer's site using this link."
+
+msgid "Internship"
+msgstr "Internship"
+
+msgid "Vacancy"
+msgstr "Vacancy"
+
+msgid "Draft"
+msgstr "Draft"
+
+msgid "Published"
+msgstr "Published"
+
+msgid "Unpublished"
+msgstr "Unpublished"
+
+msgid "title"
+msgstr "title"
+
+msgid "company"
+msgstr "company"
+
+msgid "city or work format"
+msgstr "city or work format"
+
+msgid "short description"
+msgstr "short description"
+
+msgid "application deadline"
+msgstr "application deadline"
+
+msgid "source link"
+msgstr "source link"
+
+msgid "status"
+msgstr "status"
+
+msgid "published at"
+msgstr "published at"
+
+msgid "career offer"
+msgstr "career offer"
+
+msgid "career offers"
+msgstr "career offers"
+
+msgid "The card is published."
+msgstr "The card is published."
+
+msgid "The changes are saved and visible to students."
+msgstr "The changes are saved and visible to students."
+
+msgid "The draft is saved. Students do not see it."
+msgstr "The draft is saved. Students do not see it."
+
+msgid "The application deadline has passed, so students do not see this card."
+msgstr "The application deadline has passed, so students do not see this card."
+
+msgid "The card is unpublished. Students no longer see it."
+msgstr "The card is unpublished. Students no longer see it."
+
 msgid "Student community"
 msgstr "Student community"
 
@@ -775,9 +875,6 @@ msgstr "No reminder"
 msgid "Title"
 msgstr "Title"
 
-msgid "The text is too long."
-msgstr "The text is too long."
-
 msgid "Choose a time in the future."
 msgstr "Choose a time in the future."
 
@@ -801,9 +898,6 @@ msgstr "1 day before"
 
 msgid "2 days before"
 msgstr "2 days before"
-
-msgid "title"
-msgstr "title"
 
 msgid "due"
 msgstr "due"
@@ -907,15 +1001,6 @@ msgstr "Announcement"
 msgid "Event"
 msgstr "Event"
 
-msgid "Draft"
-msgstr "Draft"
-
-msgid "Published"
-msgstr "Published"
-
-msgid "Unpublished"
-msgstr "Unpublished"
-
 msgid "text"
 msgstr "text"
 
@@ -924,12 +1009,6 @@ msgstr "starts at"
 
 msgid "location"
 msgstr "location"
-
-msgid "status"
-msgstr "status"
-
-msgid "published at"
-msgstr "published at"
 
 msgid "news item"
 msgstr "news item"
@@ -1429,9 +1508,6 @@ msgstr "Print"
 msgid "QR code to the classroom passport"
 msgstr "QR code to the classroom passport"
 
-msgid "Type"
-msgstr "Type"
-
 msgid "Report a problem in this classroom"
 msgstr "Report a problem in this classroom"
 
@@ -1486,6 +1562,88 @@ msgstr "Start over"
 #, python-format
 msgid "Building %(code)s, floor %(number)s"
 msgstr "Building %(code)s, floor %(number)s"
+
+msgid "Apply by %(date)s"
+msgstr "Apply by %(date)s"
+
+msgid "No deadline"
+msgstr "No deadline"
+
+msgid "Open the source"
+msgstr "Open the source"
+
+msgid "(opens in a new tab)"
+msgstr "(opens in a new tab)"
+
+msgid "Deadline passed"
+msgstr "Deadline passed"
+
+msgid "Internships and vacancies selected by the university. You apply on the employer's site."
+msgstr "Internships and vacancies selected by the university. You apply on the employer's site."
+
+msgid "Filter by type"
+msgstr "Filter by type"
+
+msgid "Offers"
+msgstr "Offers"
+
+msgid "No internships right now. New offers will appear here."
+msgstr "No internships right now. New offers will appear here."
+
+msgid "No vacancies right now. New offers will appear here."
+msgstr "No vacancies right now. New offers will appear here."
+
+msgid "No offers right now. New internships and vacancies will appear here."
+msgstr "No offers right now. New internships and vacancies will appear here."
+
+msgid "Show all offers"
+msgstr "Show all offers"
+
+msgid "Edit the card"
+msgstr "Edit the card"
+
+msgid "New card"
+msgstr "New card"
+
+msgid "Save changes"
+msgstr "Save changes"
+
+msgid "Publish"
+msgstr "Publish"
+
+msgid "Save as draft"
+msgstr "Save as draft"
+
+msgid "Unpublish"
+msgstr "Unpublish"
+
+msgid "The card disappears from the students' Career page. You can publish it again later."
+msgstr "The card disappears from the students' Career page. You can publish it again later."
+
+msgid "Internship and vacancy cards for students. Students see only published cards whose deadline has not passed (Astana time)."
+msgstr "Internship and vacancy cards for students. Students see only published cards whose deadline has not passed (Astana time)."
+
+msgid "Student view"
+msgstr "Student view"
+
+msgid "Filter by status"
+msgstr "Filter by status"
+
+msgid "Cards"
+msgstr "Cards"
+
+#, python-format
+msgid "Updated %(date)s"
+msgstr "Updated %(date)s"
+
+msgid "Edit"
+msgstr "Edit"
+
+msgid "No cards with this status."
+msgstr "No cards with this status."
+
+msgid "No cards yet. Add the first internship or vacancy."
+msgstr "No cards yet. Add the first internship or vacancy."
 
 msgid "One room for all Nur University students. Only nicknames or first and last names are shown. Be respectful: any message can be reported to the administrator."
 msgstr "One room for all Nur University students. Only nicknames or first and last names are shown. Be respectful: any message can be reported to the administrator."
@@ -1798,9 +1956,6 @@ msgstr "Reminder cancelled"
 msgid "Email reminder at %(time)s"
 msgstr "Email reminder at %(time)s"
 
-msgid "Edit"
-msgstr "Edit"
-
 msgid "Only you can see your deadlines. Times are shown in Asia/Almaty."
 msgstr "Only you can see your deadlines. Times are shown in Asia/Almaty."
 
@@ -2019,36 +2174,17 @@ msgstr "Open on the site"
 msgid "Preview"
 msgstr "Preview"
 
-msgid "Save changes"
-msgstr "Save changes"
-
-msgid "Publish"
-msgstr "Publish"
-
-msgid "Save as draft"
-msgstr "Save as draft"
-
-msgid "Unpublish"
-msgstr "Unpublish"
-
 msgid "The entry disappears from the home page and the cabinet, and its page returns “not found”. You can publish it again later."
 msgstr "The entry disappears from the home page and the cabinet, and its page returns “not found”. You can publish it again later."
 
 msgid "Announcements and events for the public home page and the student cabinet. Only published entries are visible. Times are in Asia/Almaty."
 msgstr "Announcements and events for the public home page and the student cabinet. Only published entries are visible. Times are in Asia/Almaty."
 
-msgid "Filter by status"
-msgstr "Filter by status"
-
 msgid "Entries"
 msgstr "Entries"
 
 msgid "Already took place"
 msgstr "Already took place"
-
-#, python-format
-msgid "Updated %(date)s"
-msgstr "Updated %(date)s"
 
 msgid "No entries with this status."
 msgstr "No entries with this status."
@@ -2319,9 +2455,6 @@ msgstr "Choose an active IT specialist."
 
 msgid "From"
 msgstr "From"
-
-msgid "Enter a valid date."
-msgstr "Enter a valid date."
 
 msgid "To"
 msgstr "To"

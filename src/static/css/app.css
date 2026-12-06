@@ -4169,3 +4169,101 @@ a.chat-author {
   min-width: 0;
   overflow-wrap: break-word;
 }
+
+/* Мансап: практика мен вакансия карточкалары */
+.career-list {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.career-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+.career-kind {
+  align-self: flex-start;
+  margin: 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.career-kind-internship {
+  background: #e6f0ff;
+  color: #1d4f9c;
+}
+
+.career-kind-vacancy {
+  background: #e3f5e9;
+  color: #17663a;
+}
+
+.career-title {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+
+.career-company {
+  margin: 0;
+  font-weight: 600;
+}
+
+.career-summary {
+  flex: 1;
+  margin: 0;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+
+.career-source {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.career-badge-expired {
+  background: #fde8e8;
+  color: #9b1c1c;
+}
+
+@media (prefers-color-scheme: dark) {
+  .career-kind-internship {
+    background: #16284a;
+    color: #9cc2ff;
+  }
+
+  .career-kind-vacancy {
+    background: #143322;
+    color: #8be0ad;
+  }
+
+  .career-badge-expired {
+    background: #3d1717;
+    color: #ffb0b0;
+  }
+}
+
+@media (min-width: 720px) {
+  .career-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .career-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

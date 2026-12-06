@@ -1,0 +1,102 @@
+[
+ {
+  "name": "T1: /careers/ 403, /careers/manage/ 403, нет пункта меню",
+  "pass": true,
+  "detail": "403/403/0"
+ },
+ {
+  "name": "IT1: /careers/ 403, /careers/manage/ 403, нет пункта меню",
+  "pass": true,
+  "detail": "403/403/0"
+ },
+ {
+  "name": "S1: /careers/manage/ 403",
+  "pass": true,
+  "detail": "403"
+ },
+ {
+  "name": "S1: пункт меню «Мансап»",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "S1: видит 4 актуальные опубликованные",
+  "pass": true,
+  "detail": "[\"ДЕМО · IT-қолдау маманы\",\"ДЕМО · UX/UI дизайн практикасы\",\"ДЕМО · Кіші деректер талдаушысы\",\"ДЕМО · Python-әзірлеуші практикасы\"]"
+ },
+ {
+  "name": "S1: не видит истёкшую, черновик, снятую",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "S1: дедлайн сегодня ещё виден",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "Фильтр «Практика»",
+  "pass": true,
+  "detail": "[\"ДЕМО · UX/UI дизайн практикасы\",\"ДЕМО · Python-әзірлеуші практикасы\"]"
+ },
+ {
+  "name": "Фильтр «Вакансия»",
+  "pass": true,
+  "detail": "[\"ДЕМО · IT-қолдау маманы\",\"ДЕМО · Кіші деректер талдаушысы\"]"
+ },
+ {
+  "name": "Кнопка: target=_blank rel=noopener",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "«Дереккөзді ашу» открывает исходную ссылку в новой вкладке",
+  "pass": true,
+  "detail": "https://example.com/demo/internship-python opener=null:true"
+ },
+ {
+  "name": "javascript: ссылка отклонена",
+  "pass": true,
+  "detail": "http://localhost:8000/careers/manage/new/"
+ },
+ {
+  "name": "Черновик не виден студенту",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "После публикации виден студенту",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "После снятия не виден студенту",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "Пустое состояние для «Практика»",
+  "pass": true,
+  "detail": "Қазір практика жоқ. Жаңа ұсыныстар осында пайда болады. Барлық ұсыныстарды көрсету"
+ },
+ {
+  "name": "Практики возвращены",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "Язык ru",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "Язык en",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "Язык kk",
+  "pass": true,
+  "detail": ""
+ }
+]

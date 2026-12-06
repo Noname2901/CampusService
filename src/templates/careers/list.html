@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Career" %} · CampusService{% endblock %}
+
+{% block content %}
+<header class="page-header reveal">
+  <div>
+    <h1>{% translate "Career" %}</h1>
+    <p class="page-sub">{% translate "Internships and vacancies selected by the university. You apply on the employer's site." %}</p>
+  </div>
+</header>
+
+<nav class="news-filter reveal" style="--i:1" aria-label="{% translate 'Filter by type' %}">
+  <a href="{% url 'career_list' %}" {% if not kind %}aria-current="page"{% endif %}>{% translate "All" %}</a>
+  {% for value, label in kinds %}<a href="?type={{ value }}" {% if kind == value %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+</nav>
+
+{% if offers %}
+  <ul class="career-list reveal" style="--i:2" aria-label="{% translate 'Offers' %}">
+    {% for offer in offers %}{% include "careers/_card.html" %}{% endfor %}
+  </ul>
+{% else %}
+  <section class="panel reveal" style="--i:2">
+    <div class="empty-state">
+      <svg class="icon icon-lg" aria-hidden="true"><use href="#i-briefcase"></use></svg>
+      <p>{% if kind == "internship" %}{% translate "No internships right now. New offers will appear here." %}{% elif kind == "vacancy" %}{% translate "No vacancies right now. New offers will appear here." %}{% else %}{% translate "No offers right now. New internships and vacancies will appear here." %}{% endif %}</p>
+      {% if kind %}<a class="btn btn-secondary" href="{% url 'career_list' %}">{% translate "Show all offers" %}</a>{% endif %}
+    </div>
+  </section>
+{% endif %}
+{% endblock %}

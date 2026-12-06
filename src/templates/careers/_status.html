@@ -1,0 +1,1 @@
+{% load i18n %}<span class="badge news-badge news-badge-{{ offer.status }}">{{ offer.get_status_display }}</span>{% if offer.deadline and offer.deadline < today %} <span class="badge career-badge-expired">{% translate "Deadline passed" %}</span>{% endif %}
