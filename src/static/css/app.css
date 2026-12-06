@@ -3601,3 +3601,43 @@ a.chat-author {
     color: #8be0ad;
   }
 }
+
+/* CS-18: мәртебе туралы email хабарламаларына келісім */
+.status-emails {
+  margin-bottom: 20px;
+}
+
+.status-emails h2 {
+  margin: 0 0 10px;
+  font-size: 1.125rem;
+}
+
+.status-emails-form {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.check-row input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--primary, #1f5fbf);
+}
+
+.status-emails .field-help {
+  margin: 0;
+}
+
+.status-emails .field-help strong {
+  color: inherit;
+}

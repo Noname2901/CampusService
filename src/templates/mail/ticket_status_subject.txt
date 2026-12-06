@@ -1,0 +1,1 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate with number=p.number status=status_label %}[CampusService] Request {{ number }}: {{ status }}{% endblocktranslate %}{% endautoescape %}

@@ -102,6 +102,23 @@ def update_profile(user, first_name, last_name, nickname):
     return profile
 
 
+@transaction.atomic
+def set_status_emails(user, enabled, language=""):
+    """CS-18: мәртебе туралы email хабарламаларына келісім (әдепкі — жоқ). Өзгеріс уақыты сақталады."""
+    from django.utils import timezone
+
+    profile, _created = Profile.objects.select_for_update().get_or_create(user=user)
+    enabled = bool(enabled)
+    if profile.status_emails == enabled and (not enabled or profile.status_emails_language == language):
+        return profile
+    profile.status_emails = enabled
+    profile.status_emails_changed_at = timezone.now()
+    if enabled:
+        profile.status_emails_language = language
+    profile.save(update_fields=["status_emails", "status_emails_changed_at", "status_emails_language"])
+    return profile
+
+
 def set_avatar(user, upload):
     """Аватарды тексеріп, қайта кодтап сақтайды; ескі файл транзакция сәтті аяқталғанда жойылады."""
     from .profile import process_avatar

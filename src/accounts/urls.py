@@ -11,6 +11,7 @@ urlpatterns = [
     path("verify-email/send/", views.email_code_send, name="email_code_send"),
     path("cabinet/", views.dashboard, name="dashboard"),
     path("profile/", views.profile_edit, name="profile_edit"),
+    path("profile/status-emails/", views.status_emails_update, name="status_emails_update"),
     path("profile/avatar/", views.avatar_upload, name="avatar_upload"),
     path("profile/avatar/delete/", views.avatar_delete, name="avatar_delete"),
     path("avatars/<int:user_id>/", views.avatar, name="avatar"),

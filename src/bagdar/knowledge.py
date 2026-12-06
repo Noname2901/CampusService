@@ -15,6 +15,10 @@ Verified facts about the site:
 - After registration the site emails a 6-digit code; the new account opens only after the code is entered
   (valid 15 minutes, a new code can be requested after 60 seconds). Accounts created before this change sign in
   as before and can confirm their email voluntarily in "Edit profile".
+- Status emails are off by default. In "Edit profile" -> "Email notifications" the author can turn them on; then,
+  whenever the status of their request actually changes (including when the author closes or reopens it),
+  an email with the number, the new status and a link is sent, but only to a confirmed email. A change of the
+  specialist without a status change sends no status email. The link opens after signing in. Notifications on the site stay as before.
 - Students and teachers send requests: menu "Report a problem" -> building -> floor -> classroom ->
   workstation (optional) -> problem type -> description. Each request gets a number like NUR-2026-00001.
 - In a classroom you can scan the QR code on the door: it opens the public room passport /p/<room code>/

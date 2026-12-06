@@ -799,6 +799,19 @@ T = {
     'email codes': ('email кодтары', 'коды email'),
     'email verified at': ('email расталған уақыт', 'email подтверждён'),
     'on %(date)s': ('%(date)s', '%(date)s'),
+    # CS-18: мәртебе туралы email хабарламалары
+    'status emails': ('мәртебе туралы хаттар', 'письма о статусе'),
+    'Request status changed': ('Өтінім мәртебесі өзгерді', 'Статус заявки изменён'),
+    'Email notifications': ('Email хабарламалары', 'Уведомления по email'),
+    'Email me when the status of my request changes': ('Өтінімімнің мәртебесі өзгергенде email-ге хабарлау', 'Сообщать на email, когда меняется статус моей заявки'),
+    'Off by default. The email contains the request number, the new status and a link; the request opens only after signing in. Notifications on the site stay as they are.': ('Әдепкі бойынша өшірулі. Хатта өтінім нөмірі, жаңа мәртебе және сілтеме болады; өтінім тек жүйеге кіргеннен кейін ашылады. Сайттағы хабарламалар өзгермейді.', 'По умолчанию выключено. В письме — номер заявки, новый статус и ссылка; заявка откроется только после входа. Уведомления на сайте остаются как есть.'),
+    'Emails are sent only to a confirmed address.': ('Хаттар тек расталған мекенжайға жіберіледі.', 'Письма отправляются только на подтверждённый адрес.'),
+    'Status emails are turned off.': ('Мәртебе туралы хаттар өшірілді.', 'Письма о статусе выключены.'),
+    'Status emails are turned on.': ('Мәртебе туралы хаттар қосылды.', 'Письма о статусе включены.'),
+    'Status emails are turned on, but they will be sent only after you confirm your email.': ('Мәртебе туралы хаттар қосылды, бірақ олар email расталғаннан кейін ғана жіберіледі.', 'Письма о статусе включены, но они будут приходить только после подтверждения email.'),
+    '[CampusService] Request %(number)s: %(status)s': ('[CampusService] %(number)s өтінімі: %(status)s', '[CampusService] Заявка %(number)s: %(status)s'),
+    'The status of your request %(number)s has changed: %(status)s.': ('%(number)s өтініміңіздің мәртебесі өзгерді: %(status)s.', 'Статус вашей заявки %(number)s изменился: %(status)s.'),
+    'You receive this email because you turned on status emails in your profile. You can turn them off there.': ('Бұл хат профильде мәртебе туралы хаттарды қосқаныңыз үшін келді. Оларды сол жерде өшіруге болады.', 'Вы получили это письмо, потому что включили письма о статусе в профиле. Отключить их можно там же.'),
 }
 
 # Көпше түрлері: msgid -> (kk [2 түр], ru [4 түр])
