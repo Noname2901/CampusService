@@ -13,7 +13,7 @@ services:
     branch: main
     autoDeployTrigger: checksPass   # main-дағы CI өткенде ғана жаңа нұсқа шығады
     healthCheckPath: /health/
-    preDeployCommand: python manage.py migrate --noinput
+    preDeployCommand: python manage.py migrate --noinput && python manage.py translate_news
     envVars:
       - key: PORT
         value: "8000"
@@ -72,6 +72,11 @@ services:
       - key: AVATAR_S3_ACCESS_KEY_ID       # Object Read & Write, тек аватар bucket-і
         sync: false
       - key: AVATAR_S3_SECRET_ACCESS_KEY
+        sync: false
+      # Кампус жаңалықтарын автоматты аудару (CR-03).
+      - key: AZURE_TRANSLATOR_KEY
+        sync: false
+      - key: AZURE_TRANSLATOR_REGION
         sync: false
       # «Бағдар» ИИ-көмекшісі (docs/adr/0005). Бос болса — модельсіз: кірістірілген кеңестер + өтінім мәртебесі.
       # OpenAI-үйлесімді API: Ollama (http://<private-service>:11434/v1) не таңдалған провайдер.

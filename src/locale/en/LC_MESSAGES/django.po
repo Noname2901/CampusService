@@ -2408,3 +2408,11 @@ msgstr "The request is returned to work."
 
 msgid "The comment is added."
 msgstr "The comment is added."
+
+#: src/news/forms.py:20
+msgid "Original language"
+msgstr "Original language"
+
+#: src/news/views.py:41
+msgid "Automatic translation is unavailable. The original text is visible on the site."
+msgstr "Automatic translation is unavailable. The original text is visible on the site."

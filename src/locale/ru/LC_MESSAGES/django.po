@@ -2426,3 +2426,11 @@ msgstr "Заявка возвращена в работу."
 
 msgid "The comment is added."
 msgstr "Комментарий добавлен."
+
+#: src/news/forms.py:20
+msgid "Original language"
+msgstr "Язык оригинала"
+
+#: src/news/views.py:41
+msgid "Automatic translation is unavailable. The original text is visible on the site."
+msgstr "Автоперевод недоступен. На сайте отображается оригинальный текст."

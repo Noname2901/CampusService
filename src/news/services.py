@@ -21,6 +21,8 @@ def require_manager(user):
 
 
 def _apply(item, data):
+    original = (item.source_language, item.title, item.body, item.location)
+    item.source_language = data.get("source_language") or item.source_language
     item.title = data["title"].strip()
     item.body = data["body"].strip()
     if item.kind == NewsKind.EVENT:
@@ -29,6 +31,8 @@ def _apply(item, data):
     else:
         item.starts_at = None
         item.location = ""
+    if original != (item.source_language, item.title, item.body, item.location):
+        item.translations = {}
 
 
 @transaction.atomic

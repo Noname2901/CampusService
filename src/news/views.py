@@ -8,7 +8,7 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 from accounts.models import Role
 from accounts.permissions import role_required
 
-from . import services
+from . import services, translation
 from .forms import NewsForm
 from .models import NewsItem, NewsKind, NewsStatus
 
@@ -43,9 +43,15 @@ def _form_page(request, form, item, kind, status=200):
                                                       "kind_label": NewsKind(kind).label}, status=status)
 
 
+def _translate(request, item):
+    if item.is_published and not translation.translate_item(item):
+        messages.warning(request, _("Automatic translation is unavailable. The original text is visible on the site."))
+
+
 def _save(request, form, item, kind):
     publish = request.POST.get("action") == PUBLISH
     item = services.save_item(request.user, item, form.cleaned_data, publish=publish)
+    _translate(request, item)
     if publish:
         messages.success(request, _("The entry is published."))
     elif item.status == NewsStatus.PUBLISHED:
@@ -70,7 +76,13 @@ def create(request, kind):
 @require_http_methods(["GET", "POST"])
 def edit(request, pk):
     item = get_object_or_404(NewsItem, pk=pk)
-    initial = {"title": item.title, "body": item.body, "starts_at": item.starts_at, "location": item.location}
+    initial = {
+        "source_language": item.source_language,
+        "title": item.title,
+        "body": item.body,
+        "starts_at": item.starts_at,
+        "location": item.location,
+    }
     form = NewsForm(request.POST or None, initial=initial, kind=item.kind, original_start=item.starts_at)
     if request.method == "POST" and form.is_valid():
         return _save(request, form, item, item.kind)
@@ -85,7 +97,8 @@ def _back(request, pk):
 @require_POST
 def publish(request, pk):
     item = get_object_or_404(NewsItem, pk=pk)
-    services.set_published(request.user, item, True)
+    item = services.set_published(request.user, item, True)
+    _translate(request, item)
     messages.success(request, _("The entry is published."))
     return _back(request, pk)
 

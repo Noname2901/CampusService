@@ -1,10 +1,11 @@
 from django import forms
+from django.conf import settings
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from accounts.forms import REQUIRED
 
-from .models import BODY_MAX, LOCATION_MAX, TITLE_MAX, NewsKind
+from .models import BODY_MAX, LOCATION_MAX, NEWS_LANGUAGES, TITLE_MAX, NewsKind
 
 TOO_LONG = _("The text is too long.")
 
@@ -15,6 +16,12 @@ class NewsForm(forms.Form):
     Уақыт жоба белдеуінде енгізіледі (TIME_ZONE, Asia/Almaty).
     """
 
+    source_language = forms.ChoiceField(
+        label=_("Original language"),
+        choices=[(code, label) for code, label in settings.LANGUAGES if code in NEWS_LANGUAGES],
+        required=False,
+        initial="kk",
+    )
     title = forms.CharField(
         label=_("Title"), max_length=TITLE_MAX,
         error_messages={"required": REQUIRED, "max_length": TOO_LONG},

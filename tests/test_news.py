@@ -1,9 +1,14 @@
 """«Кампус жаңалықтары»: басқару (тек әкімші), жоба → жариялау → басты бет және студент кабинеті → алу."""
+import json
 from datetime import timedelta, timezone as dt_timezone
+from io import BytesIO
+from unittest.mock import patch
+from urllib.error import URLError
 
 from django.conf import settings
 from django.core.exceptions import PermissionDenied
-from django.test import TestCase
+from django.core.management import call_command
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
@@ -120,6 +125,66 @@ class ScenarioTests(Base):
         ann.refresh_from_db()
         self.assertEqual(ann.status, NewsStatus.PUBLISHED)
         self.assertContains(self.guest_home(), "Кітапхана сенбіде жабық")
+
+
+@override_settings(AZURE_TRANSLATOR_KEY="translator-test-key", AZURE_TRANSLATOR_REGION="")
+class TranslationTests(Base):
+    def translated_event(self):
+        rows = [
+            ("Хакатон университета", "University hackathon"),
+            ("Команды из 3–5 человек.", "Teams of 3–5 people."),
+            ("Главный корпус", "Main building"),
+        ]
+        return BytesIO(json.dumps([
+            {"translations": [{"to": "ru", "text": ru}, {"to": "en", "text": en}]}
+            for ru, en in rows
+        ]).encode())
+
+    def test_published_event_uses_saved_translations_on_all_reader_pages(self):
+        with patch("news.translation.urlopen", return_value=self.translated_event()) as request:
+            event = self.create(NewsKind.EVENT, event_data(), action="publish")
+
+        self.assertEqual(request.call_count, 1)
+        self.assertIn("from=kk&to=ru&to=en", request.call_args.args[0].full_url)
+        self.client.logout()
+        self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = "ru"
+        home = self.client.get(reverse("home"))
+        self.assertContains(home, "Хакатон университета")
+        self.assertContains(home, "Главный корпус")
+        self.client.force_login(self.student)
+        self.assertContains(self.client.get(reverse("dashboard")), "Хакатон университета")
+        self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = "en"
+        self.assertContains(self.client.get(reverse("news_detail", args=[event.pk])), "Teams of 3–5 people.")
+        self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = "kk"
+        self.assertContains(self.client.get(reverse("news_detail", args=[event.pk])), event.title)
+
+    def test_existing_entries_can_be_backfilled_and_unchanged_text_is_reused(self):
+        with self.settings(AZURE_TRANSLATOR_KEY=""):
+            event = self.create(NewsKind.EVENT, event_data(), action="publish")
+        self.assertEqual(event.translations, {})
+
+        with patch("news.translation.urlopen", return_value=self.translated_event()) as request:
+            call_command("translate_news")
+            call_command("translate_news")
+        self.assertEqual(request.call_count, 1)
+        event.refresh_from_db()
+        self.assertEqual(event.translations["en"]["title"], "University hackathon")
+
+    def test_drafts_stay_local_and_a_failed_edit_never_serves_stale_translation(self):
+        with patch("news.translation.urlopen") as request:
+            event = self.create(NewsKind.EVENT, event_data())
+        request.assert_not_called()
+        with patch("news.translation.urlopen", return_value=self.translated_event()):
+            self.client.post(reverse("news_publish", args=[event.pk]))
+        with patch("news.translation.urlopen", side_effect=URLError("offline")):
+            self.client.post(reverse("news_edit", args=[event.pk]), {
+                **event_data(title="Жаңа тақырып"), "action": "save",
+            })
+        event.refresh_from_db()
+        self.assertEqual(event.translations, {})
+        self.client.logout()
+        self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = "ru"
+        self.assertContains(self.client.get(reverse("home")), "Жаңа тақырып")
 
 
 class HomeListTests(Base):
