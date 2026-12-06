@@ -79,9 +79,70 @@ class StatusEmailTests(TestCase):
         services.solve(self.ticket, self.it, "Кабель ауыстырылды")
         statuses = list(self.status_emails().order_by("id").values_list("payload__status", flat=True))
         self.assertEqual(statuses, [Status.ASSIGNED, Status.IN_PROGRESS, Status.SOLVED])
-        # Автор өзі жасаған өзгеріс (растау, қайта ашу) — өзіне хат жоқ, жүйе ішіндегідей.
+
+    # ----- Тек нақты мәртебе өзгерісі (old_status != new_status) -----
+
+    def test_reassignment_without_status_change_sends_no_status_email(self):
+        self.opt_in()
+        it2 = make_user(Role.IT_SPECIALIST, email="it2@nur.example")
+        services.assign(self.ticket, self.it, self.admin)  # new -> assigned: хат
+        services.assign(self.ticket, it2, self.admin)  # assigned -> assigned: хат жоқ
+        services.start(self.ticket, it2)
+        services.reassign_open(self.ticket, self.it, self.admin)  # in_progress, тек маман ауысты: хат жоқ
+        statuses = list(self.status_emails().order_by("id").values_list("payload__status", flat=True))
+        self.assertEqual(statuses, [Status.ASSIGNED, Status.IN_PROGRESS])
+        # Жүйе ішіндегі ереже бұрынғыдай: assign() авторға хабарлама жасайды, reassign_open() — жоқ.
+        self.assertEqual(
+            Notification.objects.filter(recipient=self.student, kind=NotificationKind.STATUS).count(), 3
+        )
+
+    def solved_ticket(self):
+        services.assign(self.ticket, self.it, self.admin)
+        services.start(self.ticket, self.it)
+        services.solve(self.ticket, self.it, "Кабель ауыстырылды")
+        return self.status_emails().count()
+
+    def test_author_closing_the_request_gets_status_email(self):
+        self.opt_in("en")
+        before = self.solved_ticket()
+        notifications = Notification.objects.filter(recipient=self.student).count()
         services.confirm(self.ticket, self.student)
-        self.assertEqual(self.status_emails().count(), 3)
+        message = self.status_emails().latest("id")
+        self.assertEqual(self.status_emails().count(), before + 1)
+        self.assertEqual((message.to_email, message.payload["status"]), ("student@nur.example", Status.CLOSED))
+        outbox.process_outbox()
+        [email] = [m for m in mail.outbox if m.to == ["student@nur.example"] and "Closed" in m.subject]
+        self.assertIn(self.ticket.number, email.subject)
+        # Жүйе ішіндегі ереже өзгермейді: автор өз әрекеті туралы хабарлама алмайды, маман алады.
+        self.assertEqual(Notification.objects.filter(recipient=self.student).count(), notifications)
+        self.assertTrue(Notification.objects.filter(recipient=self.it, kind=NotificationKind.STATUS).exists())
+
+    def test_author_reopening_the_request_gets_status_email(self):
+        self.opt_in("en")
+        before = self.solved_ticket()
+        notifications = Notification.objects.filter(recipient=self.student).count()
+        services.reopen(self.ticket, self.student, "Әлі жұмыс істемейді")
+        message = self.status_emails().latest("id")
+        self.assertEqual(self.status_emails().count(), before + 1)
+        self.assertEqual(message.payload["status"], Status.IN_PROGRESS)
+        self.assertEqual(Notification.objects.filter(recipient=self.student).count(), notifications)
+        self.assertTrue(Notification.objects.filter(recipient=self.it, kind=NotificationKind.REOPENED).exists())
+
+    def test_author_close_and_reopen_need_consent_and_confirmed_email(self):
+        set_status_emails(self.student, True, "kk")  # келісім бар, email расталмаған
+        self.solved_ticket()
+        services.reopen(self.ticket, self.student, "Әлі жұмыс істемейді")
+        services.solve(self.ticket, self.it, "Қайта тексерілді")
+        services.confirm(self.ticket, self.student)
+        self.assertFalse(self.status_emails().exists())
+
+        ticket2 = services.create_ticket(self.student, self.ticket.room, self.ticket.category, "Проектор")
+        confirm_email(self.student)
+        set_status_emails(self.student, False)  # email расталған, келісім жоқ
+        self.ticket = ticket2
+        self.solved_ticket()
+        services.confirm(ticket2, self.student)
+        self.assertFalse(self.status_emails().exists())
 
     def test_only_the_author_gets_status_emails(self):
         confirm_email(self.it)

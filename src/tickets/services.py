@@ -179,16 +179,17 @@ def _status_email_profile(user):
     return profile if profile and profile.wants_status_emails else None
 
 
-def _notify_author_status(entry):
-    """Мәртебе өзгерісі: авторға жүйе ішіндегі хабарлама (CS-12) және келісім болса — email (CS-18).
+def _queue_status_email(entry):
+    """CS-18: мәртебе туралы хат авторға — тек мәртебе шын өзгергенде (old_status != new_status).
 
-    Хат сол транзакцияда кезекке қойылады; dedupe_key оқиғаға (тарих жазбасына) байланған,
-    сондықтан оқиға қайта өңделсе де, екінші хат жасалмайды. Хатты жіберу мәртебені бұғаттамайды.
+    Кім өзгерткені маңызды емес: автордың өзі жабуы не қайта ашуы да хат береді.
+    Шарт: email расталған және келісім бар. Хат сол транзакцияда кезекке қойылады; dedupe_key
+    оқиғаға (тарих жазбасына) байланған, сондықтан оқиға қайта өңделсе де, екінші хат жасалмайды.
+    Хатты жіберу мәртебені бұғаттамайды.
     """
-    ticket = entry.ticket
-    _notify([ticket.author], entry, NotificationKind.STATUS)
-    if ticket.author_id == entry.actor_id:
+    if not entry.old_status or entry.old_status == entry.new_status:
         return
+    ticket = entry.ticket
     profile = _status_email_profile(ticket.author)
     if profile is None:
         return
@@ -204,6 +205,12 @@ def _notify_author_status(entry):
             "url": absolute_url(reverse("ticket_detail", args=[ticket.pk])),
         },
     )
+
+
+def _notify_author_status(entry):
+    """Маман/әкімші әрекеті: авторға жүйе ішіндегі хабарлама (CS-12, бұрынғы ереже) және хат (CS-18)."""
+    _notify([entry.ticket.author], entry, NotificationKind.STATUS)
+    _queue_status_email(entry)
 
 
 # ---------- Әрекеттер ----------
@@ -334,6 +341,7 @@ def confirm(ticket, actor):
     ticket.save()
     entry = _record(ticket, actor, HistoryKind.STATUS, old_status)
     _notify([ticket.assignee], entry, NotificationKind.STATUS)
+    _queue_status_email(entry)
     return ticket
 
 
@@ -351,6 +359,7 @@ def reopen(ticket, actor, reason):
     ticket.save()
     entry = _record(ticket, actor, HistoryKind.REOPENED, old_status, note=reason)
     _notify([ticket.assignee], entry, NotificationKind.REOPENED)
+    _queue_status_email(entry)
     return ticket
 
 
