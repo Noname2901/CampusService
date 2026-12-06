@@ -3715,3 +3715,303 @@ a.chat-author {
   font-weight: 600;
   white-space: nowrap;
 }
+
+/* ---------- «Кампус жаңалықтары» ---------- */
+/* Басты бет (қараңғы фон, «Нұр кампусы» блогының стилі) */
+.home-news {
+  padding: 8px 0 48px;
+}
+
+.home-news-grid {
+  display: grid;
+  gap: 28px;
+}
+
+.home-news-col h3 {
+  margin: 0 0 12px;
+  font-size: 1.125rem;
+}
+
+.news-cards {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-card {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px;
+  border: 1px solid rgba(143, 211, 255, 0.18);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.news-card-event {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.news-card-date {
+  color: var(--night-muted);
+  font-size: 0.875rem;
+}
+
+.news-card-title {
+  color: var(--night-text);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  text-decoration: none;
+}
+
+.news-card-title:hover,
+.news-card-title:focus-visible {
+  text-decoration: underline;
+}
+
+.news-card-text {
+  margin: 0;
+  color: var(--night-muted);
+}
+
+.news-card .news-meta {
+  margin-top: 4px;
+  color: var(--night-muted);
+}
+
+.home-news-empty {
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px dashed rgba(143, 211, 255, 0.28);
+  border-radius: 16px;
+  color: var(--night-muted);
+}
+
+.news-date-chip {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  padding: 6px 0;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.news-date-chip strong {
+  font-size: 1.25rem;
+}
+
+.news-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.news-when,
+.news-where {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+@media (min-width: 720px) {
+  .home-news-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 32px);
+  }
+
+  .home-news {
+    padding: 16px 0 64px;
+  }
+}
+
+/* Студент кабинеті: ықшам блок */
+.news-compact .panel-head {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+
+.news-compact .panel-head h2,
+.news-compact .panel-link {
+  white-space: nowrap;
+}
+
+.news-compact-list {
+  display: grid;
+  margin: 0;
+  padding: 0 18px 8px;
+  list-style: none;
+}
+
+.news-compact-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.news-compact-list li:last-child {
+  border-bottom: 0;
+}
+
+.news-compact-list .news-date-chip {
+  width: 46px;
+}
+
+.news-compact-title {
+  font-weight: 650;
+}
+
+.empty-state-compact {
+  padding: 18px 20px;
+}
+
+/* Басқару */
+.news-create {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.news-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.news-filter a {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.news-filter a[aria-current="page"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-text, #fff);
+}
+
+.news-admin-list {
+  margin: 0;
+  padding: 0 18px 6px;
+  list-style: none;
+}
+
+.news-admin-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.news-admin-item:last-child {
+  border-bottom: 0;
+}
+
+.news-admin-main {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.news-admin-kind {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.news-admin-title {
+  font-weight: 700;
+}
+
+.news-admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.news-admin-actions form {
+  margin: 0;
+}
+
+.news-badge-published {
+  background: #e3f5e9;
+  color: #17663a;
+}
+
+.news-badge-draft {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.news-badge-unpublished {
+  background: #fff3df;
+  color: #8a4b00;
+}
+
+@media (prefers-color-scheme: dark) {
+  .news-badge-published {
+    background: #143322;
+    color: #8be0ad;
+  }
+
+  .news-badge-unpublished {
+    background: #3a2a10;
+    color: #ffcf8a;
+  }
+}
+
+.news-form {
+  max-width: 760px;
+}
+
+/* Жеке бет */
+.news-article {
+  max-width: 760px;
+  padding-bottom: 32px;
+}
+
+.news-kind-label {
+  margin: 8px 0 4px;
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.news-article h1 {
+  margin: 0 0 10px;
+}
+
+.news-meta-lg {
+  margin-bottom: 14px;
+  font-size: 1rem;
+}
+
+.news-body p {
+  margin: 0 0 12px;
+}

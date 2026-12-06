@@ -160,5 +160,7 @@
       <p class="panel-note">{% translate "No other requests." %}</p>
     {% endif %}
   </section>
+
+  {% if user_role == "student" %}{% include "news/dashboard_events.html" %}{% endif %}
 {% endif %}
 {% endblock %}

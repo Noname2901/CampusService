@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Campus news" %} · CampusService{% endblock %}
+
+{% block content %}
+<header class="page-header reveal">
+  <div>
+    <h1>{% translate "Campus news" %}</h1>
+    <p class="page-sub">{% translate "Announcements and events for the public home page and the student cabinet. Only published entries are visible. Times are in Asia/Almaty." %}</p>
+  </div>
+  <div class="news-create">
+    <a class="btn btn-primary" href="{% url 'news_create' 'announcement' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>{% translate "New announcement" %}</a>
+    <a class="btn btn-secondary" href="{% url 'news_create' 'event' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>{% translate "New event" %}</a>
+  </div>
+</header>
+
+<nav class="news-filter reveal" style="--i:1" aria-label="{% translate 'Filter by status' %}">
+  <a href="{% url 'news_manage' %}" {% if not status %}aria-current="page"{% endif %}>{% translate "All" %}</a>
+  {% for value, label in statuses %}<a href="?status={{ value }}" {% if status == value %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+</nav>
+
+<section class="panel reveal" style="--i:2" aria-labelledby="news-list-title">
+  <h2 id="news-list-title" class="visually-hidden">{% translate "Entries" %}</h2>
+  {% if items %}
+    <ul class="news-admin-list">
+      {% for item in items %}
+        <li class="news-admin-item">
+          <div class="news-admin-main">
+            <p class="news-admin-kind">{{ item.get_kind_display }} {% include "news/_status.html" %}</p>
+            <a class="news-admin-title" href="{% url 'news_edit' item.pk %}">{{ item.title }}</a>
+            <p class="news-meta">
+              {% if item.is_event %}{% include "news/_event_meta.html" with e=item %}{% if item.starts_at < now %}<span class="muted">{% translate "Already took place" %}</span>{% endif %}{% endif %}
+              <span class="muted">{% blocktranslate with date=item.updated_at|date:"d.m.Y H:i" %}Updated {{ date }}{% endblocktranslate %}</span>
+            </p>
+          </div>
+          <div class="news-admin-actions">
+            <a class="btn btn-ghost btn-sm" href="{% url 'news_edit' item.pk %}">{% translate "Edit" %}</a>
+            {% if item.is_published %}
+              <form method="post" action="{% url 'news_unpublish' item.pk %}">{% csrf_token %}<input type="hidden" name="back" value="list"><button class="btn btn-ghost btn-sm" type="submit">{% translate "Unpublish" %}</button></form>
+            {% else %}
+              <form method="post" action="{% url 'news_publish' item.pk %}">{% csrf_token %}<input type="hidden" name="back" value="list"><button class="btn btn-secondary btn-sm" type="submit">{% translate "Publish" %}</button></form>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty-state">
+      <svg class="icon icon-lg" aria-hidden="true"><use href="#i-inbox"></use></svg>
+      <p>{% if status %}{% translate "No entries with this status." %}{% else %}{% translate "No entries yet. Create the first announcement or event." %}{% endif %}</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

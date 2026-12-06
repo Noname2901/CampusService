@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% if item %}{% translate "Edit the entry" %}{% else %}{{ kind_label }}{% endif %} · CampusService{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs" aria-label="{% translate 'Breadcrumbs' %}">
+  <a href="{% url 'news_manage' %}">{% translate "Campus news" %}</a>
+</nav>
+<header class="page-header reveal">
+  <div>
+    <h1>{% if item %}{% translate "Edit the entry" %}{% elif kind == "event" %}{% translate "New event" %}{% else %}{% translate "New announcement" %}{% endif %}</h1>
+    <p class="page-sub">{{ kind_label }}{% if item %} · {% include "news/_status.html" %}{% endif %}</p>
+  </div>
+  {% if item %}<a class="btn btn-ghost" href="{% url 'news_detail' item.pk %}">{% if item.is_published %}{% translate "Open on the site" %}{% else %}{% translate "Preview" %}{% endif %}</a>{% endif %}
+</header>
+
+<form class="card news-form reveal" style="--i:1" method="post" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="form-error" role="alert">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+  {% include "includes/field.html" with field=form.title %}
+  {% if kind == "event" %}
+    <div class="field-row">
+      {% include "includes/field.html" with field=form.starts_at %}
+      {% include "includes/field.html" with field=form.location %}
+    </div>
+  {% endif %}
+  {% include "includes/field.html" with field=form.body %}
+  <div class="picker-actions news-form-actions">
+    {% if item.is_published %}
+      <button class="btn btn-primary" type="submit" name="action" value="save">{% translate "Save changes" %}</button>
+    {% else %}
+      <button class="btn btn-primary" type="submit" name="action" value="publish">{% translate "Publish" %}</button>
+      <button class="btn btn-secondary" type="submit" name="action" value="draft">{% translate "Save as draft" %}</button>
+    {% endif %}
+    <a class="btn btn-ghost" href="{% url 'news_manage' %}">{% translate "Cancel" %}</a>
+  </div>
+</form>
+
+{% if item.is_published %}
+<section class="panel reveal" style="--i:2" aria-labelledby="unpublish-title">
+  <header class="panel-head"><h2 id="unpublish-title">{% translate "Unpublish" %}</h2></header>
+  <p class="panel-note">{% translate "The entry disappears from the home page and the cabinet, and its page returns “not found”. You can publish it again later." %}</p>
+  <form method="post" action="{% url 'news_unpublish' item.pk %}">{% csrf_token %}<button class="btn btn-secondary" type="submit">{% translate "Unpublish" %}</button></form>
+</section>
+{% endif %}
+{% endblock %}

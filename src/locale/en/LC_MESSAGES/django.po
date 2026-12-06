@@ -854,6 +854,75 @@ msgstr "delivery attempt"
 msgid "delivery attempts"
 msgstr "delivery attempts"
 
+msgid "Campus news"
+msgstr "Campus news"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Start date and time"
+msgstr "Start date and time"
+
+msgid "Location"
+msgstr "Location"
+
+msgid "For example: Main building, assembly hall"
+msgstr "For example: Main building, assembly hall"
+
+msgid "Description"
+msgstr "Description"
+
+msgid "The event cannot start in the past."
+msgstr "The event cannot start in the past."
+
+msgid "Announcement"
+msgstr "Announcement"
+
+msgid "Event"
+msgstr "Event"
+
+msgid "Draft"
+msgstr "Draft"
+
+msgid "Published"
+msgstr "Published"
+
+msgid "Unpublished"
+msgstr "Unpublished"
+
+msgid "text"
+msgstr "text"
+
+msgid "starts at"
+msgstr "starts at"
+
+msgid "location"
+msgstr "location"
+
+msgid "status"
+msgstr "status"
+
+msgid "published at"
+msgstr "published at"
+
+msgid "news item"
+msgstr "news item"
+
+msgid "news items"
+msgstr "news items"
+
+msgid "The entry is published."
+msgstr "The entry is published."
+
+msgid "The changes are saved and visible on the site."
+msgstr "The changes are saved and visible on the site."
+
+msgid "The draft is saved. Guests and students do not see it."
+msgstr "The draft is saved. Guests and students do not see it."
+
+msgid "The entry is unpublished. Guests and students no longer see it."
+msgstr "The entry is unpublished. Guests and students no longer see it."
+
 msgid "Access denied"
 msgstr "Access denied"
 
@@ -1513,6 +1582,10 @@ msgstr "The administrator can hide messages that break the rules."
 msgid "Rules version %(version)s."
 msgstr "Rules version %(version)s."
 
+#| msgid "rules acceptance"
+msgid "Rules accepted"
+msgstr "Rules accepted"
+
 msgid "Open the chat"
 msgstr "Open the chat"
 
@@ -1861,9 +1934,6 @@ msgstr "[CampusService] Request %(number)s is assigned to you — %(room)s"
 msgid "A new request %(number)s was sent for classroom %(room)s."
 msgstr "A new request %(number)s was sent for classroom %(room)s."
 
-msgid "Description"
-msgstr "Description"
-
 #, python-format
 msgid "[CampusService] New request %(number)s — %(room)s"
 msgstr "[CampusService] New request %(number)s — %(room)s"
@@ -1878,6 +1948,85 @@ msgstr "You receive this email because you turned on status emails in your profi
 #, python-format
 msgid "[CampusService] Request %(number)s: %(status)s"
 msgstr "[CampusService] Request %(number)s: %(status)s"
+
+msgid "Upcoming events"
+msgstr "Upcoming events"
+
+msgid "All news"
+msgstr "All news"
+
+msgid "No upcoming events yet. New events will appear here."
+msgstr "No upcoming events yet. New events will appear here."
+
+msgid "Preview: this entry is not published. Guests and students do not see it."
+msgstr "Preview: this entry is not published. Guests and students do not see it."
+
+msgid "This event has already taken place."
+msgstr "This event has already taken place."
+
+msgid "Announcements and upcoming events of Nur University."
+msgstr "Announcements and upcoming events of Nur University."
+
+msgid "Announcements"
+msgstr "Announcements"
+
+msgid "No announcements yet."
+msgstr "No announcements yet."
+
+msgid "No upcoming events yet."
+msgstr "No upcoming events yet."
+
+msgid "Edit the entry"
+msgstr "Edit the entry"
+
+msgid "New event"
+msgstr "New event"
+
+msgid "New announcement"
+msgstr "New announcement"
+
+msgid "Open on the site"
+msgstr "Open on the site"
+
+msgid "Preview"
+msgstr "Preview"
+
+msgid "Save changes"
+msgstr "Save changes"
+
+msgid "Publish"
+msgstr "Publish"
+
+msgid "Save as draft"
+msgstr "Save as draft"
+
+msgid "Unpublish"
+msgstr "Unpublish"
+
+msgid "The entry disappears from the home page and the cabinet, and its page returns “not found”. You can publish it again later."
+msgstr "The entry disappears from the home page and the cabinet, and its page returns “not found”. You can publish it again later."
+
+msgid "Announcements and events for the public home page and the student cabinet. Only published entries are visible. Times are in Asia/Almaty."
+msgstr "Announcements and events for the public home page and the student cabinet. Only published entries are visible. Times are in Asia/Almaty."
+
+msgid "Filter by status"
+msgstr "Filter by status"
+
+msgid "Entries"
+msgstr "Entries"
+
+msgid "Already took place"
+msgstr "Already took place"
+
+#, python-format
+msgid "Updated %(date)s"
+msgstr "Updated %(date)s"
+
+msgid "No entries with this status."
+msgstr "No entries with this status."
+
+msgid "No entries yet. Create the first announcement or event."
+msgstr "No entries yet. Create the first announcement or event."
 
 msgid "Choose the place, the problem type and describe what happened. You will get a request number right away."
 msgstr "Choose the place, the problem type and describe what happened. You will get a request number right away."
@@ -2133,9 +2282,6 @@ msgstr "category"
 
 msgid "description"
 msgstr "description"
-
-msgid "status"
-msgstr "status"
 
 msgid "assignee"
 msgstr "assignee"

@@ -1,0 +1,25 @@
+{% load i18n %}
+<section class="panel news-compact reveal" style="--i:5" aria-labelledby="upcoming-events-title">
+  <header class="panel-head">
+    <h2 id="upcoming-events-title">{% translate "Upcoming events" %}</h2>
+    {% if upcoming_events %}<a class="panel-link" href="{% url 'home' %}#news">{% translate "All news" %}<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron"></use></svg></a>{% endif %}
+  </header>
+  {% if upcoming_events %}
+    <ul class="news-compact-list">
+      {% for e in upcoming_events %}
+        <li>
+          <span class="news-date-chip" aria-hidden="true"><strong>{{ e.starts_at|date:"d" }}</strong>{{ e.starts_at|date:"M" }}</span>
+          <div class="news-compact-main">
+            <a class="news-compact-title" href="{% url 'news_detail' e.pk %}">{{ e.title }}</a>
+            <p class="news-meta">{% include "news/_event_meta.html" %}</p>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty-state empty-state-compact">
+      <svg class="icon icon-lg" aria-hidden="true"><use href="#i-clock"></use></svg>
+      <p>{% translate "No upcoming events yet. New events will appear here." %}</p>
+    </div>
+  {% endif %}
+</section>

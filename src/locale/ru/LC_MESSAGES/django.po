@@ -621,7 +621,7 @@ msgid "Pending"
 msgstr "В очереди"
 
 msgid "Accepted"
-msgstr "Приняты"
+msgstr "Принята"
 
 msgid "Declined"
 msgstr "Отклонена"
@@ -859,6 +859,75 @@ msgstr "попытка отправки"
 
 msgid "delivery attempts"
 msgstr "попытки отправки"
+
+msgid "Campus news"
+msgstr "Новости кампуса"
+
+msgid "Text"
+msgstr "Текст"
+
+msgid "Start date and time"
+msgstr "Дата и время начала"
+
+msgid "Location"
+msgstr "Место"
+
+msgid "For example: Main building, assembly hall"
+msgstr "Например: главный корпус, актовый зал"
+
+msgid "Description"
+msgstr "Описание"
+
+msgid "The event cannot start in the past."
+msgstr "Мероприятие не может начинаться в прошлом."
+
+msgid "Announcement"
+msgstr "Объявление"
+
+msgid "Event"
+msgstr "Мероприятие"
+
+msgid "Draft"
+msgstr "Черновик"
+
+msgid "Published"
+msgstr "Опубликовано"
+
+msgid "Unpublished"
+msgstr "Снято с публикации"
+
+msgid "text"
+msgstr "текст"
+
+msgid "starts at"
+msgstr "начало"
+
+msgid "location"
+msgstr "место"
+
+msgid "status"
+msgstr "статус"
+
+msgid "published at"
+msgstr "дата публикации"
+
+msgid "news item"
+msgstr "новость"
+
+msgid "news items"
+msgstr "новости"
+
+msgid "The entry is published."
+msgstr "Запись опубликована."
+
+msgid "The changes are saved and visible on the site."
+msgstr "Изменения сохранены и видны на сайте."
+
+msgid "The draft is saved. Guests and students do not see it."
+msgstr "Черновик сохранён. Гости и студенты его не видят."
+
+msgid "The entry is unpublished. Guests and students no longer see it."
+msgstr "Запись снята с публикации. Гости и студенты её больше не видят."
 
 msgid "Access denied"
 msgstr "Доступ запрещён"
@@ -1527,6 +1596,10 @@ msgstr "Администратор может скрыть сообщения, �
 msgid "Rules version %(version)s."
 msgstr "Версия правил: %(version)s."
 
+#| msgid "rules acceptance"
+msgid "Rules accepted"
+msgstr "Правила приняты"
+
 msgid "Open the chat"
 msgstr "Открыть чат"
 
@@ -1877,9 +1950,6 @@ msgstr "[CampusService] Вам назначена заявка %(number)s — %(
 msgid "A new request %(number)s was sent for classroom %(room)s."
 msgstr "Поступила новая заявка %(number)s по аудитории %(room)s."
 
-msgid "Description"
-msgstr "Описание"
-
 #, python-format
 msgid "[CampusService] New request %(number)s — %(room)s"
 msgstr "[CampusService] Новая заявка %(number)s — %(room)s"
@@ -1894,6 +1964,85 @@ msgstr "Вы получили это письмо, потому что вклю�
 #, python-format
 msgid "[CampusService] Request %(number)s: %(status)s"
 msgstr "[CampusService] Заявка %(number)s: %(status)s"
+
+msgid "Upcoming events"
+msgstr "Ближайшие мероприятия"
+
+msgid "All news"
+msgstr "Все новости"
+
+msgid "No upcoming events yet. New events will appear here."
+msgstr "Ближайших мероприятий пока нет. Новые появятся здесь."
+
+msgid "Preview: this entry is not published. Guests and students do not see it."
+msgstr "Предпросмотр: запись не опубликована. Гости и студенты её не видят."
+
+msgid "This event has already taken place."
+msgstr "Это мероприятие уже прошло."
+
+msgid "Announcements and upcoming events of Nur University."
+msgstr "Объявления и ближайшие мероприятия университета «Нұр»."
+
+msgid "Announcements"
+msgstr "Объявления"
+
+msgid "No announcements yet."
+msgstr "Объявлений пока нет."
+
+msgid "No upcoming events yet."
+msgstr "Ближайших мероприятий пока нет."
+
+msgid "Edit the entry"
+msgstr "Редактировать запись"
+
+msgid "New event"
+msgstr "Новое мероприятие"
+
+msgid "New announcement"
+msgstr "Новое объявление"
+
+msgid "Open on the site"
+msgstr "Открыть на сайте"
+
+msgid "Preview"
+msgstr "Предпросмотр"
+
+msgid "Save changes"
+msgstr "Сохранить изменения"
+
+msgid "Publish"
+msgstr "Опубликовать"
+
+msgid "Save as draft"
+msgstr "Сохранить как черновик"
+
+msgid "Unpublish"
+msgstr "Снять с публикации"
+
+msgid "The entry disappears from the home page and the cabinet, and its page returns “not found”. You can publish it again later."
+msgstr "Запись исчезнет с главной и из кабинета, а её страница будет отвечать «не найдено». Позже её можно опубликовать снова."
+
+msgid "Announcements and events for the public home page and the student cabinet. Only published entries are visible. Times are in Asia/Almaty."
+msgstr "Объявления и мероприятия для публичной главной и кабинета студента. Видны только опубликованные записи. Время — Asia/Almaty."
+
+msgid "Filter by status"
+msgstr "Фильтр по статусу"
+
+msgid "Entries"
+msgstr "Записи"
+
+msgid "Already took place"
+msgstr "Уже прошло"
+
+#, python-format
+msgid "Updated %(date)s"
+msgstr "Обновлено %(date)s"
+
+msgid "No entries with this status."
+msgstr "Записей с таким статусом нет."
+
+msgid "No entries yet. Create the first announcement or event."
+msgstr "Записей пока нет. Создайте первое объявление или мероприятие."
 
 msgid "Choose the place, the problem type and describe what happened. You will get a request number right away."
 msgstr "Выберите место и тип неисправности и опишите, что случилось. Номер заявки вы получите сразу."
@@ -2151,9 +2300,6 @@ msgstr "категория"
 
 msgid "description"
 msgstr "описание"
-
-msgid "status"
-msgstr "статус"
 
 msgid "assignee"
 msgstr "ответственный"
