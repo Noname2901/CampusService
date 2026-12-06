@@ -7,6 +7,10 @@ urlpatterns = [
     path("login/", views.LoginView.as_view(), name="login"),
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
     path("register/", views.register, name="register"),
+    path("password-reset/", views.password_reset_request, name="password_reset"),
+    path("password-reset/sent/", views.password_reset_sent, name="password_reset_sent"),
+    path("password-reset/<uidb64>/<token>/", views.PasswordResetConfirmView.as_view(), name="password_reset_confirm"),
+    path("password-reset/done/", views.password_reset_complete, name="password_reset_complete"),
     path("verify-email/", views.verify_email, name="verify_email"),
     path("verify-email/send/", views.email_code_send, name="email_code_send"),
     path("cabinet/", views.dashboard, name="dashboard"),
@@ -21,5 +25,6 @@ urlpatterns = [
     path("users/<int:user_id>/block/", views.account_block, name="account_block"),
     path("users/<int:user_id>/unblock/", views.account_unblock, name="account_unblock"),
     path("users/<int:user_id>/close/", views.account_close, name="account_close"),
+    path("users/<int:user_id>/password-reset/", views.account_password_reset, name="account_password_reset"),
     path("users/<int:user_id>/reassign/", views.account_reassign, name="account_reassign"),
 ]

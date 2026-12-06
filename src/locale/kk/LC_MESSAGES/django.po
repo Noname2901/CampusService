@@ -60,6 +60,9 @@ msgstr "Құпиясөздер сәйкес келмейді."
 msgid "This password is not allowed."
 msgstr "Бұл құпиясөзді қолдануға болмайды."
 
+msgid "New password"
+msgstr "Жаңа құпиясөз"
+
 msgid "Role"
 msgstr "Рөл"
 
@@ -123,6 +126,13 @@ msgstr "Аккаунт бұрыннан жабық."
 msgid "Reassigned by the administrator before blocking or closing the previous specialist's account."
 msgstr "Алдыңғы маманның аккаунты бұғатталар не жабылар алдында әкімші қайта тағайындады."
 
+msgid "A reset link can be sent only to an active account with a confirmed email."
+msgstr "Сілтемені тек email-і расталған белсенді аккаунтқа жіберуге болады."
+
+#, python-format
+msgid "Too many reset links were sent to this account. Try again later: at most %(limit)s links in 24 hours."
+msgstr "Бұл аккаунтқа сілтеме тым көп жіберілді. Кейінірек қайталаңыз: 24 сағатта ең көбі %(limit)s сілтеме."
+
 msgid "Student"
 msgstr "Студент"
 
@@ -182,6 +192,9 @@ msgstr "кіру әрекеттерін шектеу"
 
 msgid "Unblocked"
 msgstr "Бұғаттан шығарылды"
+
+msgid "Password reset link sent"
+msgstr "Құпиясөз сілтемесі жіберілді"
 
 msgid "account action"
 msgstr "аккаунт әрекеті"
@@ -305,6 +318,12 @@ msgstr "Аватар жаңартылды."
 
 msgid "The avatar is deleted. Your initials are shown instead."
 msgstr "Аватар жойылды. Оның орнына инициалдарыңыз көрсетіледі."
+
+msgid "If an account with a confirmed email exists for this address, we have sent a link to set a new password. Check your inbox and the Spam folder."
+msgstr "Бұл мекенжайға расталған email-і бар аккаунт болса, жаңа құпиясөз орнату сілтемесін жібердік. «Кіріс» және «Спам» қалталарын тексеріңіз."
+
+msgid "A link to set a new password is sent to the owner's confirmed email."
+msgstr "Жаңа құпиясөз орнату сілтемесі иесінің расталған email-іне жіберілді."
 
 msgid "Bagdar assistant"
 msgstr "Бағдар көмекшісі"
@@ -784,6 +803,12 @@ msgstr "Дедлайн жаңартылды."
 msgid "The deadline is deleted. Its reminder will not be sent."
 msgstr "Дедлайн жойылды. Оның еске салғышы жіберілмейді."
 
+msgid "Content"
+msgstr "Мазмұны"
+
+msgid "Hidden: the email contains a one-time secret."
+msgstr "Жасырын: хатта бір реттік құпия бар."
+
 msgid "Email delivery"
 msgstr "Email жіберу"
 
@@ -801,6 +826,9 @@ msgstr "Email растау коды"
 
 msgid "Request status changed"
 msgstr "Өтінім мәртебесі өзгерді"
+
+msgid "Password reset link"
+msgstr "Құпиясөзді қалпына келтіру сілтемесі"
 
 msgid "Sending"
 msgstr "Жіберілуде"
@@ -983,8 +1011,51 @@ msgstr "Басқа өтінім жоқ."
 msgid "Log in to CampusService"
 msgstr "CampusService жүйесіне кіру"
 
+msgid "Forgot your password?"
+msgstr "Құпиясөзді ұмыттыңыз ба?"
+
 msgid "No account yet?"
 msgstr "Есептік жазбаңыз жоқ па?"
+
+msgid "The password is changed"
+msgstr "Құпиясөз ауыстырылды"
+
+msgid "Your password is changed. All previous sessions are ended. Log in with the new password."
+msgstr "Құпиясөзіңіз ауыстырылды. Барлық бұрынғы сессиялар аяқталды. Жаңа құпиясөзбен кіріңіз."
+
+msgid "Set a new password"
+msgstr "Жаңа құпиясөз орнату"
+
+msgid "After the password is changed, all signed-in devices are signed out."
+msgstr "Құпиясөз ауысқаннан кейін барлық құрылғылардағы кіру аяқталады."
+
+msgid "Save the new password"
+msgstr "Жаңа құпиясөзді сақтау"
+
+msgid "The link is invalid or has expired. It may have been used already. Request a new link."
+msgstr "Сілтеме жарамсыз немесе мерзімі өтіп кеткен. Мүмкін, ол бұрын қолданылған. Жаңа сілтеме сұраңыз."
+
+msgid "Request a new link"
+msgstr "Жаңа сілтеме сұрау"
+
+msgid "Back to log in"
+msgstr "Кіру бетіне оралу"
+
+msgid "Password recovery"
+msgstr "Құпиясөзді қалпына келтіру"
+
+msgid "Enter the email of your account. If the email is confirmed, we will send a one-time link to set a new password."
+msgstr "Аккаунтыңыздың email-ін енгізіңіз. Email расталған болса, жаңа құпиясөз орнатуға бір реттік сілтеме жібереміз."
+
+msgid "Send the link"
+msgstr "Сілтемені жіберу"
+
+msgid "Check your email"
+msgstr "Поштаңызды тексеріңіз"
+
+#, python-format
+msgid "The link works once and is valid for %(minutes)s minutes. If the email does not arrive, you can request a new link a bit later."
+msgstr "Сілтеме бір рет жұмыс істейді және %(minutes)s минут жарамды. Хат келмесе, сәл кейінірек жаңа сілтеме сұрауға болады."
 
 msgid "Confirmed"
 msgstr "Расталған"
@@ -1101,6 +1172,16 @@ msgstr "Аккаунтты бұғаттан шығару"
 
 msgid "The account is closed. Its requests, messages and audit are kept."
 msgstr "Аккаунт жабық. Оның өтінімдері, хабарламалары мен аудиті сақталған."
+
+#, python-format
+msgid "A one-time link to set a new password is sent to the owner's confirmed email. It is valid for %(minutes)s minutes; you do not see the link. The action is recorded in the audit log."
+msgstr "Жаңа құпиясөз орнатуға бір реттік сілтеме иесінің расталған email-іне жіберіледі. Ол %(minutes)s минут жарамды; сіз сілтемені көрмейсіз. Әрекет аудит журналына жазылады."
+
+msgid "Send a password reset link"
+msgstr "Құпиясөз сілтемесін жіберу"
+
+msgid "The owner's email is not confirmed, so a reset link cannot be sent. The owner can confirm the email in the profile."
+msgstr "Иесінің email-і расталмаған, сондықтан сілтеме жіберілмейді. Иесі email-ді профильде раста алады."
 
 msgid "Close the account"
 msgstr "Аккаунтты жабу"
@@ -1742,6 +1823,25 @@ msgstr "Егер бұл кодты сіз сұрамасаңыз, хатты е�
 #, python-format
 msgid "[CampusService] Email confirmation code: %(code)s"
 msgstr "[CampusService] Email растау коды: %(code)s"
+
+msgid "Hello!"
+msgstr "Сәлеметсіз бе!"
+
+msgid "A CampusService administrator sent you a link to set a new password."
+msgstr "CampusService әкімшісі сізге жаңа құпиясөз орнату сілтемесін жіберді."
+
+msgid "Someone (hopefully you) asked to reset the CampusService password for this email."
+msgstr "Біреу (сіз деп үміттенеміз) осы email үшін CampusService құпиясөзін қалпына келтіруді сұрады."
+
+#, python-format
+msgid "The link works once and is valid for %(minutes)s minutes. After the password is changed, all signed-in devices are signed out."
+msgstr "Сілтеме бір рет жұмыс істейді және %(minutes)s минут жарамды. Құпиясөз ауысқаннан кейін барлық құрылғылардағы кіру аяқталады."
+
+msgid "If you did not ask for this, ignore this email: your password stays the same."
+msgstr "Егер мұны сіз сұрамасаңыз, хатты елемеңіз: құпиясөзіңіз өзгермейді."
+
+msgid "[CampusService] Password reset"
+msgstr "[CampusService] Құпиясөзді қалпына келтіру"
 
 #, python-format
 msgid "Request %(number)s in classroom %(room)s is assigned to you."

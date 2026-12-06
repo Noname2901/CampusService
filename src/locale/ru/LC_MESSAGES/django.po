@@ -60,6 +60,9 @@ msgstr "Пароли не совпадают."
 msgid "This password is not allowed."
 msgstr "Этот пароль использовать нельзя."
 
+msgid "New password"
+msgstr "Новый пароль"
+
 msgid "Role"
 msgstr "Роль"
 
@@ -123,6 +126,13 @@ msgstr "Аккаунт уже закрыт."
 msgid "Reassigned by the administrator before blocking or closing the previous specialist's account."
 msgstr "Переназначено администратором перед блокировкой или закрытием аккаунта прежнего специалиста."
 
+msgid "A reset link can be sent only to an active account with a confirmed email."
+msgstr "Ссылку можно отправить только активному аккаунту с подтверждённым email."
+
+#, python-format
+msgid "Too many reset links were sent to this account. Try again later: at most %(limit)s links in 24 hours."
+msgstr "Этому аккаунту отправлено слишком много ссылок. Повторите позже: не более %(limit)s ссылок за 24 часа."
+
 msgid "Student"
 msgstr "Студент"
 
@@ -182,6 +192,9 @@ msgstr "ограничения попыток входа"
 
 msgid "Unblocked"
 msgstr "Разблокирован"
+
+msgid "Password reset link sent"
+msgstr "Отправлена ссылка для сброса пароля"
 
 msgid "account action"
 msgstr "действие с аккаунтом"
@@ -311,6 +324,12 @@ msgstr "Аватар обновлён."
 
 msgid "The avatar is deleted. Your initials are shown instead."
 msgstr "Аватар удалён. Вместо него показываются ваши инициалы."
+
+msgid "If an account with a confirmed email exists for this address, we have sent a link to set a new password. Check your inbox and the Spam folder."
+msgstr "Если для этого адреса есть аккаунт с подтверждённым email, мы отправили ссылку для установки нового пароля. Проверьте «Входящие» и папку «Спам»."
+
+msgid "A link to set a new password is sent to the owner's confirmed email."
+msgstr "Ссылка для установки нового пароля отправлена на подтверждённый email владельца."
 
 msgid "Bagdar assistant"
 msgstr "Помощник Бағдар"
@@ -790,6 +809,12 @@ msgstr "Дедлайн обновлён."
 msgid "The deadline is deleted. Its reminder will not be sent."
 msgstr "Дедлайн удалён. Напоминание по нему не будет отправлено."
 
+msgid "Content"
+msgstr "Содержимое"
+
+msgid "Hidden: the email contains a one-time secret."
+msgstr "Скрыто: письмо содержит одноразовый секрет."
+
 msgid "Email delivery"
 msgstr "Отправка email"
 
@@ -807,6 +832,9 @@ msgstr "Код подтверждения email"
 
 msgid "Request status changed"
 msgstr "Статус заявки изменён"
+
+msgid "Password reset link"
+msgstr "Ссылка для сброса пароля"
 
 msgid "Sending"
 msgstr "Отправляется"
@@ -991,8 +1019,51 @@ msgstr "Других заявок нет."
 msgid "Log in to CampusService"
 msgstr "Вход в CampusService"
 
+msgid "Forgot your password?"
+msgstr "Забыли пароль?"
+
 msgid "No account yet?"
 msgstr "Ещё нет учётной записи?"
+
+msgid "The password is changed"
+msgstr "Пароль изменён"
+
+msgid "Your password is changed. All previous sessions are ended. Log in with the new password."
+msgstr "Пароль изменён. Все прежние сессии завершены. Войдите с новым паролем."
+
+msgid "Set a new password"
+msgstr "Установить новый пароль"
+
+msgid "After the password is changed, all signed-in devices are signed out."
+msgstr "После смены пароля вход на всех устройствах будет завершён."
+
+msgid "Save the new password"
+msgstr "Сохранить новый пароль"
+
+msgid "The link is invalid or has expired. It may have been used already. Request a new link."
+msgstr "Ссылка недействительна или устарела. Возможно, она уже была использована. Запросите новую ссылку."
+
+msgid "Request a new link"
+msgstr "Запросить новую ссылку"
+
+msgid "Back to log in"
+msgstr "Вернуться ко входу"
+
+msgid "Password recovery"
+msgstr "Восстановление пароля"
+
+msgid "Enter the email of your account. If the email is confirmed, we will send a one-time link to set a new password."
+msgstr "Введите email вашего аккаунта. Если email подтверждён, мы отправим одноразовую ссылку для установки нового пароля."
+
+msgid "Send the link"
+msgstr "Отправить ссылку"
+
+msgid "Check your email"
+msgstr "Проверьте почту"
+
+#, python-format
+msgid "The link works once and is valid for %(minutes)s minutes. If the email does not arrive, you can request a new link a bit later."
+msgstr "Ссылка работает один раз и действует %(minutes)s минут. Если письмо не пришло, новую ссылку можно запросить чуть позже."
 
 msgid "Confirmed"
 msgstr "Подтверждён"
@@ -1109,6 +1180,16 @@ msgstr "Разблокировать аккаунт"
 
 msgid "The account is closed. Its requests, messages and audit are kept."
 msgstr "Аккаунт закрыт. Его заявки, сообщения и аудит сохранены."
+
+#, python-format
+msgid "A one-time link to set a new password is sent to the owner's confirmed email. It is valid for %(minutes)s minutes; you do not see the link. The action is recorded in the audit log."
+msgstr "Одноразовая ссылка для установки нового пароля отправляется на подтверждённый email владельца. Она действует %(minutes)s минут; вы её не видите. Действие записывается в журнал аудита."
+
+msgid "Send a password reset link"
+msgstr "Отправить ссылку для сброса пароля"
+
+msgid "The owner's email is not confirmed, so a reset link cannot be sent. The owner can confirm the email in the profile."
+msgstr "Email владельца не подтверждён, поэтому ссылку отправить нельзя. Владелец может подтвердить email в профиле."
 
 msgid "Close the account"
 msgstr "Закрыть аккаунт"
@@ -1758,6 +1839,25 @@ msgstr "Если вы не запрашивали этот код, просто 
 #, python-format
 msgid "[CampusService] Email confirmation code: %(code)s"
 msgstr "[CampusService] Код подтверждения email: %(code)s"
+
+msgid "Hello!"
+msgstr "Здравствуйте!"
+
+msgid "A CampusService administrator sent you a link to set a new password."
+msgstr "Администратор CampusService отправил вам ссылку для установки нового пароля."
+
+msgid "Someone (hopefully you) asked to reset the CampusService password for this email."
+msgstr "Кто-то (надеемся, вы) запросил сброс пароля CampusService для этого email."
+
+#, python-format
+msgid "The link works once and is valid for %(minutes)s minutes. After the password is changed, all signed-in devices are signed out."
+msgstr "Ссылка работает один раз и действует %(minutes)s минут. После смены пароля вход на всех устройствах будет завершён."
+
+msgid "If you did not ask for this, ignore this email: your password stays the same."
+msgstr "Если вы этого не запрашивали, просто проигнорируйте письмо: пароль останется прежним."
+
+msgid "[CampusService] Password reset"
+msgstr "[CampusService] Сброс пароля"
 
 #, python-format
 msgid "Request %(number)s in classroom %(room)s is assigned to you."

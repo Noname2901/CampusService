@@ -249,6 +249,8 @@ LOGIN_THROTTLE = {
     "limits": {"account_ip": 5, "account": 10, "ip": 30},
 }
 AUTHENTICATION_BACKENDS = ["accounts.backends.ThrottledModelBackend"]
+# Құпиясөзді қалпына келтіру сілтемесінің мерзімі (accounts/password_reset.py): 1 сағат.
+PASSWORD_RESET_TIMEOUT = 60 * 60
 
 # ---------- Email (6-кезең, docs/adr/0004) ----------
 # Барлық мәндер орта айнымалыларынан; құпиясөз репозиторийге де, журналға да түспейді (NFR-06).

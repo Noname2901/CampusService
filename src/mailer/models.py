@@ -13,6 +13,7 @@ class MessageKind(models.TextChoices):
     DEADLINE_REMINDER = "deadline_reminder", _("Deadline reminder")
     EMAIL_CODE = "email_code", _("Email confirmation code")
     TICKET_STATUS = "ticket_status", _("Request status changed")
+    PASSWORD_RESET = "password_reset", _("Password reset link")
 
 
 class MessageStatus(models.TextChoices):
