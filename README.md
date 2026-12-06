@@ -63,7 +63,7 @@
 
 - **4-кезең — Render-ге шығаруға дайындық** ([ADR-0003](docs/adr/0003-render-hosting.md)):
   - `render.yaml`: сайт, PostgreSQL 16 және күнделікті көшірме тапсырмасы, бір аймақ (Frankfurt);
-  - `/health/`, `preDeployCommand` арқылы миграциялар, HTTPS баптаулары (HTTPS-ке бағыттау, HSTS, қауіпсіз cookie);
+  - `/health/`, `preDeployCommand` (`docker/predeploy.sh`: миграциялар және `translate_news`), HTTPS баптаулары (HTTPS-ке бағыттау, HSTS, қауіпсіз cookie);
   - кіру әрекеттерін шектеу: 15 минутта бір email + IP-ден 5 қате → 15 минут бұғат (Django admin-де де);
   - `backup_db` (pg_dump → Cloudflare R2, 30 күн) және `restore_check` (бөлек бос дерекқорға қалпына келтіру және тексеру); CI-да `scripts/restore_drill.sh`.
 
@@ -371,7 +371,7 @@ docker compose logs -f web
 
 1. **New → Blueprint** → `Noname2901/CampusService`, тармақ `main` → Render `render.yaml`-ды оқып, 3 ресурсты көрсетеді.
 2. Сұралған `BACKUP_S3_*` мәндерін енгізіп, **Deploy Blueprint** → ақылы ресурстар жасалады.
-3. `campusservice` сервисінің беті → Events: build → pre-deploy (migrate) → **Live**. Мекенжай сол бетте (`https://campusservice….onrender.com`), тексеру: `/health/`.
+3. `campusservice` сервисінің беті → Events: build → pre-deploy (`docker/predeploy.sh`: migrate, translate_news) → **Live**. Мекенжай сол бетте (`https://campusservice….onrender.com`), тексеру: `/health/`.
 4. Сайтта тіркеліп, **Shell** бетінде бірінші әкімшіні тағайындау:
 
    ```bash

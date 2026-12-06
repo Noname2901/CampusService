@@ -13,7 +13,8 @@ services:
     branch: main
     autoDeployTrigger: checksPass   # main-дағы CI өткенде ғана жаңа нұсқа шығады
     healthCheckPath: /health/
-    preDeployCommand: python manage.py migrate --noinput && python manage.py translate_news
+    # Docker сервисінде команда shell-сіз орындалады (`&&` жұмыс істемейді): қадамдар скриптте.
+    preDeployCommand: docker/predeploy.sh   # migrate + translate_news
     envVars:
       - key: PORT
         value: "8000"

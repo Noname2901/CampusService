@@ -106,7 +106,7 @@ class RenderBlueprintTests(SimpleTestCase):
     def test_web_service_settings(self):
         for line in (
             "healthCheckPath: /health/",
-            "preDeployCommand: python manage.py migrate --noinput",
+            "preDeployCommand: docker/predeploy.sh",
             "plan: 0.5c-512mb",
             "autoDeployTrigger: checksPass",
             "key: DJANGO_HTTPS",
@@ -114,6 +114,24 @@ class RenderBlueprintTests(SimpleTestCase):
         ):
             with self.subTest(line=line):
                 self.assertIn(line, self.text)
+
+    def test_commands_have_no_shell_operators(self):
+        # Docker сервисінде Render командаларды shell-сіз береді: `&&`, `;`, `|` аргументке айналады.
+        commands = re.findall(r"^\s+(?:preDeployCommand|dockerCommand|startCommand): (.+)$", self.text, re.M)
+        self.assertTrue(commands)
+        for command in commands:
+            with self.subTest(command=command):
+                self.assertNotRegex(command.split(" #")[0], r"&&|\|\||;|\|")
+
+    def test_predeploy_script_is_in_the_image(self):
+        script = (ROOT / "docker" / "predeploy.sh").read_text(encoding="utf-8")
+        self.assertIn("set -e", script)
+        self.assertIn("python manage.py migrate --noinput", script)
+        self.assertIn("python manage.py translate_news", script)
+        self.assertTrue(os.access(ROOT / "docker" / "predeploy.sh", os.X_OK))
+        dockerfile = ROOT / "Dockerfile"  # образ ішінде Dockerfile жоқ, тек репозиторийде тексеріледі
+        if dockerfile.exists():
+            self.assertIn("docker/predeploy.sh", dockerfile.read_text(encoding="utf-8").split("COPY src")[0])
 
     def test_database_and_backup_job(self):
         for line in (
