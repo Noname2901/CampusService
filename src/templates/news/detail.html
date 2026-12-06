@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load i18n %}
 
-{% block title %}{{ item.title }} · CampusService{% endblock %}
+{% block title %}{{ item.localized_title }} · CampusService{% endblock %}
 
 {% block content %}
 <article class="news-article" aria-labelledby="news-title">
@@ -12,13 +12,13 @@
     <div class="form-error" role="status"><p>{% translate "Preview: this entry is not published. Guests and students do not see it." %}</p></div>
   {% endif %}
   <p class="news-kind-label">{{ item.get_kind_display }}</p>
-  <h1 id="news-title">{{ item.title }}</h1>
+  <h1 id="news-title">{{ item.localized_title }}</h1>
   {% if item.is_event %}
     <p class="news-meta news-meta-lg">{% include "news/_event_meta.html" with e=item %}</p>
     {% if is_past %}<p class="muted">{% translate "This event has already taken place." %}</p>{% endif %}
   {% elif item.published_at %}
     <p class="news-meta"><time datetime="{{ item.published_at|date:'c' }}">{{ item.published_at|date:"d.m.Y" }}</time></p>
   {% endif %}
-  <div class="news-body">{{ item.body|linebreaks }}</div>
+  <div class="news-body">{{ item.localized_body|linebreaks }}</div>
 </article>
 {% endblock %}

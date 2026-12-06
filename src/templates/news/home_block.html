@@ -13,8 +13,8 @@
             {% for a in news_announcements %}
               <li class="news-card">
                 <time class="news-card-date" datetime="{{ a.published_at|date:'c' }}">{{ a.published_at|date:"d.m.Y" }}</time>
-                <a class="news-card-title" href="{% url 'news_detail' a.pk %}">{{ a.title }}</a>
-                <p class="news-card-text">{{ a.body|truncatechars:140 }}</p>
+                <a class="news-card-title" href="{% url 'news_detail' a.pk %}">{{ a.localized_title }}</a>
+                <p class="news-card-text">{{ a.localized_body|truncatechars:140 }}</p>
               </li>
             {% endfor %}
           </ul>
@@ -30,7 +30,7 @@
               <li class="news-card news-card-event">
                 <span class="news-date-chip" aria-hidden="true"><strong>{{ e.starts_at|date:"d" }}</strong>{{ e.starts_at|date:"M" }}</span>
                 <div>
-                  <a class="news-card-title" href="{% url 'news_detail' e.pk %}">{{ e.title }}</a>
+                  <a class="news-card-title" href="{% url 'news_detail' e.pk %}">{{ e.localized_title }}</a>
                   <p class="news-meta">{% include "news/_event_meta.html" %}</p>
                 </div>
               </li>

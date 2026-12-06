@@ -10,7 +10,7 @@
         <li>
           <span class="news-date-chip" aria-hidden="true"><strong>{{ e.starts_at|date:"d" }}</strong>{{ e.starts_at|date:"M" }}</span>
           <div class="news-compact-main">
-            <a class="news-compact-title" href="{% url 'news_detail' e.pk %}">{{ e.title }}</a>
+            <a class="news-compact-title" href="{% url 'news_detail' e.pk %}">{{ e.localized_title }}</a>
             <p class="news-meta">{% include "news/_event_meta.html" %}</p>
           </div>
         </li>

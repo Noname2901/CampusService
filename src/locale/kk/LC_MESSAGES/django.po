@@ -2408,3 +2408,11 @@ msgstr "Өтінім қайта жұмысқа қайтарылды."
 
 msgid "The comment is added."
 msgstr "Түсініктеме қосылды."
+
+#: src/news/forms.py:20
+msgid "Original language"
+msgstr "Түпнұсқа тілі"
+
+#: src/news/views.py:41
+msgid "Automatic translation is unavailable. The original text is visible on the site."
+msgstr "Автоматты аударма қолжетімсіз. Сайтта түпнұсқа мәтін көрсетіледі."

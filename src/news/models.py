@@ -5,11 +5,12 @@
 """
 from django.conf import settings
 from django.db import models
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import get_language, gettext_lazy as _
 
 TITLE_MAX = 150
 BODY_MAX = 4000
 LOCATION_MAX = 150
+NEWS_LANGUAGES = ("kk", "ru", "en")
 
 
 class NewsKind(models.TextChoices):
@@ -30,6 +31,8 @@ class NewsItem(models.Model):
     # Тек іс-шара үшін. Дерекқорда UTC, енгізу мен көрсету — жоба уақыт белдеуінде (TIME_ZONE).
     starts_at = models.DateTimeField(_("starts at"), null=True, blank=True)
     location = models.CharField(_("location"), max_length=LOCATION_MAX, blank=True, default="")
+    source_language = models.CharField(max_length=2, default="kk")
+    translations = models.JSONField(default=dict, blank=True, editable=False)
     status = models.CharField(_("status"), max_length=12, choices=NewsStatus.choices, default=NewsStatus.DRAFT)
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+")
     updated_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+")
@@ -54,6 +57,26 @@ class NewsItem(models.Model):
 
     def __str__(self):
         return self.title
+
+    def _localized(self, field):
+        language = (get_language() or "").split("-", 1)[0]
+        if language != self.source_language:
+            value = self.translations.get(language, {}).get(field)
+            if value:
+                return value
+        return getattr(self, field)
+
+    @property
+    def localized_title(self):
+        return self._localized("title")
+
+    @property
+    def localized_body(self):
+        return self._localized("body")
+
+    @property
+    def localized_location(self):
+        return self._localized("location")
 
     @property
     def is_event(self):
