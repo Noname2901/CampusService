@@ -560,6 +560,27 @@ msgstr "issue category"
 msgid "issue categories"
 msgstr "issue categories"
 
+msgid "Day off (holiday or transferred day off)"
+msgstr "Day off (holiday or transferred day off)"
+
+msgid "Working day (transferred working day)"
+msgstr "Working day (transferred working day)"
+
+msgid "date"
+msgstr "date"
+
+msgid "name"
+msgstr "name"
+
+msgid "source"
+msgstr "source"
+
+msgid "work calendar exception"
+msgstr "work calendar exception"
+
+msgid "work calendar exceptions"
+msgstr "work calendar exceptions"
+
 msgid "Scan to report a problem in this classroom"
 msgstr "Scan to report a problem in this classroom"
 
@@ -857,6 +878,9 @@ msgstr "delivery attempts"
 msgid "Campus news"
 msgstr "Campus news"
 
+msgid "Original language"
+msgstr "Original language"
+
 msgid "Text"
 msgstr "Text"
 
@@ -910,6 +934,9 @@ msgstr "news item"
 
 msgid "news items"
 msgstr "news items"
+
+msgid "Automatic translation is unavailable. The original text is visible on the site."
+msgstr "Automatic translation is unavailable. The original text is visible on the site."
 
 msgid "The entry is published."
 msgstr "The entry is published."
@@ -1582,7 +1609,6 @@ msgstr "The administrator can hide messages that break the rules."
 msgid "Rules version %(version)s."
 msgstr "Rules version %(version)s."
 
-#| msgid "rules acceptance"
 msgid "Rules accepted"
 msgstr "Rules accepted"
 
@@ -2150,6 +2176,12 @@ msgstr "Unread"
 msgid "No notifications yet."
 msgstr "No notifications yet."
 
+msgid "No specialist has been assigned within 24 working hours."
+msgstr "No specialist has been assigned within 24 working hours."
+
+msgid "Assignment overdue"
+msgstr "Assignment overdue"
+
 msgid "The oldest new requests are shown first."
 msgstr "The oldest new requests are shown first."
 
@@ -2408,11 +2440,3 @@ msgstr "The request is returned to work."
 
 msgid "The comment is added."
 msgstr "The comment is added."
-
-#: src/news/forms.py:20
-msgid "Original language"
-msgstr "Original language"
-
-#: src/news/views.py:41
-msgid "Automatic translation is unavailable. The original text is visible on the site."
-msgstr "Automatic translation is unavailable. The original text is visible on the site."

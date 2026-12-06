@@ -18,6 +18,7 @@ from campus.models import Room
 from . import services
 from .forms import AssignForm, QueueFilterForm, ReportForm, TextForm, TicketForm
 from .models import Status, Ticket
+from .overdue import mark_assignment_overdue
 from .reports import build_report
 from .services import TransitionError
 
@@ -116,6 +117,9 @@ def queue(request):
         is_new=Case(When(status=Status.NEW, then=Value(0)), default=Value(1), output_field=IntegerField())
     ).order_by("is_new", "created_at")
     page = Paginator(tickets, 25).get_page(request.GET.get("page"))
+    if role == Role.ADMIN:
+        # CS-16: «Тағайындау кешікті» белгісі тек әкімшінің кезегінде.
+        page.object_list = mark_assignment_overdue(page.object_list)
     query = request.GET.copy()
     query.pop("page", None)
     filter_names = [name for name in form.fields if request.GET.get(name)]

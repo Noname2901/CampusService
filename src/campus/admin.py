@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Building, Equipment, IssueCategory, Room, Workstation
+from .models import Building, Equipment, IssueCategory, Room, WorkCalendarDay, Workstation
 
 
 class NoDeleteAdmin(admin.ModelAdmin):
@@ -50,3 +50,13 @@ class EquipmentAdmin(NoDeleteAdmin):
 class IssueCategoryAdmin(NoDeleteAdmin):
     list_display = ("code", "name_kk", "name_ru", "name_en", "sort_order", "is_active")
     list_filter = ("is_active",)
+
+
+@admin.register(WorkCalendarDay)
+class WorkCalendarDayAdmin(admin.ModelAdmin):
+    """CS-16: жұмыс күнтізбесінің ерекше күндері. Әдепкі кесте: дс–жм 09:00–18:00, үзіліс 13:00–14:00."""
+
+    list_display = ("date", "kind", "name", "source")
+    list_filter = ("kind",)
+    search_fields = ("name", "source")
+    date_hierarchy = "date"

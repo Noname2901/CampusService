@@ -7,6 +7,7 @@
     <span class="ticket-item-title">{{ t.category.name }} · <span class="code">{{ t.room.code }}{% if t.workstation %} / {{ t.workstation.label }}{% endif %}</span></span>
     <span class="ticket-item-meta">
       <span class="meta-age" title="{{ t.created_at|date:'d.m.Y H:i' }}"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>{{ t.created_at|age }}</span>
+      {% if t.assignment_overdue %}{% include "tickets/overdue_badge.html" %}{% endif %}
       {% if show_assignee %}
         {% if t.assignee %}<span>{{ t.assignee.get_full_name|default:t.assignee.email }}</span>{% else %}<span class="meta-warn">{% translate "Not assigned" %}</span>{% endif %}
       {% endif %}
