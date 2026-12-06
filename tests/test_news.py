@@ -127,25 +127,34 @@ class ScenarioTests(Base):
         self.assertContains(self.guest_home(), "Кітапхана сенбіде жабық")
 
 
-@override_settings(AZURE_TRANSLATOR_KEY="translator-test-key", AZURE_TRANSLATOR_REGION="")
+@override_settings(GEMINI_API_KEY="translator-test-key")
 class TranslationTests(Base):
     def translated_event(self):
-        rows = [
-            ("Хакатон университета", "University hackathon"),
-            ("Команды из 3–5 человек.", "Teams of 3–5 people."),
-            ("Главный корпус", "Main building"),
-        ]
-        return BytesIO(json.dumps([
-            {"translations": [{"to": "ru", "text": ru}, {"to": "en", "text": en}]}
-            for ru, en in rows
-        ]).encode())
+        translations = {
+            "ru": {"title": "Хакатон университета", "body": "Команды из 3–5 человек.", "location": "Главный корпус"},
+            "en": {"title": "University hackathon", "body": "Teams of 3–5 people.", "location": "Main building"},
+        }
+        return BytesIO(json.dumps({"candidates": [{
+            "finishReason": "STOP",
+            "content": {"parts": [
+                {"thought": True, "text": "Translate the campus announcement."},
+                {"text": json.dumps(translations)},
+            ]},
+        }]}).encode())
 
     def test_published_event_uses_saved_translations_on_all_reader_pages(self):
         with patch("news.translation.urlopen", return_value=self.translated_event()) as request:
             event = self.create(NewsKind.EVENT, event_data(), action="publish")
 
         self.assertEqual(request.call_count, 1)
-        self.assertIn("from=kk&to=ru&to=en", request.call_args.args[0].full_url)
+        sent = request.call_args.args[0]
+        self.assertTrue(sent.full_url.endswith("/gemini-3.1-flash-lite:generateContent"))
+        self.assertEqual(sent.get_header("X-goog-api-key"), "translator-test-key")
+        self.assertNotIn("translator-test-key", sent.full_url)
+        body = json.loads(sent.data)
+        self.assertEqual(body["generationConfig"]["responseJsonSchema"]["required"], ["ru", "en"])
+        self.assertIn("from kk", body["systemInstruction"]["parts"][0]["text"])
+        self.assertEqual(json.loads(body["contents"][0]["parts"][0]["text"])["title"], event.title)
         self.client.logout()
         self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = "ru"
         home = self.client.get(reverse("home"))
@@ -159,7 +168,7 @@ class TranslationTests(Base):
         self.assertContains(self.client.get(reverse("news_detail", args=[event.pk])), event.title)
 
     def test_existing_entries_can_be_backfilled_and_unchanged_text_is_reused(self):
-        with self.settings(AZURE_TRANSLATOR_KEY=""):
+        with self.settings(GEMINI_API_KEY=""):
             event = self.create(NewsKind.EVENT, event_data(), action="publish")
         self.assertEqual(event.translations, {})
 
@@ -185,6 +194,14 @@ class TranslationTests(Base):
         self.client.logout()
         self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = "ru"
         self.assertContains(self.client.get(reverse("home")), "Жаңа тақырып")
+
+    def test_blocked_gemini_response_leaves_the_published_original_visible(self):
+        blocked = BytesIO(b'{"candidates":[],"promptFeedback":{"blockReason":"SAFETY"}}')
+        with patch("news.translation.urlopen", return_value=blocked):
+            event = self.create(NewsKind.EVENT, event_data(), action="publish")
+        self.assertEqual(event.status, NewsStatus.PUBLISHED)
+        self.assertEqual(event.translations, {})
+        self.assertContains(self.guest_home(), event.title)
 
 
 class HomeListTests(Base):

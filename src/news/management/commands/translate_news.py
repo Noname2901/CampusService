@@ -12,7 +12,7 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         if not configured():
-            self.stdout.write("News translation skipped: AZURE_TRANSLATOR_KEY is unset.")
+            self.stdout.write("News translation skipped: GEMINI_API_KEY is unset.")
             return
 
         items = list(NewsItem.objects.filter(

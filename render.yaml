@@ -74,9 +74,7 @@ services:
       - key: AVATAR_S3_SECRET_ACCESS_KEY
         sync: false
       # Кампус жаңалықтарын автоматты аудару (CR-03).
-      - key: AZURE_TRANSLATOR_KEY
-        sync: false
-      - key: AZURE_TRANSLATOR_REGION
+      - key: GEMINI_API_KEY
         sync: false
       # «Бағдар» ИИ-көмекшісі (docs/adr/0005). Бос болса — модельсіз: кірістірілген кеңестер + өтінім мәртебесі.
       # OpenAI-үйлесімді API: Ollama (http://<private-service>:11434/v1) не таңдалған провайдер.
