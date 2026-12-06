@@ -1,6 +1,6 @@
 """CS-16: «Тағайындау кешікті» белгісі.
 
-Өтінім тіркелгеннен (created_at) бері бекітілген жұмыс күнтізбесі бойынша кемінде 24 жұмыс
+Өтінім тіркелгеннен (created_at) бері бекітілген жұмыс күнтізбесі бойынша кемінде 8 жұмыс
 сағаты өтсе, ал жауапты маман әлі жоқ және өтінім аяқталмаған болса, әкімші кезегінде белгі
 көрсетіледі. Есеп әрқашан created_at-тан: маман алынып тасталса, белгі қайта есептеледі.
 """
@@ -12,7 +12,7 @@ from campus.workcalendar import add_working_time, calendar_exceptions
 
 from .models import Status
 
-ASSIGNMENT_LIMIT = timedelta(hours=24)
+ASSIGNMENT_LIMIT = timedelta(hours=8)
 FINISHED = (Status.SOLVED, Status.CLOSED)
 
 
