@@ -56,9 +56,9 @@ flowchart LR
 | Не | Қайда | Баптау (тек орта айнымалылары) |
 | --- | --- | --- |
 | Негізгі деректер | Render PostgreSQL 16 (`0.1c-256mb`, 1 GB) | `DATABASE_URL` (Render береді) |
-| Күнделікті көшірме | Cloudflare R2, 30 күн. 06.12.2026 Render-де бөлек дерекқорға қалпына келтірілді: `restore_check: ok`, 32 кесте, 584 жол, айырмашылық жоқ ([PR #67](https://github.com/Noname2901/CampusService/pull/67), біріктірілмеген) | `BACKUP_S3_*` |
+| Күнделікті көшірме | Cloudflare R2, 30 күн. 06.12.2026 Render-де бөлек дерекқорға қалпына келтірілді: `restore_check: ok`, 32 кесте, 584 жол, айырмашылық жоқ, 3,04 с ([ADR-0003](adr/0003-render-hosting.md), PR #67 біріктірілген; [скриншот](release/evidence.md#4-көшірмеден-қалпына-келтіру-restore_check)) | `BACKUP_S3_*` |
 | Аватарлар | Бөлек R2 bucket, жабық; сайт арқылы тек кірген пайдаланушыларға | `AVATAR_S3_*` |
-| Өтінім фотолары (CS-15) | Аватарлармен бір жабық R2 bucket, `ticket-photos/` префиксі. Фото тек `requests/<id>/photo/` арқылы беріледі, алдымен өтінімге қол жеткізу құқығы тексеріледі. Production-да жүктеу әлі тексерілмеген | `AVATAR_S3_*`, `TICKET_PHOTO_S3_PREFIX` |
+| Өтінім фотолары (CS-15) | Аватарлармен бір жабық R2 bucket, `ticket-photos/` префиксі. Фото тек `requests/<id>/photo/` арқылы беріледі, алдымен өтінімге қол жеткізу құқығы тексеріледі. Production-да 06.12.2026 тексерілді: өтінім №7 ([скриншот](release/evidence.md#3-тестілік-өтінімнің-карточкасы-фотомен-cs-15)) | `AVATAR_S3_*`, `TICKET_PHOTO_S3_PREFIX` |
 | Жаңалық аудармасы | Gemini API, `translate_news` командасы (deploy кезінде `preDeployCommand` іске қосады) | `GEMINI_API_KEY` |
 | Email | SMTP (587 STARTTLS не 465 SSL) | `EMAIL_*`, `DEFAULT_FROM_EMAIL`, `IT_DUTY_EMAIL` |
 | «Бағдар» моделі | OpenAI-үйлесімді API. Production-да модель бапталғаны бөлек расталмаған: `BAGDAR_LLM_*` мәндерін Render Environment-те тексеру керек; бос болса — модельсіз режим (кеңестер + өтінім мәртебесі) | `BAGDAR_LLM_*` |
