@@ -1,0 +1,373 @@
+{
+  "checks": [
+    {
+      "id": "prep",
+      "step": "R → Шешілді",
+      "ok": true,
+      "actual": "Шешілді"
+    },
+    {
+      "id": "UAT-02",
+      "step": "1: S1 тізімінде тек өз өтінімдері",
+      "ok": true,
+      "actual": "[\"NUR-2026-05146:Шешілді\",\"NUR-2026-05145:Жаңа\"]"
+    },
+    {
+      "id": "UAT-02",
+      "step": "1: жаңасы жоғарыда",
+      "ok": true,
+      "actual": "NUR-2026-05146, NUR-2026-05145"
+    },
+    {
+      "id": "UAT-02",
+      "step": "2: S2 өтінімі тізімде жоқ",
+      "ok": true,
+      "actual": "NUR-2026-05147 жоқ"
+    },
+    {
+      "id": "UAT-02",
+      "step": "3: NUR-2026-05146 тізім/карточка мәртебесі",
+      "ok": true,
+      "actual": "тізім «Шешілді», карточка «Шешілді»"
+    },
+    {
+      "id": "UAT-02",
+      "step": "3: NUR-2026-05145 тізім/карточка мәртебесі",
+      "ok": true,
+      "actual": "тізім «Жаңа», карточка «Жаңа»"
+    },
+    {
+      "id": "UAT-10",
+      "step": "UI: S1 (автор) — растау, қайта ашу, түсініктеме",
+      "ok": true,
+      "actual": "comment,confirm,photo,reopen"
+    },
+    {
+      "id": "UAT-10",
+      "step": "UI: IT1 — растау/қайта ашу/тағайындау жоқ",
+      "ok": true,
+      "actual": "comment"
+    },
+    {
+      "id": "UAT-10",
+      "step": "UI: IT2 (тағайындалмаған) — әрекет те, түсініктеме де жоқ",
+      "ok": true,
+      "actual": "—"
+    },
+    {
+      "id": "UAT-10",
+      "step": "UI: A1 — растау/қайта ашу жоқ",
+      "ok": true,
+      "actual": "—"
+    },
+    {
+      "id": "UAT-10",
+      "step": "1: S2 /confirm/ POST",
+      "ok": true,
+      "actual": 403
+    },
+    {
+      "id": "UAT-10",
+      "step": "2: S2 /reopen/ POST",
+      "ok": true,
+      "actual": 403
+    },
+    {
+      "id": "UAT-10",
+      "step": "3: IT2 /comment/ POST",
+      "ok": true,
+      "actual": 403
+    },
+    {
+      "id": "UAT-10",
+      "step": "4: A1 /confirm/ POST",
+      "ok": true,
+      "actual": 403
+    },
+    {
+      "id": "UAT-10",
+      "step": "4: IT1 /confirm/ POST",
+      "ok": true,
+      "actual": 403
+    },
+    {
+      "id": "UAT-10",
+      "step": "5: мәртебе, тарих, түсініктемелер өзгермеді",
+      "ok": true,
+      "actual": "Шешілді, тарих 4/4"
+    },
+    {
+      "id": "UAT-07",
+      "step": "1: қате хабар, HTTP 422",
+      "ok": true,
+      "actual": "HTTP 422"
+    },
+    {
+      "id": "UAT-07",
+      "step": "2: мәртебе «Шешілді», тарихта жаңа жазба жоқ",
+      "ok": true,
+      "actual": "Шешілді, тарих 4/4"
+    },
+    {
+      "id": "UAT-06",
+      "step": "2: мәртебе «Жұмыста»",
+      "ok": true,
+      "actual": "Жұмыста"
+    },
+    {
+      "id": "UAT-06",
+      "step": "2: жауапты — бұрынғы IT1",
+      "ok": true,
+      "actual": "Жауапты / IT1 Маман"
+    },
+    {
+      "id": "UAT-06",
+      "step": "2: тарихта себеп",
+      "ok": true,
+      "actual": "Қайта жұмысқа қайтарылды / 5 минуттан кейін қайта сөнеді"
+    },
+    {
+      "id": "UAT-06",
+      "step": "2: IT1 хабарлама алды",
+      "ok": true,
+      "actual": "Өтінім NUR-2026-05146 автордың шешімімен қайта жұмысқа қайтарылды. / Сізге NUR-2026-05146 өтінімі тағайындалды."
+    },
+    {
+      "id": "UAT-06",
+      "step": "3: қайта шешілді және жабылды",
+      "ok": true,
+      "actual": "Жабылды"
+    },
+    {
+      "id": "UAT-11",
+      "step": "1: қайта ашу, растау, түсініктеме формалары жоқ",
+      "ok": true,
+      "actual": "—"
+    },
+    {
+      "id": "UAT-11",
+      "step": "2: S1 /reopen/ POST → 422, «Жабылды»",
+      "ok": true,
+      "actual": "HTTP 422, Жабылды"
+    },
+    {
+      "id": "UAT-11",
+      "step": "3: A1 /assign/ IT2 POST → 422, жауапты IT1",
+      "ok": true,
+      "actual": "HTTP 422"
+    },
+    {
+      "id": "UAT-11",
+      "step": "қосымша: S1 /comment/ POST",
+      "ok": true,
+      "actual": "HTTP 422"
+    },
+    {
+      "id": "UAT-11",
+      "step": "тарих өзгермеді",
+      "ok": true,
+      "actual": "7/7"
+    },
+    {
+      "id": "UAT-08",
+      "step": "1: аудиториясыз — «Аудиторияны таңдаңыз.», мәтін сақталды",
+      "ok": true,
+      "actual": "{\"err\":\"Аудиторияны таңдаңыз.\",\"kept\":\"Мәтін жоғалмауы керек\",\"url\":\"http://localhost:8000/requests/new/\"}"
+    },
+    {
+      "id": "UAT-08",
+      "step": "2: сипаттамасыз — «Ақауды сипаттаңыз.»",
+      "ok": true,
+      "actual": "Ақауды сипаттаңыз."
+    },
+    {
+      "id": "UAT-08",
+      "step": "3: өрісте maxlength",
+      "ok": true,
+      "actual": "2000"
+    },
+    {
+      "id": "UAT-08",
+      "step": "3: 2000 таңбадан кейін теру мүмкін емес",
+      "ok": true,
+      "actual": "ұзындық 2000"
+    },
+    {
+      "id": "UAT-08",
+      "step": "3: 2001 таңба (maxlength айналып өтілді) — «Мәтін тым ұзын.», мәтін сақталды",
+      "ok": true,
+      "actual": "Мәтін тым ұзын.; сақталды 2001"
+    },
+    {
+      "id": "UAT-08",
+      "step": "3: дәл 2000 таңба қабылданады (шекара)",
+      "ok": true,
+      "actual": "NUR-2026-05148"
+    },
+    {
+      "id": "UAT-08",
+      "step": "4: ru — «Выберите аудиторию.»",
+      "ok": true,
+      "actual": "{\"err\":\"Выберите аудиторию.\",\"kept\":\"Текст не должен потеряться\",\"url\":\"http://localhost:8000/requests/new/\"}"
+    },
+    {
+      "id": "UAT-08",
+      "step": "4: en — «Choose a classroom.»",
+      "ok": true,
+      "actual": "{\"err\":\"Choose a classroom.\",\"kept\":\"Text must not be lost\",\"url\":\"http://localhost:8000/requests/new/\"}"
+    },
+    {
+      "id": "UAT-08",
+      "step": "5: қате әрекеттерден өтінім жасалмады (тек 2000 таңбалы шекара өтінімі қосылды)",
+      "ok": true,
+      "actual": "2 → 3"
+    },
+    {
+      "id": "UAT-09",
+      "step": "1: S2 → 403, мазмұн жоқ",
+      "ok": true,
+      "actual": "HTTP 403"
+    },
+    {
+      "id": "UAT-09",
+      "step": "2: T1 → 403, мазмұн жоқ",
+      "ok": true,
+      "actual": "HTTP 403"
+    },
+    {
+      "id": "UAT-09",
+      "step": "3: қонақ → кіру беті",
+      "ok": true,
+      "actual": "/accounts/login/?next=/requests/5145/"
+    },
+    {
+      "id": "UAT-09",
+      "step": "4: IT1 → карточка көрінеді",
+      "ok": true,
+      "actual": "HTTP 200"
+    },
+    {
+      "id": "UAT-09",
+      "step": "4: IT2 → карточка көрінеді",
+      "ok": true,
+      "actual": "HTTP 200"
+    },
+    {
+      "id": "UAT-09",
+      "step": "4: A1 → карточка көрінеді",
+      "ok": true,
+      "actual": "HTTP 200"
+    }
+  ],
+  "tickets": {
+    "A": {
+      "pk": 5145,
+      "number": "NUR-2026-05145",
+      "status": "Жаңа"
+    },
+    "R": {
+      "pk": 5146,
+      "number": "NUR-2026-05146",
+      "status": "Жаңа"
+    },
+    "C": {
+      "pk": 5147,
+      "number": "NUR-2026-05147",
+      "status": "Жаңа"
+    },
+    "B2000": {
+      "pk": 5148,
+      "number": "NUR-2026-05148"
+    }
+  },
+  "shots": [
+    {
+      "file": "uat02-my-requests-1440-kk.png",
+      "note": "S1 «Менің өтінімдерім»",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "file": "uat07-reopen-empty-error-390-kk.png",
+      "note": "S1, себеп бос",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "uat06-reopen-history-1440-kk.png",
+      "note": "S1, қайта ашу себебі тарихта",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "file": "uat06-it1-notification-1440-kk.png",
+      "note": "IT1 хабарламасы",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "file": "uat11-closed-390-kk.png",
+      "note": "S1, жабық өтінім",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "uat08-no-room-error-390-kk.png",
+      "note": "S1, аудитория таңдалмаған",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "uat08-no-room-error-390-ru.png",
+      "note": "S1, ru",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "uat08-no-room-error-390-en.png",
+      "note": "S1, en",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "uat09-s2-forbidden-1440-kk.png",
+      "note": "S2 бөтен өтінімді ашады",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    }
+  ],
+  "browser": "Chromium 158.0.8127.36",
+  "start": "06.12.2026, 21:37:24",
+  "forms_solved": {
+    "S1": [
+      "comment",
+      "confirm",
+      "photo",
+      "reopen"
+    ],
+    "IT1": [
+      "comment"
+    ],
+    "IT2": [],
+    "A1": []
+  },
+  "end": "06.12.2026, 21:37:39"
+}

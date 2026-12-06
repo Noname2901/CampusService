@@ -19,6 +19,7 @@
 | Модульдік және интеграциялық | Django `TestCase`, `tests/` | CI «Django тесттері (PostgreSQL)», әр PR | **Орындалады**, CI жасыл болмаса merge жоқ |
 | Контейнер және деректердің сақталуы | Docker Compose, `scripts/restore_drill.sh` | CI «Docker Compose және деректердің сақталуы» | **Орындалады** |
 | Қолмен тексеру (жоба иесі) | Production, екі құрылғы | [protocol-7.1](../release/protocol-7.1.md) | **NUR-2026-00005** — иесінің растауы, скриншоттар қоса берілмеген |
+| UAT, тест стенді (AI) | Playwright, [scripts/uat/](../../scripts/uat/stand_run.js) | Жергілікті Docker Compose, `ef1726e` | **06.12.2026:** UAT-02, 06–11 өтті, ақау жоқ ([есеп](uat-run-2026-12-06-stand.md)) |
 | UAT (басқа команда) | [uat-scenarios.md](uat-scenarios.md), [хаттама үлгісі](acceptance-protocol-template.md) | Production не тест стенді | **Өткізілмеді** |
 | Жүктеме | k6 1.3.0, [scripts/load/](../../scripts/load/) | Жергілікті тест стенді (Render шектеулеріне жақын) | [Нәтижелер](load/load-test-report.md) |
 
