@@ -93,24 +93,42 @@ class SeededCalendarTests(TestCase):
             self.assertIn(day, days)
         self.assertNotIn(date(2026, 8, 30), days)  # Конституция күні енді 15 наурыз
 
-    def test_2027_only_dates_fixed_by_law(self):
-        days = self.days(2027)
-        self.assertEqual(len(days), 13)
+    def test_2027_holidays_transfers_and_kurban_ait(self):
+        days = dict(WorkCalendarDay.objects.filter(date__year=2027).values_list("date", "source"))
+        self.assertEqual(len(days), 19)
         self.assertIn(date(2027, 3, 15), days)
-        # Ауыстырулар, Құрбан айт және 7 қаңтар әкімші қолмен енгізеді.
-        for day in (date(2027, 1, 4), date(2027, 1, 7), date(2027, 3, 24), date(2027, 5, 3), date(2027, 5, 10)):
-            self.assertNotIn(day, days)
+        # Заң, 5-бап: демалысқа сәйкес келген мереке келесі жұмыс күніне ауысады.
+        for day in (date(2027, 1, 4), date(2027, 3, 24), date(2027, 5, 3), date(2027, 5, 10)):
+            with self.subTest(day=day):
+                self.assertIn("ст. 5", days[day])
+        self.assertIn("ст. 84", days[date(2027, 1, 7)])
+        # Құрбан айт 16 мамыр (жексенбі), ҚМДБ күнтізбесі, ауыстырылмайды: 17 мамыр — жұмыс күні.
+        self.assertIn("ДУМК", days[date(2027, 5, 16)])
+        self.assertNotIn(date(2027, 5, 17), days)
         self.assertFalse(WorkCalendarDay.objects.exclude(kind=CalendarDayKind.DAY_OFF).exists())
+
+    def test_2027_calendar_in_working_hours(self):
+        deadline = lambda start: add_working_time(start, ASSIGNMENT_LIMIT)
+        # 7 қаңтар (бс) — Рождество: ср 8 + жм 8 + дс 8.
+        self.assertEqual(deadline(at(2027, 1, 6, 9)), at(2027, 1, 11, 18))
+        # 1 қаңтар (жм) мереке, 4 қаңтар (дс) — ауыстырылған демалыс.
+        self.assertEqual(deadline(at(2026, 12, 31, 9)), at(2027, 1, 6, 18))
+        # 3 мамыр (дс) — ауыстырылған демалыс, 7 мамыр (жм) — мереке.
+        self.assertEqual(deadline(at(2027, 4, 30, 9)), at(2027, 5, 5, 18))
+        # 10 мамыр (дс) — ауыстырылған демалыс.
+        self.assertEqual(deadline(at(2027, 5, 6, 9)), at(2027, 5, 12, 18))
+        # Құрбан айт жексенбіге түседі, ауыстыру жоқ: 17 мамыр (дс) жұмыс күні.
+        self.assertEqual(deadline(at(2027, 5, 14, 9)), at(2027, 5, 18, 18))
 
     def test_admin_group_can_edit_calendar(self):
         admin = make_user(Role.ADMIN, email="cal-admin@nur.example")
         self.client.force_login(admin)
         self.assertEqual(self.client.get(reverse("admin:campus_workcalendarday_changelist")).status_code, 200)
         response = self.client.post(reverse("admin:campus_workcalendarday_add"), {
-            "date": "2027-05-10", "kind": "day_off", "name": "Демалыс күні (9 мамырдан ауыстырылған)", "source": "Үкімет қаулысы",
+            "date": "2028-01-03", "kind": "day_off", "name": "Демалыс күні (қолмен енгізілген)", "source": "Үкімет қаулысы",
         })
         self.assertEqual(response.status_code, 302)
-        self.assertTrue(WorkCalendarDay.objects.filter(date=date(2027, 5, 10)).exists())
+        self.assertTrue(WorkCalendarDay.objects.filter(date=date(2028, 1, 3)).exists())
         student = make_user(Role.STUDENT, email="cal-student@nur.example")
         self.client.force_login(student)
         self.assertNotEqual(self.client.get(reverse("admin:campus_workcalendarday_changelist")).status_code, 200)
