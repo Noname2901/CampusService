@@ -66,7 +66,7 @@
 | --- | --- | --- |
 | Production денсаулығы | `200`, PostgreSQL | `GET /health/` |
 | `main` CI | Сәтті, екі job | [run #101](https://github.com/Noname2901/CampusService/actions/runs/47905788708) |
-| Барлық CI тарихы | 102 run: 97 сәтті, 1 сәтсіз (PR тармағы, 02.12), 2 `startup_failure` (07.12) | GitHub Actions |
+| Барлық CI тарихы ([CI №102](https://github.com/Noname2901/CampusService/actions/runs/47923944125) күйі бойынша) | 102 run: 99 сәтті, 1 сәтсіз (№24, PR тармағы, 02.12), 2 іске қосу қатесі — `startup_failure` (№98, №99, 07.12) | [GitHub Actions, CI workflow](https://github.com/Noname2901/CampusService/actions/workflows/ci.yml) |
 | PR | #16–#76: 53 PR, бәрі біріктірілген | GitHub API |
 | ЛЗ6 notebook басынан | Нәтижелер байт бойынша бірдей | [reports-verification.md, ЛЗ6](../labs/reports-verification.md#лз-6--monte-carlo) |
 
@@ -176,8 +176,8 @@ docker compose exec web python manage.py test tests
 | 7 | [docs/security/](../security/raid_log.md) | Word RAID-ы репозиторийге сәйкес емес |
 | 8 | [sow.md](../contracts/sow.md), [sla_slo.md](../sla/sla_slo.md), [бюджет](../finmodel/CampusService_budget.xlsx) | Расталды |
 | 9 | [docs/sprints/](../sprints/sprint_plan.md) | Симуляция; cycle time қатесі бар |
-| 10 | [ci.yml](../../.github/workflows/ci.yml), [DORA](../dora/dashboard.md) | Word ескірген, қайта жазу керек |
-| 11 | [docs/testing/](../testing/test-plan.md) | Word басқа жоба туралы, ауыстыру керек |
+| 10 | [ci.yml](../../.github/workflows/ci.yml), [DORA](../dora/dashboard.md) | Бастапқы Word ескірген; түзетілген нұсқа 08.12.2026 дайындалды |
+| 11 | [docs/testing/](../testing/test-plan.md) | Бастапқы Word басқа жоба туралы; түзетілген нұсқа 08.12.2026 дайындалды |
 | 12 | [bagdar-lz12-report.md](../ai/bagdar-lz12-report.md), [evals/](../../evals/results.md) | Word ескі прогонды сипаттайды |
 | 13 | [pm/](../../pm/README.md), [lz13-report.md](../pm/lz13-report.md) | Үнем өлшенбеген |
 | 14 | [wsjf.md](../pm/wsjf.md), [статус-есеп](../pm/lz14-status-report.md) | Әңгіме өткізілмеген |
