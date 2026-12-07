@@ -1,10 +1,11 @@
 from django import forms
+from django.conf import settings
 from django.core.validators import URLValidator
 from django.utils.translation import gettext_lazy as _
 
 from accounts.forms import REQUIRED
 
-from .models import COMPANY_MAX, LOCATION_MAX, SUMMARY_MAX, TITLE_MAX, URL_MAX, OfferKind
+from .models import CAREER_LANGUAGES, COMPANY_MAX, LOCATION_MAX, SUMMARY_MAX, TITLE_MAX, URL_MAX, OfferKind
 
 TOO_LONG = _("The text is too long.")
 BAD_URL = _("Enter a full link that starts with https:// or http://.")
@@ -13,6 +14,13 @@ BAD_URL = _("Enter a full link that starts with https:// or http://.")
 class OfferForm(forms.Form):
     """Карточка: түрі, атауы, компания, қала не жұмыс форматы, қысқаша сипаттама, мерзім (міндетті емес), сілтеме."""
 
+    source_language = forms.ChoiceField(
+        label=_("Original language"),
+        choices=[(code, label) for code, label in settings.LANGUAGES if code in CAREER_LANGUAGES],
+        required=False, initial="kk",
+        help_text=_("The position, description and city or format are translated into the other two languages "
+                    "when the card is published. The company name, deadline and link stay as entered."),
+    )
     kind = forms.ChoiceField(label=_("Type"), choices=OfferKind.choices, error_messages={"required": REQUIRED})
     title = forms.CharField(label=_("Position"), max_length=TITLE_MAX,
                             error_messages={"required": REQUIRED, "max_length": TOO_LONG},
