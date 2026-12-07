@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% if item %}{% translate "Edit the entry" %}{% else %}{% translate "New entry" %}{% endif %} · CampusService{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs" aria-label="{% translate 'Breadcrumbs' %}">
+  <a href="{% url 'library_manage' %}">{% translate "Library" %}</a>
+</nav>
+<header class="page-header reveal">
+  <div>
+    <h1>{% if item %}{% translate "Edit the entry" %}{% else %}{% translate "New entry" %}{% endif %}</h1>
+    {% if item %}<p class="page-sub">{{ item.get_kind_display }} · {% include "library/_status.html" %}</p>{% endif %}
+  </div>
+</header>
+
+<form class="card news-form reveal" style="--i:1" method="post" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="form-error" role="alert">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+  {% include "includes/field.html" with field=form.kind %}
+  <div class="field-row">
+    {% include "includes/field.html" with field=form.title %}
+    {% include "includes/field.html" with field=form.author %}
+  </div>
+  {% include "includes/field.html" with field=form.summary %}
+  {% include "includes/field.html" with field=form.location %}
+  {% include "includes/field.html" with field=form.read_url %}
+  <div class="picker-actions news-form-actions">
+    {% if item.is_published %}
+      <button class="btn btn-primary" type="submit" name="action" value="save">{% translate "Save changes" %}</button>
+    {% else %}
+      <button class="btn btn-primary" type="submit" name="action" value="publish">{% translate "Publish" %}</button>
+      <button class="btn btn-secondary" type="submit" name="action" value="draft">{% translate "Save as draft" %}</button>
+    {% endif %}
+    <a class="btn btn-ghost" href="{% url 'library_manage' %}">{% translate "Cancel" %}</a>
+  </div>
+</form>
+
+{% if item.is_published %}
+<section class="panel reveal" style="--i:2" aria-labelledby="unpublish-title">
+  <header class="panel-head"><h2 id="unpublish-title">{% translate "Unpublish" %}</h2></header>
+  <p class="panel-note">{% translate "The entry disappears from the catalog for students and teachers. You can publish it again later." %}</p>
+  <form method="post" action="{% url 'library_unpublish' item.pk %}">{% csrf_token %}<button class="btn btn-secondary" type="submit">{% translate "Unpublish" %}</button></form>
+</section>
+{% endif %}
+{% endblock %}
