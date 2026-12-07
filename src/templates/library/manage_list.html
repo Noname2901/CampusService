@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Library" %} · CampusService{% endblock %}
+
+{% block content %}
+<header class="page-header reveal">
+  <div>
+    <h1>{% translate "Library" %}</h1>
+    <p class="page-sub">{% translate "Catalog entries. Students and teachers see only published entries; drafts and unpublished entries are visible only to administrators." %}</p>
+  </div>
+  <div class="news-create">
+    <a class="btn btn-primary" href="{% url 'library_create' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>{% translate "New entry" %}</a>
+    <a class="btn btn-ghost" href="{% url 'library_catalog' %}">{% translate "Catalog view" %}</a>
+  </div>
+</header>
+
+<nav class="news-filter reveal" style="--i:1" aria-label="{% translate 'Filter by status' %}">
+  <a href="{% url 'library_manage' %}{% if q %}?q={{ q|urlencode }}{% endif %}" {% if not status %}aria-current="page"{% endif %}>{% translate "All" %}</a>
+  {% for value, label in statuses %}<a href="?status={{ value }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}" {% if status == value %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+</nav>
+
+<form class="search-form library-search reveal" style="--i:1" method="get" role="search">
+  {% if status %}<input type="hidden" name="status" value="{{ status }}">{% endif %}
+  <label for="library-manage-q">{% translate "Search by title or author" %}</label>
+  <div class="search-row">
+    <input id="library-manage-q" type="search" name="q" value="{{ q }}" maxlength="100" autocomplete="off" spellcheck="false">
+    <button class="btn btn-secondary" type="submit">{% translate "Search" %}</button>
+  </div>
+</form>
+
+<section class="panel reveal" style="--i:2" aria-labelledby="library-list-title">
+  <h2 id="library-list-title" class="visually-hidden">{% translate "Entries" %}</h2>
+  {% if page.object_list %}
+    <ul class="news-admin-list">
+      {% for item in page.object_list %}
+        <li class="news-admin-item">
+          <div class="news-admin-main">
+            <p class="news-admin-kind">{{ item.get_kind_display }} {% include "library/_status.html" %}</p>
+            <a class="news-admin-title" href="{% url 'library_edit' item.pk %}">{{ item.title }}</a>
+            <p class="news-meta">
+              <span>{{ item.author }}</span>
+              {% if item.location %}<span class="muted">{{ item.location }}</span>{% endif %}
+              <span class="muted">{% if item.read_url %}{% translate "Has a reading link" %}{% else %}{% translate "No reading link" %}{% endif %}</span>
+              <span class="muted">{% blocktranslate with date=item.updated_at|date:"d.m.Y H:i" %}Updated {{ date }}{% endblocktranslate %}</span>
+            </p>
+          </div>
+          <div class="news-admin-actions">
+            <a class="btn btn-ghost btn-sm" href="{% url 'library_edit' item.pk %}">{% translate "Edit" %}</a>
+            {% if item.is_published %}
+              <form method="post" action="{% url 'library_unpublish' item.pk %}">{% csrf_token %}<input type="hidden" name="back" value="list"><button class="btn btn-ghost btn-sm" type="submit">{% translate "Unpublish" %}</button></form>
+            {% else %}
+              <form method="post" action="{% url 'library_publish' item.pk %}">{% csrf_token %}<input type="hidden" name="back" value="list"><button class="btn btn-secondary btn-sm" type="submit">{% translate "Publish" %}</button></form>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty-state">
+      <svg class="icon icon-lg" aria-hidden="true"><use href="#i-book"></use></svg>
+      <p>{% if status or q %}{% translate "No entries match the filter." %}{% else %}{% translate "No entries yet. Add the first book or learning resource." %}{% endif %}</p>
+    </div>
+  {% endif %}
+</section>
+{% include "tickets/pager.html" %}
+{% endblock %}

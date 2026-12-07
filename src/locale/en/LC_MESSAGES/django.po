@@ -920,6 +920,63 @@ msgstr "The deadline is updated."
 msgid "The deadline is deleted. Its reminder will not be sent."
 msgstr "The deadline is deleted. Its reminder will not be sent."
 
+msgid "Library"
+msgstr "Library"
+
+msgid "Author"
+msgstr "Author"
+
+msgid "Shelf or reading room"
+msgstr "Shelf or reading room"
+
+msgid "Optional. For example: Building 2, reading room, shelf 14"
+msgstr "Optional. For example: Building 2, reading room, shelf 14"
+
+msgid "Link for reading"
+msgstr "Link for reading"
+
+msgid "Optional. Only https:// links are accepted."
+msgstr "Optional. Only https:// links are accepted."
+
+msgid "Book"
+msgstr "Book"
+
+msgid "Learning resource"
+msgstr "Learning resource"
+
+msgid "author"
+msgstr "author"
+
+msgid "shelf or reading room"
+msgstr "shelf or reading room"
+
+msgid "link for reading"
+msgstr "link for reading"
+
+msgid "library item"
+msgstr "library item"
+
+msgid "library items"
+msgstr "library items"
+
+msgid "Enter a full link that starts with https://."
+msgstr "Enter a full link that starts with https://."
+
+msgid "Select a valid type."
+msgstr "Select a valid type."
+
+msgid "The entry is published."
+msgstr "The entry is published."
+
+msgid "The changes are saved and visible in the catalog."
+msgstr "The changes are saved and visible in the catalog."
+
+msgid "The draft is saved. Only administrators see it."
+msgstr "The draft is saved. Only administrators see it."
+
+msgid "The entry is unpublished. Only administrators see it now."
+msgstr "The entry is unpublished. Only administrators see it now."
+
 msgid "Content"
 msgstr "Content"
 
@@ -1018,9 +1075,6 @@ msgstr "news items"
 
 msgid "Automatic translation is unavailable. The original text is visible on the site."
 msgstr "Automatic translation is unavailable. The original text is visible on the site."
-
-msgid "The entry is published."
-msgstr "The entry is published."
 
 msgid "The changes are saved and visible on the site."
 msgstr "The changes are saved and visible on the site."
@@ -1563,6 +1617,7 @@ msgstr "Start over"
 msgid "Building %(code)s, floor %(number)s"
 msgstr "Building %(code)s, floor %(number)s"
 
+#, python-format
 msgid "Apply by %(date)s"
 msgstr "Apply by %(date)s"
 
@@ -1823,9 +1878,6 @@ msgstr "A green space between the buildings for breaks and meetings."
 msgid "Reading hall of the library with tall windows"
 msgstr "Reading hall of the library with tall windows"
 
-msgid "Library"
-msgstr "Library"
-
 msgid "Quiet reading halls and places for individual work."
 msgstr "Quiet reading halls and places for individual work."
 
@@ -2055,6 +2107,70 @@ msgstr "Do not write passwords or personal data. Answers may contain mistakes; B
 msgid "Interface language"
 msgstr "Interface language"
 
+msgid "Books and learning resources of Nur University. Find an entry by title or author."
+msgstr "Books and learning resources of Nur University. Find an entry by title or author."
+
+msgid "Search by title or author"
+msgstr "Search by title or author"
+
+msgid "Title or author…"
+msgstr "Title or author…"
+
+#, python-format
+msgid "Found %(n)s entry for “%(q)s”."
+msgid_plural "Found %(n)s entries for “%(q)s”."
+msgstr[0] "Found %(n)s entry for “%(q)s”."
+msgstr[1] "Found %(n)s entries for “%(q)s”."
+
+msgid "Reset search"
+msgstr "Reset search"
+
+msgid "Catalog"
+msgstr "Catalog"
+
+msgid "Open for reading"
+msgstr "Open for reading"
+
+#, python-format
+msgid "Nothing found for “%(q)s”. Check the spelling or search by another word from the title or the author's name."
+msgstr "Nothing found for “%(q)s”. Check the spelling or search by another word from the title or the author's name."
+
+msgid "Show the whole catalog"
+msgstr "Show the whole catalog"
+
+msgid "The catalog is empty for now. Books and learning resources will appear here after the library publishes them."
+msgstr "The catalog is empty for now. Books and learning resources will appear here after the library publishes them."
+
+msgid "Edit the entry"
+msgstr "Edit the entry"
+
+msgid "New entry"
+msgstr "New entry"
+
+msgid "The entry disappears from the catalog for students and teachers. You can publish it again later."
+msgstr "The entry disappears from the catalog for students and teachers. You can publish it again later."
+
+msgid "Catalog entries. Students and teachers see only published entries; drafts and unpublished entries are visible only to administrators."
+msgstr "Catalog entries. Students and teachers see only published entries; drafts and unpublished entries are visible only to administrators."
+
+msgid "Catalog view"
+msgstr "Catalog view"
+
+msgid "Entries"
+msgstr "Entries"
+
+msgid "Has a reading link"
+msgstr "Has a reading link"
+
+msgid "No reading link"
+msgstr "No reading link"
+
+msgid "No entries match the filter."
+msgstr "No entries match the filter."
+
+msgid "No entries yet. Add the first book or learning resource."
+msgstr "No entries yet. Add the first book or learning resource."
+
 #, python-format
 msgid "Reminder about your deadline «%(title)s»."
 msgstr "Reminder about your deadline «%(title)s»."
@@ -2159,9 +2275,6 @@ msgstr "Announcements and upcoming events of Nur University."
 msgid "No upcoming events yet."
 msgstr "No upcoming events yet."
 
-msgid "Edit the entry"
-msgstr "Edit the entry"
-
 msgid "New event"
 msgstr "New event"
 
@@ -2179,9 +2292,6 @@ msgstr "The entry disappears from the home page and the cabinet, and its page re
 
 msgid "Announcements and events for the public home page and the student cabinet. Only published entries are visible. Times are in Asia/Almaty."
 msgstr "Announcements and events for the public home page and the student cabinet. Only published entries are visible. Times are in Asia/Almaty."
-
-msgid "Entries"
-msgstr "Entries"
 
 msgid "Already took place"
 msgstr "Already took place"
@@ -2217,9 +2327,6 @@ msgstr "Request details"
 
 msgid "Workstation"
 msgstr "Workstation"
-
-msgid "Author"
-msgstr "Author"
 
 msgid "Assignee"
 msgstr "Assignee"
@@ -2476,9 +2583,6 @@ msgstr "Assigned"
 
 msgid "Solved"
 msgstr "Solved"
-
-msgid "author"
-msgstr "author"
 
 msgid "category"
 msgstr "category"

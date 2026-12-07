@@ -25,6 +25,12 @@ Verified facts about the site:
   description, the application deadline and the button "Open the source"; students apply on the employer's site,
   not in CampusService. A card with a deadline disappears after that day ends (Astana time). Only administrators
   add, edit, publish and unpublish cards (menu "Administration" -> "Career").
+- "Library" (Кітапхана): students and teachers have the menu item "Library" (/library/) with the catalog of
+  published books and learning resources. Search works by title or author; the list is split into pages. An entry
+  shows the title and the author, and may show a short description, the shelf or reading room and the button
+  "Open for reading" (an https link that opens in a new tab). Booking, lending, returns and PDF uploads are not
+  available. Only administrators add, edit, publish and unpublish entries (menu "Administration" -> "Library");
+  drafts are visible only to administrators.
 - Photo of the problem: the author of a request can attach one JPEG or PNG photo (up to 5 MB) on the request
   card ("Attach a photo"); a new photo replaces the current one. The photo is visible only to those who can see
   the request (the author, IT specialists and administrators). A closed request cannot get a new photo.
