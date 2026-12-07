@@ -143,7 +143,7 @@ class TranslationTests(Base):
         }]}).encode())
 
     def test_published_event_uses_saved_translations_on_all_reader_pages(self):
-        with patch("news.translation.urlopen", return_value=self.translated_event()) as request:
+        with patch("core.gemini.urlopen", return_value=self.translated_event()) as request:
             event = self.create(NewsKind.EVENT, event_data(), action="publish")
 
         self.assertEqual(request.call_count, 1)
@@ -172,7 +172,7 @@ class TranslationTests(Base):
             event = self.create(NewsKind.EVENT, event_data(), action="publish")
         self.assertEqual(event.translations, {})
 
-        with patch("news.translation.urlopen", return_value=self.translated_event()) as request:
+        with patch("core.gemini.urlopen", return_value=self.translated_event()) as request:
             call_command("translate_news")
             call_command("translate_news")
         self.assertEqual(request.call_count, 1)
@@ -180,12 +180,12 @@ class TranslationTests(Base):
         self.assertEqual(event.translations["en"]["title"], "University hackathon")
 
     def test_drafts_stay_local_and_a_failed_edit_never_serves_stale_translation(self):
-        with patch("news.translation.urlopen") as request:
+        with patch("core.gemini.urlopen") as request:
             event = self.create(NewsKind.EVENT, event_data())
         request.assert_not_called()
-        with patch("news.translation.urlopen", return_value=self.translated_event()):
+        with patch("core.gemini.urlopen", return_value=self.translated_event()):
             self.client.post(reverse("news_publish", args=[event.pk]))
-        with patch("news.translation.urlopen", side_effect=URLError("offline")):
+        with patch("core.gemini.urlopen", side_effect=URLError("offline")):
             self.client.post(reverse("news_edit", args=[event.pk]), {
                 **event_data(title="Жаңа тақырып"), "action": "save",
             })
@@ -197,7 +197,7 @@ class TranslationTests(Base):
 
     def test_blocked_gemini_response_leaves_the_published_original_visible(self):
         blocked = BytesIO(b'{"candidates":[],"promptFeedback":{"blockReason":"SAFETY"}}')
-        with patch("news.translation.urlopen", return_value=blocked):
+        with patch("core.gemini.urlopen", return_value=blocked):
             event = self.create(NewsKind.EVENT, event_data(), action="publish")
         self.assertEqual(event.status, NewsStatus.PUBLISHED)
         self.assertEqual(event.translations, {})

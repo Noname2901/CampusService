@@ -6,7 +6,7 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 from accounts.models import Role
 from accounts.permissions import role_required
 
-from . import services
+from . import services, translation
 from .forms import OfferForm
 from .models import CareerOffer, OfferKind, OfferStatus
 
@@ -40,9 +40,16 @@ def _form_page(request, form, offer, status=200):
     return render(request, "careers/manage_form.html", {"form": form, "offer": offer, "today": services.today()}, status=status)
 
 
+def _translate(request, offer):
+    """Gemini тек осында шақырылады: жариялағанда не жарияланған мәтінді өңдегенде."""
+    if offer.is_published and not translation.translate_offer(offer):
+        messages.warning(request, _("Automatic translation is unavailable. The original text is visible on the site."))
+
+
 def _save(request, form, offer):
     publish = request.POST.get("action") == PUBLISH
     offer = services.save_offer(request.user, offer, form.cleaned_data, publish=publish)
+    _translate(request, offer)
     if publish:
         messages.success(request, _("The card is published."))
     elif offer.is_published:
@@ -67,7 +74,7 @@ def create(request):
 @require_http_methods(["GET", "POST"])
 def edit(request, pk):
     offer = get_object_or_404(CareerOffer, pk=pk)
-    initial = {f: getattr(offer, f) for f in services.FIELDS}
+    initial = {f: getattr(offer, f) for f in (*services.FIELDS, "source_language")}
     form = OfferForm(request.POST or None, initial=initial)
     if request.method == "POST" and form.is_valid():
         return _save(request, form, offer)
@@ -82,6 +89,7 @@ def _back(request, pk):
 @require_POST
 def publish(request, pk):
     offer = services.set_published(request.user, get_object_or_404(CareerOffer, pk=pk), True)
+    _translate(request, offer)
     messages.success(request, _("The card is published."))
     if services.is_expired(offer):
         messages.warning(request, _("The application deadline has passed, so students do not see this card."))

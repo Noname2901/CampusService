@@ -7,7 +7,7 @@ from django.utils import timezone
 from accounts.models import Role
 from accounts.services import get_role
 
-from .models import CareerOffer, OfferKind, OfferStatus
+from .models import CAREER_LANGUAGES, CareerOffer, OfferKind, OfferStatus
 
 FIELDS = ("kind", "title", "company", "location", "summary", "deadline", "source_url")
 
@@ -38,9 +38,15 @@ def save_offer(actor, offer, data, publish=False):
         offer = CareerOffer.objects.select_for_update().get(pk=offer.pk)
     else:
         offer.created_by = actor
+    original = (offer.source_language, offer.title, offer.summary, offer.location)
     for field in FIELDS:
         value = data[field]
         setattr(offer, field, value.strip() if isinstance(value, str) else value)
+    if data.get("source_language") in CAREER_LANGUAGES:
+        offer.source_language = data["source_language"]
+    # Түпнұсқа мәтін не тілі өзгерсе, ескі аударма көрсетілмейді; жаңасын careers.translation жасайды.
+    if original != (offer.source_language, offer.title, offer.summary, offer.location):
+        offer.translations = {}
     offer.updated_by = actor
     if publish:
         _publish(offer)
