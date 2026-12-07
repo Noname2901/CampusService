@@ -929,6 +929,21 @@ msgstr "Дедлайн удалён. Напоминание по нему не �
 msgid "Library"
 msgstr "Библиотека"
 
+msgid "Topic"
+msgstr "Тема"
+
+msgid "Select a valid topic."
+msgstr "Выберите тему из списка."
+
+msgid "Language of the material"
+msgstr "Язык материала"
+
+msgid "The language the book or course is written in, not the site language."
+msgstr "Язык, на котором написана книга или курс (не язык сайта)."
+
+msgid "Select a valid language."
+msgstr "Выберите язык из списка."
+
 msgid "Author"
 msgstr "Автор"
 
@@ -950,6 +965,30 @@ msgstr "Книга"
 msgid "Learning resource"
 msgstr "Учебный ресурс"
 
+msgid "Programming"
+msgstr "Программирование"
+
+msgid "Databases"
+msgstr "Базы данных"
+
+msgid "Networks"
+msgstr "Сети"
+
+msgid "Data analytics"
+msgstr "Анализ данных"
+
+msgid "Artificial intelligence"
+msgstr "Искусственный интеллект"
+
+msgid "IT projects"
+msgstr "IT-проекты"
+
+msgid "Added manually"
+msgstr "Добавлено вручную"
+
+msgid "Imported from CSV"
+msgstr "Импортировано из CSV"
+
 msgid "author"
 msgstr "автор"
 
@@ -958,6 +997,12 @@ msgstr "полка или читальный зал"
 
 msgid "link for reading"
 msgstr "ссылка для чтения"
+
+msgid "topic"
+msgstr "тема"
+
+msgid "language of the material"
+msgstr "язык материала"
 
 msgid "library item"
 msgstr "запись библиотеки"
@@ -970,6 +1015,21 @@ msgstr "Введите полную ссылку, начинающуюся с ht
 
 msgid "Select a valid type."
 msgstr "Выберите корректный тип."
+
+msgid "All topics"
+msgstr "Все темы"
+
+msgid "All languages"
+msgstr "Все языки"
+
+msgid "Added to Saved. The list is linked to your account and opens on any device."
+msgstr "Добавлено в «Сохранённые». Список привязан к вашему аккаунту и открывается на любом устройстве."
+
+msgid "This entry is already in Saved."
+msgstr "Эта запись уже есть в «Сохранённых»."
+
+msgid "Removed from Saved."
+msgstr "Удалено из «Сохранённых»."
 
 msgid "The entry is published."
 msgstr "Запись опубликована."
@@ -2123,14 +2183,35 @@ msgstr "Не пишите пароли и личные данные. В отве
 msgid "Interface language"
 msgstr "Язык интерфейса"
 
-msgid "Books and learning resources of Nur University. Find an entry by title or author."
-msgstr "Книги и учебные ресурсы университета «Нұр». Найдите запись по названию или автору."
+msgid "Open for reading"
+msgstr "Открыть для чтения"
+
+msgid "Saved"
+msgstr "Сохранено"
+
+msgid "remove from Saved"
+msgstr "убрать из «Сохранённых»"
+
+msgid "Library sections"
+msgstr "Разделы библиотеки"
+
+msgid "Catalog"
+msgstr "Каталог"
+
+msgid "Saved items"
+msgstr "Сохранённые"
+
+msgid "Open books and learning resources selected for Nur University students. Filter by topic and language, search by title or author, and save what you need."
+msgstr "Открытые книги и учебные ресурсы, отобранные для студентов университета «Нұр». Фильтруйте по теме и языку, ищите по названию или автору и сохраняйте нужное."
 
 msgid "Search by title or author"
 msgstr "Поиск по названию или автору"
 
 msgid "Title or author…"
 msgstr "Название или автор…"
+
+msgid "Filters"
+msgstr "Фильтры"
 
 #, python-format
 msgid "Found %(n)s entry for “%(q)s”."
@@ -2143,15 +2224,25 @@ msgstr[3] "По запросу «%(q)s» найдено %(n)s записи."
 msgid "Reset search"
 msgstr "Сбросить поиск"
 
-msgid "Catalog"
-msgstr "Каталог"
+msgid "Found %(n)s entry."
+msgid_plural "Found %(n)s entries."
+msgstr[0] "Найдена %(n)s запись."
+msgstr[1] "Найдено %(n)s записи."
+msgstr[2] "Найдено %(n)s записей."
+msgstr[3] "Найдено %(n)s записи."
 
-msgid "Open for reading"
-msgstr "Открыть для чтения"
+msgid "Language"
+msgstr "Язык"
+
+msgid "Reset search and filters"
+msgstr "Сбросить поиск и фильтры"
 
 #, python-format
 msgid "Nothing found for “%(q)s”. Check the spelling or search by another word from the title or the author's name."
 msgstr "По запросу «%(q)s» ничего не найдено. Проверьте написание или поищите по другому слову из названия или имени автора."
+
+msgid "No entries match the selected filters yet."
+msgstr "По выбранным фильтрам пока нет записей."
 
 msgid "Show the whole catalog"
 msgstr "Показать весь каталог"
@@ -2188,6 +2279,15 @@ msgstr "Нет записей, подходящих под фильтр."
 
 msgid "No entries yet. Add the first book or learning resource."
 msgstr "Записей пока нет. Добавьте первую книгу или учебный ресурс."
+
+msgid "Your saved books and resources. The list belongs to your account, so it is the same on a phone and on a computer."
+msgstr "Ваши сохранённые книги и ресурсы. Список принадлежит вашему аккаунту, поэтому он одинаков на телефоне и на компьютере."
+
+msgid "Nothing saved yet. Press “Save” on a catalog card, and the entry will appear here on all your devices."
+msgstr "Пока ничего не сохранено. Нажмите «Сохранить» на карточке в каталоге — запись появится здесь на всех ваших устройствах."
+
+msgid "Open the catalog"
+msgstr "Открыть каталог"
 
 #, python-format
 msgid "Reminder about your deadline «%(title)s»."
@@ -2488,9 +2588,6 @@ msgstr[0] "Найдена %(total)s заявка"
 msgstr[1] "Найдено %(total)s заявки"
 msgstr[2] "Найдено %(total)s заявок"
 msgstr[3] "Найдено %(total)s заявки"
-
-msgid "Filters"
-msgstr "Фильтры"
 
 msgid "Apply filters"
 msgstr "Применить фильтры"

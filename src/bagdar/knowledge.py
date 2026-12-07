@@ -26,11 +26,15 @@ Verified facts about the site:
   not in CampusService. A card with a deadline disappears after that day ends (Astana time). Only administrators
   add, edit, publish and unpublish cards (menu "Administration" -> "Career").
 - "Library" (Кітапхана): students and teachers have the menu item "Library" (/library/) with the catalog of
-  published books and learning resources. Search works by title or author; the list is split into pages. An entry
-  shows the title and the author, and may show a short description, the shelf or reading room and the button
-  "Open for reading" (an https link that opens in a new tab). Booking, lending, returns and PDF uploads are not
-  available. Only administrators add, edit, publish and unpublish entries (menu "Administration" -> "Library");
-  drafts are visible only to administrators.
+  published open books and learning resources (programming, databases, networks, data analytics, artificial
+  intelligence, IT projects; materials in Kazakh, Russian and English). Filters by topic and by the language of
+  the material can be combined with search by title or author; the filters stay when you search or open the next
+  page. An entry shows the title, the author, the topic, the language and may show a short description, the shelf
+  or reading room and the button "Open for reading" (an https link that opens in a new tab). The button "Save"
+  adds an entry to the tab "Saved" (/library/saved/): the list belongs to the account, so it is the same on a
+  phone and on a computer, and nobody else sees it. Unpublished entries disappear from the catalog and from
+  Saved. Booking, lending, returns and PDF uploads are not available. Only administrators add, edit, publish and
+  unpublish entries (menu "Administration" -> "Library"); drafts are visible only to administrators.
 - Photo of the problem: the author of a request can attach one JPEG or PNG photo (up to 5 MB) on the request
   card ("Attach a photo"); a new photo replaces the current one. The photo is visible only to those who can see
   the request (the author, IT specialists and administrators). A closed request cannot get a new photo.

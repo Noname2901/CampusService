@@ -1,0 +1,800 @@
+[
+ {
+  "title": "Think Python, 2nd Edition",
+  "url": "https://greenteapress.com/wp/think-python-2e/",
+  "ok": true,
+  "status": 200,
+  "final": "https://greenteapress.com/wp/think-python-2e/"
+ },
+ {
+  "title": "Automate the Boring Stuff with Python",
+  "url": "https://automatetheboringstuff.com/",
+  "ok": true,
+  "status": 200,
+  "final": "https://automatetheboringstuff.com/"
+ },
+ {
+  "title": "Eloquent JavaScript",
+  "url": "https://eloquentjavascript.net/",
+  "ok": true,
+  "status": 200,
+  "final": "https://eloquentjavascript.net/"
+ },
+ {
+  "title": "Structure and Interpretation of Computer Programs",
+  "url": "https://web.mit.edu/6.001/6.037/sicp.pdf",
+  "ok": true,
+  "status": 200,
+  "final": "https://web.mit.edu/6.001/6.037/sicp.pdf"
+ },
+ {
+  "title": "How to Design Programs",
+  "url": "https://htdp.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://htdp.org/"
+ },
+ {
+  "title": "The Rust Programming Language",
+  "url": "https://doc.rust-lang.org/book/",
+  "ok": true,
+  "status": 200,
+  "final": "https://doc.rust-lang.org/book/"
+ },
+ {
+  "title": "The Linux Command Line",
+  "url": "https://linuxcommand.org/tlcl.php",
+  "ok": true,
+  "status": 200,
+  "final": "https://linuxcommand.org/tlcl.php"
+ },
+ {
+  "title": "Open Data Structures",
+  "url": "https://opendatastructures.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://opendatastructures.org/"
+ },
+ {
+  "title": "Algorithms",
+  "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+  "ok": true,
+  "status": 200,
+  "final": "https://jeffe.cs.illinois.edu/teaching/algorithms/"
+ },
+ {
+  "title": "Mathematics for Computer Science",
+  "url": "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+  "ok": true,
+  "status": 200,
+  "final": "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf"
+ },
+ {
+  "title": "The Python Tutorial",
+  "url": "https://docs.python.org/3/tutorial/",
+  "ok": true,
+  "status": 200,
+  "final": "https://docs.python.org/3/tutorial/"
+ },
+ {
+  "title": "Writing your first Django app",
+  "url": "https://docs.djangoproject.com/en/5.2/intro/tutorial01/",
+  "ok": true,
+  "status": 200,
+  "final": "https://docs.djangoproject.com/en/5.2/intro/tutorial01/"
+ },
+ {
+  "title": "Learn web development",
+  "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+  "ok": true,
+  "status": 200,
+  "final": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+ },
+ {
+  "title": "The Modern JavaScript Tutorial",
+  "url": "https://javascript.info/",
+  "ok": true,
+  "status": 200,
+  "final": "https://javascript.info/"
+ },
+ {
+  "title": "CS50x: Introduction to Computer Science",
+  "url": "https://cs50.harvard.edu/x/",
+  "ok": true,
+  "status": 200,
+  "final": "https://cs50.harvard.edu/x/"
+ },
+ {
+  "title": "Introduction to Computer Science and Programming in Python",
+  "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/",
+  "ok": true,
+  "status": 200,
+  "final": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/"
+ },
+ {
+  "title": "The Missing Semester of Your CS Education",
+  "url": "https://missing.csail.mit.edu/",
+  "ok": true,
+  "status": 200,
+  "final": "https://missing.csail.mit.edu/"
+ },
+ {
+  "title": "Introduction to Python Programming",
+  "url": "https://openstax.org/details/books/introduction-python-programming",
+  "ok": true,
+  "status": 200,
+  "final": "https://openstax.org/details/books/introduction-python-programming"
+ },
+ {
+  "title": "Think Java, 2nd Edition",
+  "url": "https://greenteapress.com/wp/think-java-2e/",
+  "ok": true,
+  "status": 200,
+  "final": "https://greenteapress.com/wp/think-java-2e/"
+ },
+ {
+  "title": "Operating Systems: Three Easy Pieces",
+  "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+  "ok": true,
+  "status": 200,
+  "final": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+ },
+ {
+  "title": "Introduction to Computer Science",
+  "url": "https://openstax.org/details/books/introduction-computer-science",
+  "ok": true,
+  "status": 200,
+  "final": "https://openstax.org/details/books/introduction-computer-science"
+ },
+ {
+  "title": "A Tour of Go",
+  "url": "https://go.dev/tour/",
+  "ok": true,
+  "status": 200,
+  "final": "https://go.dev/tour/"
+ },
+ {
+  "title": "Algorithms for Competitive Programming",
+  "url": "https://cp-algorithms.com/",
+  "ok": true,
+  "status": 200,
+  "final": "https://cp-algorithms.com/"
+ },
+ {
+  "title": "Современный учебник JavaScript",
+  "url": "https://learn.javascript.ru/",
+  "ok": true,
+  "status": 200,
+  "final": "https://learn.javascript.ru/"
+ },
+ {
+  "title": "Изучение веб-разработки",
+  "url": "https://developer.mozilla.org/ru/docs/Learn_web_development",
+  "ok": true,
+  "status": 200,
+  "final": "https://developer.mozilla.org/ru/docs/Learn_web_development"
+ },
+ {
+  "title": "Язык программирования Rust",
+  "url": "https://doc.rust-lang.ru/book/",
+  "ok": true,
+  "status": 200,
+  "final": "https://doc.rust-lang.ru/book/"
+ },
+ {
+  "title": "Программирование на Python",
+  "url": "https://stepik.org/course/67/promo",
+  "ok": true,
+  "status": 200,
+  "final": "https://stepik.org/course/67/promo"
+ },
+ {
+  "title": "«Поколение Python»: курс для начинающих",
+  "url": "https://stepik.org/course/58852/promo",
+  "ok": true,
+  "status": 200,
+  "final": "https://stepik.org/course/58852/promo"
+ },
+ {
+  "title": "Алгоритмы: теория и практика. Методы",
+  "url": "https://stepik.org/course/217/promo",
+  "ok": true,
+  "status": 200,
+  "final": "https://stepik.org/course/217/promo"
+ },
+ {
+  "title": "Введение в Linux",
+  "url": "https://stepik.org/course/73/promo",
+  "ok": true,
+  "status": 200,
+  "final": "https://stepik.org/course/73/promo"
+ },
+ {
+  "title": "Python тілі. Қазақ тіліндегі алғашқы интерактивті курс 2.0",
+  "url": "https://stepik.org/course/125421/promo",
+  "ok": true,
+  "status": 200,
+  "final": "https://stepik.org/course/125421/promo"
+ },
+ {
+  "title": "Python тіліне кіріспе",
+  "url": "https://stepik.org/course/285263/promo",
+  "ok": true,
+  "status": 200,
+  "final": "https://stepik.org/course/285263/promo"
+ },
+ {
+  "title": "Python бағдарламалау тілі",
+  "url": "https://stepik.org/course/218329/promo",
+  "ok": true,
+  "status": 200,
+  "final": "https://stepik.org/course/218329/promo"
+ },
+ {
+  "title": "Python: цифрлық өнімдер жасау дағдысы",
+  "url": "https://stepik.org/course/287981/promo",
+  "ok": true,
+  "status": 200,
+  "final": "https://stepik.org/course/287981/promo"
+ },
+ {
+  "title": "Python",
+  "url": "https://kk.wikipedia.org/wiki/Python",
+  "ok": true,
+  "status": 200,
+  "final": "https://kk.wikipedia.org/wiki/Python"
+ },
+ {
+  "title": "Database Design – 2nd Edition",
+  "url": "https://opentextbc.ca/dbdesign01/",
+  "ok": true,
+  "status": 200,
+  "final": "https://opentextbc.ca/dbdesign01/"
+ },
+ {
+  "title": "Use The Index, Luke",
+  "url": "https://use-the-index-luke.com/",
+  "ok": true,
+  "status": 200,
+  "final": "https://use-the-index-luke.com/"
+ },
+ {
+  "title": "PostgreSQL Documentation",
+  "url": "https://www.postgresql.org/docs/current/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.postgresql.org/docs/current/"
+ },
+ {
+  "title": "PostgreSQL 14 Internals",
+  "url": "https://postgrespro.com/community/books/internals",
+  "ok": true,
+  "status": 200,
+  "final": "https://postgrespro.com/community/books/internals"
+ },
+ {
+  "title": "Postgres: The First Experience",
+  "url": "https://postgrespro.com/community/books/introbook",
+  "ok": true,
+  "status": 200,
+  "final": "https://postgrespro.com/community/books/introbook"
+ },
+ {
+  "title": "SQLite Documentation",
+  "url": "https://www.sqlite.org/docs.html",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.sqlite.org/docs.html"
+ },
+ {
+  "title": "CMU 15-445/645: Intro to Database Systems",
+  "url": "https://15445.courses.cs.cmu.edu/",
+  "ok": true,
+  "status": 200,
+  "final": "https://15445.courses.cs.cmu.edu/fall2026/"
+ },
+ {
+  "title": "Redis Documentation",
+  "url": "https://redis.io/docs/latest/",
+  "ok": true,
+  "status": 200,
+  "final": "https://redis.io/docs/latest/"
+ },
+ {
+  "title": "PostgreSQL. Основы языка SQL",
+  "url": "https://postgrespro.ru/education/books/sqlprimer",
+  "ok": true,
+  "status": 200,
+  "final": "https://postgrespro.ru/education/books/sqlprimer"
+ },
+ {
+  "title": "PostgreSQL 18 изнутри",
+  "url": "https://postgrespro.ru/education/books/internals",
+  "ok": true,
+  "status": 200,
+  "final": "https://postgrespro.ru/education/books/internals"
+ },
+ {
+  "title": "Postgres: первое знакомство",
+  "url": "https://postgrespro.ru/education/books/introbook",
+  "ok": true,
+  "status": 200,
+  "final": "https://postgrespro.ru/education/books/introbook"
+ },
+ {
+  "title": "Документация к PostgreSQL",
+  "url": "https://postgrespro.ru/docs/postgresql/current",
+  "ok": true,
+  "status": 200,
+  "final": "https://postgrespro.ru/docs/postgresql/current"
+ },
+ {
+  "title": "SQL exercises",
+  "url": "https://sql-ex.ru/",
+  "ok": true,
+  "status": 200,
+  "final": "https://sql-ex.ru/"
+ },
+ {
+  "title": "Интерактивный тренажер по SQL",
+  "url": "https://stepik.org/course/63054/promo",
+  "ok": true,
+  "status": 200,
+  "final": "https://stepik.org/course/63054/promo"
+ },
+ {
+  "title": "MySQL негіздері: Деректер қорымен жұмыс (Практикалық курс)",
+  "url": "https://stepik.org/course/282574/promo",
+  "ok": true,
+  "status": 200,
+  "final": "https://stepik.org/course/282574/promo"
+ },
+ {
+  "title": "Computer Networks: A Systems Approach",
+  "url": "https://book.systemsapproach.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://book.systemsapproach.org/"
+ },
+ {
+  "title": "Computer Networking: Principles, Protocols and Practice",
+  "url": "https://www.computer-networking.info/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.computer-networking.info/"
+ },
+ {
+  "title": "An Introduction to Computer Networks",
+  "url": "https://intronetworks.cs.luc.edu/",
+  "ok": true,
+  "status": 200,
+  "final": "https://intronetworks.cs.luc.edu/"
+ },
+ {
+  "title": "High Performance Browser Networking",
+  "url": "https://hpbn.co/",
+  "ok": true,
+  "status": 200,
+  "final": "https://hpbn.co/"
+ },
+ {
+  "title": "Beej's Guide to Network Programming",
+  "url": "https://beej.us/guide/bgnet/",
+  "ok": true,
+  "status": 200,
+  "final": "https://beej.us/guide/bgnet/"
+ },
+ {
+  "title": "HTTP: Hypertext Transfer Protocol",
+  "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+  "ok": true,
+  "status": 200,
+  "final": "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+ },
+ {
+  "title": "RFC 9110: HTTP Semantics",
+  "url": "https://www.rfc-editor.org/rfc/rfc9110",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.rfc-editor.org/info/rfc9110/"
+ },
+ {
+  "title": "Computer Networking: A Top-Down Approach — online lectures",
+  "url": "https://gaia.cs.umass.edu/kurose_ross/lectures.php",
+  "ok": true,
+  "status": 200,
+  "final": "https://gaia.cs.umass.edu/kurose_ross/lectures.php"
+ },
+ {
+  "title": "Сети для самых маленьких",
+  "url": "https://linkmeup.gitbook.io/sdsm",
+  "ok": true,
+  "status": 200,
+  "final": "https://linkmeup.gitbook.io/sdsm"
+ },
+ {
+  "title": "HTTP",
+  "url": "https://developer.mozilla.org/ru/docs/Web/HTTP",
+  "ok": true,
+  "status": 200,
+  "final": "https://developer.mozilla.org/ru/docs/Web/HTTP"
+ },
+ {
+  "title": "Python Data Science Handbook",
+  "url": "https://jakevdp.github.io/PythonDataScienceHandbook/",
+  "ok": true,
+  "status": 200,
+  "final": "https://jakevdp.github.io/PythonDataScienceHandbook/"
+ },
+ {
+  "title": "R for Data Science (2e)",
+  "url": "https://r4ds.hadley.nz/",
+  "ok": true,
+  "status": 200,
+  "final": "https://r4ds.hadley.nz/"
+ },
+ {
+  "title": "OpenIntro Statistics",
+  "url": "https://www.openintro.org/book/os/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.openintro.org/book/os/"
+ },
+ {
+  "title": "Think Stats, 3rd Edition",
+  "url": "https://allendowney.github.io/ThinkStats/",
+  "ok": true,
+  "status": 200,
+  "final": "https://allendowney.github.io/ThinkStats/"
+ },
+ {
+  "title": "Think Bayes",
+  "url": "https://allendowney.github.io/ThinkBayes2/",
+  "ok": true,
+  "status": 200,
+  "final": "https://allendowney.github.io/ThinkBayes2/"
+ },
+ {
+  "title": "Forecasting: Principles and Practice (3rd ed)",
+  "url": "https://otexts.com/fpp3/",
+  "ok": true,
+  "status": 200,
+  "final": "https://otexts.com/fpp3/"
+ },
+ {
+  "title": "Introductory Statistics 2e",
+  "url": "https://openstax.org/details/books/introductory-statistics-2e",
+  "ok": true,
+  "status": 200,
+  "final": "https://openstax.org/details/books/introductory-statistics-2e"
+ },
+ {
+  "title": "Principles of Data Science",
+  "url": "https://openstax.org/details/books/principles-data-science",
+  "ok": true,
+  "status": 200,
+  "final": "https://openstax.org/details/books/principles-data-science"
+ },
+ {
+  "title": "pandas User Guide",
+  "url": "https://pandas.pydata.org/docs/user_guide/index.html",
+  "ok": true,
+  "status": 200,
+  "final": "https://pandas.pydata.org/docs/user_guide/index.html"
+ },
+ {
+  "title": "Fundamentals of Data Visualization",
+  "url": "https://clauswilke.com/dataviz/",
+  "ok": true,
+  "status": 200,
+  "final": "https://clauswilke.com/dataviz/"
+ },
+ {
+  "title": "Introduction to Modern Statistics (2e)",
+  "url": "https://openintro-ims.netlify.app/",
+  "ok": true,
+  "status": 200,
+  "final": "https://openintro-ims.netlify.app/"
+ },
+ {
+  "title": "Основы статистики",
+  "url": "https://stepik.org/course/76/promo",
+  "ok": true,
+  "status": 200,
+  "final": "https://stepik.org/course/76/promo"
+ },
+ {
+  "title": "Открытый курс машинного обучения. Тема 1. Первичный анализ данных с Pandas",
+  "url": "https://habr.com/ru/companies/ods/articles/322626/",
+  "ok": true,
+  "status": 200,
+  "final": "https://habr.com/ru/companies/ods/articles/322626/"
+ },
+ {
+  "title": "Deep Learning",
+  "url": "https://www.deeplearningbook.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.deeplearningbook.org/"
+ },
+ {
+  "title": "Dive into Deep Learning",
+  "url": "https://d2l.ai/",
+  "ok": true,
+  "status": 200,
+  "final": "https://d2l.ai/"
+ },
+ {
+  "title": "Neural Networks and Deep Learning",
+  "url": "https://neuralnetworksanddeeplearning.com/",
+  "ok": true,
+  "status": 200,
+  "final": "https://neuralnetworksanddeeplearning.com/"
+ },
+ {
+  "title": "Mathematics for Machine Learning",
+  "url": "https://mml-book.github.io/",
+  "ok": true,
+  "status": 200,
+  "final": "https://mml-book.github.io/"
+ },
+ {
+  "title": "An Introduction to Statistical Learning",
+  "url": "https://www.statlearning.com/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.statlearning.com/"
+ },
+ {
+  "title": "The Elements of Statistical Learning",
+  "url": "https://hastie.su.domains/ElemStatLearn/",
+  "ok": true,
+  "status": 200,
+  "final": "https://hastie.su.domains/ElemStatLearn/"
+ },
+ {
+  "title": "Artificial Intelligence: Foundations of Computational Agents",
+  "url": "https://artint.info/",
+  "ok": true,
+  "status": 200,
+  "final": "https://artint.info/"
+ },
+ {
+  "title": "Speech and Language Processing",
+  "url": "https://web.stanford.edu/~jurafsky/slp3/",
+  "ok": true,
+  "status": 200,
+  "final": "https://web.stanford.edu/~jurafsky/slp3/"
+ },
+ {
+  "title": "Interpretable Machine Learning",
+  "url": "https://christophm.github.io/interpretable-ml-book/",
+  "ok": true,
+  "status": 200,
+  "final": "https://christophm.github.io/interpretable-ml-book/"
+ },
+ {
+  "title": "The Hugging Face Course",
+  "url": "https://huggingface.co/learn/llm-course",
+  "ok": true,
+  "status": 200,
+  "final": "https://huggingface.co/learn/llm-course/chapter1/1"
+ },
+ {
+  "title": "Practical Deep Learning for Coders",
+  "url": "https://course.fast.ai/",
+  "ok": true,
+  "status": 200,
+  "final": "https://course.fast.ai/"
+ },
+ {
+  "title": "Machine Learning Crash Course",
+  "url": "https://developers.google.com/machine-learning/crash-course",
+  "ok": true,
+  "status": 200,
+  "final": "https://developers.google.com/machine-learning/crash-course"
+ },
+ {
+  "title": "scikit-learn User Guide",
+  "url": "https://scikit-learn.org/stable/user_guide.html",
+  "ok": true,
+  "status": 200,
+  "final": "https://scikit-learn.org/stable/user_guide.html"
+ },
+ {
+  "title": "PyTorch Tutorials",
+  "url": "https://docs.pytorch.org/tutorials/",
+  "ok": true,
+  "status": 200,
+  "final": "https://docs.pytorch.org/tutorials/"
+ },
+ {
+  "title": "CS229 Lecture Notes",
+  "url": "https://cs229.stanford.edu/main_notes.pdf",
+  "ok": true,
+  "status": 200,
+  "final": "https://cs229.stanford.edu/main_notes.pdf"
+ },
+ {
+  "title": "Elements of AI",
+  "url": "https://www.elementsofai.com/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.elementsofai.com/"
+ },
+ {
+  "title": "Курс Hugging Face",
+  "url": "https://huggingface.co/learn/llm-course/ru/chapter1/1",
+  "ok": true,
+  "status": 200,
+  "final": "https://huggingface.co/learn/llm-course/ru/chapter1/1"
+ },
+ {
+  "title": "Deep Learning School",
+  "url": "https://dls.samcs.ru/",
+  "ok": true,
+  "status": 200,
+  "final": "https://dls.samcs.ru/"
+ },
+ {
+  "title": "Нейронные сети и компьютерное зрение",
+  "url": "https://stepik.org/course/50352/promo",
+  "ok": true,
+  "status": 200,
+  "final": "https://stepik.org/course/50352/promo"
+ },
+ {
+  "title": "Жасанды интеллект",
+  "url": "https://stepik.org/course/188340/promo",
+  "ok": true,
+  "status": 200,
+  "final": "https://stepik.org/course/188340/promo"
+ },
+ {
+  "title": "Жасанды интеллект",
+  "url": "https://kk.wikipedia.org/wiki/Жасанды_интеллект",
+  "ok": true,
+  "status": 200,
+  "final": "https://kk.wikipedia.org/wiki/%D0%96%D0%B0%D1%81%D0%B0%D0%BD%D0%B4%D1%8B_%D0%B8%D0%BD%D1%82%D0%B5%D0%BB%D0%BB%D0%B5%D0%BA%D1%82"
+ },
+ {
+  "title": "The Scrum Guide",
+  "url": "https://scrumguides.org/scrum-guide.html",
+  "ok": true,
+  "status": 200,
+  "final": "https://scrumguides.org/scrum-guide.html"
+ },
+ {
+  "title": "Manifesto for Agile Software Development",
+  "url": "https://agilemanifesto.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://agilemanifesto.org/"
+ },
+ {
+  "title": "Software Engineering at Google",
+  "url": "https://abseil.io/resources/swe-book",
+  "ok": true,
+  "status": 200,
+  "final": "https://abseil.io/resources/swe-book"
+ },
+ {
+  "title": "Site Reliability Engineering",
+  "url": "https://sre.google/sre-book/table-of-contents/",
+  "ok": true,
+  "status": 200,
+  "final": "https://sre.google/sre-book/table-of-contents/"
+ },
+ {
+  "title": "Producing Open Source Software",
+  "url": "https://producingoss.com/",
+  "ok": true,
+  "status": 200,
+  "final": "https://producingoss.com/"
+ },
+ {
+  "title": "The Architecture of Open Source Applications",
+  "url": "https://aosabook.org/en/",
+  "ok": true,
+  "status": 200,
+  "final": "https://aosabook.org/en/"
+ },
+ {
+  "title": "Project Management – 2nd Edition",
+  "url": "https://opentextbc.ca/projectmanagement/",
+  "ok": true,
+  "status": 200,
+  "final": "https://opentextbc.ca/projectmanagement/"
+ },
+ {
+  "title": "The Twelve-Factor App",
+  "url": "https://12factor.net/",
+  "ok": true,
+  "status": 200,
+  "final": "https://12factor.net/"
+ },
+ {
+  "title": "Docker Learn",
+  "url": "https://docs.docker.com/learn/",
+  "ok": true,
+  "status": 200,
+  "final": "https://docs.docker.com/learn/"
+ },
+ {
+  "title": "Foundations of Information Systems",
+  "url": "https://openstax.org/details/books/foundations-information-systems",
+  "ok": true,
+  "status": 200,
+  "final": "https://openstax.org/details/books/foundations-information-systems"
+ },
+ {
+  "title": "DORA: DevOps Research and Assessment",
+  "url": "https://dora.dev/",
+  "ok": true,
+  "status": 200,
+  "final": "https://dora.dev/"
+ },
+ {
+  "title": "Shape Up",
+  "url": "https://basecamp.com/shapeup",
+  "ok": true,
+  "status": 200,
+  "final": "https://basecamp.com/shapeup"
+ },
+ {
+  "title": "Pro Git",
+  "url": "https://git-scm.com/book/en/v2",
+  "ok": true,
+  "status": 200,
+  "final": "https://git-scm.com/book/en/v2"
+ },
+ {
+  "title": "Pro Git",
+  "url": "https://git-scm.com/book/ru/v2",
+  "ok": true,
+  "status": 200,
+  "final": "https://git-scm.com/book/ru/v2"
+ },
+ {
+  "title": "Руководство по Scrum",
+  "url": "https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-Russian.pdf",
+  "ok": true,
+  "status": 200,
+  "final": "https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-Russian.pdf"
+ },
+ {
+  "title": "Agile-манифест разработки программного обеспечения",
+  "url": "https://agilemanifesto.org/iso/ru/manifesto.html",
+  "ok": true,
+  "status": 200,
+  "final": "https://agilemanifesto.org/iso/ru/manifesto.html"
+ },
+ {
+  "title": "The Twelve-Factor App (русский перевод)",
+  "url": "https://12factor.net/ru/",
+  "ok": true,
+  "status": 200,
+  "final": "https://12factor.net/ru/"
+ },
+ {
+  "title": "Документация по Kubernetes",
+  "url": "https://kubernetes.io/ru/docs/home/",
+  "ok": true,
+  "status": 200,
+  "final": "https://kubernetes.io/ru/docs/home/"
+ },
+ {
+  "title": "Скрам нұсқауы",
+  "url": "https://scrumguides.org/docs/scrumguide/v2017/2017-Scrum-Guide-Kazakh.pdf",
+  "ok": true,
+  "status": 200,
+  "final": "https://scrumguides.org/docs/scrumguide/v2017/2017-Scrum-Guide-Kazakh.pdf"
+ },
+ {
+  "title": "Бағдарламалық қамсыздандыруды әзірлеудің Agile-манифесті",
+  "url": "https://agilemanifesto.org/iso/kk/manifesto.html",
+  "ok": true,
+  "status": 200,
+  "final": "https://agilemanifesto.org/iso/kk/manifesto.html"
+ }
+]

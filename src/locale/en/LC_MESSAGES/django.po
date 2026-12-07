@@ -923,6 +923,21 @@ msgstr "The deadline is deleted. Its reminder will not be sent."
 msgid "Library"
 msgstr "Library"
 
+msgid "Topic"
+msgstr "Topic"
+
+msgid "Select a valid topic."
+msgstr "Select a valid topic."
+
+msgid "Language of the material"
+msgstr "Language of the material"
+
+msgid "The language the book or course is written in, not the site language."
+msgstr "The language the book or course is written in, not the site language."
+
+msgid "Select a valid language."
+msgstr "Select a valid language."
+
 msgid "Author"
 msgstr "Author"
 
@@ -944,6 +959,30 @@ msgstr "Book"
 msgid "Learning resource"
 msgstr "Learning resource"
 
+msgid "Programming"
+msgstr "Programming"
+
+msgid "Databases"
+msgstr "Databases"
+
+msgid "Networks"
+msgstr "Networks"
+
+msgid "Data analytics"
+msgstr "Data analytics"
+
+msgid "Artificial intelligence"
+msgstr "Artificial intelligence"
+
+msgid "IT projects"
+msgstr "IT projects"
+
+msgid "Added manually"
+msgstr "Added manually"
+
+msgid "Imported from CSV"
+msgstr "Imported from CSV"
+
 msgid "author"
 msgstr "author"
 
@@ -952,6 +991,12 @@ msgstr "shelf or reading room"
 
 msgid "link for reading"
 msgstr "link for reading"
+
+msgid "topic"
+msgstr "topic"
+
+msgid "language of the material"
+msgstr "language of the material"
 
 msgid "library item"
 msgstr "library item"
@@ -964,6 +1009,21 @@ msgstr "Enter a full link that starts with https://."
 
 msgid "Select a valid type."
 msgstr "Select a valid type."
+
+msgid "All topics"
+msgstr "All topics"
+
+msgid "All languages"
+msgstr "All languages"
+
+msgid "Added to Saved. The list is linked to your account and opens on any device."
+msgstr "Added to Saved. The list is linked to your account and opens on any device."
+
+msgid "This entry is already in Saved."
+msgstr "This entry is already in Saved."
+
+msgid "Removed from Saved."
+msgstr "Removed from Saved."
 
 msgid "The entry is published."
 msgstr "The entry is published."
@@ -2107,14 +2167,35 @@ msgstr "Do not write passwords or personal data. Answers may contain mistakes; B
 msgid "Interface language"
 msgstr "Interface language"
 
-msgid "Books and learning resources of Nur University. Find an entry by title or author."
-msgstr "Books and learning resources of Nur University. Find an entry by title or author."
+msgid "Open for reading"
+msgstr "Open for reading"
+
+msgid "Saved"
+msgstr "Saved"
+
+msgid "remove from Saved"
+msgstr "remove from Saved"
+
+msgid "Library sections"
+msgstr "Library sections"
+
+msgid "Catalog"
+msgstr "Catalog"
+
+msgid "Saved items"
+msgstr "Saved items"
+
+msgid "Open books and learning resources selected for Nur University students. Filter by topic and language, search by title or author, and save what you need."
+msgstr "Open books and learning resources selected for Nur University students. Filter by topic and language, search by title or author, and save what you need."
 
 msgid "Search by title or author"
 msgstr "Search by title or author"
 
 msgid "Title or author…"
 msgstr "Title or author…"
+
+msgid "Filters"
+msgstr "Filters"
 
 #, python-format
 msgid "Found %(n)s entry for “%(q)s”."
@@ -2125,15 +2206,23 @@ msgstr[1] "Found %(n)s entries for “%(q)s”."
 msgid "Reset search"
 msgstr "Reset search"
 
-msgid "Catalog"
-msgstr "Catalog"
+msgid "Found %(n)s entry."
+msgid_plural "Found %(n)s entries."
+msgstr[0] "Found %(n)s entry."
+msgstr[1] "Found %(n)s entries."
 
-msgid "Open for reading"
-msgstr "Open for reading"
+msgid "Language"
+msgstr "Language"
+
+msgid "Reset search and filters"
+msgstr "Reset search and filters"
 
 #, python-format
 msgid "Nothing found for “%(q)s”. Check the spelling or search by another word from the title or the author's name."
 msgstr "Nothing found for “%(q)s”. Check the spelling or search by another word from the title or the author's name."
+
+msgid "No entries match the selected filters yet."
+msgstr "No entries match the selected filters yet."
 
 msgid "Show the whole catalog"
 msgstr "Show the whole catalog"
@@ -2170,6 +2259,15 @@ msgstr "No entries match the filter."
 
 msgid "No entries yet. Add the first book or learning resource."
 msgstr "No entries yet. Add the first book or learning resource."
+
+msgid "Your saved books and resources. The list belongs to your account, so it is the same on a phone and on a computer."
+msgstr "Your saved books and resources. The list belongs to your account, so it is the same on a phone and on a computer."
+
+msgid "Nothing saved yet. Press “Save” on a catalog card, and the entry will appear here on all your devices."
+msgstr "Nothing saved yet. Press “Save” on a catalog card, and the entry will appear here on all your devices."
+
+msgid "Open the catalog"
+msgstr "Open the catalog"
 
 #, python-format
 msgid "Reminder about your deadline «%(title)s»."
@@ -2468,9 +2566,6 @@ msgid "%(total)s request found"
 msgid_plural "%(total)s requests found"
 msgstr[0] "%(total)s request found"
 msgstr[1] "%(total)s requests found"
-
-msgid "Filters"
-msgstr "Filters"
 
 msgid "Apply filters"
 msgstr "Apply filters"

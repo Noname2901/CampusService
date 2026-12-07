@@ -1,0 +1,23 @@
+{% load i18n %}<li class="library-card" id="item-{{ item.pk }}">
+  <p class="library-tags">
+    <span class="library-kind library-kind-{{ item.kind }}">{{ item.get_kind_display }}</span>
+    {% if item.topic %}<span class="library-tag">{{ item.get_topic_display }}</span>{% endif %}
+    {% if item.language %}<span class="library-tag library-lang" title="{% translate 'Language of the material' %}"><span class="visually-hidden">{% translate "Language of the material" %}: </span>{{ item.language|upper }}</span>{% endif %}
+  </p>
+  <h2 class="library-title"{% if item.language %} lang="{{ item.language }}"{% endif %}>{{ item.title }}</h2>
+  <p class="library-author">{{ item.author }}</p>
+  {% if item.summary %}<p class="library-summary">{{ item.summary|linebreaksbr }}</p>{% endif %}
+  {% if item.location %}<p class="news-meta"><span class="news-where"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-building"></use></svg><span class="visually-hidden">{% translate "Shelf or reading room" %}:</span>{{ item.location }}</span></p>{% endif %}
+  <div class="library-actions">
+    {% if item.read_url %}<a class="btn btn-secondary library-read" href="{{ item.read_url }}" target="_blank" rel="noopener noreferrer nofollow">{% translate "Open for reading" %}<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external"></use></svg><span class="visually-hidden">{% translate "(opens in a new tab)" %}</span></a>{% endif %}
+    {% if item.pk in saved %}
+      <form method="post" action="{% url 'library_unsave' item.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button class="btn btn-ghost library-save is-saved" type="submit" aria-pressed="true"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"></use></svg>{% translate "Saved" %}<span class="visually-hidden"> — {% translate "remove from Saved" %}</span></button>
+      </form>
+    {% else %}
+      <form method="post" action="{% url 'library_save' item.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button class="btn btn-ghost library-save" type="submit" aria-pressed="false"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-bookmark"></use></svg>{% translate "Save" %}</button>
+      </form>
+    {% endif %}
+  </div>
+</li>

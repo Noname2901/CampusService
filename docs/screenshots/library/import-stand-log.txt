@@ -1,0 +1,10 @@
+$ python manage.py import_library --dry-run
+  + line 2: [programming/en] Think Python, 2nd Edition — Allen B. Downey
+  + line 3: [programming/en] Automate the Boring Stuff with Python — Al Sweigart
+  + line 4: [programming/en] Eloquent JavaScript — Marijn Haverbeke
+  ... (114 жол)
+Library CSV: 114 rows; would be imported: 114; skipped as duplicates: 0; rejected: 0. Dry run: nothing was written.
+$ python manage.py import_library
+Library CSV: 114 rows; imported: 114; skipped as duplicates: 0; rejected: 0.
+$ python manage.py import_library   # қайта іске қосу
+Library CSV: 114 rows; imported: 0; skipped as duplicates: 114; rejected: 0.
