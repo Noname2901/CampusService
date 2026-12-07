@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Қолмен іске қосу (Actions → CI → Run workflow): push/PR оқиғасы run жасамаса, сол коммитті тексеру үшін.
+  workflow_dispatch:
 
 permissions:
   contents: read
