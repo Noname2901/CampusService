@@ -23,7 +23,7 @@
 | --- | --- | --- |
 | 0:00–1:30 | https://campusservice.onrender.com | Жұмыс істейтін сервис: студент → әкімші → IT маманы → студент. Production 03.12.2026-дан бері, HTTPS және PostgreSQL. |
 | 1:30–2:30 | [Жоспар → факт](docs/portfolio/plan-vs-fact.md) | I1 бақылау нүктесі +28 күн кешікті. Еңбек, бюджет, CFR және MTTR — N/D. Бизнес-кейс допущениеге негізделген (ROI +79,6% немесе ≈ −90%). |
-| 2:30–3:30 | [CI](.github/workflows/ci.yml) және [DORA](docs/dora/dashboard.md) | 333 тест; deploy 5,5/күн; lead time 3,5 мин. 3 deploy CI аяқталмай басталды. |
+| 2:30–3:30 | [CI](.github/workflows/ci.yml) және [DORA](docs/dora/dashboard.md) | 610 тест (07.12.2026); deploy 5,5/күн; lead time 3,5 мин. 3 deploy CI аяқталмай басталды. |
 | 3:30–4:15 | [ADR-0002](docs/adr/0002-bagdar-category-suggestion.md) | ИИ функциясы өлшенді (macro-F1 0,979), бірақ критерийден өтпеді — енгізілмеді. |
 | 4:15–5:00 | [Алынған сабақтар](docs/portfolio/lessons-learned.md) | Үш сабақ және келесі жобада өзгертетін әрекеттер. |
 
