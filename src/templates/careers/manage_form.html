@@ -17,6 +17,7 @@
 <form class="card news-form reveal" style="--i:1" method="post" novalidate>
   {% csrf_token %}
   {% if form.non_field_errors %}<div class="form-error" role="alert">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+  {% include "includes/field.html" with field=form.source_language %}
   <div class="field-row">
     {% include "includes/field.html" with field=form.kind %}
     {% include "includes/field.html" with field=form.deadline %}

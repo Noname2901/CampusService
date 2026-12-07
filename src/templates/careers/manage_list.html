@@ -33,6 +33,7 @@
               <span>{{ offer.company }} · {{ offer.location }}</span>
               <span class="muted">{% if offer.deadline %}{% blocktranslate with date=offer.deadline|date:"d.m.Y" %}Apply by {{ date }}{% endblocktranslate %}{% else %}{% translate "No deadline" %}{% endif %}</span>
               <span class="muted">{% blocktranslate with date=offer.updated_at|date:"d.m.Y H:i" %}Updated {{ date }}{% endblocktranslate %}</span>
+              {% if offer.is_published and offer.missing_translations %}<span class="muted">{% translate "No translation yet: the original text is shown" %}</span>{% endif %}
             </p>
           </div>
           <div class="news-admin-actions">

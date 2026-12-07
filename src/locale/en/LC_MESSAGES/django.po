@@ -593,6 +593,12 @@ msgstr "The text is too long."
 msgid "Enter a full link that starts with https:// or http://."
 msgstr "Enter a full link that starts with https:// or http://."
 
+msgid "Original language"
+msgstr "Original language"
+
+msgid "The position, description and city or format are translated into the other two languages when the card is published. The company name, deadline and link stay as entered."
+msgstr "The position, description and city or format are translated into the other two languages when the card is published. The company name, deadline and link stay as entered."
+
 msgid "Type"
 msgstr "Type"
 
@@ -670,6 +676,9 @@ msgstr "career offer"
 
 msgid "career offers"
 msgstr "career offers"
+
+msgid "Automatic translation is unavailable. The original text is visible on the site."
+msgstr "Automatic translation is unavailable. The original text is visible on the site."
 
 msgid "The card is published."
 msgstr "The card is published."
@@ -1091,9 +1100,6 @@ msgstr "delivery attempts"
 msgid "Campus news"
 msgstr "Campus news"
 
-msgid "Original language"
-msgstr "Original language"
-
 msgid "Text"
 msgstr "Text"
 
@@ -1132,9 +1138,6 @@ msgstr "news item"
 
 msgid "news items"
 msgstr "news items"
-
-msgid "Automatic translation is unavailable. The original text is visible on the site."
-msgstr "Automatic translation is unavailable. The original text is visible on the site."
 
 msgid "The changes are saved and visible on the site."
 msgstr "The changes are saved and visible on the site."
@@ -1751,6 +1754,9 @@ msgstr "Cards"
 msgid "Updated %(date)s"
 msgstr "Updated %(date)s"
 
+msgid "No translation yet: the original text is shown"
+msgstr "No translation yet: the original text is shown"
+
 msgid "Edit"
 msgstr "Edit"
 
@@ -2206,6 +2212,7 @@ msgstr[1] "Found %(n)s entries for “%(q)s”."
 msgid "Reset search"
 msgstr "Reset search"
 
+#, python-format
 msgid "Found %(n)s entry."
 msgid_plural "Found %(n)s entries."
 msgstr[0] "Found %(n)s entry."

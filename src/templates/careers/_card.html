@@ -1,11 +1,11 @@
 {% load i18n %}<li class="career-card">
   <p class="career-kind career-kind-{{ offer.kind }}">{{ offer.get_kind_display }}</p>
-  <h2 class="career-title">{{ offer.title }}</h2>
-  <p class="career-company">{{ offer.company }}</p>
+  <h2 class="career-title" lang="{{ offer.text_language }}">{{ offer.localized_title }}</h2>
+  <p class="career-company" translate="no">{{ offer.company }}</p>
   <p class="news-meta">
-    <span class="news-where"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-building"></use></svg>{{ offer.location }}</span>
+    <span class="news-where"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-building"></use></svg><span lang="{{ offer.text_language }}">{{ offer.localized_location }}</span></span>
     <span class="news-when"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>{% if offer.deadline %}{% blocktranslate with date=offer.deadline|date:"d.m.Y" %}Apply by {{ date }}{% endblocktranslate %}{% else %}{% translate "No deadline" %}{% endif %}</span>
   </p>
-  <p class="career-summary">{{ offer.summary|linebreaksbr }}</p>
+  <p class="career-summary" lang="{{ offer.text_language }}">{{ offer.localized_summary|linebreaksbr }}</p>
   <a class="btn btn-secondary career-source" href="{{ offer.source_url }}" target="_blank" rel="noopener noreferrer nofollow">{% translate "Open the source" %}<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external"></use></svg><span class="visually-hidden">{% translate "(opens in a new tab)" %}</span></a>
 </li>

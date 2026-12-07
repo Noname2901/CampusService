@@ -25,6 +25,8 @@ Verified facts about the site:
   description, the application deadline and the button "Open the source"; students apply on the employer's site,
   not in CampusService. A card with a deadline disappears after that day ends (Astana time). Only administrators
   add, edit, publish and unpublish cards (menu "Administration" -> "Career").
+  The position, description and city or work format are shown in the chosen site language (KK, RU or EN) when a
+  saved translation exists; the company name, deadline and link always stay as the employer wrote them.
 - "Library" (Кітапхана): students and teachers have the menu item "Library" (/library/) with the catalog of
   published open books and learning resources (programming, databases, networks, data analytics, artificial
   intelligence, IT projects; materials in Kazakh, Russian and English). Filters by topic and by the language of

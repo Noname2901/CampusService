@@ -599,6 +599,12 @@ msgstr "Текст слишком длинный."
 msgid "Enter a full link that starts with https:// or http://."
 msgstr "Введите полную ссылку, начинающуюся с https:// или http://."
 
+msgid "Original language"
+msgstr "Язык оригинала"
+
+msgid "The position, description and city or format are translated into the other two languages when the card is published. The company name, deadline and link stay as entered."
+msgstr "Должность, описание и город или формат переводятся на два других языка при публикации карточки. Название компании, срок и ссылка остаются как введены."
+
 msgid "Type"
 msgstr "Тип"
 
@@ -676,6 +682,9 @@ msgstr "карьерное предложение"
 
 msgid "career offers"
 msgstr "карьерные предложения"
+
+msgid "Automatic translation is unavailable. The original text is visible on the site."
+msgstr "Автоперевод недоступен. На сайте отображается оригинальный текст."
 
 msgid "The card is published."
 msgstr "Карточка опубликована."
@@ -1097,9 +1106,6 @@ msgstr "попытки отправки"
 msgid "Campus news"
 msgstr "Новости кампуса"
 
-msgid "Original language"
-msgstr "Язык оригинала"
-
 msgid "Text"
 msgstr "Текст"
 
@@ -1138,9 +1144,6 @@ msgstr "новость"
 
 msgid "news items"
 msgstr "новости"
-
-msgid "Automatic translation is unavailable. The original text is visible on the site."
-msgstr "Автоперевод недоступен. На сайте отображается оригинальный текст."
 
 msgid "The changes are saved and visible on the site."
 msgstr "Изменения сохранены и видны на сайте."
@@ -1765,6 +1768,9 @@ msgstr "Карточки"
 msgid "Updated %(date)s"
 msgstr "Обновлено %(date)s"
 
+msgid "No translation yet: the original text is shown"
+msgstr "Перевода пока нет: показывается исходный текст"
+
 msgid "Edit"
 msgstr "Изменить"
 
@@ -2224,6 +2230,7 @@ msgstr[3] "По запросу «%(q)s» найдено %(n)s записи."
 msgid "Reset search"
 msgstr "Сбросить поиск"
 
+#, python-format
 msgid "Found %(n)s entry."
 msgid_plural "Found %(n)s entries."
 msgstr[0] "Найдена %(n)s запись."
