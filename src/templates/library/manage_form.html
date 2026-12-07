@@ -22,6 +22,10 @@
     {% include "includes/field.html" with field=form.title %}
     {% include "includes/field.html" with field=form.author %}
   </div>
+  <div class="field-row">
+    {% include "includes/field.html" with field=form.topic %}
+    {% include "includes/field.html" with field=form.language %}
+  </div>
   {% include "includes/field.html" with field=form.summary %}
   {% include "includes/field.html" with field=form.location %}
   {% include "includes/field.html" with field=form.read_url %}

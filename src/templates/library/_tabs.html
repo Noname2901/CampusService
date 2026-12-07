@@ -1,0 +1,4 @@
+{% load i18n %}<nav class="news-filter library-tabs reveal" aria-label="{% translate 'Library sections' %}">
+  <a href="{% url 'library_catalog' %}" {% if tab == 'catalog' %}aria-current="page"{% endif %}>{% translate "Catalog" %}</a>
+  <a href="{% url 'library_saved' %}" {% if tab == 'saved' %}aria-current="page"{% endif %}><svg class="icon icon-sm" aria-hidden="true"><use href="#i-bookmark"></use></svg>{% translate "Saved items" %} <span class="library-count">{{ saved_count }}</span></a>
+</nav>

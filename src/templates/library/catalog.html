@@ -7,11 +7,15 @@
 <header class="page-header reveal">
   <div>
     <h1>{% translate "Library" %}</h1>
-    <p class="page-sub">{% translate "Books and learning resources of Nur University. Find an entry by title or author." %}</p>
+    <p class="page-sub">{% translate "Open books and learning resources selected for Nur University students. Filter by topic and language, search by title or author, and save what you need." %}</p>
   </div>
 </header>
 
+{% include "library/_tabs.html" %}
+
 <form class="search-form library-search reveal" style="--i:1" method="get" role="search">
+  {% if topic %}<input type="hidden" name="topic" value="{{ topic }}">{% endif %}
+  {% if lang %}<input type="hidden" name="lang" value="{{ lang }}">{% endif %}
   <label for="library-q">{% translate "Search by title or author" %}</label>
   <div class="search-row">
     <input id="library-q" type="search" name="q" value="{{ q }}" maxlength="100" autocomplete="off" spellcheck="false" placeholder="{% translate 'Title or author…' %}">
@@ -19,28 +23,35 @@
   </div>
 </form>
 
-{% if q and page.object_list %}<p class="muted library-found" role="status">{% blocktranslate count n=page.paginator.count with q=q %}Found {{ n }} entry for “{{ q }}”.{% plural %}Found {{ n }} entries for “{{ q }}”.{% endblocktranslate %} <a href="{% url 'library_catalog' %}">{% translate "Reset search" %}</a></p>{% endif %}
+<section class="library-filters reveal" style="--i:1" aria-label="{% translate 'Filters' %}">
+  <div class="library-filter-group">
+    <p class="library-filter-label" id="library-topic-label">{% translate "Topic" %}</p>
+    <nav class="news-filter library-chips" aria-labelledby="library-topic-label">
+      {% for link in topic_links %}<a href="{{ link.href }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.label }}</a>{% endfor %}
+    </nav>
+  </div>
+  <div class="library-filter-group">
+    <p class="library-filter-label" id="library-lang-label">{% translate "Language of the material" %}</p>
+    <nav class="news-filter library-chips" aria-labelledby="library-lang-label">
+      {% for link in lang_links %}<a href="{{ link.href }}" {% if link.current %}aria-current="page"{% endif %}{% if link.lang %} lang="{{ link.lang }}"{% endif %}>{{ link.label }}</a>{% endfor %}
+    </nav>
+  </div>
+</section>
+
+{% if filtered and page.object_list %}<p class="muted library-found" role="status">{% if q and not topic and not lang %}{% blocktranslate count n=page.paginator.count with q=q %}Found {{ n }} entry for “{{ q }}”.{% plural %}Found {{ n }} entries for “{{ q }}”.{% endblocktranslate %} <a href="{% url 'library_catalog' %}">{% translate "Reset search" %}</a>{% else %}{% blocktranslate count n=page.paginator.count %}Found {{ n }} entry.{% plural %}Found {{ n }} entries.{% endblocktranslate %}{% if q %} {% translate "Search" %}: «{{ q }}».{% endif %}{% if topic_label %} {% translate "Topic" %}: {{ topic_label }}.{% endif %}{% if lang_label %} {% translate "Language" %}: {{ lang_label }}.{% endif %} <a href="{% url 'library_catalog' %}">{% translate "Reset search and filters" %}</a>{% endif %}</p>{% endif %}
 
 {% if page.object_list %}
   <ul class="library-list reveal" style="--i:2" aria-label="{% translate 'Catalog' %}">
-    {% for item in page.object_list %}
-      <li class="library-card">
-        <p class="library-kind library-kind-{{ item.kind }}">{{ item.get_kind_display }}</p>
-        <h2 class="library-title">{{ item.title }}</h2>
-        <p class="library-author">{{ item.author }}</p>
-        {% if item.summary %}<p class="library-summary">{{ item.summary|linebreaksbr }}</p>{% endif %}
-        {% if item.location %}<p class="news-meta"><span class="news-where"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-building"></use></svg><span class="visually-hidden">{% translate "Shelf or reading room" %}:</span>{{ item.location }}</span></p>{% endif %}
-        {% if item.read_url %}<a class="btn btn-secondary library-read" href="{{ item.read_url }}" target="_blank" rel="noopener noreferrer nofollow">{% translate "Open for reading" %}<svg class="icon icon-sm" aria-hidden="true"><use href="#i-external"></use></svg><span class="visually-hidden">{% translate "(opens in a new tab)" %}</span></a>{% endif %}
-      </li>
-    {% endfor %}
+    {% for item in page.object_list %}{% include "library/_card.html" %}{% endfor %}
   </ul>
   {% include "tickets/pager.html" %}
 {% else %}
   <section class="panel reveal" style="--i:2">
     <div class="empty-state">
       <svg class="icon icon-lg" aria-hidden="true"><use href="#i-book"></use></svg>
-      {% if q %}
-        <p>{% blocktranslate %}Nothing found for “{{ q }}”. Check the spelling or search by another word from the title or the author's name.{% endblocktranslate %}</p>
+      {% if filtered %}
+        {% if q %}<p>{% blocktranslate %}Nothing found for “{{ q }}”. Check the spelling or search by another word from the title or the author's name.{% endblocktranslate %}</p>
+        {% else %}<p>{% translate "No entries match the selected filters yet." %}</p>{% endif %}
         <a class="btn btn-secondary" href="{% url 'library_catalog' %}">{% translate "Show the whole catalog" %}</a>
       {% else %}
         <p>{% translate "The catalog is empty for now. Books and learning resources will appear here after the library publishes them." %}</p>

@@ -36,7 +36,7 @@
           <li><a href="{% url 'my_profile' %}" {% if name == 'my_profile' or name == 'student_profile' or name == 'student_list' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg><span>{% translate "Profile and friends" %}</span>{% if nav_counts.friend_requests %}<span class="nav-count nav-count-accent" title="{% translate 'Incoming friend requests' %}">{{ nav_counts.friend_requests }}</span>{% endif %}</a></li>
         {% endif %}
         {% if user_role == "student" or user_role == "teacher" %}
-          <li><a href="{% url 'library_catalog' %}" {% if name == 'library_catalog' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg><span>{% translate "Library" %}</span></a></li>
+          <li><a href="{% url 'library_catalog' %}" {% if name == 'library_catalog' or name == 'library_saved' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg><span>{% translate "Library" %}</span></a></li>
         {% endif %}
         <li><a href="{% url 'deadline_list' %}" {% if name == 'deadline_list' or name == 'deadline_create' or name == 'deadline_edit' or name == 'deadline_delete' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><span>{% translate "My deadlines" %}</span></a></li>
         <li><a href="{% url 'notifications' %}" {% if name == 'notifications' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg><span>{% translate "Notifications" %}</span>{% if unread_notifications %}<span class="nav-count">{{ unread_notifications }}</span>{% endif %}</a></li>

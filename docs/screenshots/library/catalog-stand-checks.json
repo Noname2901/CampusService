@@ -1,0 +1,122 @@
+[
+ {
+  "name": "Каталог толтырылған: 12 карточка, бірнеше бет",
+  "pass": true,
+  "detail": "1 / 10"
+ },
+ {
+  "name": "1440: көлденең айналу жоқ",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "Тақырып «Жасанды интеллект»: барлық карточка осы тақырыпта",
+  "pass": true,
+  "detail": "12 · http://localhost:8000/library/?topic=ai"
+ },
+ {
+  "name": "Тіл «Русский» тақырыпты сақтайды",
+  "pass": true,
+  "detail": "3 · http://localhost:8000/library/?topic=ai&lang=ru"
+ },
+ {
+  "name": "Іздеу «learning» тақырып пен тілді сақтайды",
+  "pass": true,
+  "detail": "9: An Introduction to Statistical Learning | Deep Learning | Dive into Deep Learning | Interpretable Machine Learning | Machine Learning Crash Course | Mathematics for Machine Learning | Neural Networks and Deep Learning | Practical Deep Learning for Coders | The Elements of Statistical Learning"
+ },
+ {
+  "name": "Табылды жолағы сүзгілерді атайды",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "2-бет: topic=programming сақталды, жазбалар қайталанбайды",
+  "pass": true,
+  "detail": "http://localhost:8000/library/?topic=programming&page=2"
+ },
+ {
+  "name": "«Оқуға ашу» жаңа қойындыда https дереккөзді ашады",
+  "pass": true,
+  "detail": "https://opendatastructures.org/"
+ },
+ {
+  "name": "Сақтағаннан кейін сол бетке (сүзгі + 2-бет) оралады",
+  "pass": true,
+  "detail": "http://localhost:8000/library/?topic=programming&page=2#item-23"
+ },
+ {
+  "name": "Батырма «Сақталды», есептегіш 1",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "Ескі қойындыдан қайта сақтау: «тізімде бар», екінші жол жоқ",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "S1 «Сақталғандар»: бір жазба",
+  "pass": true,
+  "detail": "Open Data Structures"
+ },
+ {
+  "name": "S2: тізім бос (S1 жазбасы көрінбейді)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "S2: тек өз жазбасы",
+  "pass": true,
+  "detail": "MySQL негіздері: Деректер қорымен жұмыс (Практикалық курс)"
+ },
+ {
+  "name": "S1: S2 жазбасы көрінбейді",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "S1 телефонда: сол тізім (аккаунтқа байланған)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "390 «Сақталғандар»: көлденең айналу жоқ",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "390 каталог: көлденең айналу жоқ (чиптер өз жолында айналады)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "Жариялаудан алынған жазба «Сақталғандар»-дан жоғалды",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "…және каталогтан жоғалды",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "Қайта жарияланса, тізімге оралады",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "Тіл ru: сүзгі, «Сохранить», «Сохранённые»",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "Тіл en: сүзгі, «Save», «Saved items»",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "Тіл kk: сүзгі, «Сақтау», «Сақталғандар»",
+  "pass": true,
+  "detail": ""
+ }
+]

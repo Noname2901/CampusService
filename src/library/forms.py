@@ -4,7 +4,7 @@ from django.utils.translation import gettext_lazy as _
 from accounts.forms import REQUIRED
 
 from . import services
-from .models import AUTHOR_MAX, LOCATION_MAX, SUMMARY_MAX, TITLE_MAX, URL_MAX, ItemKind
+from .models import AUTHOR_MAX, LOCATION_MAX, MATERIAL_LANGUAGES, SUMMARY_MAX, TITLE_MAX, URL_MAX, ItemKind, Topic
 
 TOO_LONG = _("The text is too long.")
 
@@ -13,6 +13,12 @@ class ItemForm(forms.Form):
     """Жазба: түрі, атауы, авторы; сипаттама, орналасуы және оқуға сілтеме — міндетті емес."""
 
     kind = forms.ChoiceField(label=_("Type"), choices=ItemKind.choices, error_messages={"required": REQUIRED})
+    topic = forms.ChoiceField(label=_("Topic"), required=False, choices=[("", "—")] + Topic.choices,
+                              error_messages={"invalid_choice": _("Select a valid topic.")})
+    language = forms.ChoiceField(label=_("Language of the material"), required=False,
+                                 choices=[("", "—")] + MATERIAL_LANGUAGES,
+                                 help_text=_("The language the book or course is written in, not the site language."),
+                                 error_messages={"invalid_choice": _("Select a valid language.")})
     title = forms.CharField(label=_("Title"), max_length=TITLE_MAX,
                             error_messages={"required": REQUIRED, "max_length": TOO_LONG},
                             widget=forms.TextInput(attrs={"autocomplete": "off"}))

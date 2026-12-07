@@ -40,6 +40,8 @@
             <a class="news-admin-title" href="{% url 'library_edit' item.pk %}">{{ item.title }}</a>
             <p class="news-meta">
               <span>{{ item.author }}</span>
+              {% if item.topic %}<span class="muted">{{ item.get_topic_display }}{% if item.language %} · {{ item.get_language_display }}{% endif %}</span>{% endif %}
+              {% if item.source == "import" %}<span class="muted">{% translate "Imported from CSV" %}</span>{% endif %}
               {% if item.location %}<span class="muted">{{ item.location }}</span>{% endif %}
               <span class="muted">{% if item.read_url %}{% translate "Has a reading link" %}{% else %}{% translate "No reading link" %}{% endif %}</span>
               <span class="muted">{% blocktranslate with date=item.updated_at|date:"d.m.Y H:i" %}Updated {{ date }}{% endblocktranslate %}</span>
