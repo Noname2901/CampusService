@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 430" width="1180" height="430" font-family="Segoe UI,Arial,sans-serif" role="img" aria-label="CI/CD: тармақтан production-ға дейін"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs><rect width="1180" height="430" fill="#ffffff"/><text x="24" y="34" font-size="19" font-weight="700" fill="#0f172a">CI/CD: тармақтан production-ға дейін</text><rect x="30" y="70" width="200" height="90" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+<text x="130.0" y="110.33333333333333" text-anchor="middle" font-size="13" font-weight="700">Жаңа тармақ</text>
+<text x="130.0" y="128.33333333333331" text-anchor="middle" font-size="11.5" font-weight="400">claude/… / feature</text>
+<rect x="250" y="70" width="200" height="90" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+<text x="350.0" y="110.33333333333333" text-anchor="middle" font-size="13" font-weight="700">Pull Request</text>
+<text x="350.0" y="128.33333333333331" text-anchor="middle" font-size="11.5" font-weight="400">сипаттама · Issue сілтемесі</text>
+<rect x="470" y="70" width="200" height="90" rx="10" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.6"/>
+<text x="570.0" y="101.33333333333333" text-anchor="middle" font-size="13" font-weight="700">GitHub Actions CI</text>
+<text x="570.0" y="119.33333333333333" text-anchor="middle" font-size="11.5" font-weight="400">2 job: PostgreSQL тесттері</text>
+<text x="570.0" y="137.33333333333331" text-anchor="middle" font-size="11.5" font-weight="400">+ Docker Compose</text>
+<rect x="690" y="70" width="200" height="90" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+<text x="790.0" y="110.33333333333333" text-anchor="middle" font-size="13" font-weight="700">Merge → main</text>
+<text x="790.0" y="128.33333333333331" text-anchor="middle" font-size="11.5" font-weight="400">тек иесі біріктіреді</text>
+<rect x="910" y="70" width="200" height="90" rx="10" fill="#e8f1ff" stroke="#1f4fd8" stroke-width="1.6"/>
+<text x="1010.0" y="110.33333333333333" text-anchor="middle" font-size="13" font-weight="700">Render</text>
+<text x="1010.0" y="128.33333333333331" text-anchor="middle" font-size="11.5" font-weight="400">autoDeployTrigger: checksPass</text>
+<line x1="230" y1="115" x2="248" y2="115" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="450" y1="115" x2="468" y2="115" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="670" y1="115" x2="688" y2="115" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="890" y1="115" x2="908" y2="115" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="470" y="200" width="420" height="190" rx="10" fill="#f6f7f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="680.0" y="237.91666666666666" text-anchor="middle" font-size="12.5" font-weight="700">CI қадамдары (ci.yml)</text>
+<text x="680.0" y="255.41666666666666" text-anchor="middle" font-size="11.0" font-weight="400">1. .po аудармалары сәйкес</text>
+<text x="680.0" y="272.91666666666663" text-anchor="middle" font-size="11.0" font-weight="400">2. manage.py check</text>
+<text x="680.0" y="290.41666666666663" text-anchor="middle" font-size="11.0" font-weight="400">3. makemigrations --check</text>
+<text x="680.0" y="307.91666666666663" text-anchor="middle" font-size="11.0" font-weight="400">4. collectstatic</text>
+<text x="680.0" y="325.41666666666663" text-anchor="middle" font-size="11.0" font-weight="400">5. 610 тест (PostgreSQL 16)</text>
+<text x="680.0" y="342.91666666666663" text-anchor="middle" font-size="11.0" font-weight="400">6. dora_metrics.py --check</text>
+<text x="680.0" y="360.41666666666663" text-anchor="middle" font-size="11.0" font-weight="400">7. compose: persistence + restore_drill</text>
+<rect x="910" y="200" width="240" height="190" rx="10" fill="#e8f1ff" stroke="#1f4fd8" stroke-width="1.6"/>
+<text x="1030.0" y="255.41666666666666" text-anchor="middle" font-size="12.5" font-weight="700">Render deploy</text>
+<text x="1030.0" y="272.91666666666663" text-anchor="middle" font-size="11.0" font-weight="400">Docker образы</text>
+<text x="1030.0" y="290.41666666666663" text-anchor="middle" font-size="11.0" font-weight="400">preDeploy: docker/predeploy.sh</text>
+<text x="1030.0" y="307.91666666666663" text-anchor="middle" font-size="11.0" font-weight="400">(migrate)</text>
+<text x="1030.0" y="325.41666666666663" text-anchor="middle" font-size="11.0" font-weight="400">healthCheckPath: /health/</text>
+<text x="1030.0" y="342.91666666666663" text-anchor="middle" font-size="11.0" font-weight="400">→ Live</text>
+<line x1="1010" y1="160" x2="1010" y2="198" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="570" y1="160" x2="570" y2="198" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="30" y="200" width="400" height="120" rx="10" fill="#f6f7f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="230.0" y="237.91666666666666" text-anchor="middle" font-size="12.5" font-weight="700">DORA (02–03.12.2026)</text>
+<text x="230.0" y="255.41666666666666" text-anchor="middle" font-size="11.0" font-weight="400">5,5 deploy / күн (11 SHA)</text>
+<text x="230.0" y="272.91666666666663" text-anchor="middle" font-size="11.0" font-weight="400">lead time медианасы 3,5 мин</text>
+<text x="230.0" y="290.41666666666663" text-anchor="middle" font-size="11.0" font-weight="400">CFR, MTTR — N/D</text></svg>
