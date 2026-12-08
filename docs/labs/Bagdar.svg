@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 520" width="1180" height="520" font-family="Segoe UI,Arial,sans-serif" role="img" aria-label="«Бағдар» ИИ-көмекшісі (тек оқу)"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs><rect width="1180" height="520" fill="#ffffff"/><text x="24" y="34" font-size="19" font-weight="700" fill="#0f172a">«Бағдар» ИИ-көмекшісі (тек оқу)</text><rect x="30" y="80" width="250" height="70" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+<text x="155.0" y="110.33333333333333" text-anchor="middle" font-size="13" font-weight="700">Пайдаланушы сұрағы</text>
+<text x="155.0" y="128.33333333333331" text-anchor="middle" font-size="11.5" font-weight="400">POST /bagdar/ask/ (fetch + CSRF)</text>
+<rect x="330" y="80" width="250" height="70" rx="10" fill="#e8f1ff" stroke="#1f4fd8" stroke-width="1.6"/>
+<text x="455.0" y="110.33333333333333" text-anchor="middle" font-size="13" font-weight="700">views.ask</text>
+<text x="455.0" y="128.33333333333331" text-anchor="middle" font-size="11.5" font-weight="400">бос / тым ұзын → 400</text>
+<rect x="630" y="80" width="250" height="70" rx="10" fill="#fdecec" stroke="#b91c1c" stroke-width="1.6"/>
+<text x="755.0" y="110.33333333333333" text-anchor="middle" font-size="13" font-weight="700">check_rate</text>
+<text x="755.0" y="128.33333333333331" text-anchor="middle" font-size="11.5" font-weight="400">5 / мин · 50 / күн → 429</text>
+<line x1="280" y1="115" x2="328" y2="115" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="580" y1="115" x2="628" y2="115" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="630" y="200" width="250" height="80" rx="10" fill="#e9f7ef" stroke="#15803d" stroke-width="1.6"/>
+<text x="755.0" y="226.33333333333334" text-anchor="middle" font-size="13" font-weight="700">ticket_answer</text>
+<text x="755.0" y="244.33333333333334" text-anchor="middle" font-size="11.5" font-weight="400">өтінім туралы ма? ереже бойынша</text>
+<text x="755.0" y="262.33333333333337" text-anchor="middle" font-size="11.5" font-weight="400">visible_tickets — тек өз өтінімі</text>
+<line x1="755" y1="150" x2="755" y2="198" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="330" y="330" width="250" height="80" rx="10" fill="#fff4e5" stroke="#c2410c" stroke-width="1.6"/>
+<text x="455.0" y="356.3333333333333" text-anchor="middle" font-size="13" font-weight="700">_ask_model → llm.complete</text>
+<text x="455.0" y="374.3333333333333" text-anchor="middle" font-size="11.5" font-weight="400">SYSTEM_PROMPT (knowledge.py)</text>
+<text x="455.0" y="392.3333333333333" text-anchor="middle" font-size="11.5" font-weight="400">+ қысқа диалог</text>
+<rect x="930" y="330" width="220" height="80" rx="10" fill="#f6f7f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="1040.0" y="356.3333333333333" text-anchor="middle" font-size="13" font-weight="700">builtin_answer</text>
+<text x="1040.0" y="374.3333333333333" text-anchor="middle" font-size="11.5" font-weight="400">модель қолжетімсіз болса</text>
+<text x="1040.0" y="392.3333333333333" text-anchor="middle" font-size="11.5" font-weight="400">кірістірілген кеңес</text>
+<path d="M 630 260 C 560 260, 470 280, 455 328" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="520" y="300" text-anchor="middle" font-size="11.5" fill="#334155" font-weight="400">жоқ (None)</text>
+<path d="M 580 370 C 700 370, 820 370, 928 370" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="760" y="360" text-anchor="middle" font-size="11.5" fill="#334155" font-weight="400">ModelUnavailable</text>
+<rect x="630" y="430" width="250" height="60" rx="10" fill="#e9f7ef" stroke="#15803d" stroke-width="1.6"/>
+<text x="755.0" y="455.3333333333333" text-anchor="middle" font-size="13" font-weight="700">BagdarCall журналы</text>
+<text x="755.0" y="473.3333333333333" text-anchor="middle" font-size="11.5" font-weight="400">source · model_failed (2 күн)</text>
+<line x1="880" y1="240" x2="1000" y2="240" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="940" y="234.0" text-anchor="middle" font-size="11.5" fill="#334155" font-weight="400">иә → жауап</text>
+<rect x="1000" y="205" width="150" height="70" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+<text x="1075.0" y="235.33333333333334" text-anchor="middle" font-size="13" font-weight="700">JSON жауап</text>
+<text x="1075.0" y="253.33333333333334" text-anchor="middle" font-size="11.5" font-weight="400">reply</text>
+<line x1="455" y1="410" x2="628" y2="458" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="30" y="200" width="250" height="110" rx="10" fill="#fdecec" stroke="#b91c1c" stroke-width="1.6"/>
+<text x="155.0" y="232.91666666666666" text-anchor="middle" font-size="12.5" font-weight="700">Модельге ЖІБЕРІЛМЕЙДІ:</text>
+<text x="155.0" y="250.41666666666666" text-anchor="middle" font-size="11.0" font-weight="400">өтінім деректері (нөмір, мәтін,</text>
+<text x="155.0" y="267.91666666666663" text-anchor="middle" font-size="11.0" font-weight="400">мәртебе) және өтінім туралы</text>
+<text x="155.0" y="285.41666666666663" text-anchor="middle" font-size="11.0" font-weight="400">сұрақ-жауаптар (ADR-0005)</text></svg>
