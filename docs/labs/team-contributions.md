@@ -2,7 +2,7 @@
 
 Күйі: 08.12.2026, `main` `1aeb55d`. Бұл бет «Мына ЛЗ-да сен не істедің?» деген сұраққа дәлелмен жауап беру үшін жасалды.
 
-**Ереже:** ұяшыққа нақты жұмыс жазылады, мүмкіндігінше дәлелмен: PR, коммит, файл немесе тест нәтижесі. Әр қатысушы өз ұяшығын өз GitHub аккаунтынан толтырады. Сонда GitHub-та кім өзгерткені автоматты көрінеді (төменде, 3-бөлім).
+**Ереже:** ұяшыққа тек дәлелі бар жұмыс жазылады: PR, коммит, файл немесе тест нәтижесі. Дәлелі жоқ жұмыс жазылмайды. Әр қатысушы өз ұяшығын өз GitHub аккаунтынан толтырады. Сонда GitHub-та кім өзгерткені автоматты көрінеді (төменде, 3-бөлім).
 
 ## 1. Рөлдер
 
@@ -20,23 +20,23 @@
 
 | ЛЗ | Артефакт | Нурсейиттің үлесі | Нұрлыбектің үлесі | Дәлел |
 | --- | --- | --- | --- | --- |
-| 1 | [Нарық талдауы](lz01-market-analysis.md) | Word есебі; репозиторийге көшірмесі ИИ-көмекшімен жасалды | Бірге жасады¹ | [PR #77](https://github.com/Noname2901/CampusService/pull/77) |
-| 2 | [ADR-0001](../adr/0001-model-postavki.md), Issue, Projects | Жұмыс кеңістігі, ADR, Issue үлгілері | Бірге жасады¹ | [PR #16](https://github.com/Noname2901/CampusService/pull/16)–[#20](https://github.com/Noname2901/CampusService/pull/20) |
-| 3 | [Бизнес-кейс](lz03-business-case.md), [қаржы моделі](../finmodel.ods) | Қаржы моделі, Word есебі | Бірге жасады¹ | [PR #21](https://github.com/Noname2901/CampusService/pull/21), [PR #77](https://github.com/Noname2901/CampusService/pull/77) |
-| 4 | [backlog.md](../requirements/backlog.md), [nfr.md](../requirements/nfr.md), CS-01…CS-18 | Талаптар, User Story, NFR | Бірге жасады¹ | [PR #22](https://github.com/Noname2901/CampusService/pull/22), [PR #31](https://github.com/Noname2901/CampusService/pull/31) |
-| 5 | [wbs.md](../plan/wbs.md), [team-raci.md](../plan/team-raci.md) | WBS, релиз жоспары, тәуелділіктер, RACI | Бірге жасады¹ | [PR #32](https://github.com/Noname2901/CampusService/pull/32) |
-| 6 | [Monte Carlo ноутбугы](../../notebooks/CampusService_LZ6.ipynb) | Симуляция және болжам | Бірге жасады¹ | [PR #33](https://github.com/Noname2901/CampusService/pull/33) |
-| 7 | [raid_log.md](../security/raid_log.md), [threat_model_stride.md](../security/threat_model_stride.md) | RAID, STRIDE, сканерлеу нәтижелері | Бірге жасады¹ | [`6b607d7`](https://github.com/Noname2901/CampusService/commit/6b607d7) |
-| 8 | [sow.md](../contracts/sow.md), [sla_slo.md](../sla/sla_slo.md) | SoW, SLA/SLO, бюджет | Бірге жасады¹ | [`30ea4a9`](https://github.com/Noname2901/CampusService/commit/30ea4a9) |
-| 9 | [sprint_plan.md](../sprints/sprint_plan.md) | Спринт симуляциясы, Projects экспорты | Бірге жасады¹ | [`9042cfe`](https://github.com/Noname2901/CampusService/commit/9042cfe), [`16b16f6`](https://github.com/Noname2901/CampusService/commit/16b16f6) |
-| 10 | [ci.yml](../../.github/workflows/ci.yml), [DORA дашборды](../dora/dashboard.md) | CI/CD, Render deploy, DORA (ИИ-көмекшімен) | Бірге жасады¹ | [PR #49](https://github.com/Noname2901/CampusService/pull/49) |
-| 11 | [Тест жоспары](../testing/test-plan.md), [UAT сценарийлері](../testing/uat-scenarios.md) | Тест жоспары, UAT, runbook (ИИ-көмекшімен) | Бірге жасады¹ | [PR #50](https://github.com/Noname2901/CampusService/pull/50), [PR #70](https://github.com/Noname2901/CampusService/pull/70) |
-| 12 | [ЛЗ12 есебі](../ai/bagdar-lz12-report.md), [eval нәтижелері](../../evals/results.md) | Eval, құн, ADR-0002 (ИИ-көмекшімен) | Бірге жасады¹ | [PR #51](https://github.com/Noname2901/CampusService/pull/51) |
-| 13 | [pm/README.md](../../pm/README.md), [ЛЗ13 есебі](../pm/lz13-report.md) | Статус-есепті автоматтандыру (ИИ-көмекшімен) | Бірге жасады¹ | [PR #52](https://github.com/Noname2901/CampusService/pull/52) |
-| 14 | [wsjf.md](../pm/wsjf.md), [статус-есеп](../pm/lz14-status-report.md) | WSJF, дашборд, статус-есеп (ИИ-көмекшімен) | Бірге жасады¹ | [PR #53](https://github.com/Noname2901/CampusService/pull/53) |
-| 15 | [ЛЗ15 есебі](../portfolio/lz15-report.md) | Қорғау материалдары, жоспар → факт (ИИ-көмекшімен) | Бірге жасады¹ | [PR #54](https://github.com/Noname2901/CampusService/pull/54), [PR #77](https://github.com/Noname2901/CampusService/pull/77) |
+| 1 | [Нарық талдауы](lz01-market-analysis.md) | Word есебі; репозиторийге көшірмесі ИИ-көмекшімен жасалды | — | [PR #77](https://github.com/Noname2901/CampusService/pull/77) |
+| 2 | [ADR-0001](../adr/0001-model-postavki.md), Issue, Projects | Жұмыс кеңістігі, ADR, Issue үлгілері | — | [PR #16](https://github.com/Noname2901/CampusService/pull/16)–[#20](https://github.com/Noname2901/CampusService/pull/20) |
+| 3 | [Бизнес-кейс](lz03-business-case.md), [қаржы моделі](../finmodel.ods) | Қаржы моделі, Word есебі | — | [PR #21](https://github.com/Noname2901/CampusService/pull/21), [PR #77](https://github.com/Noname2901/CampusService/pull/77) |
+| 4 | [backlog.md](../requirements/backlog.md), [nfr.md](../requirements/nfr.md), CS-01…CS-18 | Талаптар, User Story, NFR | — | [PR #22](https://github.com/Noname2901/CampusService/pull/22), [PR #31](https://github.com/Noname2901/CampusService/pull/31) |
+| 5 | [wbs.md](../plan/wbs.md), [team-raci.md](../plan/team-raci.md) | WBS, релиз жоспары, тәуелділіктер, RACI | — | [PR #32](https://github.com/Noname2901/CampusService/pull/32) |
+| 6 | [Monte Carlo ноутбугы](../../notebooks/CampusService_LZ6.ipynb) | Симуляция және болжам | — | [PR #33](https://github.com/Noname2901/CampusService/pull/33) |
+| 7 | [raid_log.md](../security/raid_log.md), [threat_model_stride.md](../security/threat_model_stride.md) | RAID, STRIDE, сканерлеу нәтижелері | — | [`6b607d7`](https://github.com/Noname2901/CampusService/commit/6b607d7) |
+| 8 | [sow.md](../contracts/sow.md), [sla_slo.md](../sla/sla_slo.md) | SoW, SLA/SLO, бюджет | — | [`30ea4a9`](https://github.com/Noname2901/CampusService/commit/30ea4a9) |
+| 9 | [sprint_plan.md](../sprints/sprint_plan.md) | Спринт симуляциясы, Projects экспорты | — | [`9042cfe`](https://github.com/Noname2901/CampusService/commit/9042cfe), [`16b16f6`](https://github.com/Noname2901/CampusService/commit/16b16f6) |
+| 10 | [ci.yml](../../.github/workflows/ci.yml), [DORA дашборды](../dora/dashboard.md) | CI/CD, Render deploy, DORA (ИИ-көмекшімен) | — | [PR #49](https://github.com/Noname2901/CampusService/pull/49) |
+| 11 | [Тест жоспары](../testing/test-plan.md), [UAT сценарийлері](../testing/uat-scenarios.md) | Тест жоспары, UAT, runbook (ИИ-көмекшімен) | — | [PR #50](https://github.com/Noname2901/CampusService/pull/50), [PR #70](https://github.com/Noname2901/CampusService/pull/70) |
+| 12 | [ЛЗ12 есебі](../ai/bagdar-lz12-report.md), [eval нәтижелері](../../evals/results.md) | Eval, құн, ADR-0002 (ИИ-көмекшімен) | — | [PR #51](https://github.com/Noname2901/CampusService/pull/51) |
+| 13 | [pm/README.md](../../pm/README.md), [ЛЗ13 есебі](../pm/lz13-report.md) | Статус-есепті автоматтандыру (ИИ-көмекшімен) | — | [PR #52](https://github.com/Noname2901/CampusService/pull/52) |
+| 14 | [wsjf.md](../pm/wsjf.md), [статус-есеп](../pm/lz14-status-report.md) | WSJF, дашборд, статус-есеп (ИИ-көмекшімен) | — | [PR #53](https://github.com/Noname2901/CampusService/pull/53) |
+| 15 | [ЛЗ15 есебі](../portfolio/lz15-report.md) | Қорғау материалдары, жоспар → факт (ИИ-көмекшімен) | — | [PR #54](https://github.com/Noname2901/CampusService/pull/54), [PR #77](https://github.com/Noname2901/CampusService/pull/77) |
 
-¹ Команда бір ноутбуктан ауысып жұмыс істеді, сондықтан 08.12.2026 дейінгі коммиттердің авторы — Нурсейиттің аккаунты. Git авторлығы Нұрлыбектің қатысуын көрсетпейді: бұл — команданың өз мәлімдемесі. Нұрлыбек өз ұяшығын нақты жұмыспен өз GitHub аккаунтынан толтырады, ал жаңа тексерулерін бөлек PR-мен қосады. ЛЗ5 мен WBS бойынша Нұрлыбекке бекітілген жұмыстар: [reports-verification.md](reports-verification.md), «Нұрлыбек өзі орындап, қорғауда түсіндіруі керек» бөлімі.
+«—» — 08.12.2026 күйі бойынша репозиторийде дәлел жоқ. ЛЗ5 мен WBS бойынша Нұрлыбекке бекітілген жұмыстар: [reports-verification.md](reports-verification.md), «Нұрлыбек өзі орындап, қорғауда түсіндіруі керек» бөлімі.
 
 ## 3. Өз үлесін қалай қосу керек
 
