@@ -1,0 +1,34 @@
+{% load i18n static %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ room.code }} · {% translate "Equipment QR labels" %} · CampusService</title>
+  <link rel="stylesheet" href="{% static 'css/print.css' %}">
+</head>
+<body>
+  <div class="toolbar">
+    <a class="tool-link" href="{% url 'room_passport' room.code %}">← {% translate "Classroom passport" %}</a>
+    <button class="tool-btn" type="button" onclick="window.print()">{% translate "Print" %}</button>
+  </div>
+
+  <main class="labels" aria-label="{% translate 'Equipment QR labels' %}">
+    {% language 'kk' %}
+    {% for item in labels %}
+      <section class="label">
+        <div class="label-qr" data-url="{{ item.url }}">{{ item.qr }}</div>
+        <div class="label-text">
+          <span class="label-brand">CampusService</span>
+          <span class="label-room">{{ room.code }}</span>
+          <span class="label-name">{{ item.name }}</span>
+          {% if item.workstation %}<span>{% blocktranslate with number=item.workstation %}Workstation No. {{ number }}{% endblocktranslate %}</span>{% endif %}
+          <span>{% translate "Scan to report a problem" %}</span>
+        </div>
+      </section>
+    {% empty %}
+      <p>{% translate "No equipment is registered." %}</p>
+    {% endfor %}
+    {% endlanguage %}
+  </main>
+</body>
+</html>

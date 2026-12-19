@@ -25,7 +25,8 @@
       <a class="btn btn-primary" href="{% url 'ticket_create' %}?room={{ room.pk }}">{% translate "Report a problem in this classroom" %}</a>
     {% endif %}
     <a class="btn btn-ghost" href="{% url 'room_passport' room.code %}">{% translate "Classroom passport" %}</a>
-    {% if is_campus_admin %}<a class="btn btn-ghost" href="{% url 'room_passport_print' room.code %}">{% translate "Print the QR sign" %}</a>{% endif %}
+    {% if is_campus_admin %}<a class="btn btn-ghost" href="{% url 'room_passport_print' room.code %}">{% translate "Print the QR sign" %}</a>
+    <a class="btn btn-ghost" href="{% url 'equipment_labels' room.code %}">{% translate "Print equipment QR labels" %}</a>{% endif %}
   </div>
 </section>
 

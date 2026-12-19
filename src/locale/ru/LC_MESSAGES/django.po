@@ -587,6 +587,10 @@ msgstr "исключение рабочего календаря"
 msgid "work calendar exceptions"
 msgstr "исключения рабочего календаря"
 
+#| msgid "Request %(number)s"
+msgid "%(type)s No. %(number)s"
+msgstr "%(type)s №%(number)s"
+
 msgid "Scan to report a problem in this classroom"
 msgstr "Отсканируйте, чтобы сообщить о проблеме в этой аудитории"
 
@@ -1577,12 +1581,38 @@ msgstr "Университет «Нұр»"
 msgid "Skip to content"
 msgstr "Перейти к содержанию"
 
+msgid "Equipment QR labels"
+msgstr "QR-наклейки оборудования"
+
+msgid "Classroom passport"
+msgstr "Паспорт аудитории"
+
+msgid "Print"
+msgstr "Печать"
+
+#| msgid "Floor %(number)s"
+msgid "Workstation No. %(number)s"
+msgstr "Рабочее место №%(number)s"
+
+#| msgid "Report a problem"
+msgid "Scan to report a problem"
+msgstr "Отсканируйте, чтобы сообщить о неисправности"
+
+msgid "No equipment is registered."
+msgstr "Оборудование не зарегистрировано."
+
+msgid "Equipment not found"
+msgstr "Оборудование не найдено"
+
+msgid "This equipment is no longer registered or is inactive. Report the problem by choosing the classroom."
+msgstr "Это оборудование снято с учёта или неактивно. Сообщите о проблеме, выбрав аудиторию."
+
 #, python-format
 msgid "Classroom %(code)s"
 msgstr "Аудитория %(code)s"
 
-msgid "Classroom passport"
-msgstr "Паспорт аудитории"
+msgid "Show QR code"
+msgstr "Показать QR-код"
 
 #, python-format
 msgid "Floor %(number)s"
@@ -1590,6 +1620,10 @@ msgstr "Этаж %(number)s"
 
 msgid "Requests for this classroom"
 msgstr "Заявки по этой аудитории"
+
+#| msgid "QR code to the classroom passport"
+msgid "Open the classroom passport"
+msgstr "Открыть паспорт аудитории"
 
 msgid "Building"
 msgstr "Корпус"
@@ -1612,8 +1646,8 @@ msgstr "В этой аудитории нет компьютеров."
 msgid "Workstations (computer and monitor)"
 msgstr "Рабочие места (компьютер и монитор)"
 
-msgid "No equipment is registered."
-msgstr "Оборудование не зарегистрировано."
+msgid "QR codes of the equipment"
+msgstr "QR-коды оборудования"
 
 msgid "This public page shows only information about the classroom and the total number of open requests."
 msgstr "На этой общедоступной странице показаны только сведения об аудитории и общее число открытых заявок."
@@ -1621,14 +1655,35 @@ msgstr "На этой общедоступной странице показан
 msgid "Print the QR sign"
 msgstr "Распечатать табличку с QR"
 
+msgid "Print equipment QR labels"
+msgstr "Печать QR-наклеек оборудования"
+
 msgid "Inventory numbers"
 msgstr "Инвентарные номера"
 
+#| msgid "code"
+msgid "QR code"
+msgstr "QR-код"
+
+msgid "Download PNG"
+msgstr "Скачать PNG"
+
+msgid "Link copied"
+msgstr "Ссылка скопирована"
+
+#| msgid "Source link"
+msgid "Copy link"
+msgstr "Скопировать ссылку"
+
+#| msgid "Closed"
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Link"
+msgstr "Ссылка"
+
 msgid "QR sign"
 msgstr "Табличка с QR"
-
-msgid "Print"
-msgstr "Печать"
 
 msgid "QR code to the classroom passport"
 msgstr "QR-код на паспорт аудитории"
@@ -2430,6 +2485,13 @@ msgstr "Записей пока нет. Создайте первое объяв
 msgid "Choose the place, the problem type and describe what happened. You will get a request number right away."
 msgstr "Выберите место и тип неисправности и опишите, что случилось. Номер заявки вы получите сразу."
 
+#| msgid "equipment"
+msgid "Selected equipment"
+msgstr "Выбранное оборудование"
+
+msgid "Workstation"
+msgstr "Рабочее место"
+
 #, python-format
 msgid "Classroom selected: %(code)s. Choose the problem type and describe what happened."
 msgstr "Выбрана аудитория %(code)s. Выберите тип неисправности и опишите, что случилось."
@@ -2439,6 +2501,17 @@ msgstr "Где неисправность?"
 
 msgid "Update the lists"
 msgstr "Обновить списки"
+
+msgid "Photo of the problem"
+msgstr "Фото неисправности"
+
+#| msgid "Reason (optional)"
+msgid "optional"
+msgstr "необязательно"
+
+#, python-format
+msgid "JPEG or PNG, up to %(mb)s MB. One photo per request: a new one replaces the current one."
+msgstr "JPEG или PNG, до %(mb)s МБ. Одно фото на заявку: новое заменяет текущее."
 
 msgid "Send request"
 msgstr "Отправить заявку"
@@ -2450,8 +2523,9 @@ msgstr "Заявка %(number)s"
 msgid "Request details"
 msgstr "Сведения о заявке"
 
-msgid "Workstation"
-msgstr "Рабочее место"
+#| msgid "equipment"
+msgid "Equipment"
+msgstr "Оборудование"
 
 msgid "Assignee"
 msgstr "Ответственный"
@@ -2461,9 +2535,6 @@ msgstr "Создана"
 
 msgid "Solution"
 msgstr "Решение"
-
-msgid "Photo of the problem"
-msgstr "Фото неисправности"
 
 #, python-format
 msgid "Photo of the problem in request %(number)s"
@@ -2484,10 +2555,6 @@ msgstr "Выбрать фото"
 
 msgid "No file chosen"
 msgstr "Файл не выбран"
-
-#, python-format
-msgid "JPEG or PNG, up to %(mb)s MB. One photo per request: a new one replaces the current one."
-msgstr "JPEG или PNG, до %(mb)s МБ. Одно фото на заявку: новое заменяет текущее."
 
 msgid "Upload"
 msgstr "Загрузить"
@@ -2678,6 +2745,9 @@ msgstr "Опишите неисправность."
 msgid "The workstation does not belong to the chosen classroom."
 msgstr "Рабочее место не относится к выбранной аудитории."
 
+msgid "The equipment does not match the chosen classroom or workstation. Scan the QR code again."
+msgstr "Оборудование не соответствует выбранной аудитории или рабочему месту. Отсканируйте QR-код ещё раз."
+
 msgid "Request number"
 msgstr "Номер заявки"
 
@@ -2804,6 +2874,10 @@ msgstr "К закрытой заявке нельзя прикрепить фо�
 msgid "Choose an active classroom and category."
 msgstr "Выберите активную аудиторию и категорию."
 
+#| msgid "The workstation does not belong to the chosen classroom."
+msgid "The equipment does not match the chosen classroom or workstation."
+msgstr "Оборудование не соответствует выбранной аудитории или рабочему месту."
+
 msgid "A specialist can be assigned only to a new or assigned request."
 msgstr "Специалиста можно назначить только на новую или назначенную заявку."
 
@@ -2848,6 +2922,9 @@ msgstr "%(n)s ч"
 #, python-format
 msgid "%(n)s d"
 msgstr "%(n)s дн."
+
+msgid "This equipment is no longer available. Choose the place manually."
+msgstr "Это оборудование больше недоступно. Выберите место вручную."
 
 msgid "The photo is attached."
 msgstr "Фото прикреплено."

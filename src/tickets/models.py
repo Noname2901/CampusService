@@ -35,6 +35,15 @@ class Ticket(models.Model):
         related_name="tickets",
         verbose_name=_("workstation"),
     )
+    # QR арқылы берілген өтінімдегі нақты жабдық. Ескі және қолмен берілген өтінімдерде бос.
+    equipment = models.ForeignKey(
+        "campus.Equipment",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="tickets",
+        verbose_name=_("equipment"),
+    )
     category = models.ForeignKey(
         IssueCategory, on_delete=models.PROTECT, related_name="tickets", verbose_name=_("category")
     )

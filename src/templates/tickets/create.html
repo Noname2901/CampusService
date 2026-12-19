@@ -9,13 +9,21 @@
   <p class="lead">{% translate "Choose the place, the problem type and describe what happened. You will get a request number right away." %}</p>
 </section>
 
-<form class="card ticket-form" method="post" action="{% url 'ticket_create' %}" novalidate data-refresh-form>
+<form class="card ticket-form" method="post" action="{% url 'ticket_create' %}" enctype="multipart/form-data" novalidate data-refresh-form>
   {% csrf_token %}
   {% if form.non_field_errors %}
     <div class="form-error" role="alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
   {% endif %}
 
-  {% if preset_room %}
+  {{ form.equipment }}
+  {% if form.device %}
+    <div class="device-banner" role="status" data-testid="selected-device">
+      <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+      <p><span>{% translate "Selected equipment" %}</span>
+        <strong>{{ form.device.public_name }}</strong>
+        <span>{{ form.device.room.code }} · {{ form.device.room.building.name }} · {% blocktranslate with number=form.device.room.floor %}Floor {{ number }}{% endblocktranslate %}{% if form.device.workstation %} · {% translate "Workstation" %} {{ form.device.workstation.label }}{% endif %}</span></p>
+    </div>
+  {% elif preset_room %}
     <p class="message message-success preset-room" role="status">{% blocktranslate with code=preset_room.code %}Classroom selected: {{ code }}. Choose the problem type and describe what happened.{% endblocktranslate %}</p>
   {% endif %}
   <fieldset class="place">
@@ -49,6 +57,14 @@
 
   {% include "includes/field.html" with field=form.category %}
   {% include "includes/field.html" with field=form.description %}
+
+  {% if photos_on %}
+    <div class="field">
+      <label for="ticket-photo">{% translate "Photo of the problem" %} ({% translate "optional" %})</label>
+      <input type="file" name="photo" id="ticket-photo" accept="image/jpeg,image/png" aria-describedby="ticket-photo-help">
+      <p class="field-help" id="ticket-photo-help">{% blocktranslate with mb=photo_max_mb %}JPEG or PNG, up to {{ mb }} MB. One photo per request: a new one replaces the current one.{% endblocktranslate %}</p>
+    </div>
+  {% endif %}
 
   <button class="btn btn-primary btn-block" type="submit">{% translate "Send request" %}</button>
 </form>

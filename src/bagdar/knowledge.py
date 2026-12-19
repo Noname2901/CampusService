@@ -53,6 +53,9 @@ Verified facts about the site:
   workstation (optional) -> problem type -> description. Each request gets a number like NUR-2026-00001.
 - In a classroom you can scan the QR code on the door: it opens the public room passport /p/<room code>/
   and the "Report a problem" button opens the form with that classroom already chosen.
+  The passport also has "Show QR code" (download PNG, copy link) and a list of equipment with a QR code
+  per device. Scanning a device sticker opens the request form with that exact device already chosen;
+  a photo can be attached right there. Administrators print the stickers on A4.
 - Statuses: New -> Assigned (an administrator assigns an IT specialist) -> In progress (the specialist starts)
   -> Solved (the specialist describes the solution) -> Closed (the author confirms).
   From Solved the author can reopen the request with a reason; it goes back to In progress.

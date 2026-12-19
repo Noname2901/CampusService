@@ -4480,3 +4480,124 @@ a.chat-author {
     white-space: nowrap;
   }
 }
+
+/* ---------- QR кодтар ---------- */
+.passport-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.passport-hero .qr-open {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.passport-hero .qr-open:hover {
+  color: var(--night);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.qr-open .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.device-list {
+  border-top: 1px solid var(--border);
+  padding: 0 18px;
+}
+
+.device-list summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.device-list ul {
+  margin: 0;
+  padding: 0 0 8px;
+  list-style: none;
+}
+
+.device-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+}
+
+.device-name small {
+  display: block;
+  color: var(--muted);
+}
+
+.qr-dialog {
+  width: min(400px, calc(100% - 24px));
+  max-height: calc(100vh - 24px);
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  text-align: center;
+}
+
+.qr-dialog::backdrop {
+  background: rgba(6, 15, 43, 0.65);
+}
+
+.qr-dialog h2 {
+  margin: 0;
+}
+
+/* Қараңғы тақырыпта да QR ақ өрісте қалады: камера оны оңай оқиды. */
+.qr-dialog img {
+  display: block;
+  width: min(320px, 100%);
+  height: auto;
+  margin: 8px auto 14px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.qr-dialog-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.qr-link {
+  width: 100%;
+  margin-top: 10px;
+  font-size: 0.8125rem;
+}
+
+.device-banner {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.device-banner p {
+  display: grid;
+  margin: 0;
+}
+
+.device-banner .icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--primary);
+}

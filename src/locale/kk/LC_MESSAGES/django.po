@@ -581,6 +581,10 @@ msgstr "жұмыс күнтізбесінің ерекше күні"
 msgid "work calendar exceptions"
 msgstr "жұмыс күнтізбесінің ерекше күндері"
 
+#| msgid "Request %(number)s"
+msgid "%(type)s No. %(number)s"
+msgstr "%(type)s №%(number)s"
+
 msgid "Scan to report a problem in this classroom"
 msgstr "Осы аудиториядағы ақау туралы хабарлау үшін сканерлеңіз"
 
@@ -1569,12 +1573,38 @@ msgstr "«Нұр» университеті"
 msgid "Skip to content"
 msgstr "Негізгі мазмұнға өту"
 
+msgid "Equipment QR labels"
+msgstr "Жабдықтың QR жапсырмалары"
+
+msgid "Classroom passport"
+msgstr "Аудитория паспорты"
+
+msgid "Print"
+msgstr "Басып шығару"
+
+#| msgid "Floor %(number)s"
+msgid "Workstation No. %(number)s"
+msgstr "Жұмыс орны №%(number)s"
+
+#| msgid "Report a problem"
+msgid "Scan to report a problem"
+msgstr "Ақауды хабарлау үшін сканерлеңіз"
+
+msgid "No equipment is registered."
+msgstr "Тіркелген жабдық жоқ."
+
+msgid "Equipment not found"
+msgstr "Жабдық табылмады"
+
+msgid "This equipment is no longer registered or is inactive. Report the problem by choosing the classroom."
+msgstr "Бұл жабдық тізімнен шығарылған немесе белсенді емес. Аудиторияны таңдап, ақау туралы хабарлаңыз."
+
 #, python-format
 msgid "Classroom %(code)s"
 msgstr "%(code)s аудиториясы"
 
-msgid "Classroom passport"
-msgstr "Аудитория паспорты"
+msgid "Show QR code"
+msgstr "QR-кодты көрсету"
 
 #, python-format
 msgid "Floor %(number)s"
@@ -1582,6 +1612,10 @@ msgstr "%(number)s-қабат"
 
 msgid "Requests for this classroom"
 msgstr "Осы аудиторияның өтінімдері"
+
+#| msgid "QR code to the classroom passport"
+msgid "Open the classroom passport"
+msgstr "Аудитория паспортын ашу"
 
 msgid "Building"
 msgstr "Корпус"
@@ -1604,8 +1638,8 @@ msgstr "Бұл аудиторияда компьютер жоқ."
 msgid "Workstations (computer and monitor)"
 msgstr "Жұмыс орындары (компьютер және монитор)"
 
-msgid "No equipment is registered."
-msgstr "Тіркелген жабдық жоқ."
+msgid "QR codes of the equipment"
+msgstr "Жабдықтың QR кодтары"
 
 msgid "This public page shows only information about the classroom and the total number of open requests."
 msgstr "Бұл жалпыға ашық бетте тек аудитория туралы мәліметтер мен ашық өтінімдердің жалпы саны көрсетіледі."
@@ -1613,14 +1647,35 @@ msgstr "Бұл жалпыға ашық бетте тек аудитория ту
 msgid "Print the QR sign"
 msgstr "QR тақтайшаны басып шығару"
 
+msgid "Print equipment QR labels"
+msgstr "Жабдықтың QR жапсырмаларын басып шығару"
+
 msgid "Inventory numbers"
 msgstr "Инвентарлық нөмірлер"
 
+#| msgid "code"
+msgid "QR code"
+msgstr "QR код"
+
+msgid "Download PNG"
+msgstr "PNG жүктеп алу"
+
+msgid "Link copied"
+msgstr "Сілтеме көшірілді"
+
+#| msgid "Source link"
+msgid "Copy link"
+msgstr "Сілтемені көшіру"
+
+#| msgid "Closed"
+msgid "Close"
+msgstr "Жабу"
+
+msgid "Link"
+msgstr "Сілтеме"
+
 msgid "QR sign"
 msgstr "QR тақтайша"
-
-msgid "Print"
-msgstr "Басып шығару"
 
 msgid "QR code to the classroom passport"
 msgstr "Аудитория паспортына апаратын QR код"
@@ -2410,6 +2465,13 @@ msgstr "Әзірге жазба жоқ. Алғашқы хабарландыру�
 msgid "Choose the place, the problem type and describe what happened. You will get a request number right away."
 msgstr "Орынды, ақау түрін таңдап, не болғанын сипаттаңыз. Өтінім нөмірі бірден беріледі."
 
+#| msgid "equipment"
+msgid "Selected equipment"
+msgstr "Таңдалған жабдық"
+
+msgid "Workstation"
+msgstr "Жұмыс орны"
+
 #, python-format
 msgid "Classroom selected: %(code)s. Choose the problem type and describe what happened."
 msgstr "%(code)s аудиториясы таңдалды. Ақау түрін таңдап, не болғанын сипаттаңыз."
@@ -2419,6 +2481,17 @@ msgstr "Ақау қай жерде?"
 
 msgid "Update the lists"
 msgstr "Тізімдерді жаңарту"
+
+msgid "Photo of the problem"
+msgstr "Ақаудың фотосуреті"
+
+#| msgid "Reason (optional)"
+msgid "optional"
+msgstr "міндетті емес"
+
+#, python-format
+msgid "JPEG or PNG, up to %(mb)s MB. One photo per request: a new one replaces the current one."
+msgstr "JPEG не PNG, %(mb)s МБ-қа дейін. Бір өтінімге бір фотосурет: жаңасы бұрынғысын ауыстырады."
 
 msgid "Send request"
 msgstr "Өтінімді жіберу"
@@ -2430,8 +2503,9 @@ msgstr "%(number)s өтінімі"
 msgid "Request details"
 msgstr "Өтінім мәліметтері"
 
-msgid "Workstation"
-msgstr "Жұмыс орны"
+#| msgid "equipment"
+msgid "Equipment"
+msgstr "Жабдық"
 
 msgid "Assignee"
 msgstr "Жауапты"
@@ -2441,9 +2515,6 @@ msgstr "Тіркелген уақыты"
 
 msgid "Solution"
 msgstr "Шешім"
-
-msgid "Photo of the problem"
-msgstr "Ақаудың фотосуреті"
 
 #, python-format
 msgid "Photo of the problem in request %(number)s"
@@ -2464,10 +2535,6 @@ msgstr "Фотосуретті таңдау"
 
 msgid "No file chosen"
 msgstr "Файл таңдалмады"
-
-#, python-format
-msgid "JPEG or PNG, up to %(mb)s MB. One photo per request: a new one replaces the current one."
-msgstr "JPEG не PNG, %(mb)s МБ-қа дейін. Бір өтінімге бір фотосурет: жаңасы бұрынғысын ауыстырады."
 
 msgid "Upload"
 msgstr "Жүктеу"
@@ -2656,6 +2723,9 @@ msgstr "Ақауды сипаттаңыз."
 msgid "The workstation does not belong to the chosen classroom."
 msgstr "Бұл жұмыс орны таңдалған аудиторияға жатпайды."
 
+msgid "The equipment does not match the chosen classroom or workstation. Scan the QR code again."
+msgstr "Жабдық таңдалған аудиторияға не жұмыс орнына сәйкес келмейді. QR кодты қайта сканерлеңіз."
+
 msgid "Request number"
 msgstr "Өтінім нөмірі"
 
@@ -2782,6 +2852,10 @@ msgstr "Жабылған өтінімге фотосурет тіркеуге б
 msgid "Choose an active classroom and category."
 msgstr "Белсенді аудитория мен санатты таңдаңыз."
 
+#| msgid "The workstation does not belong to the chosen classroom."
+msgid "The equipment does not match the chosen classroom or workstation."
+msgstr "Жабдық таңдалған аудиторияға не жұмыс орнына сәйкес келмейді."
+
 msgid "A specialist can be assigned only to a new or assigned request."
 msgstr "Маманды тек жаңа немесе тағайындалған өтінімге беруге болады."
 
@@ -2826,6 +2900,9 @@ msgstr "%(n)s сағ"
 #, python-format
 msgid "%(n)s d"
 msgstr "%(n)s күн"
+
+msgid "This equipment is no longer available. Choose the place manually."
+msgstr "Бұл жабдық енді қолжетімсіз. Орынды қолмен таңдаңыз."
 
 msgid "The photo is attached."
 msgstr "Фотосурет тіркелді."

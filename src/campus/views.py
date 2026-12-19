@@ -1,9 +1,13 @@
+from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils.translation import gettext as _
 
 from accounts.models import Role
 from accounts.permissions import role_required
+from accounts.services import get_role
 
+from . import qr
 from .models import Building, Equipment, Room
 
 
@@ -89,7 +93,16 @@ def passport(request, code):
         raise Http404
     if room.code != code:
         return redirect("room_passport", code=room.code)
-    return render(request, "campus/passport.html", {"room": room, **pp.summary(room)})
+    return render(
+        request,
+        "campus/passport.html",
+        {
+            "room": room,
+            "room_url": pp.public_url(request, pp.passport_path(room)),
+            "devices": qr.room_devices(room),
+            **pp.summary(room),
+        },
+    )
 
 
 @role_required(Role.ADMIN)
@@ -114,3 +127,74 @@ def passport_print(request, code):
         "campus/passport_print.html",
         {"room": room, "url": url, "qr": pp.qr_svg(url), "captions": captions},
     )
+
+
+# ---------- QR суреттері және жабдық жапсырмалары ----------
+
+
+def _qr_image(url, kind, filename, download):
+    body = qr.png_bytes(url) if kind == "png" else qr.svg_bytes(url)
+    response = HttpResponse(body, content_type="image/png" if kind == "png" else "image/svg+xml")
+    disposition = "attachment" if download else "inline"
+    response["Content-Disposition"] = f'{disposition}; filename="{filename}.{kind}"'
+    return response
+
+
+def room_qr(request, code, kind):
+    """Аудитория паспортына апаратын QR (жалпыға ашық, паспорт сияқты)."""
+    from . import passport as pp
+
+    room = pp.find_room(code)
+    if room is None or kind not in ("png", "svg"):
+        raise Http404
+    url = pp.public_url(request, pp.passport_path(room))
+    return _qr_image(url, kind, f"CampusService-{room.code}", "download" in request.GET)
+
+
+def equipment_qr(request, pk, kind):
+    from . import passport as pp
+
+    item = qr.find_equipment(pk)
+    if item is None or kind not in ("png", "svg"):
+        raise Http404
+    url = pp.public_url(request, qr.equipment_path(item))
+    return _qr_image(url, kind, f"CampusService-{item.room.code}-{item.pk}", "download" in request.GET)
+
+
+def equipment_target(request, pk):
+    """Жапсырмадағы тұрақты мекенжай: автор — өтінім формасына, қызметкер — аудитория кезегіне.
+
+    Кірмеген пайдаланушыны өтінім беті кіру бетіне жібереді және next арқылы осында қайтарады.
+    """
+    item = qr.find_equipment(pk)
+    if item is None:
+        return render(request, "campus/equipment_unavailable.html", status=404)
+    if request.user.is_authenticated and get_role(request.user) in (Role.IT_SPECIALIST, Role.ADMIN):
+        return redirect(f"{reverse('queue')}?view=open&room={item.room_id}")
+    return redirect(f"{reverse('ticket_create')}?equipment={item.pk}")
+
+
+@role_required(Role.ADMIN)
+def equipment_labels(request, code):
+    """Аудитория жабдығының QR жапсырмалары (A4)."""
+    from django.utils import translation
+
+    from . import passport as pp
+
+    room = pp.find_room(code)
+    if room is None:
+        raise Http404
+    # Жапсырма ортақ: оны кез келген келуші оқиды, сондықтан негізгі тіл — қазақ тілі.
+    with translation.override("kk"):
+        labels = []
+        for item in qr.room_devices(room):
+            url = pp.public_url(request, qr.equipment_path(item))
+            labels.append(
+                {
+                    "name": item.public_name,
+                    "workstation": qr.workstation_number(item.workstation),
+                    "qr": pp.qr_svg(url),
+                    "url": url,
+                }
+            )
+    return render(request, "campus/equipment_labels.html", {"room": room, "labels": labels})

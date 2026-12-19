@@ -217,19 +217,26 @@ def _notify_author_status(entry):
 
 
 @transaction.atomic
-def create_ticket(author, room, category, description, workstation=None):
+def create_ticket(author, room, category, description, workstation=None, equipment=None):
     if get_role(author) not in REPORTER_ROLES:
         raise PermissionDenied
     if not room.is_active or not room.building.is_active or not category.is_active:
         raise TransitionError(_("Choose an active classroom and category."))
     if workstation is not None and (workstation.room_id != room.pk or not workstation.is_active):
         raise TransitionError(_("The workstation does not belong to the chosen classroom."))
+    if equipment is not None and (
+        not equipment.is_active
+        or equipment.room_id != room.pk
+        or equipment.workstation_id != (workstation.pk if workstation else None)
+    ):
+        raise TransitionError(_("The equipment does not match the chosen classroom or workstation."))
     description = _clean_text(description, DESCRIPTION_MAX, _("Describe the problem."))
 
     ticket = Ticket.objects.create(
         author=author,
         room=room,
         workstation=workstation,
+        equipment=equipment,
         category=category,
         description=description,
     )

@@ -193,3 +193,44 @@ document.querySelectorAll("[data-file-input]").forEach(function (input) {
     if (input.files && input.files.length) label.textContent = input.files[0].name;
   });
 });
+
+// QR терезесі: суреттер тек ашылғанда жүктеледі. JavaScript-сіз сілтеме PNG-ді ашады.
+(function () {
+  const dialog = document.querySelector("[data-qr-dialog]");
+  if (!dialog || typeof dialog.showModal !== "function") return;
+  const field = (name) => dialog.querySelector('[data-qr-field="' + name + '"]');
+  const copy = dialog.querySelector("[data-qr-copy]");
+  const copyText = copy.textContent;
+
+  document.querySelectorAll("[data-qr]").forEach((trigger) => {
+    trigger.addEventListener("click", (event) => {
+      event.preventDefault();
+      const data = trigger.dataset;
+      field("title").textContent = data.qrTitle;
+      field("subtitle").textContent = data.qrSubtitle;
+      field("image").src = data.qrImage;
+      field("png").href = data.qrPng;
+      field("open").href = data.qrOpen;
+      field("open").textContent = data.qrOpenLabel;
+      // QR ішіндегімен бірдей толық мекенжай.
+      field("link").value = new URL(data.qrLink, window.location.origin).href;
+      copy.textContent = copyText;
+      dialog.showModal();
+    });
+  });
+
+  copy.addEventListener("click", async () => {
+    const input = field("link");
+    try {
+      await navigator.clipboard.writeText(input.value);
+    } catch (error) {
+      input.select();
+      if (!document.execCommand("copy")) return;
+    }
+    copy.textContent = copy.dataset.done;
+  });
+  dialog.querySelector("[data-qr-close]").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+})();
