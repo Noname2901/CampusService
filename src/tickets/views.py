@@ -15,6 +15,7 @@ from django.views.decorators.http import require_http_methods, require_POST
 from accounts.models import Role
 from accounts.permissions import role_required
 from accounts.services import get_role
+from campus import qr
 from campus.models import Room
 
 from . import services
@@ -34,17 +35,35 @@ User = get_user_model()
 @role_required(Role.STUDENT, Role.TEACHER)
 @require_http_methods(["GET", "POST"])
 def create(request):
+    photos_on = photos.photos_enabled()
+    status = 200
     if request.method == "POST":
         form = TicketForm(request.POST)
+        photo_form = PhotoForm(request.POST, request.FILES)
         if request.POST.get("refresh"):
             # Корпус/қабат/аудитория өзгерді: тізімдерді жаңартып, мәтінді сақтаймыз.
             form = TicketForm(initial=request.POST.dict())
         elif form.is_valid():
             data = form.cleaned_data
+            upload = request.FILES.get("photo") if photos_on else None
             try:
+                if upload:
+                    # Жарамсыз фото өтінім жасалмай тұрып қабылданбайды.
+                    if not photo_form.is_valid():
+                        raise photos.PhotoError(" ".join(photo_form.errors["photo"]))
+                    photos.process_photo(upload)
+                    upload.seek(0)
                 ticket = services.create_ticket(
-                    request.user, data["room"], data["category"], data["description"], data["workstation"]
+                    request.user,
+                    data["room"],
+                    data["category"],
+                    data["description"],
+                    data["workstation"],
+                    data["equipment"],
                 )
+            except photos.PhotoError as error:
+                form.add_error(None, str(error))
+                status = 400
             except TransitionError as error:
                 form.add_error(None, error.message)
             else:
@@ -53,22 +72,45 @@ def create(request):
                     _("Request %(number)s is registered. Status: %(status)s.")
                     % {"number": ticket.number, "status": ticket.get_status_display()},
                 )
+                if upload:
+                    try:
+                        photos.attach_photo(ticket, request.user, upload)
+                    except photos.PhotoError as error:
+                        messages.error(request, str(error))
                 return redirect("ticket_detail", pk=ticket.pk)
+        preset_room = None
     else:
         initial = {}
+        device = qr.find_equipment(request.GET.get("equipment"))
         room_id = request.GET.get("room", "")
-        room = (
-            Room.objects.active().filter(pk=int(room_id), building__is_active=True).select_related("building").first()
+        preset_room = (
+            device.room
+            if device
+            else Room.objects.active().filter(pk=int(room_id), building__is_active=True).select_related("building").first()
             if room_id.isdigit()
             else None
         )
-        if room:
-            initial = {"building": room.building.code, "floor": room.floor, "room": room.pk}
+        if preset_room:
+            initial = {"building": preset_room.building.code, "floor": preset_room.floor, "room": preset_room.pk}
         elif request.GET.get("building"):
             initial = {"building": request.GET["building"]}
+        if device:
+            initial["equipment"] = str(device.pk)
+            initial["workstation"] = device.workstation_id
+        elif request.GET.get("equipment"):
+            messages.warning(request, _("This equipment is no longer available. Choose the place manually."))
         form = TicketForm(initial=initial)
-        return render(request, "tickets/create.html", {"form": form, "preset_room": room})
-    return render(request, "tickets/create.html", {"form": form})
+    return render(
+        request,
+        "tickets/create.html",
+        {
+            "form": form,
+            "preset_room": preset_room,
+            "photos_on": photos_on,
+            "photo_max_mb": photos.PHOTO_MAX_BYTES // (1024 * 1024),
+        },
+        status=status,
+    )
 
 
 # ---------- Тізімдер ----------
@@ -147,7 +189,7 @@ def queue(request):
 
 def _get_visible(request, pk):
     ticket = get_object_or_404(
-        Ticket.objects.select_related("room__building", "workstation", "category", "assignee", "author"), pk=pk
+        Ticket.objects.select_related("room__building", "workstation", "equipment__workstation", "category", "assignee", "author"), pk=pk
     )
     if not services.can_view(request.user, ticket):
         # CS-11: бөтен өтінім мазмұны көрсетілмейді.
@@ -159,6 +201,8 @@ def _render_detail(request, ticket, status=200, **forms):
     actions = services.allowed_actions(request.user, ticket)
     context = {
         "ticket": ticket,
+        "device_name": qr.display_name(ticket.equipment) if ticket.equipment else "",
+        "show_inventory": get_role(request.user) in (Role.IT_SPECIALIST, Role.ADMIN),
         "actions": actions,
         "history": ticket.history.select_related("actor", "old_assignee", "new_assignee"),
         "comments": ticket.comments.select_related("author"),

@@ -5,6 +5,7 @@
 {% block head %}<meta name="robots" content="noindex">{% endblock %}
 
 {% block content %}
+{% translate "Show QR code" as show_qr %}
 <article class="passport" aria-labelledby="passport-title">
   <section class="focus passport-hero reveal">
     <div class="focus-main">
@@ -12,6 +13,7 @@
       <h1 class="passport-code" id="passport-title">{{ room.code }}</h1>
       <p class="focus-text">{{ room.get_room_type_display }} · {% blocktranslate with number=room.floor %}Floor {{ number }}{% endblocktranslate %}</p>
     </div>
+    <div class="passport-actions">
     {% if not user.is_authenticated or user_role == "student" or user_role == "teacher" %}
       <a class="btn btn-accent btn-lg focus-cta" href="{% url 'ticket_create' %}?room={{ room.pk }}" data-testid="report-button">
         <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>{% translate "Report a problem" %}
@@ -21,6 +23,13 @@
         {% translate "Requests for this classroom" %}<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
       </a>
     {% endif %}
+      <a class="btn btn-ghost btn-lg qr-open" href="{% url 'room_qr' room.code 'png' %}" data-testid="room-qr-button"
+         data-qr data-qr-title="{{ room.code }}" data-qr-subtitle="{{ room.building.name }}"
+         data-qr-image="{% url 'room_qr' room.code 'svg' %}" data-qr-png="{% url 'room_qr' room.code 'png' %}?download=1"
+         data-qr-link="{{ room_url }}" data-qr-open="{% url 'room_passport' room.code %}" data-qr-open-label="{% translate 'Open the classroom passport' %}">
+        <svg class="icon" aria-hidden="true"><use href="#i-qr"></use></svg>{{ show_qr }}
+      </a>
+    </div>
   </section>
 
   <div class="stat-row reveal" style="--i:1">
@@ -42,6 +51,25 @@
       {% endif %}
     </ul>
     {% if not equipment and not workstations %}<p class="panel-note">{% translate "No equipment is registered." %}</p>{% endif %}
+    {% if devices %}
+      <details class="device-list" data-testid="device-list">
+        <summary>{% translate "QR codes of the equipment" %} <span class="equipment-count">{{ devices|length }}</span></summary>
+        <ul>
+          {% for item in devices %}
+            <li>
+              <span class="device-name">{{ item.public_name }}{% if item.workstation %} <small>{{ item.workstation.label }}</small>{% endif %}</span>
+              <a class="btn btn-ghost qr-open" href="{% url 'equipment_qr_image' item.pk 'png' %}" data-testid="device-qr-{{ item.pk }}"
+                 data-qr data-qr-title="{{ item.public_name }}" data-qr-subtitle="{{ room.code }} · {{ room.building.name }}"
+                 data-qr-image="{% url 'equipment_qr_image' item.pk 'svg' %}" data-qr-png="{% url 'equipment_qr_image' item.pk 'png' %}?download=1"
+                 data-qr-link="{% url 'equipment_qr_target' item.pk %}" data-qr-open="{% url 'equipment_qr_target' item.pk %}" data-qr-open-label="{% translate 'Report a problem' %}"
+                 aria-label="{{ show_qr }}: {{ item.public_name }}">
+                <svg class="icon" aria-hidden="true"><use href="#i-qr"></use></svg>QR
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </details>
+    {% endif %}
   </section>
 
   <p class="passport-privacy reveal" style="--i:3">{% translate "This public page shows only information about the classroom and the total number of open requests." %}</p>
@@ -49,8 +77,22 @@
   {% if is_campus_admin %}
     <nav class="quick-links reveal" style="--i:4" aria-label="{% translate 'Administration' %}">
       <a href="{% url 'room_passport_print' room.code %}"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg>{% translate "Print the QR sign" %}</a>
+      <a href="{% url 'equipment_labels' room.code %}" data-testid="labels-link"><svg class="icon" aria-hidden="true"><use href="#i-qr"></use></svg>{% translate "Print equipment QR labels" %}</a>
       <a href="{% url 'room_detail' room.pk %}"><svg class="icon" aria-hidden="true"><use href="#i-building"></use></svg>{% translate "Inventory numbers" %}</a>
     </nav>
   {% endif %}
 </article>
+
+<dialog class="qr-dialog" data-qr-dialog aria-labelledby="qr-title">
+  <h2 id="qr-title" data-qr-field="title"></h2>
+  <p class="muted" data-qr-field="subtitle"></p>
+  <img data-qr-field="image" alt="{% translate 'QR code' %}" width="320" height="320">
+  <div class="qr-dialog-actions">
+    <a class="btn btn-primary" data-qr-field="png" download>{% translate "Download PNG" %}</a>
+    <button class="btn btn-secondary" type="button" data-qr-copy data-done="{% translate 'Link copied' %}">{% translate "Copy link" %}</button>
+    <a class="btn btn-ghost" data-qr-field="open"></a>
+    <button class="btn btn-ghost" type="button" data-qr-close>{% translate "Close" %}</button>
+  </div>
+  <input class="qr-link" type="text" readonly data-qr-field="link" aria-label="{% translate 'Link' %}">
+</dialog>
 {% endblock %}

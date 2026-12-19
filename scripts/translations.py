@@ -1140,6 +1140,32 @@ PLURAL_FORMS = {
     "en": "nplurals=2; plural=(n != 1);",
 }
 
+# QR кодтар: аудитория және жабдық
+T.update({
+    '%(type)s No. %(number)s': ('%(type)s №%(number)s', '%(type)s №%(number)s'),
+    'Equipment QR labels': ('Жабдықтың QR жапсырмалары', 'QR-наклейки оборудования'),
+    'Workstation No. %(number)s': ('Жұмыс орны №%(number)s', 'Рабочее место №%(number)s'),
+    'Scan to report a problem': ('Ақауды хабарлау үшін сканерлеңіз', 'Отсканируйте, чтобы сообщить о неисправности'),
+    'Equipment not found': ('Жабдық табылмады', 'Оборудование не найдено'),
+    'This equipment is no longer registered or is inactive. Report the problem by choosing the classroom.': ('Бұл жабдық тізімнен шығарылған немесе белсенді емес. Аудиторияны таңдап, ақау туралы хабарлаңыз.', 'Это оборудование снято с учёта или неактивно. Сообщите о проблеме, выбрав аудиторию.'),
+    'Show QR code': ('QR-кодты көрсету', 'Показать QR-код'),
+    'Open the classroom passport': ('Аудитория паспортын ашу', 'Открыть паспорт аудитории'),
+    'QR codes of the equipment': ('Жабдықтың QR кодтары', 'QR-коды оборудования'),
+    'Print equipment QR labels': ('Жабдықтың QR жапсырмаларын басып шығару', 'Печать QR-наклеек оборудования'),
+    'QR code': ('QR код', 'QR-код'),
+    'Download PNG': ('PNG жүктеп алу', 'Скачать PNG'),
+    'Link copied': ('Сілтеме көшірілді', 'Ссылка скопирована'),
+    'Copy link': ('Сілтемені көшіру', 'Скопировать ссылку'),
+    'Close': ('Жабу', 'Закрыть'),
+    'Link': ('Сілтеме', 'Ссылка'),
+    'Selected equipment': ('Таңдалған жабдық', 'Выбранное оборудование'),
+    'optional': ('міндетті емес', 'необязательно'),
+    'Equipment': ('Жабдық', 'Оборудование'),
+    'The equipment does not match the chosen classroom or workstation. Scan the QR code again.': ('Жабдық таңдалған аудиторияға не жұмыс орнына сәйкес келмейді. QR кодты қайта сканерлеңіз.', 'Оборудование не соответствует выбранной аудитории или рабочему месту. Отсканируйте QR-код ещё раз.'),
+    'The equipment does not match the chosen classroom or workstation.': ('Жабдық таңдалған аудиторияға не жұмыс орнына сәйкес келмейді.', 'Оборудование не соответствует выбранной аудитории или рабочему месту.'),
+    'This equipment is no longer available. Choose the place manually.': ('Бұл жабдық енді қолжетімсіз. Орынды қолмен таңдаңыз.', 'Это оборудование больше недоступно. Выберите место вручную.'),
+})
+
 
 def quote(text):
     return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'

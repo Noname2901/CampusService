@@ -22,6 +22,7 @@
       <dl class="facts">
         <div><dt>{% translate "Classroom" %}</dt><dd><a href="{% url 'room_detail' ticket.room.pk %}">{{ ticket.room.code }}</a> · {{ ticket.room.building.name }}</dd></div>
         <div><dt>{% translate "Workstation" %}</dt><dd>{{ ticket.workstation.label|default:"—" }}</dd></div>
+        {% if ticket.equipment %}<div data-testid="ticket-equipment"><dt>{% translate "Equipment" %}</dt><dd>{{ device_name }}{% if show_inventory %} <code>{{ ticket.equipment.inventory_number }}</code>{% endif %}</dd></div>{% endif %}
         <div><dt>{% translate "Problem type" %}</dt><dd>{{ ticket.category.name }}</dd></div>
         <div><dt>{% translate "Author" %}</dt><dd>{{ ticket.author.get_full_name|default:ticket.author.email }}</dd></div>
         <div><dt>{% translate "Assignee" %}</dt><dd>{% if ticket.assignee %}{{ ticket.assignee.get_full_name|default:ticket.assignee.email }}{% else %}{% translate "Not assigned" %}{% endif %}</dd></div>

@@ -188,3 +188,68 @@ body {
     height: 70vw;
   }
 }
+
+/* ---------- Жабдық жапсырмалары: A4-те 2 × 4 ---------- */
+.labels {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 92mm);
+  grid-auto-rows: 66mm;
+  justify-content: center;
+  gap: 4mm;
+  max-width: 210mm;
+  margin: 0 auto 24px;
+}
+
+.label {
+  display: grid;
+  grid-template-columns: 44mm 1fr;
+  align-items: center;
+  gap: 3mm;
+  padding: 3mm;
+  overflow: hidden;
+  border: 1px dashed #8e99b2;
+  border-radius: 3mm;
+  background: #fff;
+  break-inside: avoid;
+}
+
+.label-qr svg {
+  display: block;
+  width: 44mm;
+  height: 44mm;
+}
+
+.label-text {
+  display: grid;
+  gap: 1.5mm;
+  font-size: 9pt;
+  line-height: 1.25;
+}
+
+.label-brand {
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.label-room {
+  font-size: 17pt;
+  font-weight: 800;
+}
+
+.label-name {
+  font-size: 11pt;
+  font-weight: 700;
+}
+
+@media print {
+  @page labels {
+    size: A4;
+    margin: 8mm;
+  }
+
+  .labels {
+    page: labels;
+    grid-template-columns: repeat(2, 92mm);
+    margin: 0;
+  }
+}

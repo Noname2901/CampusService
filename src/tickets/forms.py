@@ -2,6 +2,7 @@ from django import forms
 from django.utils.translation import gettext_lazy as _
 
 from accounts.forms import REQUIRED
+from campus import qr
 from campus.models import Building, IssueCategory, Room, Workstation
 
 from .models import COMMENT_MAX, DESCRIPTION_MAX, Status
@@ -51,6 +52,8 @@ class TicketForm(forms.Form):
         help_text=_("What exactly does not work? Up to 2000 characters."),
         error_messages={"required": _("Describe the problem."), "max_length": TEXT_TOO_LONG},
     )
+    # QR жапсырмасынан келген нақты жабдық; мәні серверде қайта тексеріледі.
+    equipment = forms.CharField(required=False, widget=forms.HiddenInput)
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -97,11 +100,32 @@ class TicketForm(forms.Form):
         self.building, self.floors, self.floor_value = building, floors, floor
         self.has_workstations = workstations.exists()
 
+        # Жабдық таңдалған орынға сәйкес келсе ғана көрсетіледі.
+        item = qr.find_equipment(data.get("equipment"))
+        matches = (
+            item is not None
+            and item.room_id == room_id
+            and item.workstation_id == _int(data.get("workstation"))
+        )
+        self.device = item if matches else None
+        if self.device:
+            self.device.public_name = qr.display_name(self.device)
+
     def clean(self):
         cleaned = super().clean()
         room, workstation = cleaned.get("room"), cleaned.get("workstation")
         if room and workstation and workstation.room_id != room.pk:
             self.add_error("workstation", _("The workstation does not belong to the chosen classroom."))
+        value = cleaned.get("equipment")
+        cleaned["equipment"] = None
+        if value and room:
+            if self.device is None:
+                self.add_error(
+                    None,
+                    _("The equipment does not match the chosen classroom or workstation. Scan the QR code again."),
+                )
+            else:
+                cleaned["equipment"] = self.device
         return cleaned
 
 
